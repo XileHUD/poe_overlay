@@ -246,6 +246,7 @@ export function buildLevelingPopoutHtml(overlayVersion: OverlayVersion = 'poe1')
   .task-desc-text{display:inline-block;word-break:break-word;}
   .task-desc.checked{color:#888;text-decoration:line-through;opacity:0.6;}
     .task-hint{font-size:calc(var(--font-size) - 2px);color:#999;font-style:italic;margin-top:2px;}
+    .task-item.active-side-area{background:rgba(254,192,118,0.1);box-shadow:inset 2px 0 #fec076;}
     .task-reward{font-size:calc(var(--font-size) - 2px);color:#4ade80;margin-top:2px;}
   .leveling-step{display:flex;gap:10px;padding:14px 12px;margin-bottom:8px;background:rgba(255,255,255,0.03);border-left:3px solid rgba(255,255,255,0.3);border-radius:8px;transition:all 0.25s;overflow:visible;position:relative;}
     .leveling-step.current{background:rgba(255,255,255,0.15);padding:16px 14px;box-shadow:0 2px 8px rgba(0,0,0,0.3);border-left-color:rgba(254,192,118,0.8);}
@@ -592,33 +593,50 @@ const POE2_ZONE_LEVELS = {
   'g2_8': 24, // Deshar
   'g2_9_1': 25, // Path of Mourning
   'g2_9_2': 25, // Spires of Deshar
-  'g2_12_1': 26, // Dreadnought
-  'g2_12_2': 27, // Dreadnought Vanguard
+  'g2_12': 26, // Dreadnought
   
   // Act 3
   'g3_1': 28, // Sandswept Marsh
   'g3_3': 29, // Jungle Ruins
   'g3_4': 30, // Venom Crypts
   'g3_2_1': 30, // Infested Barrens
-  'g3_7': 31, // Azak Bog
-  'g3_5': 32, // Chimeral Wetlands
-  'g3_8': 33, // The Drowned City
-  'g3_9': 34, // The Molten Vault
-  'g3_11': 35, // Apex of Filth
-  
+  'g3_5': 31, // Chimeral Wetlands
+  'g3_6_1': 32, // Jiquani's Machinarium
+  'g3_6_2': 32, // Jiquani's Sanctum
+  'g3_2_2': 33, // The Matlan Waterways
+  'g3_7': 34, // The Azak Bog
+  'g3_8': 35, // The Drowned City
+  'g3_9': 37, // The Molten Vault
+  'g3_11': 36, // Apex of Filth
+  'g3_12': 37, // Temple of Kopec
+  'g3_14': 37, // Utzaal
+  'g3_16': 38, // Aggorat
+  'g3_17': 39, // The Black Chambers
+
   // Act 4
-  'g4_1_1': 41, // Isle of Kin (Passive Points Island / Kedge Bay)
+  'g4_1_1': 40, // Isle of Kin
+  'g4_1_2': 41, // Volcanic Warrens
+  'g4_2_1': 41, // Kedge Bay
+  'g4_2_2': 42, // Journey's End
   'g4_3_1': 42, // Whakapanu Island
-  'g4_3_2': 42, // Singing Caverns
-  'g4_5_1': 42, // Abandoned Prison
-  'g4_5_2': 42, // Solitary Confinement
-  'g4_7': 43, // Shrike Island
-  'g4_4_1': 44, // Eye of Hinekora
-  'g4_4_2': 44, // Halls of the Dead
+  'g4_3_2': 43, // Singing Caverns
+  'g4_5_1': 43, // Abandoned Prison
+  'g4_5_2': 44, // Solitary Confinement
+  'g4_7': 44, // Shrike Island
+  'g4_4_1': 45, // Eye of Hinekora
+  'g4_4_2': 46, // Halls of the Dead
   'g4_8b': 46, // Arastas
-  'g4_10': 46, // The Excavation
+  'g4_10': 47, // The Excavation
   'g4_11_1b': 47, // Ngakanu
-  'g4_11_2': 47 // Heart of the Tribe
+  'g4_11_2': 48, // Heart of the Tribe
+
+  // Acts 5 and 6 use area levels until speedrun targets are available.
+  'g5_1': 54, 'g5_2': 54, 'g5_3_1': 55, 'g5_4': 59,
+  'g5_5': 55, 'g5_6': 56, 'g5_7': 56, 'g5_8_1': 56, 'g5_8_2': 58,
+  'g5_9': 57, 'g5_10': 57, 'g5_11': 58, 'g5_12': 58, 'g5_13': 59,
+  'g5_14': 59, 'g5_15': 60, 'g5_16': 60,
+  'g6_1': 61, 'g6_2': 61, 'g6_3': 61, 'g6_4': 61, 'g6_5': 63,
+  'g6_6_1': 64, 'g6_6_2': 64
 };
 
 const STEP_TYPES = {
@@ -626,6 +644,7 @@ const STEP_TYPES = {
   waypoint: { icon: '⚑', color: '#00D4FF', label: 'Waypoint' },
   town: { icon: '🏛', color: '#FEC076', label: 'Town' },
   npc_quest: { icon: '💬', color: '#FFB84D', label: 'Quest Turn-in' },
+  quest_item: { icon: '◆', color: '#FF9800', label: 'Quest Item' },
   quest: { icon: '❗', color: '#FFEB3B', label: 'Quest Objective' },
   kill_boss: { icon: '☠', color: '#FF5252', label: 'Boss Fight' },
   trial: { icon: '⚗', color: '#4ADE80', label: 'Labyrinth Trial' },
@@ -1235,10 +1254,7 @@ function buildAutoGemRegex() {
   const act = state.levelingData.acts[state.currentActIndex];
   if (!act) return null;
 
-  let allSteps = act.steps;
-  if (!state.showOptional) {
-    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
-  }
+  const allSteps = visibleActSteps(act);
 
   // Find the first unchecked step index
   let startIndex = -1;
@@ -1276,6 +1292,10 @@ function buildAutoGemRegex() {
   }
 
   return null;
+}
+
+function visibleActSteps(act) {
+  return state.showOptional ? act.steps : act.steps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
 }
 
 function groupStepsByZone(steps) {
@@ -1327,6 +1347,7 @@ function saveState() {
     groupByZone: state.groupByZone,
     showTreeNodeDetails: state.showTreeNodeDetails,
     autoDetectLevelingSets: state.autoDetectLevelingSets,
+    autoDetectZones: state.autoDetectZones,
     autoDetectMode: state.autoDetectMode,
     currentZoneId: state.currentZoneId,
     currentZoneName: state.currentZoneName
@@ -1341,12 +1362,7 @@ function checkActCompletionAndAdvance() {
   
   if (!currentAct || !currentAct.steps) return;
   
-  // Check if ALL required/visible steps in current act are completed
-  // Apply same filtering as render: exclude optional and hidden steps when showOptional is false
-  let allSteps = currentAct.steps;
-  if (!state.showOptional) {
-    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
-  }
+  const allSteps = visibleActSteps(currentAct);
   
   const completedCount = allSteps.filter(s => state.completedSteps.has(s.id)).length;
   const allCompleted = allSteps.length > 0 && completedCount === allSteps.length;
@@ -1356,7 +1372,7 @@ function checkActCompletionAndAdvance() {
   if (allCompleted) {
     // Save completion time for this act
     const actNum = currentAct.actNumber;
-    if (!state.actTimers[actNum]) {
+    if (!state.actTimers[actNum] && state.timer.elapsed > 0) {
       state.actTimers[actNum] = state.timer.elapsed;
       
       // Save this run to history database
@@ -1385,6 +1401,7 @@ function checkActCompletionAndAdvance() {
       saveState();
       render(); // Re-render to show new act
     } else {
+      pauseTimer();
       console.log('All acts completed!');
       render(); // Still need to re-render to update UI
     }
@@ -1536,7 +1553,7 @@ function renderActSwitcher() {
   
   // Update button to show current act
   if (currentAct) {
-    const actSteps = currentAct.steps;
+    const actSteps = visibleActSteps(currentAct);
     const completedInAct = actSteps.filter(s => state.completedSteps.has(s.id)).length;
     const totalInAct = actSteps.length;
     
@@ -1547,7 +1564,7 @@ function renderActSwitcher() {
   
   // Build dropdown items
   const dropdownItems = acts.map((act, index) => {
-    const actSteps = act.steps;
+    const actSteps = visibleActSteps(act);
     const completedInAct = actSteps.filter(s => state.completedSteps.has(s.id)).length;
     const totalInAct = actSteps.length;
     const progressPct = totalInAct > 0 ? Math.round((completedInAct / totalInAct) * 100) : 0;
@@ -1856,12 +1873,7 @@ function render() {
   const act = state.levelingData.acts[state.currentActIndex];
   if (!act) return;
   
-  let allSteps = act.steps;
-  
-  // Filter optional
-  if (!state.showOptional) {
-    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
-  }
+  const allSteps = visibleActSteps(act);
   
   // Calculate progress
   const totalSteps = allSteps.length;
@@ -1952,7 +1964,7 @@ function render() {
       const firstStepId = group.steps[0]?.id || '';
       // Hide skip-to button on the first incomplete zone
       const skipToBtn = isCurrent ? '' : '<button class="skip-to-btn" data-action="skip-to" data-first-step-id="'+firstStepId+'" title="Skip to this zone (auto-complete all previous steps)">⏭️</button>';
-  return '<div class="leveling-group'+currentClass+'" data-incomplete-index="'+currentIndex+'" data-visible="'+(withinLimit?'true':'false')+'" style="'+baseDisplay+'opacity:'+groupOpacity+';"><div class="zone-header" data-zone="'+escapeHtml(group.zone)+'"><input type="checkbox" class="zone-checkbox" data-action="toggle-zone" data-zone="'+escapeHtml(group.zone)+'" '+(group.allChecked?'checked':'')+' /><div class="zone-name">📍 '+escapeHtml(group.zone)+' ('+group.steps.length+' tasks)'+'</div>'+skipToBtn+'</div><div class="task-list">'+group.steps.map(step => {
+  return '<div class="leveling-group'+currentClass+'" data-incomplete-index="'+currentIndex+'" data-visible="'+(withinLimit?'true':'false')+'" style="'+baseDisplay+'opacity:'+groupOpacity+';"><div class="zone-header" data-zone="'+escapeHtml(group.zone)+'"><input type="checkbox" class="zone-checkbox" data-action="toggle-zone" data-first-step-id="'+firstStepId+'" '+(group.allChecked?'checked':'')+' /><div class="zone-name">📍 '+escapeHtml(group.zone)+' ('+group.steps.length+' tasks)'+'</div>'+skipToBtn+'</div><div class="task-list">'+group.steps.map(step => {
         const stepIndex = act.steps.findIndex(s => s.id === step.id);
         const checked = state.completedSteps.has(step.id);
     const stepType = STEP_TYPES[step.type] || STEP_TYPES.navigation;
@@ -2009,6 +2021,11 @@ function render() {
   }).join('');
   
   list.innerHTML = pobImportCardHtml + stepsHtml;
+  const sideStep = allSteps.find(step => zonesMatch(step.sideZoneId, state.currentZoneId));
+  if (sideStep) {
+    const task = list.querySelector('[data-step-id="' + sideStep.id + '"]')?.closest('.task-item');
+    task?.classList.add('active-side-area');
+  }
   
   // Resolve gem images for VISIBLE groups only
   resolveGemImagesIn(list);
@@ -2038,8 +2055,8 @@ function render() {
   document.querySelectorAll('[data-action="toggle-zone"]').forEach(el => {
     el.addEventListener('change', (e) => {
       e.stopPropagation(); // Prevent event bubbling
-      const zoneName = el.getAttribute('data-zone');
-      const group = grouped.find(g => g.zone === zoneName);
+      const firstStepId = el.getAttribute('data-first-step-id');
+      const group = grouped.find(g => g.steps[0]?.id === firstStepId);
       if (!group) return;
       
       const allChecked = group.steps.every(s => state.completedSteps.has(s.id));
@@ -2296,12 +2313,21 @@ ipcRenderer.invoke('get-leveling-data').then(async (result) => {
     if (result.settings.groupByZone !== undefined) state.groupByZone = result.settings.groupByZone;
     if (result.settings.showTreeNodeDetails !== undefined) state.showTreeNodeDetails = result.settings.showTreeNodeDetails;
     if (result.settings.autoDetectLevelingSets !== undefined) state.autoDetectLevelingSets = result.settings.autoDetectLevelingSets;
+    if (result.settings.autoDetectZones !== undefined) state.autoDetectZones = result.settings.autoDetectZones;
     if (result.settings.autoDetectMode !== undefined) state.autoDetectMode = result.settings.autoDetectMode;
     if (result.settings.currentZoneId !== undefined) state.currentZoneId = result.settings.currentZoneId;
     if (result.settings.currentZoneName !== undefined) state.currentZoneName = result.settings.currentZoneName;
     console.log('Loaded UI settings:', result.settings);
   }
   
+  // The watcher can start before this window is ready to receive zone events.
+  const currentZone = await ipcRenderer.invoke('get-current-zone');
+  if (currentZone && !state.lastDetectedZoneId) {
+    state.lastDetectedZoneId = currentZone.zoneId;
+    state.currentZoneId = currentZone.zoneId;
+    state.currentZoneName = currentZone.zoneName;
+  }
+
   // Load saved character info
   if (result.characterName) state.characterName = result.characterName;
   if (result.characterClass) state.characterClass = result.characterClass;
@@ -2904,7 +2930,7 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
   }
 
   // Check if current zone is a town (zones with "_town" in ID or specific town names)
-  const isTown = zoneId.includes('_town') || /town|encampment|caravan|hideout/i.test(zoneName);
+  const isTown = zoneId.toLowerCase().includes('_town') || /town|encampment|caravan|hideout/i.test(zoneName);
   console.log('[Weapon Base Display] Is town?', isTown, '| zoneId:', zoneId, '| zoneName:', zoneName);
   
   if (!isTown) {
@@ -3145,10 +3171,7 @@ function handlePrevBtn() {
   if (!state.levelingData) return;
   const act = state.levelingData.acts[state.currentActIndex];
   if (!act) return;
-  let allSteps = act.steps;
-  if (!state.showOptional) {
-    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
-  }
+  const allSteps = visibleActSteps(act);
   
   const grouped = groupStepsByZone(allSteps);
   
@@ -3174,7 +3197,7 @@ function handlePrevBtn() {
     if (state.currentActIndex > 0) {
       console.log('[PREV] No completed zones, jumping to previous act');
       state.currentActIndex--;
-      ipcRenderer.invoke('set-current-act', state.currentActIndex);
+      state.timer.currentAct = state.currentActIndex + 1;
       saveState();
       render();
     } else {
@@ -3188,10 +3211,7 @@ function handleNextBtn() {
   
   const act = state.levelingData.acts[state.currentActIndex];
   if (!act) return;
-  let allSteps = act.steps;
-  if (!state.showOptional) {
-    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
-  }
+  const allSteps = visibleActSteps(act);
   
   const grouped = groupStepsByZone(allSteps);
   
@@ -3231,250 +3251,59 @@ ipcRenderer.on('leveling-layout-mode', (event, mode) => {
 });
 
 // Listen for zone entry events from Client.txt watcher
-console.log('[Auto-Detect] Registering zone-entered event listener');
-ipcRenderer.on('zone-entered', (event, data) => {
-  console.log('[Auto-Detect] Event received. levelingData?', !!state.levelingData, 'autoDetectZones?', state.autoDetectZones);
-  
-  const zoneId = data.zoneId;
-  const zoneName = data.zoneName;
-  const actNumber = data.actNumber;
-  
-  // Always update current zone for level color coding (even if auto-detect is off)
+function zonesMatch(left, right) {
+  return !!left && !!right && left.toLowerCase() === right.toLowerCase();
+}
+
+ipcRenderer.on('zone-entered', (event, { zoneId, zoneName }) => {
+  const previous = state.lastDetectedZoneId;
+  state.lastDetectedZoneId = zoneId;
   state.currentZoneId = zoneId;
   state.currentZoneName = zoneName;
-  saveState(); // Persist the current zone
-  
-  updateCharacterDisplay(); // Update level color based on new zone
-  
-  console.log('[Auto-Detect] Calling updateWeaponBaseDisplay with zoneId:', zoneId, 'zoneName:', zoneName);
-  updateWeaponBaseDisplay(zoneId, zoneName); // Update weapon base info if in town
-  
+  saveState();
+  updateCharacterDisplay();
+
   if (!state.levelingData || !state.autoDetectZones) return;
-  
-  console.log('[Auto-Detect] Zone entered:', zoneId + ' (' + zoneName + ')', 'Act', actNumber, '| Mode:', state.autoDetectMode);
-  
-  // Helper function for case-insensitive zone ID comparison (PoE2 uses uppercase in client.txt, lowercase in registry)
-  const zonesMatch = (id1, id2) => {
-    if (!id1 || !id2) return false;
-    return id1.toLowerCase() === id2.toLowerCase();
-  };
-  
-  const act = state.levelingData.acts[state.currentActIndex];
+  const acts = state.levelingData.acts;
+  const act = acts[state.currentActIndex];
   if (!act) return;
-  const allSteps = act.steps;
-  
-  // Determine progression anchor: first uncompleted step index
-  let firstUncompletedIndex = allSteps.findIndex(s => !state.completedSteps.has(s.id));
-  if (firstUncompletedIndex === -1) {
-    console.log('[Auto-Detect] All steps completed in current act');
-    
-    // Check if we should auto-advance to next act
-    if (state.currentActIndex + 1 < state.levelingData.acts.length) {
-      const nextAct = state.levelingData.acts[state.currentActIndex + 1];
-      if (nextAct.steps.length > 0 && zonesMatch(nextAct.steps[0].zoneId, zoneId)) {
-        console.log('[Auto-Detect] Auto-switching to Act ' + (state.currentActIndex + 2));
-        state.currentActIndex++;
-        render();
-      }
-    }
+
+  const steps = visibleActSteps(act);
+  const first = steps.findIndex(s => !state.completedSteps.has(s.id));
+  if (first === -1) {
+    const nextAct = acts[state.currentActIndex + 1];
+    if (zonesMatch(nextAct?.steps[0]?.zoneId, zoneId)) checkActCompletionAndAdvance();
     return;
   }
 
-  const firstUncompletedStep = allSteps[firstUncompletedIndex];
-  const firstUncompletedZoneId = firstUncompletedStep.zoneId;
-  
-  // ============================================================================
-  // MODE 1: STRICT - Validate BOTH source zone AND destination zone
-  // ============================================================================
-  if (state.autoDetectMode === 'strict') {
-    console.log('[Auto-Detect] STRICT MODE: Validating source AND destination');
-    
-    // Track last zone we were in
-    if (!state.lastDetectedZoneId) {
-      state.lastDetectedZoneId = zoneId;
-      console.log('[Auto-Detect] First zone detected, setting lastZone to: ' + zoneId);
-      return;
-    }
-    
-    // Find the first uncompleted step that HAS a nextZoneId (navigation steps only)
-    let targetStep = null;
-    for (let i = firstUncompletedIndex; i < allSteps.length; i++) {
-      const step = allSteps[i];
-      if (!state.completedSteps.has(step.id) && step.nextZoneId) {
-        targetStep = step;
-        break;
-      }
-    }
-    
-    if (!targetStep) {
-      console.log('[Auto-Detect] No uncompleted navigation steps with nextZoneId found. Ignoring.');
-      state.lastDetectedZoneId = zoneId;
-      return;
-    }
-    
-    // Check SOURCE: Did we come from the target step's zone?
-    if (!zonesMatch(state.lastDetectedZoneId, targetStep.zoneId)) {
-      console.log('[Auto-Detect] Source mismatch: came from "' + state.lastDetectedZoneId + '" but expected "' + targetStep.zoneId + '". Ignoring.');
-      state.lastDetectedZoneId = zoneId;
-      return;
-    }
-    
-    // Check DESTINATION: Does entered zone match the nextZoneId?
-    if (!zonesMatch(zoneId, targetStep.nextZoneId) && !(targetStep.alternativeNextZoneId && zonesMatch(zoneId, targetStep.alternativeNextZoneId))) {
-      console.log('[Auto-Detect] Destination mismatch: entered "' + zoneId + '" but expected "' + targetStep.nextZoneId + '". Ignoring.');
-      state.lastDetectedZoneId = zoneId;
-      return;
-    }
-    
-    // Both source AND destination validated!
-    console.log('[Auto-Detect] ✅ STRICT: Source "' + state.lastDetectedZoneId + '" AND destination "' + zoneId + '" validated!');
-    
-    // Complete ALL tasks in the current zone (the whole zone card)
-    const currentZoneId = targetStep.zoneId;
-    let completedCount = 0;
-    
-    for (let i = firstUncompletedIndex; i < allSteps.length; i++) {
-      const step = allSteps[i];
-      if (!zonesMatch(step.zoneId, currentZoneId)) break; // Stop when we reach a different zone
-      
-      if (!state.completedSteps.has(step.id)) {
-        state.completedSteps.add(step.id);
-        completedCount++;
-        console.log('[Auto-Detect] Auto-completed: "' + step.description + '"');
-      }
-    }
-    
-    console.log('[Auto-Detect] STRICT: Completed ' + completedCount + ' step(s) in zone "' + targetStep.zone + '"');
-    state.lastDetectedZoneId = zoneId;
-    ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
-    
-    // Check if we just completed the last step in the current act
-    const allCompleted = allSteps.every(s => state.completedSteps.has(s.id));
-    if (allCompleted && state.currentActIndex + 1 < state.levelingData.acts.length) {
-      const nextAct = state.levelingData.acts[state.currentActIndex + 1];
-      if (nextAct.steps.length > 0 && nextAct.steps[0].zoneId === zoneId) {
-        console.log('[Auto-Detect] ✅ Act ' + (state.currentActIndex + 1) + ' complete! Auto-switching to Act ' + (state.currentActIndex + 2));
-        state.currentActIndex++;
-      }
-    }
-    
-    render();
+  // Match only this visit to the zone. Towns and several waypoints recur in the route.
+  const source = steps[first].zoneId;
+  let end = first;
+  while (end < steps.length && zonesMatch(steps[end].zoneId, source)) end++;
+  const visit = steps.slice(first, end);
+  const exit = visit.find(s => s.nextZoneId && !state.completedSteps.has(s.id)) || visit.find(s => s.nextZoneId);
+
+  // A side trip (including any of the three dreams) doesn't finish the hub.
+  // Check the full list here so hiding optional tasks doesn't change detection.
+  const sideTrip = id => act.steps.some(s => zonesMatch(s.zoneId, source) && zonesMatch(s.sideZoneId, id));
+  const enteringSideArea = sideTrip(zoneId);
+  if (enteringSideArea || zonesMatch(source, zoneId)) {
+    if (enteringSideArea || sideTrip(previous)) render();
     return;
   }
-  
-  // ============================================================================
-  // MODE 2: TRUST - Complete current step when entering ANY different zone
-  // ============================================================================
-  if (state.autoDetectMode === 'trust') {
-    console.log('[Auto-Detect] TRUST MODE: Checking if zone changed');
-    
-    // Just check if entered zone is DIFFERENT from current step's zone
-    if (!zonesMatch(zoneId, firstUncompletedZoneId)) {
-      console.log('[Auto-Detect] ✅ TRUST: Zone changed from "' + firstUncompletedZoneId + '" to "' + zoneId + '"');
-      
-      // Complete ALL tasks in the current zone (the whole zone card)
-      const currentZoneId = firstUncompletedStep.zoneId;
-      let completedCount = 0;
-      
-      for (let i = firstUncompletedIndex; i < allSteps.length; i++) {
-        const step = allSteps[i];
-        if (!zonesMatch(step.zoneId, currentZoneId)) break; // Stop when we reach a different zone
-        
-        if (!state.completedSteps.has(step.id)) {
-          state.completedSteps.add(step.id);
-          completedCount++;
-          console.log('[Auto-Detect] Auto-completed: "' + step.description + '"');
-        }
-      }
-      
-      console.log('[Auto-Detect] TRUST: Completed ' + completedCount + ' step(s) in zone "' + firstUncompletedStep.zone + '"');
-      ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
-      
-      // Check if we just completed the last step in the current act
-      const allCompleted = allSteps.every(s => state.completedSteps.has(s.id));
-      if (allCompleted && state.currentActIndex + 1 < state.levelingData.acts.length) {
-        const nextAct = state.levelingData.acts[state.currentActIndex + 1];
-        if (nextAct.steps.length > 0 && zonesMatch(nextAct.steps[0].zoneId, zoneId)) {
-          console.log('[Auto-Detect] ✅ Act ' + (state.currentActIndex + 1) + ' complete! Auto-switching to Act ' + (state.currentActIndex + 2));
-          state.currentActIndex++;
-        }
-      }
-      
-      render();
-    } else {
-      console.log('[Auto-Detect] Still in same zone "' + zoneId + '". Ignoring.');
-    }
+
+  if (state.autoDetectMode === 'strict' && !zonesMatch(previous, source)) return;
+  if (state.autoDetectMode !== 'trust') {
+    if (!zonesMatch(exit?.nextZoneId, zoneId) && !zonesMatch(exit?.alternativeNextZoneId, zoneId)) return;
+  } else if (!exit && overlayVersion === 'poe2') {
+    // Leaving the Refuge cannot confirm that the final reward was claimed.
     return;
   }
-  
-  // ============================================================================
-  // MODE 3: HYBRID (Default) - Check if entered zone matches first uncompleted step's nextZoneId
-  // ============================================================================
-  console.log('[Auto-Detect] HYBRID MODE: Checking if entered zone matches next expected zone');
-  
-  // Find the first uncompleted step that HAS a nextZoneId (navigation steps only - ignore NPC quests, waypoints, etc.)
-  let targetStep = null;
-  let targetStepIndex = -1;
-  
-  for (let i = firstUncompletedIndex; i < allSteps.length; i++) {
-    const step = allSteps[i];
-    if (!state.completedSteps.has(step.id) && step.nextZoneId) {
-      targetStep = step;
-      targetStepIndex = i;
-      break;
-    }
-  }
-  
-  if (!targetStep) {
-    console.log('[Auto-Detect] No uncompleted navigation steps with nextZoneId found. Ignoring.');
-    return;
-  }
-  
-  console.log('[Auto-Detect] Target step:', targetStep.id, '| nextZoneId:', targetStep.nextZoneId);
-  
-  // If still no nextZoneId found, it's likely the last step in the act
-  if (!targetStep.nextZoneId) {
-    console.log('[Auto-Detect] No navigation steps with nextZoneId found (last step in act?). Ignoring.');
-    return;
-  }
-  
-  if (zonesMatch(zoneId, targetStep.nextZoneId) || (targetStep.alternativeNextZoneId && zonesMatch(zoneId, targetStep.alternativeNextZoneId))) {
-    console.log('[Auto-Detect] ✅ Entered zone "' + zoneId + '" matches expected next zone!');
-    
-    // Complete ALL tasks in the current zone (the whole zone card)
-    const currentZoneId = firstUncompletedStep.zoneId;
-    let completedCount = 0;
-    
-    for (let i = firstUncompletedIndex; i < allSteps.length; i++) {
-      const step = allSteps[i];
-      if (!zonesMatch(step.zoneId, currentZoneId)) break; // Stop when we reach a different zone
-      
-      if (!state.completedSteps.has(step.id)) {
-        state.completedSteps.add(step.id);
-        completedCount++;
-        console.log('[Auto-Detect] Auto-completed: "' + step.description + '"');
-      }
-    }
-    
-    console.log('[Auto-Detect] HYBRID: Completed ' + completedCount + ' step(s) in zone "' + firstUncompletedStep.zone + '"');
-    ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
-    
-    // Check if we just completed the last step in the current act
-    const allCompleted = allSteps.every(s => state.completedSteps.has(s.id));
-    if (allCompleted && state.currentActIndex + 1 < state.levelingData.acts.length) {
-      const nextAct = state.levelingData.acts[state.currentActIndex + 1];
-      if (nextAct.steps.length > 0 && nextAct.steps[0].zoneId === zoneId) {
-        console.log('[Auto-Detect] ✅ Act ' + (state.currentActIndex + 1) + ' complete! Auto-switching to Act ' + (state.currentActIndex + 2));
-        state.currentActIndex++;
-      }
-    }
-    
-    render();
-    // Adjust padding after render in case mode changed
-    setTimeout(() => adjustListPadding(), 100);
-  } else {
-    console.log('[Auto-Detect] Entered zone "' + zoneId + '" does NOT match expected next zone "' + firstUncompletedStep.nextZoneId + '". Ignoring.');
-  }
+
+  visit.forEach(step => state.completedSteps.add(step.id));
+  ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
+  checkActCompletionAndAdvance();
+  setTimeout(adjustListPadding, 100);
 });
 
 // Listen for hotkey actions

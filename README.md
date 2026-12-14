@@ -37,7 +37,7 @@ I initially created this HUD for my personal use. As a self-employed trader, I s
 ## ✨ Features
 
 ### Leveling Overlay
-A comprehensive leveling companion for both PoE1 (Acts 1-10) and PoE2 (Acts 1-7). The overlay provides optimized step-by-step guides with automatic zone detection via Client.txt monitoring, so you never miss a quest reward, waypoint, or trial.
+The leveling guide covers PoE1 Acts 1-10 and PoE2 Acts 1-6. It reads zone changes from `Client.txt` to advance the route. In PoE2, use **Quest Passives** to track rewards you have collected. The three dreams in Act 6 can be completed in any order.
 
 **Key Features:**
 - Complete act-by-act guides for PoE1 and PoE2
@@ -314,6 +314,7 @@ Leveling-Overlay:
 
 - [EXILE-LEVELING](https://github.com/HeartofPhos/exile-leveling)
 - [Lailloken (Exile-UI)](https://github.com/Lailloken/Exile-UI)
+- [PoE2DB campaign quests and rewards](https://poe2db.tw/us/Quest)
 ---
 
 ## 🔧 Building From Source

@@ -77,6 +77,7 @@ export class LevelingWindow {
     this.isWideMode = saved?.wideMode ?? false;
     this.loadLevelingData();
     this.loadZoneRegistry();
+    this.migratePoe2Interludes();
     this.loadProgress();
     this.registerIpcHandlers();
     this.registerHotkeys();
@@ -685,6 +686,56 @@ export class LevelingWindow {
         optional: { icon: "info", color: "#9E9E9E", label: "Optional" }
       }
     };
+  }
+
+  private migratePoe2Interludes(): void {
+    if (this.overlayVersion !== 'poe2' || this.levelingData?.metadata?.version !== '3.0') return;
+
+    const saved = this.settingsService.get('levelingWindowPoe2') ?? {};
+    if (saved.campaignVersion) return;
+
+    // Old slots 5-7 were interludes. Keep their records out of the new act comparisons.
+    const progress = new Set(Array.isArray(saved.progress) ? saved.progress : []);
+    const currentActIndex = Math.min(saved.currentActIndex ?? 0, 4);
+    const actTimers = { ...saved.actTimers };
+    const runHistory = { ...saved.runHistory };
+    const interludes = {
+      progress: [...progress].filter(id => /^poe2_a[567]_/.test(id)),
+      actTimers: {} as typeof actTimers,
+      runHistory: {} as typeof runHistory
+    };
+    for (const id of interludes.progress) progress.delete(id);
+    for (const act of [5, 6, 7]) {
+      if (act in actTimers) interludes.actTimers[act] = actTimers[act];
+      if (act in runHistory) interludes.runHistory[act] = runHistory[act];
+      delete actTimers[act];
+      delete runHistory[act];
+    }
+
+    // The exit IDs for Acts 1-4 are stable. New directions shouldn't reopen a finished act.
+    for (const act of this.levelingData.acts.slice(0, currentActIndex)) {
+      if (!progress.has(act.steps.at(-1).id)) continue;
+      for (const step of act.steps) {
+        if (saved.uiSettings?.showOptional === false && step.type === 'optional') continue;
+        progress.add(step.id);
+      }
+    }
+
+    const uiSettings = { ...saved.uiSettings };
+    if (/^(?:p[123]_|g2_12_[12]$)/i.test(uiSettings.currentZoneId ?? '')) {
+      delete uiSettings.currentZoneId;
+      delete uiSettings.currentZoneName;
+    }
+    const hasInterludes = interludes.progress.length || Object.keys(interludes.actTimers).length
+      || Object.keys(interludes.runHistory).length;
+    this.settingsService.set('levelingWindowPoe2', {
+      ...saved,
+      campaignVersion: this.levelingData.metadata.version,
+      currentActIndex,
+      progress: [...progress],
+      actTimers, runHistory, uiSettings,
+      interludes: hasInterludes ? interludes : undefined
+    });
   }
 
   private loadProgress(): void {
@@ -2023,6 +2074,7 @@ export class LevelingWindow {
   }
 
   private stopClientTxtWatcher() {
+    this.lastZoneAreaCode = null;
     if (this.clientTxtPath) {
       console.log('Stopping file watcher for:', this.clientTxtPath);
       fs.unwatchFile(this.clientTxtPath);
