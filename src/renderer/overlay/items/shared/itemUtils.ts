@@ -24,13 +24,9 @@ export function getImagePath(item: any): string {
   const isPoe1 = /^(weaponunique|armourunique|otherunique|replica-uniques|uniques\/|amulets|belts|bloodline-passives|body_armours|boots|bows|claws|currency|daggers|divination-cards|embers|essences|fishing_rods|fossils|foulborn-passives|foulborn-uniques|genesis-tree|grafts|gloves|helmets|hybrid_flasks|keepers-gems|keepers-items|keepers-uniques|life_flasks|mana_flasks|one_hand_axes|one_hand_maces|one_hand_swords|quivers|rings|sceptres|shields|skillgemsgem|supportgemsgem|staves|tattoos|thrusting_one_hand_swords|tinctures|two_hand_axes|two_hand_maces|two_hand_swords|utility_flasks|wands|warstaves|awakenedgem)\//i.test(item.imageLocal);
     
     if (isPoe1) {
-      // PoE1 images are in bundled-images/poe1/
-      // Path needs to be relative to dist/renderer/src/renderer/overlay.html
-      return `../../../bundled-images/poe1/${item.imageLocal}`;
-    } else {
-      // PoE2 images are directly in bundled-images/
-      return `../../../bundled-images/${item.imageLocal}`;
+      return `poe1/${item.imageLocal}`;
     }
+    return item.imageLocal;
   }
   // Fallback to legacy image URL
   return item.image || '';

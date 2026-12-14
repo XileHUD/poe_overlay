@@ -1,4 +1,5 @@
 // Uniques panel module: encapsulates Uniques UI and logic and exposes a window facade for overlay.html delegation
+import { fillCardGrids, type CardGrid } from "../../shared/cardGrid";
 import { applyFilterChipChrome, type ChipChrome, sanitizeCraftingHtml } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
 import { bindImageFallback } from "../utils/imageFallback";
@@ -72,14 +73,17 @@ export async function show(): Promise<void> {
   const panel = ensurePanel();
   panel.style.display = "";
   panel.innerHTML = `<div class='no-mods'>Loading...</div>`;
-  setTimeout(()=>{ panel.scrollTop = 0; }, 10);
+  const loader = panel.firstElementChild;
+  panel.scrollTop = 0;
   try {
     const data = await (window as any).electronAPI.getUniques();
+    if (!loader?.isConnected) return;
     if (!data || data.error) {
       panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Uniques (${data?.error||'unknown'})</div>`; return;
     }
     render(data.uniques || {});
   } catch {
+    if (!loader?.isConnected) return;
     panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Uniques</div>`;
   }
 }
@@ -230,10 +234,10 @@ export function render(groups: UniqueGroups): void {
 
   function build(filter = ''): void {
     const f = (filter||'').toLowerCase().trim();
-    container.innerHTML='';
-    const order = ["Weapon","Armour","Other"];
+    container.replaceChildren();
+    const grids: CardGrid<UniqueItem>[] = [];
     order.forEach(sec => {
-      const list = ((state.groups as any)[sec]||[]).filter((u: UniqueItem) => {
+      const list = (state.groups[sec] || []).filter(u => {
         const matchesSearch = !f || u.name.toLowerCase().includes(f) || (u.typeLine||'').toLowerCase().includes(f) || (u.explicitMods||[]).some(m=>m.toLowerCase().includes(f));
         return matchesSearch && itemMatchesTags(u);
       });
@@ -245,34 +249,33 @@ export function render(groups: UniqueGroups): void {
       wrap.style.display='grid';
       wrap.style.gridTemplateColumns='repeat(auto-fit, minmax(320px, 1fr))';
       wrap.style.gap='12px';
-      list.forEach((u: UniqueItem)=>{
-        const card = document.createElement('div');
-        card.style.width='100%';
-        card.style.background='var(--bg-card)';
-        card.style.border='1px solid var(--border-color)';
-        card.style.borderRadius='8px';
-        card.style.padding='8px';
-        card.style.display='flex';
-        card.style.gap='12px';
-        card.style.alignItems='flex-start';
-  // Use imageLocal if available, fallback to image (legacy)
-  const imgSrc = getImagePath(u);
-  const imgBlock = imgSrc ? `<div style='flex:0 0 118px; display:flex; align-items:flex-start; justify-content:center;'><img class='unique-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${(u.imageLocal || u.image || '').replace(/'/g,"&#39;")}' alt='' decoding='async' style='width:118px; height:118px; object-fit:contain; image-rendering:crisp-edges;'></div>` : `<div style='flex:0 0 118px;'></div>`;
-  const cleanedMods = (u.explicitMods||[]).map(m=> m.replace(/<img[^>]*>/ig,'').trim()).filter(Boolean);
-  const modsHtml = `<div style='font-size:11px;'>${cleanedMods.map((m: string)=> highlightNumbers(sanitizeCraftingHtml(m)) ).join('<br>')}</div>`;
-        const right = `<div style='flex:1; display:flex; flex-direction:column;'>
-          <div style='font-weight:600; font-size:15px; margin-bottom:4px;'>${u.name}</div>
-          <div style='font-size:11px; color:var(--text-muted); margin-bottom:6px;'>${u.typeLine||''}</div>
-          ${modsHtml}
-        </div>`;
-        card.innerHTML = imgBlock + right;
-        wrap.appendChild(card);
-      });
       section.appendChild(wrap);
       container.appendChild(section);
+      grids.push({ grid: wrap, items: list });
     });
-    // Standardized fallback & local path resolution for unique images
-    bindImageFallback(panel, 'img.unique-img', `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`, 0.55);
+    fillCardGrids(grids, u => {
+      const card = document.createElement('div');
+      card.style.width='100%';
+      card.style.background='var(--bg-card)';
+      card.style.border='1px solid var(--border-color)';
+      card.style.borderRadius='8px';
+      card.style.padding='8px';
+      card.style.display='flex';
+      card.style.gap='12px';
+      card.style.alignItems='flex-start';
+      // Use imageLocal if available, fallback to image (legacy)
+      const imgSrc = getImagePath(u);
+      const imgBlock = imgSrc ? `<div style='flex:0 0 118px; display:flex; align-items:flex-start; justify-content:center;'><img class='unique-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${(u.imageLocal || u.image || '').replace(/'/g,"&#39;")}' alt='' decoding='async' style='width:118px; height:118px; object-fit:contain; image-rendering:crisp-edges;'></div>` : `<div style='flex:0 0 118px;'></div>`;
+      const cleanedMods = (u.explicitMods||[]).map(m=> m.replace(/<img[^>]*>/ig,'').trim()).filter(Boolean);
+      const modsHtml = `<div style='font-size:11px;'>${cleanedMods.map((m: string)=> highlightNumbers(sanitizeCraftingHtml(m)) ).join('<br>')}</div>`;
+      const right = `<div style='flex:1; display:flex; flex-direction:column;'>
+        <div style='font-weight:600; font-size:15px; margin-bottom:4px;'>${u.name}</div>
+        <div style='font-size:11px; color:var(--text-muted); margin-bottom:6px;'>${u.typeLine||''}</div>
+        ${modsHtml}
+      </div>`;
+      card.innerHTML = imgBlock + right;
+      return card;
+    }, cards => bindImageFallback(cards, 'img.unique-img', `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`, 0.55));
   }
 
   searchEl?.addEventListener('input', ()=> build(searchEl.value));
@@ -288,9 +291,11 @@ export async function reload(): Promise<void> {
   panel.appendChild(loader);
   try {
     const data = await (window as any).electronAPI.getUniques();
+    if (!loader?.isConnected) return;
     if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Uniques (${data?.error||'unknown'})</div>`; return; }
     render(data.uniques || {});
   } catch {
+    if (!loader?.isConnected) return;
     panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed</div>`;
   }
 }

@@ -253,7 +253,7 @@
             <!-- History body (list + details + chart) -->
             <div id="historyBody" style="display:flex; flex:1 1 auto; min-height:0;">
             <!-- Left list -->
-            <div id="historyList" style="flex: 0 0 55%; border-right:1px solid var(--border-color); overflow-y:auto; min-height:0;">
+            <div id="historyList" tabindex="0" style="flex: 0 0 55%; border-right:1px solid var(--border-color); overflow-y:auto; min-height:0;">
                 <!-- rows injected here -->
             </div>
             <!-- Right details -->
@@ -1075,31 +1075,6 @@
             const whittlingInfo = document.getElementById('whittlingInfo');
             if (whittlingInfo) whittlingInfo.style.display = 'none';
             
-            // DEBUG: Check what's actually happening
-            setTimeout(() => {
-                const container = document.getElementById('historyContainer');
-                const header = document.getElementById('historyHeader');
-                const headerMain = document.getElementById('historyHeaderMain');
-                console.log('=== HISTORY VIEW DEBUG ===');
-                console.log('Body classes:', document.body.className);
-                console.log('Container:', container ? {
-                    display: window.getComputedStyle(container).display,
-                    visibility: window.getComputedStyle(container).visibility,
-                    inlineStyle: container.style.display
-                } : 'NOT FOUND');
-                console.log('Header (filter bar):', header ? {
-                    display: window.getComputedStyle(header).display,
-                    visibility: window.getComputedStyle(header).visibility,
-                    inlineStyle: header.style.display,
-                    offsetHeight: header.offsetHeight,
-                    offsetWidth: header.offsetWidth
-                } : 'NOT FOUND');
-                console.log('HeaderMain:', headerMain ? {
-                    display: window.getComputedStyle(headerMain).display,
-                    inlineStyle: headerMain.style.display
-                } : 'NOT FOUND');
-            }, 100);
-            
             try { window.OverlayHistory?.onEnterView?.(); } catch {}
         }
         
@@ -1313,7 +1288,6 @@
                 setView('history');
                 setHeader('Merchant History');
                 recordHeaderAction('Merchant History');
-                try { window.OverlayHistory?.onEnterView?.(); } catch {}
                 return true;
             }
 
@@ -2974,148 +2948,62 @@
                 try {
                     if (!window.electronAPI) return;
 
-                    const STATE = {
-                        scale: 1,
-                        scaledAttr: 'data-font-scaled'
-                    };
+                    const fonts = new WeakMap();
+                    let scale = 1;
 
-                    function isTextual(el){
-                        const tag = el.tagName;
-                        if (!tag) return false;
-                        return !(
-                            tag === 'IMG' || tag === 'SVG' || tag === 'CANVAS' ||
-                            tag === 'VIDEO' || tag === 'AUDIO' ||
-                            tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
-                        );
-                    }
-
-                    function hasScaledAncestor(el){
-                        try {
-                            let p = el.parentElement;
-                            while (p && p !== document.body){
-                                if (p.getAttribute && p.getAttribute(STATE.attr)) return true;
-                                p = p.parentElement;
-                            }
-                        } catch {}
-                        return false;
-                    }
-
-                    // Find nearest ancestor that we previously marked with a stored base font
-                    function nearestScaledAncestor(el){
-                        try {
-                            let p = el.parentElement;
-                            while (p && p !== document.body){
-                                if (p.getAttribute && p.getAttribute(STATE.attr)) return p;
-                                p = p.parentElement;
-                            }
-                        } catch {}
-                        return null;
-                    }
-
-                    function scaleElement(el, scale){
-                        if (!isTextual(el)) return;
-                        try {
-                            let base = el.getAttribute(STATE.attr);
-                            if (!base){
-                                const cs = getComputedStyle(el);
-                                let px = parseFloat(cs.fontSize) || 12;
-                                // If an ancestor was already scaled and this element doesn't have its own inline font-size
-                                // then its computed font-size already includes the ancestor scale. Normalize it out so we don't square the scale.
-                                const hasInline = !!(el && el.style && el.style.fontSize);
-                                if (!hasInline) {
-                                    const anc = nearestScaledAncestor(el);
-                                    if (anc) {
-                                        const ancPx = parseFloat(getComputedStyle(anc).fontSize) || 0;
-                                        const elPxNow = px;
-                                        // Only normalize if element appears to inherit ancestor size (computed sizes are effectively equal)
-                                        if (Math.abs(elPxNow - ancPx) < 0.5) {
-                                            px = elPxNow / (STATE.scale || 1);
-                                        }
-                                    }
+                    // Read the original sizes in a batch before writing any styles.
+                    // A descendant may already inherit a scaled font from an older panel.
+                    function applyScale(roots) {
+                        const pending = new Map();
+                        function measure(el) {
+                            if (!(el instanceof HTMLElement) || pending.has(el)) return;
+                            if (/^(IMG|CANVAS|VIDEO|AUDIO|INPUT|TEXTAREA|SELECT|SCRIPT|STYLE)$/.test(el.tagName)) return;
+                            let font = fonts.get(el);
+                            if (!font) {
+                                const style = getComputedStyle(el);
+                                const measured = parseFloat(style.fontSize) || 12;
+                                let px = measured;
+                                if (!el.style.fontSize) {
+                                    const parent = fonts.get(el.parentElement);
+                                    if (parent && Math.abs(px - (parent.applied ?? parent.measured)) < 0.5) px = parent.base;
                                 }
-                                // Detect headline-like text (names/titles): heavy weight and larger base size
-                                const fwRaw = (cs.fontWeight || '').toString();
-                                const fw = /bold/i.test(fwRaw) ? 700 : (parseInt(fwRaw, 10) || 400);
-                                const isHeadline = (fw >= 600 && px >= 13) || px >= 14;
-                                el.setAttribute(STATE.attr, String(px));
-                                if (isHeadline) el.setAttribute('data-font-headline', '1');
-                                base = String(px);
+                                const headline = px >= 14 || (px >= 13 && parseInt(style.fontWeight, 10) >= 600);
+                                font = { base: px, headline, measured };
+                                fonts.set(el, font);
                             }
-                            const basePx = parseFloat(base) || 12;
-                            // Apply sublinear scaling to headline-like text to avoid oversized names
-                            const isHeadline = el.getAttribute('data-font-headline') === '1';
-                            const effScale = isHeadline ? (1 + (scale - 1) * 0.6) : scale;
-                            let newPx = Math.round(basePx * effScale);
-                            if (!isFinite(newPx) || newPx < 8) newPx = 8;
-                            // Optional soft cap to avoid runaway titles
-                            if (isHeadline && newPx > 22) newPx = 22;
-                            el.style.fontSize = newPx + 'px';
-                            // Mark as scaled so we can safely reset only our own inline sizes later
-                            el.setAttribute(STATE.scaledAttr, '1');
-                        } catch {}
-                    }
-
-                    function applyScale(root, scale){
-                        if (!root) root = document.body;
-                        // Do not scale the root container to avoid inheritance compounding
-                        // All descendants
-                        const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
-                        let node;
-                        while ((node = walker.nextNode())){
-                            scaleElement(node, scale);
+                            const factor = font.headline ? 1 + (scale - 1) * 0.6 : scale;
+                            const value = Math.max(8, Math.round(font.base * factor));
+                            pending.set(el, font.headline ? Math.min(22, value) : value);
+                        }
+                        for (const root of roots) {
+                            if (!root.isConnected || pending.has(root)) continue;
+                            if (root !== document.body) measure(root);
+                            const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+                            while (walker.nextNode()) measure(walker.currentNode);
+                        }
+                        for (const [el, px] of pending) {
+                            const font = fonts.get(el);
+                            if (font.applied !== px) el.style.fontSize = px + 'px';
+                            font.applied = px;
                         }
                     }
 
-                    // One-time purge of previously inlined font sizes to establish a clean baseline
-                    function purgeFontState(){
-                        try {
-                            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
-                            let node;
-                            while ((node = walker.nextNode())){
-                                if (node.nodeType === 1){
-                                    // Only reset sizes that we previously applied; preserve original inline font-sizes
-                                    if (node.getAttribute && node.getAttribute(STATE.scaledAttr) === '1'){
-                                        if (node.style && node.style.fontSize) node.style.fontSize = '';
-                                    }
-                                    if (node.removeAttribute){
-                                        node.removeAttribute(STATE.attr);
-                                        node.removeAttribute(STATE.scaledAttr);
-                                    }
-                                }
+                    function setFontScale(percent) {
+                        scale = Math.max(0.8, Math.min(1.5, (Number(percent) || 100) / 100));
+                        applyScale([document.body]);
+                    }
+
+                    setFontScale(await window.electronAPI.getFontSize());
+                    const observer = new MutationObserver(records => {
+                        const roots = new Set();
+                        for (const record of records) {
+                            for (const node of record.addedNodes) {
+                                if (node instanceof HTMLElement && node.isConnected) roots.add(node);
                             }
-                        } catch {}
-                    }
-
-                    // Observe dynamic content and scale newcomers using stored base
-                    let observer;
-                    function ensureObserver(){
-                        try {
-                            if (observer) return;
-                            observer = new MutationObserver((mutations)=>{
-                                for (const m of mutations){
-                                    m.addedNodes && m.addedNodes.forEach(n=>{
-                                        if (n.nodeType === 1){
-                                            applyScale(n, STATE.scale);
-                                        }
-                                    });
-                                }
-                            });
-                            observer.observe(document.body, { childList: true, subtree: true });
-                        } catch {}
-                    }
-
-                    function setFontScale(percent){
-                        const scale = Math.max(0.8, Math.min(1.5, (Number(percent)||100) / 100));
-                        STATE.scale = scale;
-                        applyScale(document.body, scale);
-                        ensureObserver();
-                        console.log('[FontSize] Applied scale:', percent + '% =>', scale);
-                    }
-
-                    // Initial load: purge inline sizes once, then set scale
-                    purgeFontState();
-                    const size = await window.electronAPI.getFontSize();
-                    setFontScale(size);
+                        }
+                        if (roots.size) applyScale(roots);
+                    });
+                    observer.observe(document.body, { childList: true, subtree: true });
 
                     // Live changes from Settings window
                     window.electronAPI.onFontSizeChanged((size) => setFontScale(size));
@@ -3663,21 +3551,8 @@
                     chartExpandBtn.textContent = expanded ? '▼' : '▲';
                     chartExpandBtn.title = expanded ? 'Show item details panel' : 'Expand chart to take full space';
 
-                    // Trigger height adjustment and redraw
                     adjustHistoryChartHeight();
-                    
-                    const refresh = () => {
-                        try { if (typeof drawHistoryChart === 'function') drawHistoryChart(); } catch {}
-                    };
-
-                    requestAnimationFrame(() => {
-                        adjustHistoryChartHeight();
-                        refresh();
-                        setTimeout(() => {
-                            adjustHistoryChartHeight();
-                            refresh();
-                        }, 120);
-                    });
+                    drawHistoryChart();
                 });
             }
             
@@ -3695,28 +3570,9 @@
                     // Use strong view gate
                     setView('history');
                     markHistoryAction();
-                    // Call onEnterView to properly refresh the list and re-render
-                    try { window.OverlayHistory?.onEnterView?.(); } catch {}
                     // ensure history UI readiness
                     try { updateSessionUI(); } catch {}
                     try { if (typeof refreshHistoryIfAllowed === 'function') refreshHistoryIfAllowed('nav'); } catch {}
-                    // proactively render from store before/while fetching
-                    try { if (typeof renderHistoryTotals === 'function') renderHistoryTotals(); } catch {}
-                    try { if (typeof renderHistoryActiveFilters === 'function') renderHistoryActiveFilters(); } catch {}
-                    try { if (typeof renderHistoryList === 'function') renderHistoryList(); } catch {}
-                    try { if (typeof renderHistoryDetail === 'function') renderHistoryDetail(0); } catch {}
-                    // proactively compute and draw chart from last known data if available
-                    try { if (typeof recomputeChartSeriesFromStore === 'function') recomputeChartSeriesFromStore(); } catch {}
-                    // Draw after container becomes visible – schedule multiple attempts
-                    try {
-                        if (typeof drawHistoryChart === 'function') {
-                            drawHistoryChart(); // immediate
-                            requestAnimationFrame(()=>{ try { drawHistoryChart(); } catch {} });
-                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 50);
-                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 150);
-                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 300);
-                        }
-                    } catch {}
                     setHeader('Merchant History');
                     recordHeaderAction('Merchant History');
                     
@@ -3962,38 +3818,19 @@
             } catch {}
         }
 
-        window.addEventListener('resize', ()=> { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-    // Draw again after a brief delay to handle first-layout canvas sizes
-    document.addEventListener('DOMContentLoaded', ()=>{ setTimeout(()=>{ try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} }, 50); });
-        // Observe visibility/size changes on the historyRight container
-        document.addEventListener('DOMContentLoaded', ()=>{
-            const right = document.getElementById('historyRight');
-            if (!right || typeof MutationObserver === 'undefined') return;
-            const obs = new MutationObserver(()=>{ try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-            obs.observe(right, { attributes:true, attributeFilter:['style','class'] });
+        // ResizeObserver also fires when the chart becomes visible after navigation.
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new ResizeObserver(() => {
+                if (!document.body.classList.contains('view-history')) return;
+                adjustHistoryChartHeight();
+                drawHistoryChart();
+            });
+            for (const id of ['historyChartWrap', 'historyRight', 'historyDetail']) {
+                const panel = document.getElementById(id);
+                if (panel) observer.observe(panel);
+            }
         });
-        // Also observe actual size changes of the chart wrapper if supported
-        document.addEventListener('DOMContentLoaded', ()=>{
-            try {
-                const wrap = document.getElementById('historyChartWrap');
-                const right = document.getElementById('historyRight');
-                const detail = document.getElementById('historyDetail');
-                if (typeof ResizeObserver !== 'undefined') {
-                    if (wrap) {
-                        const ro = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-                        ro.observe(wrap);
-                    }
-                    if (right) {
-                        const ro2 = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-                        ro2.observe(right);
-                    }
-                    if (detail) {
-                        const ro3 = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-                        ro3.observe(detail);
-                    }
-                }
-            } catch {}
-        });
+
         // Legend click handlers: delegate to module
         document.addEventListener('DOMContentLoaded', ()=>{
             const els = [
@@ -4821,7 +4658,7 @@ window.openModifiersCategory = openModifiersCategory;
             requestAnimationFrame(()=>{ if(img.src && !/data:image\/svg/i.test(img.src)){ img.style.opacity='1'; img.style.filter='none'; } });
         };
         try {
-            if(/^file:|^data:/.test(orig)) { return finish(orig); }
+            if (/^(file|data|local-image|https?):/i.test(orig)) return finish(orig);
             if((window).bundledImages && (window).bundledImages.toFileUrl){ finish((window).bundledImages.toFileUrl(orig)); return; }
             if((window).electronAPI && (window).electronAPI.getBundledImagePath){
                 (window).electronAPI.getBundledImagePath(orig).then(u=>{ if(!img.dataset._genericResolved && u) finish(u); });
@@ -4831,10 +4668,15 @@ window.openModifiersCategory = openModifiersCategory;
             finish(orig);
         } catch {}
     }
-    function scan(){ document.querySelectorAll('img[data-orig-src]').forEach(i=>{ if(!i.getAttribute('src')) resolveImg(i); }); }
-    setTimeout(scan, 5);
-    new MutationObserver(()=>scan()).observe(document.documentElement,{childList:true,subtree:true});
-    document.addEventListener('DOMContentLoaded', scan);
+    function scan(node) {
+        if (!(node instanceof Element)) return;
+        if (node.matches('img[data-orig-src]')) resolveImg(node);
+        else if (node.childElementCount) node.querySelectorAll('img[data-orig-src]').forEach(resolveImg);
+    }
+    scan(document.documentElement);
+    new MutationObserver(records => {
+        for (const record of records) record.addedNodes.forEach(scan);
+    }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
 // Bottom resize handle wiring (vertical resize)

@@ -74,8 +74,8 @@ export async function show(): Promise<void> {
   state.panelEl = panel;
   panel.style.display = '';
   panel.innerHTML = `<div class='no-mods'>Loading PoE1 Uniques...</div>`;
-  
-  setTimeout(() => { panel.scrollTop = 0; }, 10);
+  let loading = panel.firstElementChild;
+  const loadCancelled = () => loading && (!loading.isConnected || panel.style.display === 'none');
   
   // Only reset filters on first load
   const isFirstLoad = !state.payload;
@@ -88,6 +88,7 @@ export async function show(): Promise<void> {
   try {
     if (!state.payload) {
       const data = await (window as any).electronAPI.getPoe1Uniques();
+      if (loadCancelled()) return;
       if (!data || data.error) {
         panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Uniques (${data?.error || 'unknown'})</div>`;
         return;
@@ -98,8 +99,10 @@ export async function show(): Promise<void> {
       }
     }
     
+    loading = null; // Rendering replaces the loading message itself.
     render();
   } catch (e) {
+    if (loadCancelled()) return;
     console.error('[PoE1 Uniques] Load error:', e);
     panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Uniques</div>`;
   }
@@ -349,15 +352,22 @@ export function render(): void {
   let searchDebounce: number | undefined;
   const SEARCH_DEBOUNCE_MS = 120;
 
-  const scheduleUpdateList = () => {
-    if (updateListFrame) {
-      cancelAnimationFrame(updateListFrame);
-    }
-    updateListFrame = requestAnimationFrame(() => {
-      updateListFrame = 0;
-      updateList();
-    });
+  const isActive = () => container.isConnected && panel.style.display !== 'none';
+  const scheduleUpdateList = (delay = 0) => {
+    // Stop the current batch queue even while a new search is debouncing.
+    ++renderToken;
+    window.clearTimeout(searchDebounce);
+    if (updateListFrame) cancelAnimationFrame(updateListFrame);
+    const requestUpdate = () => {
+      updateListFrame = requestAnimationFrame(updateList);
+    };
+    if (delay) searchDebounce = window.setTimeout(requestUpdate, delay);
+    else requestUpdate();
   };
+
+  setTimeout(() => {
+    if (isActive()) panel.scrollTop = 0;
+  }, 10);
 
   // Render filter chips
   const renderFilterChips = (visibleItems: PreparedUnique[] = state.prepared) => {
@@ -451,8 +461,10 @@ export function render(): void {
   
   // Update items list
   const updateList = () => {
+    updateListFrame = 0;
+    if (!isActive()) return;
     const query = searchValue.trim().toLowerCase();
-    const token = ++renderToken;
+    const token = renderToken;
 
     const categoryLabelsShort: Record<string, string> = {
       WeaponUnique: 'Weapon',
@@ -524,35 +536,31 @@ export function render(): void {
     countEl.textContent = `${filtered.length} uniques`;
     renderFilterChips(filtered);
 
-    const finalize = () => {
-      if (token !== renderToken) return;
-      bindImageFallback(
-        container,
-        'img.unique-img',
-        `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`,
-        0.55
-      );
-    };
-
     const processQueue = () => {
-      if (token !== renderToken) return;
+      if (token !== renderToken || !isActive()) return;
       const start = performance.now();
       while (renderQueue.length && performance.now() - start < RENDER_TIME_BUDGET) {
         const entry = renderQueue[0];
+        const batch = document.createDocumentFragment();
         let processed = 0;
         while (entry.items.length && processed < RENDER_BATCH_SIZE) {
           const next = entry.items.shift()!;
-          entry.grid.appendChild(buildItemCard(next.item));
+          batch.appendChild(buildItemCard(next.item));
           processed++;
         }
+        bindImageFallback(
+          batch,
+          'img.unique-img',
+          `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`,
+          0.55
+        );
+        entry.grid.appendChild(batch);
         if (!entry.items.length) {
           renderQueue.shift();
         }
       }
       if (renderQueue.length && token === renderToken) {
         requestAnimationFrame(processQueue);
-      } else if (token === renderToken) {
-        finalize();
       }
     };
 
@@ -679,7 +687,7 @@ export function render(): void {
       
       // Create tooltip
       const tooltip = document.createElement('div');
-      tooltip.style.position = 'absolute';
+      tooltip.style.position = 'fixed';
       tooltip.style.display = 'none';
       tooltip.style.background = 'rgba(20,20,20,0.95)';
       tooltip.style.border = '1px solid rgba(255,152,0,0.5)';
@@ -692,7 +700,7 @@ export function render(): void {
       tooltip.style.pointerEvents = 'none';
       tooltip.style.whiteSpace = 'pre-wrap';
       tooltip.innerHTML = descriptions.map(d => `• ${escapeHtml(d)}`).join('\n\n');
-      document.body.appendChild(tooltip);
+      header.appendChild(tooltip);
       
       detailsChip.addEventListener('mouseenter', (e: MouseEvent) => {
         const rect = detailsChip.getBoundingClientRect();
@@ -703,13 +711,6 @@ export function render(): void {
       
       detailsChip.addEventListener('mouseleave', () => {
         tooltip.style.display = 'none';
-      });
-      
-      // Cleanup
-      card.addEventListener('DOMNodeRemoved', () => {
-        if (tooltip.parentNode) {
-          tooltip.parentNode.removeChild(tooltip);
-        }
       });
       
       header.appendChild(detailsChip);
@@ -775,21 +776,12 @@ export function render(): void {
   
   searchInput.addEventListener('input', () => {
     searchValue = searchInput.value;
-    if (searchDebounce) {
-      window.clearTimeout(searchDebounce);
-    }
-    searchDebounce = window.setTimeout(() => {
-      scheduleUpdateList();
-    }, SEARCH_DEBOUNCE_MS);
+    scheduleUpdateList(SEARCH_DEBOUNCE_MS);
   });
   
   clearButton.addEventListener('click', () => {
     searchValue = '';
     searchInput.value = '';
-    if (searchDebounce) {
-      window.clearTimeout(searchDebounce);
-      searchDebounce = undefined;
-    }
     scheduleUpdateList();
   });
   
