@@ -1,150 +1,150 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
+import { BrowserWindow, dialog, screen } from 'electron';
+import { keepWindowReachable } from './windowBounds.js';
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// Overlay Window Z-Order Manager
-// ═══════════════════════════════════════════════════════════════════════════════
-//
-// STRATEGY:  Use setAlwaysOnTop relativeLevel to control stacking.
-//   - All pinned overlays sit at 'screen-saver' level (above borderless games).
-//   - The ACTIVE (last-clicked) overlay gets relativeLevel = 2.
-//   - All other overlays get relativeLevel = 1.
-//   - This guarantees the active window is always on top of other overlays.
-//   - NO blur(), NO moveTop() between overlays → no focus jitter → search works.
-//
-// The browser-window-blur handler ONLY fires when focus leaves the Electron app
-// entirely (e.g. user clicks the game).  It re-asserts the always-on-top levels
-// so the game can't permanently steal the topmost band.
-// ═══════════════════════════════════════════════════════════════════════════════
-
-type WinEntry = {
-  name: string;
+type Overlay = {
   win: BrowserWindow;
-  pinned?: boolean;
-  allowFocus?: boolean;
+  pinned: boolean;
 };
 
-const windows = new Map<string, WinEntry>();
-let ipcInstalled = false;
-let appHooksInstalled = false;
-let lastActiveName: string | null = null;
-let windowBeingDragged: string | null = null;
+const windows = new Map<string, Overlay>();
+let watchingDisplays = false;
+function checkDisplays() {
+  for (const { win } of windows.values()) keepWindowReachable(win);
+}
+const stack: Overlay[] = []; // Visible pinned windows, most recently used last.
+const TOP_LEVEL = process.platform === 'win32' ? 'screen-saver' : 'pop-up-menu';
 
-function safe(fn: () => void) {
-  try { fn(); } catch { /* noop */ }
+function canRaise({ win, pinned }: Overlay): boolean {
+  return pinned && !win.isDestroyed() && win.isVisible() && !win.isMinimized();
 }
 
-/** Level used by the OS to keep windows above the game. */
-const TOP_LEVEL = process.platform === 'win32' ? 'screen-saver' as const : 'pop-up-menu' as const;
-
-/** Apply base overlay settings (skip-taskbar, focusable, initial always-on-top). */
-export function configureOverlayWindow(win: BrowserWindow, pinned: boolean = true, allowFocus: boolean = false) {
-  if (!win || win.isDestroyed()) return;
-
-  safe(() => win.setSkipTaskbar(true));
-  safe(() => win.setFullScreenable(false));
-  safe(() => (win as any).setVisibleOnAllWorkspaces?.(true, { visibleOnFullScreen: true }));
-
-  // Non-focusable prevents the window from stealing OS focus from the game.
-  // Exception: windows that need keyboard input (settings, tree search, notes).
-  if (!allowFocus && typeof (win as any).setFocusable === 'function') {
-    safe(() => (win as any).setFocusable(false));
-  }
-
-  if (pinned) {
-    safe(() => win.setAlwaysOnTop(true, TOP_LEVEL, 1));
-  } else {
-    safe(() => win.setAlwaysOnTop(false));
-  }
+function raise(win: BrowserWindow) {
+  // Some window managers drop the topmost flag during showInactive().
+  if (!win.isAlwaysOnTop()) win.setAlwaysOnTop(true, TOP_LEVEL);
+  win.moveTop();
 }
 
-export function registerOverlayWindow(name: string, win: BrowserWindow, pinned: boolean = true, allowFocus: boolean = false) {
-  if (!win || win.isDestroyed()) return;
-  windows.set(name, { name, win, pinned, allowFocus });
-  configureOverlayWindow(win, pinned, allowFocus);
+function activate(entry: Overlay) {
+  if (!canRaise(entry)) return;
+  const index = stack.indexOf(entry);
+  if (index !== -1) stack.splice(index, 1);
+  stack.push(entry);
+  // relativeLevel in setAlwaysOnTop is macOS-only. Raise without taking
+  // keyboard focus away from the game or an input in another window.
+  raise(entry.win);
+}
 
-  // ── drag tracking (prevent z-order changes while dragging) ─────────────
-  win.on('will-move', () => { windowBeingDragged = name; });
-  win.on('moved', () => { setTimeout(() => { windowBeingDragged = null; }, 100); });
-  win.on('closed', () => { windows.delete(name); if (windowBeingDragged === name) windowBeingDragged = null; });
+function removeFromStack(entry: Overlay) {
+  const index = stack.indexOf(entry);
+  if (index === -1) return;
+  stack.splice(index, 1);
+  if (index !== stack.length) return;
 
-  // ── IPC: renderer asks to bring a window to front ──────────────────────
-  if (!ipcInstalled) {
-    ipcInstalled = true;
-    try {
-      ipcMain.on('overlay-window-focus', (_event, winName: string) => {
-        if (typeof winName === 'string' && !windowBeingDragged) {
-          setActiveWindow(winName);
-        }
-      });
-    } catch {}
-  }
+  settleOrder();
+}
 
-  // ── App-level hook: re-assert topmost when the GAME steals focus ───────
-  if (process.platform === 'win32' && !appHooksInstalled) {
-    appHooksInstalled = true;
-    try {
-      app.on('browser-window-blur', () => {
-        if (windowBeingDragged) return;
+// A native show or close can finish activating a different window after the
+// event fires. Only restore the same target if the user hasn't moved on.
+let pendingRaise: NodeJS.Timeout | undefined;
+let openDialogs = 0;
+function settleOrder() {
+  clearTimeout(pendingRaise);
+  const target = stack.at(-1);
+  if (!target || openDialogs) return;
+  pendingRaise = setTimeout(() => {
+    if (stack.at(-1) !== target || !canRaise(target)) return;
+    const focused = BrowserWindow.getFocusedWindow();
+    if (focused && !stack.some(entry => entry.win === focused)) return;
+    raise(target.win);
+  }, 50);
+}
 
-        // Wait a tick, then check whether focus is still inside our app.
-        // If it is (user clicked a different overlay), do nothing.
-        // If it left (game got focus), re-assert the always-on-top levels.
-        setTimeout(() => {
-          const focused = BrowserWindow.getFocusedWindow();
-          if (focused && !focused.isDestroyed()) {
-            // Focus is still on one of our windows — nothing to do.
-            for (const entry of windows.values()) {
-              if (entry.win === focused) return;
-            }
-          }
+// Native dialogs have no BrowserWindow. Treat their clicks and the temporary
+// loss of keyboard focus as part of the app until the last dialog closes.
+export function hasOpenOverlayDialog() {
+  return openDialogs > 0;
+}
 
-          // Focus left the app → re-assert always-on-top for all pinned overlays.
-          reassertLevels();
-        }, 150);
-      });
-    } catch {}
+export async function withOverlayDialog<T>(open: () => Promise<T>): Promise<T> {
+  clearTimeout(pendingRaise);
+  openDialogs++;
+  try {
+    return await open();
+  } finally {
+    openDialogs--;
+    settleOrder();
   }
 }
 
-export function unregisterOverlayWindow(name: string) {
-  windows.delete(name);
+// Lowering and re-pinning the main window would move it above the guide.
+export function showOverlayMessageBox(options: Electron.MessageBoxOptions) {
+  const top = stack.at(-1);
+  const owner = top && canRaise(top) ? top.win : BrowserWindow.getFocusedWindow();
+  return withOverlayDialog(() => owner ? dialog.showMessageBox(owner, options) : dialog.showMessageBox(options));
 }
 
-export function updateOverlayWindowPinned(name: string, pinned: boolean, allowFocus: boolean = false) {
+/** Track windows that already manage their own taskbar and focus behavior. */
+export function trackOverlayWindow(name: string, win: BrowserWindow, pinned = true) {
+  const existing = windows.get(name);
+  if (existing?.win === win) return;
+  if (existing) removeFromStack(existing);
+  const entry = { win, pinned };
+  windows.set(name, entry);
+  if (!watchingDisplays) {
+    watchingDisplays = true;
+    screen.on('display-removed', checkDisplays);
+    screen.on('display-metrics-changed', checkDisplays);
+  }
+  keepWindowReachable(win);
+
+  // A click is explicit intent. Native focus alone may be Windows choosing
+  // a replacement as a dialog closes, and click-through guides never focus.
+  win.webContents.on('input-event', (_event, input) => {
+    if (input.type === 'mouseDown' || input.type === 'touchStart') activate(entry);
+  });
+  win.on('will-move', () => {
+    if (stack.at(-1) !== entry) activate(entry);
+  });
+  const onShow = () => {
+    if (!entry.pinned) return;
+    activate(entry);
+    settleOrder();
+  };
+  win.on('show', onShow);
+  win.on('hide', () => removeFromStack(entry));
+  win.on('minimize', () => removeFromStack(entry));
+  win.on('restore', () => {
+    keepWindowReachable(win);
+    onShow();
+  });
+  win.once('closed', () => {
+    removeFromStack(entry);
+    if (windows.get(name) === entry) windows.delete(name);
+  });
+  if (win.isVisible()) onShow();
+}
+
+export function registerOverlayWindow(name: string, win: BrowserWindow, pinned = true, allowFocus = false) {
+  win.setSkipTaskbar(true);
+  win.setFullScreenable(false);
+  win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  if (!allowFocus) win.setFocusable(false);
+  win.setAlwaysOnTop(pinned, TOP_LEVEL);
+  trackOverlayWindow(name, win, pinned);
+}
+
+export function updateOverlayWindowPinned(name: string, pinned: boolean) {
   const entry = windows.get(name);
-  if (!entry) return;
+  if (!entry || entry.win.isDestroyed() || entry.pinned === pinned) return;
   entry.pinned = pinned;
-  configureOverlayWindow(entry.win, pinned, allowFocus);
+  entry.win.setAlwaysOnTop(pinned, TOP_LEVEL);
+  if (pinned) activate(entry);
+  else removeFromStack(entry);
 }
 
-/**
- * Mark a window as the active (topmost) overlay.
- * Uses relativeLevel to guarantee z-order — no blur/focus manipulation.
- */
-export function setActiveWindow(name: string) {
-  if (windowBeingDragged) return;
-  const activeEntry = windows.get(name);
-  if (!activeEntry?.win || activeEntry.win.isDestroyed()) return;
-  lastActiveName = name;
-  reassertLevels();
-}
-
-/** Convenience alias. */
 export function bringToFront(name: string) {
-  setActiveWindow(name);
+  const entry = windows.get(name);
+  if (!entry || entry.win.isDestroyed()) return;
+  if (entry.win.isMinimized()) entry.win.restore();
+  activate(entry);
 }
-
-/**
- * Set relativeLevel = 2 on the active window, 1 on all others.
- * Only touches pinned, visible, non-destroyed windows.
- */
-function reassertLevels() {
-  for (const entry of windows.values()) {
-    if (!entry.pinned) continue;
-    const w = entry.win;
-    if (!w || w.isDestroyed() || !w.isVisible()) continue;
-    const level = (entry.name === lastActiveName) ? 2 : 1;
-    safe(() => w.setAlwaysOnTop(true, TOP_LEVEL, level));
-  }
-}
-

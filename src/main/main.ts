@@ -21,6 +21,8 @@ import { buildSplashHtml } from './ui/splashTemplate.js';
 import { createTray } from './ui/trayService.js';
 import { initializeUiohookTrigger, registerGlobalMouseDown, shutdownUiohookTrigger, triggerCopyShortcut } from './hotkeys/uiohook-trigger.js';
 // NodeNext sometimes fails transiently on newly added files with explicit .js; use extensionless for TS while runtime still resolves .js after build
+import { fitToWorkArea, popoutBounds, rememberWindowBounds } from './ui/windowBounds.js';
+import { bringToFront, hasOpenOverlayDialog, showOverlayMessageBox, trackOverlayWindow } from './ui/windowZManager.js';
 import { FloatingButton } from './ui/floatingButton';
 import { LevelingWindow } from './ui/levelingWindow';
 import { HotkeyConfigurator } from './ui/hotkeyConfigurator';
@@ -221,8 +223,6 @@ app.once('ready', () => {
             show: true,
             webPreferences: { nodeIntegration: false, contextIsolation: true }
         });
-        // Increase max listeners to prevent warning during startup
-        earlySplash.webContents.setMaxListeners(20);
         const minimalHtml = `<!DOCTYPE html><html><head><meta charset='utf-8'/><style>body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:rgba(10,12,18,.9);color:#ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;overflow:hidden;}h1{font-size:15px;margin:0 0 10px;color:#ffcc66;letter-spacing:.5px;text-shadow:0 0 4px #000}#msg{font-size:12px;opacity:.9;animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}</style></head><body><h1>XileHUD Overlay</h1><div id="msg">Starting...</div></body></html>`;
         earlySplash.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(minimalHtml));
     } catch {}
@@ -259,13 +259,14 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private mainWindow: BrowserWindow | null = null;
     private overlayWindow: BrowserWindow | null = null;
     private splashWindow: BrowserWindow | null = null;
+    private pendingSplashMessage?: string;
     private clipboardMonitor!: ClipboardMonitor;
     private itemParser!: ItemParser;
     private modifierDatabase!: ModifierDatabase;
     private poeAccountName: string | null = null;
     private historyWindow: BrowserWindow | null = null;
     private isOverlayVisible = false;
-    private moveTimeout: NodeJS.Timeout | null = null;
+    private startupWindowChosen = false;
     private tray: Tray | null = null;
     private pinned = true; // Default to pinned
     private overlayLoaded = false;
@@ -285,7 +286,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private pendingCategory: string | null = null; // category queued before overlay loads
     private pendingTab: string | null = null; // tab to activate after load (e.g. 'modifiers')
     private modPopoutWindows: Set<BrowserWindow> = new Set();
-    private lastPopoutSpawnAt: number = 0;
     private historyPopoutWindow: BrowserWindow | null = null;
     private lastProcessedItemText: string = ''; // track last processed item to avoid duplicate handling
     private lastOverlaySnapshot: OverlaySnapshot | null = null;
@@ -306,14 +306,22 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private lastForegroundWindowHandle: { handle: string; capturedAt: number } | null = null;
     private uiohookInitialized = false;
     private lastTriggerUsedUiohook: boolean | null = null;
-    private skipNextFocusRestore = false;
     private targetIndicatorWindow: BrowserWindow | null = null;
-    private blurHandlingInProgress = false;
     private removeUiohookMouseDown: (() => void) | null = null;
     private overlayVersion: OverlayVersion = 'poe2';
     private levelingOnlyMode = false;
     private readonly handleGlobalMouseDown = () => {
         this.hideTargetIndicator();
+        // A passive lookup leaves focus in the game, so there's no blur event
+        // when the user clicks outside. Ignore clicks on our own windows.
+        if (this.pinned || !this.isOverlayVisible || this.shortcutAwaitingCapture || hasOpenOverlayDialog()) return;
+        const { x, y } = screen.getCursorScreenPoint();
+        const inside = BrowserWindow.getAllWindows().some(win => {
+            if (win.isDestroyed() || !win.isVisible() || win === this.targetIndicatorWindow) return false;
+            const b = win.getBounds();
+            return x >= b.x && x < b.x + b.width && y >= b.y && y < b.y + b.height;
+        });
+        if (!inside) this.hideOverlay(false);
     };
 
     /**
@@ -441,12 +449,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             this.overlayVersion = resolvedOverlayVersion;
             console.log('[Init] Overlay version set to', this.overlayVersion);
 
-            this.levelingOnlyMode = this.computeLevelingOnlyMode();
-            console.log('[Init] Leveling-only mode:', this.levelingOnlyMode);
-            if (this.levelingOnlyMode) {
-                console.log(`[Init] ${this.overlayVersion.toUpperCase()} leveling overlay only mode detected - will skip main overlay creation`);
-            }
-
             this.migrateLegacyFeatureSplashFlag();
 
             this.migrateLevelingOverlayDefault();
@@ -567,6 +569,9 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 }
             }
             
+            // First-run feature selection can change which window the shortcut opens.
+            this.levelingOnlyMode = this.computeLevelingOnlyMode();
+
             // Lazy load heavy modules after splash is visible
             const [ { ModifierDatabase }, { ItemParser }, { ClipboardMonitor }, { KeyboardMonitor } ] = await Promise.all([
                 import('./modifier-database.js'),
@@ -662,46 +667,12 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             console.log(`[Main] Leveling window will be created on-demand for ${this.overlayVersion.toUpperCase()}`);
 
             this.updateSplash('Creating tray');
-            this.tray = createTray({
-                onToggleOverlay: () => this.toggleOverlayWithAllCategory(),
-                onOpenModifiers: () => {
-                    if (this.levelingOnlyMode) return;
-                    this.toggleOverlayWithAllCategory();
-                    setTimeout(() => { this.safeSendToOverlay('set-active-tab','modifiers'); }, 140);
-                },
-                onOpenHistory: () => {
-                    if (this.levelingOnlyMode) return;
-                    this.toggleOverlayWithAllCategory();
-                    setTimeout(() => {
-                        this.safeSendToOverlay('set-active-tab','history');
-                        this.safeSendToOverlay('invoke-action','merchant-history');
-                    }, 180);
-                },
-                onExportHistory: () => this.exportMerchantHistoryToCsv(),
-                onCleanupHistory: () => this.cleanupMerchantHistory(),
-                onQuit: () => app.quit(),
-                onToggleFloatingButton: this.levelingOnlyMode ? undefined : () => this.toggleFloatingButton(),
-                onOpenSettings: () => this.openSettings(),
-                onShowOverlay: this.levelingOnlyMode
-                    ? () => this.levelingWindow?.toggle()
-                    : () => this.showDefaultOverlay({ focus: true }),
-                onForceLevelingToPrimary: () => this.forceLevelingToPrimaryMonitor(),
-                currentHotkeyLabel: this.getHotkeyKey(),
-                featureVisibility: this.overlayVersion === 'poe2'
-                    ? {
-                        modifiers: this.featureService?.isFeatureEnabled('modifiers') ?? false,
-                        merchantHistory: this.featureService?.isFeatureEnabled('merchant') ?? false
-                    }
-                    : this.levelingOnlyMode
-                        ? {
-                            modifiers: false,
-                            merchantHistory: false
-                        }
-                        : {
-                            modifiers: true, // PoE1 has modifiers feature
-                            merchantHistory: false
-                        }
-            });
+            this.createAppTray();
+            if (this.levelingOnlyMode && this.tray) {
+                // No hidden main window in this mode. Keep the tray and shortcut
+                // available after the user closes the last guide window.
+                app.on('window-all-closed', () => {});
+            }
             this.updateSplash('Registering shortcuts');
             this.registerShortcuts();
             this.updateSplash('Setting up services');
@@ -907,8 +878,12 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             
             // Keep the final ready message visible a bit longer so users notice
             setTimeout(() => {
+                const focused = BrowserWindow.getFocusedWindow();
+                const splash = this.splashWindow;
                 this.closeSplash();
-                
+
+                // A shortcut or tray action during startup already chose a window.
+                if (this.startupWindowChosen || this.levelingWindow || (focused && focused !== splash)) return;
                 // In leveling-only mode, show the leveling window to prevent app from quitting
                 if (this.levelingOnlyMode) {
                     console.log('[Init] Leveling-only mode - creating and showing leveling window');
@@ -959,9 +934,27 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     }
 
     private updateSplash(msg: string) {
+        const win = this.splashWindow;
+        if (!win || win.isDestroyed()) return;
+        const contents = win.webContents;
+        // Several steps can finish before the splash paints. Queue one
+        // load listener and display the most recent status.
+        if (!contents.getURL() || contents.isLoadingMainFrame()) {
+            if (this.pendingSplashMessage === undefined) {
+                contents.once('did-stop-loading', () => {
+                    if (this.splashWindow === win && this.pendingSplashMessage !== undefined) {
+                        const latest = this.pendingSplashMessage;
+                        this.pendingSplashMessage = undefined;
+                        this.updateSplash(latest);
+                    }
+                });
+            }
+            this.pendingSplashMessage = msg;
+            return;
+        }
+        this.pendingSplashMessage = undefined;
         try {
-            if (!this.splashWindow || this.splashWindow.isDestroyed()) return;
-            this.splashWindow.webContents.executeJavaScript(`(function(){ 
+            contents.executeJavaScript(`(function(){
                 const st=document.getElementById('st'); 
                 if(st) st.textContent=${JSON.stringify(msg)}; 
                 const note=document.getElementById('note');
@@ -971,6 +964,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     }
 
     private closeSplash() {
+        this.pendingSplashMessage = undefined;
         try {
             if (!this.splashWindow || this.splashWindow.isDestroyed()) return;
             this.splashWindow.webContents.executeJavaScript(`(function(){ const sp=document.getElementById('sp'); if(sp) sp.remove(); const st=document.getElementById('st'); if(st){ st.classList.add('ready'); } })();`).catch(()=>{});
@@ -1327,47 +1321,13 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     }
 
     private async promptForRestart(options?: RestartDialogOptions): Promise<void> {
-        const overlayRef = (this.overlayWindow && !this.overlayWindow.isDestroyed()) ? this.overlayWindow : null;
-        let restoreOverlayZ: (() => void) | undefined;
-
-        if (overlayRef) {
-            const wasAlwaysOnTop = overlayRef.isAlwaysOnTop();
-            try {
-                overlayRef.setAlwaysOnTop(false);
-            } catch (err) {
-                console.warn('[overlay] Failed to release always-on-top for restart dialog:', err);
-            }
-            restoreOverlayZ = () => {
-                try {
-                    if (!overlayRef || overlayRef.isDestroyed()) return;
-                    if (this.pinned || wasAlwaysOnTop) {
-                        overlayRef.setAlwaysOnTop(true, 'screen-saver');
-                        if (typeof (overlayRef as any).moveTop === 'function') {
-                            (overlayRef as any).moveTop();
-                        }
-                    } else {
-                        overlayRef.setAlwaysOnTop(false);
-                    }
-                } catch (restoreErr) {
-                    console.warn('[overlay] Failed to restore always-on-top after restart dialog:', restoreErr);
-                }
-            };
-        }
-
         const dialogOptions: RestartDialogOptions = {
             title: options?.title,
             message: options?.message ?? 'Feature settings updated',
             detail: options?.detail ?? 'The overlay will restart to apply your changes.\n\nYour game will NOT be affected.'
         };
 
-        let shouldRestart = false;
-        try {
-            shouldRestart = await showRestartDialog(overlayRef, dialogOptions);
-        } finally {
-            restoreOverlayZ?.();
-        }
-
-        if (shouldRestart) {
+        if (await showRestartDialog(dialogOptions)) {
             app.relaunch();
             app.quit();
         }
@@ -1457,6 +1417,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
      * Open settings splash window
      */
     private async openSettings(): Promise<void> {
+        this.startupWindowChosen = true;
         try {
             await showSettingsSplash({
                 settingsService: this.settingsService!,
@@ -1473,7 +1434,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                         detail: options?.detail ?? 'The overlay can reload into the selected game mode once it restarts.'
                     });
                 },
-                onShowOverlay: () => this.toggleOverlayWithAllCategory(),
+                onShowOverlay: () => this.showConfiguredOverlay(),
                 overlayWindow: this.overlayWindow,
                 overlayVersion: this.overlayVersion
             });
@@ -1574,30 +1535,18 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             const activeLeague = this.merchantHistoryLeague || this.getDefaultLeague();
             const safeLeagueName = activeLeague.replace(/[^a-zA-Z0-9_-]/g, '_');
             const cleanupKey = `${this.overlayVersion}-${safeLeagueName}`;
-            const { dialog, BrowserWindow } = await import('electron');
-            
+
             // Scan all leagues to see what needs cleaning
             const allLeaguesScan = await MerchantHistoryCleanupService.scanAllLeagues(configDir);
             
             if (allLeaguesScan.totalInvalid === 0) {
-                // Temporarily disable alwaysOnTop for overlay so dialog can appear on top
-                const wasAlwaysOnTop = this.overlayWindow?.isAlwaysOnTop() || false;
-                if (wasAlwaysOnTop && this.overlayWindow) {
-                    this.overlayWindow.setAlwaysOnTop(false);
-                }
-
-                await dialog.showMessageBox(this.overlayWindow || undefined as any, {
+                await showOverlayMessageBox({
                     type: 'info',
                     title: 'History Clean',
                     message: 'Your history is already clean!',
                     detail: 'No duplicate entries found. The new smart deduplication system will prevent future duplicates automatically.',
                     buttons: ['OK']
                 });
-
-                // Restore alwaysOnTop
-                if (wasAlwaysOnTop && this.overlayWindow) {
-                    this.overlayWindow.setAlwaysOnTop(true);
-                }
                 return;
             }
 
@@ -1618,13 +1567,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             detailMessage += `💾 **Safety:** Backup created before any changes.`;
 
             // Show choice dialog: Clean all or just current league
-            // Temporarily disable alwaysOnTop for overlay so dialog can appear on top
-            const wasAlwaysOnTop = this.overlayWindow?.isAlwaysOnTop() || false;
-            if (wasAlwaysOnTop && this.overlayWindow) {
-                this.overlayWindow.setAlwaysOnTop(false);
-            }
-
-            const choiceResult = await dialog.showMessageBox(this.overlayWindow || undefined as any, {
+            const choiceResult = await showOverlayMessageBox({
                 type: 'question',
                 title: 'Clean Duplicate History Entries',
                 message: `Found ${allLeaguesScan.totalInvalid} duplicate ${allLeaguesScan.totalInvalid === 1 ? 'entry' : 'entries'} from old data`,
@@ -1634,11 +1577,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 cancelId: 2,
                 noLink: true
             });
-
-            // Restore alwaysOnTop
-            if (wasAlwaysOnTop && this.overlayWindow) {
-                this.overlayWindow.setAlwaysOnTop(true);
-            }
 
             if (choiceResult.response === 2) {
                 return; // Cancelled
@@ -1718,10 +1656,8 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     }
 
     // Persist current overlay window bounds
-    private saveWindowBounds(): void {
+    private saveWindowBounds(bounds: Electron.Rectangle): void {
         try {
-            if (!this.overlayWindow) return;
-            const bounds = this.overlayWindow.getBounds();
             const configDir = this.getUserConfigDir();
             try { if (!fs.existsSync(configDir)) fs.mkdirSync(configDir, { recursive: true }); } catch {}
             const configPath = path.join(configDir, 'window-bounds.json');
@@ -1733,17 +1669,12 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     // Tray creation moved to trayService.ts
 
     private createOverlayWindow() {
-        const displays = screen.getAllDisplays();
-        const primaryDisplay = displays.find(display => display.bounds.x === 0 && display.bounds.y === 0) || displays[0];
-        
-        // Load saved position or default to bottom-left
-        const savedBounds = this.loadWindowBounds();
-        const windowWidth = savedBounds?.width ?? 1050; // allow restored width
-        const windowHeight = savedBounds?.height ?? 675;  // allow restored height
-        
-        const defaultX = primaryDisplay.bounds.x + 50;  // Bottom-left corner
-        const defaultY = primaryDisplay.bounds.y + primaryDisplay.bounds.height - windowHeight - 100;
-        
+        const primary = screen.getPrimaryDisplay().workArea;
+        const bounds = fitToWorkArea(this.loadWindowBounds() ?? {
+            width: 1050, height: 675,
+            x: primary.x + 50, y: primary.y + primary.height - 675 - 100
+        });
+
         // Resolve icon once
         const iconPathCandidates = [
             path.join(process.resourcesPath || '', 'xile512.ico'),
@@ -1754,10 +1685,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         for (const p of iconPathCandidates) { try { if (fs.existsSync(p)) { windowIcon = p; break; } } catch {} }
 
         this.overlayWindow = new BrowserWindow({
-            width: windowWidth,
-            height: windowHeight,
-            x: (typeof savedBounds?.x === 'number') ? savedBounds!.x : defaultX,
-            y: (typeof savedBounds?.y === 'number') ? savedBounds!.y : defaultY,
+            ...bounds,
             webPreferences: {
                 nodeIntegration: false,
                 contextIsolation: true,
@@ -1773,26 +1701,13 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             resizable: true, // allow height-only resize (width constrained below)
             transparent: true,
             show: false,
-            focusable: false,  // Start as non-focusable to avoid intercepting game input
             icon: windowIcon,
             // Critical for windowed fullscreen games: ensure overlay stays above game
             type: process.platform === 'win32' ? 'toolbar' : undefined
         });
 
-        // Immediately enforce skipTaskbar and always-on-top for windowed fullscreen compatibility
-        if (this.overlayWindow) {
-            try {
-                this.overlayWindow.setSkipTaskbar(true);
-                // Use 'screen-saver' level which is above fullscreen windows but below system UI
-                this.overlayWindow.setAlwaysOnTop(true, 'screen-saver');
-                // Ensure window doesn't steal focus from game (critical for clipboard capture)
-                if (typeof (this.overlayWindow as any).setFocusable === 'function') {
-                    (this.overlayWindow as any).setFocusable(false);
-                }
-            } catch (e) {
-                console.warn('[Overlay] Failed to set initial window properties:', e);
-            }
-        }
+        this.overlayWindow.setAlwaysOnTop(true, 'screen-saver');
+        trackOverlayWindow('main', this.overlayWindow);
 
     // --- Image diagnostics instrumentation ---
         try {
@@ -1950,12 +1865,9 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             console.warn('Image diagnostics setup failed', e);
         }
 
-    // Set reasonable min sizes; allow user to resize width now that we persist size
-    const minW = 860;
-    const minH = 480;
-    this.overlayWindow.setMinimumSize(minW, minH);
-    const maxH = primaryDisplay.bounds.height - 50;
-    this.overlayWindow.setMaximumSize(primaryDisplay.bounds.width, maxH);
+        // A larger secondary monitor should not be constrained by the primary.
+        const area = screen.getDisplayMatching(bounds).workArea;
+        this.overlayWindow.setMinimumSize(Math.min(860, area.width), Math.min(480, area.height));
 
         // Additional Windows compatibility: ensure window is visible on all workspaces/desktops
         // This helps with Windows 10/11 virtual desktop issues
@@ -1991,17 +1903,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         this.overlayWindow.webContents.on('did-finish-load', () => {
             this.overlayLoaded = true;
             
-            // Explicitly set always-on-top and skipTaskbar after window content loads
-            // Use screen-saver level to stay above windowed fullscreen games
-            try {
-                if (this.overlayWindow && !this.overlayWindow.isDestroyed()) {
-                    this.overlayWindow.setSkipTaskbar(true);
-                    this.overlayWindow.setAlwaysOnTop(true, 'screen-saver');
-                }
-            } catch (e) {
-                console.warn('[Overlay] Failed to set window properties after load:', e);
-            }
-            
             if (this.pendingTab) { try { this.overlayWindow?.webContents.send('set-active-tab', this.pendingTab); } catch {} }
             if (this.pendingCategory) { try { this.overlayWindow?.webContents.send('set-active-category', this.pendingCategory); } catch {} }
             if (this.pendingItemData) {
@@ -2017,34 +1918,39 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             }
         });
 
-        // Click-outside detection using blur event
-        // The click-through handler in renderer makes the window click-through when not over interactive content
-        // When user clicks outside on the game, Windows gives focus back to the game, triggering blur
-        this.overlayWindow.on('blur', () => {
-            console.log('[blur] overlay window blur event fired. isOverlayVisible=', this.isOverlayVisible, 'pinned=', this.pinned);
+        const win = this.overlayWindow;
+        let pendingBlur: NodeJS.Timeout | undefined;
+        const cancelBlur = () => clearTimeout(pendingBlur);
+        // A non-focusable guide can receive the native activation event
+        // while BrowserWindow.getFocusedWindow() still returns null.
+        app.on('browser-window-focus', cancelBlur);
+        win.on('show', cancelBlur);
+        win.on('hide', cancelBlur);
+        win.once('closed', () => {
+            cancelBlur();
+            app.removeListener('browser-window-focus', cancelBlur);
+        });
+        win.on('blur', () => {
             this.hideTargetIndicator();
-            // Instant close - no delay needed
-            void this.handleOverlayBlur();
+            // A dialog closing can briefly leave no window focused while
+            // native activation settles. Outside clicks still dismiss immediately.
+            cancelBlur();
+            if (hasOpenOverlayDialog()) return;
+            pendingBlur = setTimeout(() => {
+                if (this.pinned || !this.isOverlayVisible || this.shortcutAwaitingCapture || hasOpenOverlayDialog()) return;
+                if (!BrowserWindow.getFocusedWindow()) this.hideOverlay(false);
+            }, 75);
         });
 
-        // Save window bounds when moved (handles native dragging)
-        this.overlayWindow.on('moved', () => {
-            // Debounce to avoid saving too frequently during drag
-            if (this.moveTimeout) {
-                clearTimeout(this.moveTimeout);
-            }
-            this.moveTimeout = setTimeout(() => {
-                this.saveWindowBounds();
-            }, 500);
-        });
-
-
-
-        // Save bounds when resized (if resizable in future)
-        this.overlayWindow.on('resized', () => {
-            this.saveWindowBounds();
-        });
-
+        rememberWindowBounds(win, bounds => this.saveWindowBounds(bounds));
+        // Native close (Alt+F4) should behave like the overlay's X. Other
+        // windows and shortcuts still refer to this renderer until app quit.
+        const hideOnClose = (event: Electron.Event) => {
+            event.preventDefault();
+            this.hideOverlay();
+        };
+        win.on('close', hideOnClose);
+        app.once('before-quit', () => win.removeListener('close', hideOnClose));
     }
 
 
@@ -2254,79 +2160,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 this.pendingItemData = data;
             }
         }
-        console.log('[Overlay] showOverlay called with data=', Boolean(data), 'opts=', opts, 'wasVisible=', this.isOverlayVisible);
-        const wasVisible = this.isOverlayVisible;
-        const wasPinned = this.pinned;
-
-        if (!wasVisible) {
-            this.captureForegroundWindowHandle();
-            this.skipNextFocusRestore = false;
-        }
-        
-        // Always ensure window is visible when showOverlay is called
-        // Passive mode just means "don't steal focus from game", not "don't show"
-        const shouldFocus = opts?.focus !== false; // default true
-        
-        // Ensure taskbar icon is hidden (fix for some Windows configs)
-        try {
-            this.overlayWindow.setSkipTaskbar(true);
-        } catch (e) {
-            console.warn('[Overlay] Failed to set skipTaskbar:', e);
-        }
-        
-        // If already visible and pinned and we don't want focus, just update data (passive)
-        // But still ensure window is shown and on top
-        if (this.isOverlayVisible && this.pinned && !shouldFocus) {
-            try {
-                if (!this.overlayWindow.isVisible()) {
-                    this.overlayWindow.show();
-                }
-                this.overlayWindow.setAlwaysOnTop(true, 'screen-saver');
-            } catch (e) {
-                console.warn('[Overlay] Passive update setAlwaysOnTop failed:', e);
-            }
-            console.log('[Overlay] Passive update (pinned, no focus steal)');
-            return;
-        }
-
-        // Show overlay and optionally give it focus
-        if (shouldFocus) {
-            // Make window focusable when we want to give it focus
-            if (typeof (this.overlayWindow as any).setFocusable === 'function') {
-                try {
-                    (this.overlayWindow as any).setFocusable(true);
-                } catch {}
-            }
-            
-            this.overlayWindow.show();
-            // Use screen-saver level - this is ABOVE fullscreen windows
-            // This fixes windowed fullscreen game overlay issues
-            this.overlayWindow.setAlwaysOnTop(true, 'screen-saver');
-            this.overlayWindow.focus();
-            console.log('[Overlay] Shown with immediate focus');
-        } else {
-            // Passive mode: show and immediately give it focus
-            // This way when user clicks outside, blur event fires and overlay closes
-            if (typeof (this.overlayWindow as any).setFocusable === 'function') {
-                try {
-                    (this.overlayWindow as any).setFocusable(true);
-                } catch {}
-            }
-            
-            this.overlayWindow.show();
-            // Use screen-saver level even in passive mode to stay above game
-            this.overlayWindow.setAlwaysOnTop(true, 'screen-saver');
-            
-            // Give it focus so blur event can fire when clicking outside
-            setTimeout(() => {
-                try {
-                    if (this.overlayWindow && !this.overlayWindow.isDestroyed()) {
-                        this.overlayWindow.focus();
-                    }
-                } catch {}
-            }, 100);
-        }
-        this.isOverlayVisible = true;
+        this.bringOverlayToFront(opts);
         if (!data) {
             if (this.overlayLoaded && this.overlayWindow && !this.overlayWindow.isDestroyed()) {
                 try { this.overlayWindow.webContents.send('show-default-view'); } catch {}
@@ -2343,19 +2177,16 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 this.hideTargetIndicator();
             }
         } catch {}
-        
-    console.log('[Overlay] shown. wasVisible=', wasVisible, 'pinned=', wasPinned, 'focus=', shouldFocus, 'overlayVisible=', this.isOverlayVisible);
     }
 
-    private hideOverlay() {
-        if (!this.overlayWindow) return;
+    private hideOverlay(restoreFocus = true) {
+        const win = this.overlayWindow;
+        if (!win || win.isDestroyed() || !this.isOverlayVisible) return;
         this.hideTargetIndicator();
-        
-        // Hide overlay normally
-        this.overlayWindow.hide();
+        const restore = restoreFocus && win.isFocused() && process.platform === 'win32';
         this.isOverlayVisible = false;
-    console.log('[Overlay] hideOverlay -> window hidden');
-        
+        win.hide();
+
         // Clear last processed item to allow re-processing the same item after overlay is closed
         this.lastProcessedItemText = '';
         
@@ -2370,132 +2201,8 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         }
         console.log('Overlay hidden');
 
-        // Restore game focus shortly after overlay is hidden (Windows only)
-        const shouldRestoreFocus = process.platform === 'win32' && !this.skipNextFocusRestore;
-        if (process.platform === 'win32' && this.skipNextFocusRestore) {
-            console.log('[Overlay] Skipping focus restore due to skipNextFocusRestore flag');
-        }
-        this.skipNextFocusRestore = false;
-
-        if (shouldRestoreFocus) {
-            setTimeout(() => {
-                try {
-                    if (this.restoreForegroundWindowFocus()) {
-                        console.log('[Overlay] Requested PoE window focus restore');
-                    }
-                } catch (err) {
-                    console.warn('[Overlay] Failed to restore foreground window', err);
-                }
-            }, 60);
-        }
-    }
-
-    private async handleOverlayBlur(): Promise<void> {
-        if (this.blurHandlingInProgress) return;
-        this.blurHandlingInProgress = true;
-        try {
-            const overlay = this.overlayWindow;
-            if (!overlay || overlay.isDestroyed()) return;
-            if (this.pinned || !this.isOverlayVisible) return;
-
-            const captureInProgress = this.shortcutAwaitingCapture || Date.now() <= this.armedCaptureUntil;
-            if (captureInProgress) {
-                console.log('[blur] Skipping hide - capture in progress');
-                return;
-            }
-
-            const focused = BrowserWindow.getFocusedWindow();
-            const popFocused = focused ? Array.from(this.modPopoutWindows).some(w => !w.isDestroyed() && w.id === focused.id) : false;
-            const shouldHideInitial = !focused || (!popFocused && focused.id !== overlay.id);
-            if (!shouldHideInitial) {
-                return;
-            }
-
-            // INSTANT CLOSE: Hide immediately, then evaluate focus restoration in background
-            this.hideOverlay();
-            
-            // Evaluate focus restoration async (don't block the hide)
-            this.evaluateFocusRestoration().then(({ shouldRestore, currentHandle, capturedHandle }) => {
-                if (process.platform === 'win32') {
-                    this.skipNextFocusRestore = !shouldRestore;
-                } else {
-                    this.skipNextFocusRestore = false;
-                }
-                
-                if (!focused) {
-                    console.log('[blur] No focused window after blur; overlay hidden. currentHandle=', currentHandle, 'capturedHandle=', capturedHandle, 'shouldRestore=', shouldRestore);
-                } else {
-                    console.log('[blur] Focus moved to window id', focused.id, '- overlay hidden. currentHandle=', currentHandle, 'capturedHandle=', capturedHandle, 'shouldRestore=', shouldRestore);
-                }
-            }).catch(err => {
-                console.warn('[blur] evaluateFocusRestoration failed', err);
-                this.skipNextFocusRestore = false;
-            });
-        } catch (err) {
-            console.warn('[blur] handleOverlayBlur failed', err);
-        } finally {
-            this.blurHandlingInProgress = false;
-        }
-    }
-
-    private async evaluateFocusRestoration(): Promise<{ shouldRestore: boolean; currentHandle: string | null; capturedHandle: string | null }> {
-        const capturedHandle = this.lastForegroundWindowHandle?.handle ?? null;
-        if (process.platform !== 'win32') {
-            return { shouldRestore: false, currentHandle: null, capturedHandle };
-        }
-
-        const currentHandle = await this.queryCurrentForegroundWindowHandle();
-        const overlayHandle = this.getOverlayWindowHandleString();
-        const shouldRestore = !!capturedHandle && !!currentHandle && currentHandle === capturedHandle && (!overlayHandle || capturedHandle !== overlayHandle);
-        return { shouldRestore, currentHandle, capturedHandle };
-    }
-
-    private queryCurrentForegroundWindowHandle(): Promise<string | null> {
-        if (process.platform !== 'win32') {
-            return Promise.resolve(null);
-        }
-
-        return new Promise(resolve => {
-            let settled = false;
-            const safeResolve = (value: string | null) => {
-                if (settled) return;
-                settled = true;
-                resolve(value);
-            };
-
-            try {
-                const child = cp.execFile('powershell.exe', [
-                    '-NoProfile',
-                    '-Command',
-                    OverlayApp.FOREGROUND_WINDOW_PS_SCRIPT
-                ], {
-                    encoding: 'utf8',
-                    windowsHide: true,
-                    timeout: 500,
-                    maxBuffer: 1024 * 16
-                }, (error, stdout) => {
-                    if (error) {
-                        console.warn('[Overlay] Failed to query current foreground window handle', error);
-                        safeResolve(null);
-                        return;
-                    }
-                    const handle = (stdout || '').trim();
-                    if (handle && /^\d+$/.test(handle)) {
-                        safeResolve(handle);
-                    } else {
-                        safeResolve(null);
-                    }
-                });
-
-                child.on('error', err => {
-                    console.warn('[Overlay] Failed to query current foreground window handle', err);
-                    safeResolve(null);
-                });
-            } catch (err) {
-                console.warn('[Overlay] Failed to query current foreground window handle', err);
-                safeResolve(null);
-            }
-        });
+        if (restore && !BrowserWindow.getFocusedWindow()) this.restoreForegroundWindowFocus();
+        else this.lastForegroundWindowHandle = null;
     }
 
     private rememberOverlaySnapshot(snapshot: OverlaySnapshot, manualSourceText?: string | null) {
@@ -2515,43 +2222,23 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     }
 
     private bringOverlayToFront(opts: { focus?: boolean } = {}) {
-        if (!this.overlayWindow) return;
-        const shouldFocus = opts.focus !== false;
-        console.log('[Overlay] bringOverlayToFront called. focus=', shouldFocus, 'isVisible=', this.isOverlayVisible);
-
-        try {
-            this.overlayWindow.setSkipTaskbar(true);
-        } catch (e) {
-            console.warn('[Overlay] Failed to set skipTaskbar when bringing to front:', e);
-        }
-
-        if (typeof (this.overlayWindow as any).setFocusable === 'function') {
-            try {
-                (this.overlayWindow as any).setFocusable(true);
-            } catch {}
-        }
-
-        try {
-            if (!this.overlayWindow.isVisible()) {
-                this.overlayWindow.show();
+        const win = this.overlayWindow;
+        if (!win || win.isDestroyed()) return;
+        this.startupWindowChosen = true;
+        const focus = opts.focus !== false;
+        if (!win.isVisible()) {
+            // An item lookup should leave the keyboard with the game. A click
+            // in the overlay can still focus search and other text fields.
+            if (focus) {
+                this.captureForegroundWindowHandle();
+                win.show();
+            } else {
+                win.showInactive();
             }
-            this.overlayWindow.setAlwaysOnTop(true, 'screen-saver');
-        } catch {}
-
-        if (shouldFocus) {
-            try { this.overlayWindow.focus(); } catch {}
-        } else {
-            setTimeout(() => {
-                try {
-                    if (this.overlayWindow && !this.overlayWindow.isDestroyed()) {
-                        this.overlayWindow.focus();
-                    }
-                } catch {}
-            }, 100);
         }
-
         this.isOverlayVisible = true;
-        console.log('[Overlay] bringOverlayToFront completed. visible=', this.overlayWindow?.isVisible());
+        if (focus) win.focus();
+        bringToFront('main');
     }
 
     private ensureTargetIndicatorWindow(): BrowserWindow | null {
@@ -2934,7 +2621,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
 
     private toggleOverlayWithAllCategory() {
         if (this.levelingOnlyMode) {
-            this.levelingWindow?.toggle();
+            this.ensureLevelingWindow().toggle();
             return;
         }
         
@@ -2948,7 +2635,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
     // Toggle overlay from floating button - enables pinned mode
     private toggleOverlayFromButton() {
         if (this.levelingOnlyMode) {
-            this.levelingWindow?.toggle();
+            this.ensureLevelingWindow().toggle();
             return;
         }
         
@@ -2980,7 +2667,9 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
     // Force leveling overlay to primary monitor (via tray menu)
     private forceLevelingToPrimaryMonitor() {
         try {
-            this.ensureLevelingWindow().forceToPrimaryMonitor();
+            const guide = this.ensureLevelingWindow();
+            if (!guide.isVisible()) guide.show();
+            guide.forceToPrimaryMonitor();
         } catch (error) {
             console.error('[forceLevelingToPrimaryMonitor] Error:', error);
         }
@@ -3019,31 +2708,51 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
     private saveHotkey(newKey: string) {
         this.settingsService?.set('hotkey', { key: newKey });
         this.registerShortcuts();
-        // Update tray menu labels
-        if (this.tray) {
-            this.tray.destroy();
-            this.tray = createTray({
-                onToggleOverlay: () => this.toggleOverlayWithAllCategory(),
-                onOpenModifiers: () => { this.toggleOverlayWithAllCategory(); setTimeout(()=> { this.safeSendToOverlay('set-active-tab','modifiers'); },140); },
-                onOpenHistory: () => { this.toggleOverlayWithAllCategory(); setTimeout(()=> { this.safeSendToOverlay('set-active-tab','history'); this.safeSendToOverlay('invoke-action','merchant-history'); },180); },
-                onExportHistory: () => this.exportMerchantHistoryToCsv(),
-                onCleanupHistory: () => this.cleanupMerchantHistory(),
-                onQuit: () => app.quit(),
-                onToggleFloatingButton: () => this.toggleFloatingButton(),
-                onOpenSettings: () => this.openSettings(),
-                onShowOverlay: () => this.showDefaultOverlay({ focus: true }),
-                currentHotkeyLabel: this.getHotkeyKey(),
-                featureVisibility: this.overlayVersion === 'poe2'
+        this.createAppTray();
+    }
+
+    private showConfiguredOverlay() {
+        if (this.levelingOnlyMode) this.ensureLevelingWindow().show();
+        else if (this.isOverlayVisible) this.bringOverlayToFront();
+        else this.showDefaultOverlay({ focus: true });
+    }
+
+    private openTrayTab(tab: 'modifiers' | 'history') {
+        if (this.levelingOnlyMode) return;
+        this.pendingDefaultView = false;
+        this.bringOverlayToFront();
+        this.safeSendToOverlay('set-active-tab', tab);
+    }
+
+    private createAppTray() {
+        this.tray?.destroy();
+        this.tray = createTray({
+            onToggleOverlay: () => this.toggleOverlayWithAllCategory(),
+            onOpenModifiers: () => this.openTrayTab('modifiers'),
+            onOpenHistory: () => this.openTrayTab('history'),
+            onExportHistory: () => this.exportMerchantHistoryToCsv(),
+            onCleanupHistory: () => this.cleanupMerchantHistory(),
+            onQuit: () => app.quit(),
+            onToggleFloatingButton: this.levelingOnlyMode ? undefined : () => this.toggleFloatingButton(),
+            onOpenSettings: () => this.openSettings(),
+            onShowOverlay: () => this.showConfiguredOverlay(),
+            onForceLevelingToPrimary: () => this.forceLevelingToPrimaryMonitor(),
+            currentHotkeyLabel: this.getHotkeyKey(),
+            featureVisibility: this.overlayVersion === 'poe2'
+                ? {
+                    modifiers: this.featureService?.isFeatureEnabled('modifiers') ?? false,
+                    merchantHistory: this.featureService?.isFeatureEnabled('merchant') ?? false
+                }
+                : this.levelingOnlyMode
                     ? {
-                        modifiers: this.featureService?.isFeatureEnabled('modifiers') ?? false,
-                        merchantHistory: this.featureService?.isFeatureEnabled('merchant') ?? false
+                        modifiers: false,
+                        merchantHistory: false
                     }
                     : {
                         modifiers: true, // PoE1 has modifiers feature
                         merchantHistory: false
                     }
-            });
-        }
+        });
     }
 
     private computeLevelingOnlyMode(): boolean {
@@ -3139,6 +2848,11 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                 if (this.shouldRouteHotkeyToLeveling()) {
                     console.log('[Hotkey] Leveling-only mode active - toggling leveling overlay');
                     this.handleLevelingOnlyHotkey();
+                    return;
+                }
+
+                if (this.isOverlayVisible && !this.pinned) {
+                    this.hideOverlay();
                     return;
                 }
 
@@ -3240,6 +2954,15 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
 
     // IPC handlers
     private setupIPC() {
+        // Shared by the overlay, guide and settings. Register once per app.
+        ipcMain.on('settings-install-update-now', () => {
+            try {
+                autoUpdater?.quitAndInstall(false, true);
+            } catch (error) {
+                console.error('[Settings] Install update failed:', error);
+            }
+        });
+
         ipcMain.on('open-settings', () => {
             this.openSettings().catch((err) => console.error('[IPC:open-settings] Error:', err));
         });
@@ -3387,26 +3110,8 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             try {
                 const json = JSON.stringify(payload || {});
                 const b64 = Buffer.from(json, 'utf8').toString('base64');
-                // Anchor next to overlay (right side preferred)
-                let baseX = 120, baseY = 120;
-                try {
-                    if (this.overlayWindow && !this.overlayWindow.isDestroyed()) {
-                        const b = this.overlayWindow.getBounds();
-                        baseX = b.x + b.width + 8;
-                        baseY = b.y;
-                        const disp = screen.getPrimaryDisplay();
-                        const sw = disp.workArea.width || disp.workAreaSize.width;
-                        const sh = disp.workArea.height || disp.workAreaSize.height;
-                        if (baseX + 340 > sw) baseX = Math.max(12, b.x - 340 - 8);
-                        if (baseY + 260 > sh) baseY = Math.max(20, sh - 280);
-                    }
-                } catch {}
-                const offset = this.modPopoutWindows.size * 26;
                 const win = new BrowserWindow({
-                    width: 320,
-                    height: 260,
-                    x: baseX + offset,
-                    y: baseY + offset,
+                    ...popoutBounds(this.overlayWindow, 320, 260, this.modPopoutWindows.size * 26),
                     frame: false,
                     alwaysOnTop: true,
                     skipTaskbar: false,
@@ -3415,9 +3120,9 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                     show: true,
                     webPreferences: { contextIsolation: true, nodeIntegration: false }
                 });
+                trackOverlayWindow(`modifier-${win.id}`, win);
                 this.modPopoutWindows.add(win);
                 win.on('closed', () => { this.modPopoutWindows.delete(win); });
-                this.lastPopoutSpawnAt = Date.now();
                 const html = buildModPopoutHtml(b64);
                 win.loadURL('data:text/html;base64,' + Buffer.from(html, 'utf8').toString('base64'));
                 return { ok: true };
@@ -3525,10 +3230,9 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             if (!this.overlayWindow) return;
             const [currentW] = this.overlayWindow.getSize();
             const minH = this.overlayWindow.getMinimumSize()[1] || 400;
-            const maxH = this.overlayWindow.getMaximumSize()[1] || 1200;
+            const maxH = screen.getDisplayMatching(this.overlayWindow.getBounds()).workArea.height;
             const clamped = Math.max(minH, Math.min(newHeight, maxH));
             this.overlayWindow.setSize(currentW, clamped);
-            this.saveWindowBounds();
         });
 
         // PoE login and session
@@ -4001,22 +3705,7 @@ if (!gotTheLock) {
         // Since OverlayApp is instantiated below, we need to handle this via a global reference
         if ((global as any).__overlayAppInstance) {
             const overlayApp = (global as any).__overlayAppInstance;
-            
-            // Show the overlay window if it exists
-            if (overlayApp.overlayWindow && !overlayApp.overlayWindow.isDestroyed()) {
-                overlayApp.overlayWindow.show();
-                overlayApp.overlayWindow.focus();
-                overlayApp.isOverlayVisible = true;
-            }
-            
-            // If leveling window exists, show it
-            if (overlayApp.levelingWindow) {
-                try {
-                    overlayApp.levelingWindow.show();
-                } catch (e) {
-                    console.warn('[SingleInstance] Error showing leveling window:', e);
-                }
-            }
+            overlayApp.showConfiguredOverlay();
         }
     });
 

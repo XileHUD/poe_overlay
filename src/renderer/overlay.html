@@ -4872,8 +4872,7 @@ window.openModifiersCategory = openModifiersCategory;
                                     if (!featureAvailability.modifiers) return;
                                     const modTab = document.getElementById('tabModifier');
                                     if (!modTab || window.getComputedStyle(modTab).display === 'none') return;
-                                    setActiveTab('tabModifier');
-                                    setView('modifiers');
+                                    modTab.click();
                                 }
                                 if (tab === 'crafting' || tab === 'character') {
                                     if (!featureAvailability.crafting) return;
@@ -4884,9 +4883,7 @@ window.openModifiersCategory = openModifiersCategory;
                                     if (!featureAvailability.history) return;
                                     const histTab = document.getElementById('tabHistory');
                                     if (!histTab || window.getComputedStyle(histTab).display === 'none') return;
-                                    setActiveTab('tabHistory');
-                                    setView('history');
-                                    try { setHeader('Merchant History'); } catch {}
+                                    histTab.click();
                                 }
                             });
                             window.electronAPI.onInvokeAction?.(async (action)=>{

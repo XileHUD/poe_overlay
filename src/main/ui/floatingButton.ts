@@ -1,4 +1,6 @@
 import { BrowserWindow, screen } from 'electron';
+import { fitToWorkArea } from './windowBounds.js';
+import { trackOverlayWindow } from './windowZManager.js';
 import { SettingsService } from '../services/settingsService.js';
 
 export interface FloatingButtonParams { settingsService: SettingsService; }
@@ -42,10 +44,7 @@ export class FloatingButton {
     const { w, h } = this.getTargetSize();
 
     this.window = new BrowserWindow({
-      width: w,
-      height: h,
-      x,
-      y,
+      ...fitToWorkArea({ x, y, width: w, height: h }),
       frame: false,
       transparent: true,
       alwaysOnTop: true,
@@ -56,16 +55,8 @@ export class FloatingButton {
       webPreferences: { nodeIntegration: true, contextIsolation: false, backgroundThrottling: false },
     });
 
-    // Set higher z-order to appear above overlay - use 'pop-up-menu' level which is above 'screen-saver'
-    try {
-      this.window.setAlwaysOnTop(true, 'pop-up-menu');
-    } catch (e) {
-      console.warn('[FloatingButton] Failed to set z-order:', e);
-    }
-
-  // Accept clicks, but do not take focus
-  this.window.setIgnoreMouseEvents(false);
-  try { this.window.setFocusable(false); } catch {}
+    this.window.setIgnoreMouseEvents(false);
+    trackOverlayWindow('floatingButton', this.window);
     this.window.loadURL(this.buildHtml());
 
     this.window.on('moved', () => { 
@@ -390,12 +381,12 @@ export class FloatingButton {
       // Keep center when transitioning to pinned
       const centerX = bounds.x + bounds.width / 2;
       const centerY = bounds.y + bounds.height / 2;
-      this.window.setBounds({ 
+      this.window.setBounds(fitToWorkArea({
         x: Math.round(centerX - w / 2), 
         y: Math.round(centerY - h / 2), 
         width: w, 
-        height: h 
-      });
+        height: h
+      }));
       // Also enforce content size explicitly (some platforms keep old content metrics)
       try { this.window.setContentSize(w, h); } catch {}
       this.updateRendererPin();

@@ -3,11 +3,11 @@
  * Spawns when user imports a PoB build
  */
 
-import { BrowserWindow, ipcMain, screen } from 'electron';
+import { BrowserWindow, screen } from 'electron';
 import type { SettingsService } from '../services/settingsService.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 import type { StoredPobBuild } from '../../shared/pob/types.js';
-import { registerOverlayWindow, unregisterOverlayWindow } from './windowZManager.js';
+import { registerOverlayWindow, updateOverlayWindowPinned } from './windowZManager.js';
 
 interface PobInfoBarParams {
   settingsService: SettingsService;
@@ -29,7 +29,7 @@ export function openPobInfoBar(params: PobInfoBarParams): void {
       build: params.pobBuild,
       currentAct: params.currentAct
     });
-    activePobInfoBar.show();
+    activePobInfoBar.showInactive();
     return;
   }
 
@@ -78,7 +78,7 @@ export function openPobInfoBar(params: PobInfoBarParams): void {
   window.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
   
   window.once('ready-to-show', () => {
-    window.show();
+    window.showInactive();
   });
 
   // Save position on move
@@ -96,11 +96,11 @@ export function openPobInfoBar(params: PobInfoBarParams): void {
   });
 
   // Handle pinned toggle
-  ipcMain.on('pob-info-bar-toggle-pinned', (event, isPinned) => {
+  window.webContents.ipc.on('pob-info-bar-toggle-pinned', (event, isPinned) => {
     if (!window || window.isDestroyed()) return;
     
     // Update via windowZManager instead of directly
-    registerOverlayWindow('pobInfoBar', window, isPinned, false);
+    updateOverlayWindowPinned('pobInfoBar', isPinned);
     
     // Save pinned state
     settingsService.update(settingsKey, (current: any) => ({
@@ -113,21 +113,19 @@ export function openPobInfoBar(params: PobInfoBarParams): void {
   });
 
   // Handle close
-  ipcMain.once('pob-info-bar-close', () => {
+  window.webContents.ipc.once('pob-info-bar-close', () => {
     if (!window.isDestroyed()) {
       window.close();
     }
   });
 
   window.on('closed', () => {
-    unregisterOverlayWindow('pobInfoBar');
     activePobInfoBar = null;
   });
 }
 
 export function closePobInfoBar(): void {
   if (activePobInfoBar && !activePobInfoBar.isDestroyed()) {
-    unregisterOverlayWindow('pobInfoBar');
     activePobInfoBar.close();
     activePobInfoBar = null;
   }

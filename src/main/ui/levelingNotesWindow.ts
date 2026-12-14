@@ -1,5 +1,6 @@
-import { BrowserWindow, ipcMain } from 'electron';
-import { registerOverlayWindow, updateOverlayWindowPinned } from './windowZManager.js';
+import { BrowserWindow } from 'electron';
+import { fitToWorkArea, rememberWindowBounds } from './windowBounds.js';
+import { registerOverlayWindow, bringToFront, updateOverlayWindowPinned } from './windowZManager.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 import type { SettingsService } from '../services/settingsService.js';
 import { getActiveBuild } from '../../shared/pob/buildManager.js';
@@ -17,6 +18,7 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
 
   // If window already exists, focus it
   if (notesWindow && !notesWindow.isDestroyed()) {
+    bringToFront('notes');
     notesWindow.focus();
     return notesWindow;
   }
@@ -28,15 +30,13 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
   const { x = 150, y = 150, width = 500, height = 600, ultraMinimal = false, pinned = true } = notesWindowSettings;
 
   notesWindow = new BrowserWindow({
-    width,
-    height,
-    x,
-    y,
+    ...fitToWorkArea({ x, y, width, height }),
     frame: false,
     transparent: true,
     resizable: true,
     skipTaskbar: true,
     alwaysOnTop: pinned,
+    show: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
@@ -45,11 +45,9 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
     // Avoid `parent` relationship to keep this as a top-level window for proper z-ordering on Windows.
   });
 
+  const win = notesWindow;
+  win.once('ready-to-show', () => win.show());
   notesWindow.setIgnoreMouseEvents(false);
-  // Debounce timers for position/size saves
-  let _moveTimer = null as any;
-  let _resizeTimer = null as any;
-
   // Register for managed z-order
   // Set allowFocus=true so users can select and copy text (Ctrl+C)
   try { registerOverlayWindow('notes', notesWindow, pinned, true); } catch {}
@@ -62,48 +60,19 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
   const html = buildLevelingNotesWindowHtml(notes, overlayVersion, ultraMinimal, pobBuild, pinned);
   notesWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
 
-  // Save position on move
-  notesWindow.on('move', () => {
-    if (!notesWindow || notesWindow.isDestroyed()) return;
-    if (_moveTimer) clearTimeout(_moveTimer);
-    _moveTimer = setTimeout(() => {
-      if (!notesWindow || notesWindow.isDestroyed()) return;
-      const [newX, newY] = notesWindow.getPosition();
-      settingsService.update(settingsKey, (current: any) => ({
-        ...current,
-        notesWindow: {
-          ...(current.notesWindow || {}),
-          x: newX,
-          y: newY,
-        },
-      }));
-    }, 150);
+  rememberWindowBounds(notesWindow, bounds => {
+    settingsService.update(settingsKey, (current: any) => ({
+      ...current,
+      notesWindow: { ...current.notesWindow, ...bounds }
+    }));
   });
 
-  // Save size on resize
-  notesWindow.on('resize', () => {
-    if (!notesWindow || notesWindow.isDestroyed()) return;
-    if (_resizeTimer) clearTimeout(_resizeTimer);
-    _resizeTimer = setTimeout(() => {
-      if (!notesWindow || notesWindow.isDestroyed()) return;
-      const [newWidth, newHeight] = notesWindow.getSize();
-      settingsService.update(settingsKey, (current: any) => ({
-        ...current,
-        notesWindow: {
-          ...(current.notesWindow || {}),
-          width: newWidth,
-          height: newHeight,
-        },
-      }));
-    }, 150);
-  });
-
-  notesWindow.on('closed', () => {
-    notesWindow = null;
+  win.on('closed', () => {
+    if (notesWindow === win) notesWindow = null;
   });
   
   // Handle ultra minimal mode toggle
-  ipcMain.on('notes-window-toggle-minimal', (event, isMinimal) => {
+  notesWindow.webContents.ipc.on('notes-window-toggle-minimal', (event, isMinimal) => {
     if (!notesWindow || notesWindow.isDestroyed()) return;
     
     // Save minimal mode state
@@ -117,9 +86,8 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
   });
   
   // Handle pin toggle
-  ipcMain.on('notes-window-toggle-pinned', (event, isPinned) => {
+  notesWindow.webContents.ipc.on('notes-window-toggle-pinned', (event, isPinned) => {
     if (!notesWindow || notesWindow.isDestroyed()) return;
-    notesWindow.setAlwaysOnTop(isPinned);
     
     // Update the window manager's pinned state
     try { updateOverlayWindowPinned('notes', isPinned); } catch {}
@@ -477,12 +445,6 @@ function buildLevelingNotesWindowHtml(notes: string, overlayVersion: OverlayVers
     const { ipcRenderer } = require('electron');
     const notesSections = ${notesSections ? JSON.stringify(notesSections) : 'null'};
     
-    // Ensure clicking this window brings it to front above other overlays
-    try {
-      document.addEventListener('mousedown', () => {
-        try { ipcRenderer.send('overlay-window-focus', 'notes'); } catch {}
-      }, { capture: true });
-    } catch {}
     
     let isUltraMinimal = ${ultraMinimal};
     let isPinned = ${pinned};

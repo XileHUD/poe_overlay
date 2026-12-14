@@ -1,4 +1,6 @@
-import { BrowserWindow, ipcMain, screen } from 'electron';
+import { BrowserWindow, ipcMain } from 'electron';
+import { popoutBounds } from '../ui/windowBounds.js';
+import { bringToFront, trackOverlayWindow } from '../ui/windowZManager.js';
 import * as path from 'path';
 import * as fs from 'fs';
 import { buildHistoryPopoutHtml } from '../popouts/historyPopoutTemplate';
@@ -26,6 +28,7 @@ export function registerHistoryPopoutIpc(deps: HistoryPopoutDeps) {
     try {
       if (historyPopoutWindowRef.current && !historyPopoutWindowRef.current.isDestroyed()) {
         appendDebug(logPath, 'Reusing existing history popout – sending update payload');
+        bringToFront('history');
         historyPopoutWindowRef.current.focus();
         historyPopoutWindowRef.current.webContents.send('update-history-popout', payload);
         return { ok: true, exists: true };
@@ -33,28 +36,8 @@ export function registerHistoryPopoutIpc(deps: HistoryPopoutDeps) {
       const json = JSON.stringify(payload || {});
       appendDebug(logPath, `Opening new history popout. Payload bytes=${json.length}`);
 
-      // Anchor relative to overlay
-      let baseX = 120, baseY = 120;
-      try {
-        const ov = overlayWindow();
-        if (ov && !ov.isDestroyed()) {
-          const b = ov.getBounds();
-          baseX = b.x + b.width + 8;
-          baseY = b.y;
-          const disp = screen.getPrimaryDisplay();
-          const sw = disp.workArea.width || disp.workAreaSize.width;
-          const sh = disp.workArea.height || disp.workAreaSize.height;
-          if (baseX + 380 > sw) baseX = Math.max(12, b.x - 380 - 8);
-          if (baseY + 600 > sh) baseY = Math.max(20, sh - 620);
-          appendDebug(logPath, `Computed window position x=${baseX} y=${baseY}`);
-        }
-      } catch (e: any) { appendDebug(logPath, 'Position computation error: ' + e?.message); }
-
       const win = new BrowserWindow({
-        width: 380,
-        height: 600,
-        x: baseX,
-        y: baseY,
+        ...popoutBounds(overlayWindow(), 380, 600),
         frame: false,
         alwaysOnTop: true,
         skipTaskbar: false,
@@ -64,6 +47,7 @@ export function registerHistoryPopoutIpc(deps: HistoryPopoutDeps) {
         show: true,
         webPreferences: { contextIsolation: true, nodeIntegration: false, preload: path.join(__dirname, '../preload.js') }
       });
+      trackOverlayWindow('history', win);
       appendDebug(logPath, 'BrowserWindow constructed');
       win.webContents.on('did-start-loading', () => appendDebug(logPath, 'did-start-loading'));
       win.webContents.on('did-finish-load', () => appendDebug(logPath, 'did-finish-load'));
