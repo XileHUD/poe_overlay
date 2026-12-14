@@ -2,6 +2,8 @@
  * Session and login management for merchant history
  */
 
+import { autoRefreshManager } from './autoRefresh';
+
 export interface SessionState {
   loggedIn: boolean;
   cookiePresent: boolean;
@@ -42,92 +44,86 @@ function showLoggedOutMessaging(reason: LoggedOutReason): void {
   }
 }
 
-/**
- * Update session UI based on current login state
- */
+// A login window can outlive both a local status check and a history fetch.
+// Discard their results if the user has since opened a different sign-in.
+let loginGeneration = 0;
+let loginOpen = false;
+let statusCheck = 0;
+let rejected = false;
+
+export function currentLogin(): number | null {
+  return loginOpen ? null : loginGeneration;
+}
+
+function renderSession(loggedIn: boolean, expired = false): void {
+  const btn = document.getElementById('poeLoginBtn') as HTMLButtonElement | null;
+  if (!btn) return;
+  btn.disabled = false;
+  btn.textContent = loggedIn ? 'Logout' : 'Login';
+  btn.title = loggedIn ? 'Logout of pathofexile.com' : 'Login to pathofexile.com';
+  btn.classList.toggle('login-state', !loggedIn);
+  btn.classList.toggle('logout-state', loggedIn);
+
+  if (!loggedIn) {
+    autoRefreshManager.stopAutoRefresh();
+    showLoggedOutMessaging(expired ? 'expired' : 'missing');
+    return;
+  }
+  const badge = document.getElementById('historyInfoBadge');
+  if (badge && /^(Not logged in|Session expired)/.test(badge.textContent || '')) {
+    badge.style.display = 'none';
+    badge.textContent = '';
+  }
+}
+
+// A successful history response or a 401 takes precedence over cookie presence.
+export function setHistoryAccess(allowed: boolean): void {
+  ++statusCheck;
+  rejected = !allowed;
+  renderSession(allowed, rejected);
+}
+
 export async function updateSessionUI(): Promise<boolean> {
+  if (loginOpen) return false;
+  const check = statusCheck;
   try {
-    const session = await (window as any).electronAPI.poeGetSession();
-    const loginBtn = document.getElementById("poeLoginBtn") as HTMLButtonElement | null;
-    if (!loginBtn) return !!session?.loggedIn;
-    
-    // Simple logic: loggedIn=true → Logout button, otherwise → Login button
-    if (session?.loggedIn) {
-      loginBtn.disabled = false;
-      loginBtn.textContent = 'Logout';
-      loginBtn.title = 'Logout of pathofexile.com';
-      loginBtn.classList.remove('login-state');
-      loginBtn.classList.add('logout-state');
-      const badge = document.getElementById('historyInfoBadge');
-      if (badge && /^(Not logged in|Session expired)/.test(badge.textContent || '')) {
-        badge.style.display = 'none';
-        badge.textContent = '';
-      }
-      return true;
-    }
-    
-    // Not logged in (either no cookie or unconfirmed)
-    loginBtn.disabled = false;
-    loginBtn.textContent = 'Login';
-    loginBtn.title = 'Login to pathofexile.com';
-    loginBtn.classList.remove('logout-state');
-    loginBtn.classList.add('login-state');
-    showLoggedOutMessaging(session?.cookiePresent ? 'expired' : 'missing');
-    return false;
+    const session: SessionState = await (window as any).electronAPI.poeGetSession();
+    if (check !== statusCheck) return false;
+    if (!session.cookiePresent) rejected = false;
+    const loggedIn = session.loggedIn && !rejected;
+    renderSession(loggedIn, rejected);
+    return loggedIn;
   } catch {
-    showLoggedOutMessaging('expired');
+    // An IPC failure tells us nothing about whether the account expired.
     return false;
   }
 }
 
-/**
- * Attach login button logic with auto-refresh on success
- */
 export function attachLoginButtonLogic(onLoginSuccess: () => void): void {
   const btn = document.getElementById('poeLoginBtn') as HTMLButtonElement | null;
   if (!btn || (btn as any)._loginWired) return;
   (btn as any)._loginWired = true;
 
   btn.addEventListener('click', async () => {
+    if (btn.disabled || loginOpen) return;
+    loginOpen = true;
+    ++loginGeneration;
+    ++statusCheck;
+    autoRefreshManager.stopAutoRefresh();
+    btn.disabled = true;
+    btn.textContent = 'Opening…';
+
     try {
-      if (btn.disabled) return; // Prevent double-clicks
-      
-      // Disable button immediately to prevent multiple windows
-      btn.disabled = true;
-      btn.textContent = 'Opening…';
-      
       const result = await (window as any).electronAPI.poeLogin();
-      
-      // Update UI immediately after login resolves
-      await updateSessionUI();
-      
-      // If login was successful, trigger callback (starts auto-refresh)
-      if (result?.loggedIn) {
-        onLoginSuccess();
-      }
-    } catch (e) {
-      console.error('Login error:', e);
+      loginOpen = false;
+      rejected = false;
+      renderSession(!!result?.loggedIn);
+      if (result?.loggedIn) onLoginSuccess();
+    } catch {
+      loginOpen = false;
       btn.disabled = false;
-      btn.textContent = 'Login';
+      btn.textContent = btn.classList.contains('logout-state') ? 'Logout' : 'Login';
+      await updateSessionUI();
     }
   });
-
-  // Watchdog: if stuck in Opening… for >5s revert to Login state
-  setInterval(() => {
-    if (!btn) return;
-    if (btn.textContent?.startsWith('Opening') && btn.disabled) {
-      const since = (btn as any)._checkingSince || 0;
-      if (!since) { 
-        (btn as any)._checkingSince = Date.now(); 
-        return; 
-      }
-      if (Date.now() - since > 5000) {
-        (btn as any)._checkingSince = 0;
-        btn.disabled = false;
-        btn.textContent = 'Login';
-      }
-    } else {
-      (btn as any)._checkingSince = 0;
-    }
-  }, 1200);
 }

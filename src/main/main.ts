@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell, session } from 'electron';
+import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell } from 'electron';
 import * as os from 'os';
 // Optional updater (will be active in packaged builds)
 let autoUpdater: any = null;
@@ -290,7 +290,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private historyPopoutWindow: BrowserWindow | null = null;
     private lastProcessedItemText: string = ''; // track last processed item to avoid duplicate handling
     private lastOverlaySnapshot: OverlaySnapshot | null = null;
-    private lastHistoryFetchAt: number = 0; // global merchant history fetch timestamp (ms)
     private merchantHistoryLeague: string = ''; // Will be set during initialization based on version
     private merchantHistoryLeagueSource: 'auto' | 'manual' = 'auto';
     private pendingDefaultView = false; // request renderer to show last/default view when no item provided
@@ -2202,7 +2201,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         const targetLeague = (typeof league === 'string' && league.trim()) ? league.trim() : this.merchantHistoryLeague;
         return this.poeSession.fetchHistory(targetLeague);
     }
-    private async isAuthenticated() { return this.poeSession.isAuthenticatedProbe(this.merchantHistoryLeague || this.getDefaultLeague()); }
 
 
     // Best-effort copy trigger: send real Ctrl/Command+C sequence to force a copy in PoE
@@ -3511,70 +3509,14 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             this.saveWindowBounds();
         });
 
-        // PoE login and session
+        // The public trade page can redirect even when Merchant History works.
+        // Check only local availability here. The history response confirms access.
         ipcMain.handle('poe-get-session', async () => {
-            // Fast cookie check first
-            const hasCookie = await this.hasPoeSession();
-            if (!hasCookie) {
-                return { loggedIn: false, cookiePresent: false, accountName: null };
-            }
-            
-            // If we have a cookie AND we've successfully fetched history in the last 30 minutes,
-            // trust that the session is valid (avoid fragile trade page checks)
-            const recentSuccessThreshold = 30 * 60 * 1000; // 30 minutes
-            const hasRecentSuccess = this.lastHistoryFetchAt > 0 && 
-                                    (Date.now() - this.lastHistoryFetchAt) < recentSuccessThreshold;
-            
-            if (hasRecentSuccess) {
-                return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            }
-            
-            // For stale/new sessions, verify by checking if we can access the trade page.
-            // We intentionally probe the /trade frontend (instead of the history API)
-            // so this check never consumes merchant-history rate limit budget.
-            try {
-                const cookies = await session.defaultSession.cookies.get({ domain: 'pathofexile.com' });
-                const cookieStr = cookies.map((c: any) => `${c.name}=${c.value}`).join('; ');
-                const probePaths = ['/trade', '/trade2'];
-                for (const path of probePaths) {
-                    const response = await fetch(`https://www.pathofexile.com${path}`, {
-                        method: 'GET',
-                        headers: {
-                            ...(cookieStr ? { 'Cookie': cookieStr } : {}),
-                            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-                        },
-                        redirect: 'manual' // Don't follow redirects
-                    });
-                
-                    // If we get 200, we're logged in. If 302/redirect, we need to login
-                    if (response.status === 200) {
-                        return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-                    }
-
-                    if (response.status === 302 || response.status === 401) {
-                        break; // Definitive redirect to login – no need to probe other paths
-                    }
-                }
-
-                return { loggedIn: false, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            } catch (e) {
-                console.warn('[Session] Failed to verify login status:', e);
-                // If verification fails but we have a cookie, optimistically assume logged in
-                // (The actual history fetch will fail gracefully if session is truly invalid)
-                return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            }
+            const cookiePresent = await this.hasPoeSession();
+            return { loggedIn: cookiePresent, cookiePresent, accountName: cookiePresent ? this.poeAccountName : null };
         });
 
-        ipcMain.handle('poe-login', async () => {
-            // If we have a CONFIRMED recent session, treat click as "manage / logout" action -> still open window.
-            // If only a cookie is present but unconfirmed, we also open the login window to finish auth.
-            const r = await this.openPoeLoginWindow();
-            // If login was successful, set a timestamp so poe-get-session immediately recognizes it
-            if (r.loggedIn) {
-                this.lastHistoryFetchAt = Date.now() - 60000; // Set to 1min ago so session is confirmed
-            }
-            return r;
-        });
+        ipcMain.handle('poe-login', () => this.openPoeLoginWindow());
 
         ipcMain.handle('poe-fetch-history', async (_e, league: string) => {
             // Rate limiter handles ALL timing - no manual interval checks
@@ -3586,29 +3528,21 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             }
             const { ok, status, data, headers, error, rateLimited, retryAfter, leagueEnded } = await this.fetchPoeHistory(targetLeague);
             
-            // Only update lastFetchAt on successful requests
-            if (ok) {
-                this.lastHistoryFetchAt = Date.now();
-            }
-            
-            // Reset session state on 401 (expired/invalid session)
-            if (status === 401) {
-                this.lastHistoryFetchAt = 0;
-                this.poeAccountName = null;
-                console.log('[Main] Session expired (401) - reset session state');
-            }
+            if (status === 401) this.poeAccountName = null;
 
             return { 
                 ok, 
                 status, 
-                data, 
-                headers, 
-                error, 
+                data,
+                // The renderer only needs the request budget.
+                headers: headers && Object.fromEntries(Object.entries(headers).filter(([name]) =>
+                    name.startsWith('x-rate-limit-') || name === 'retry-after')),
+                error,
                 rateLimited,
                 retryAfter,
                 leagueEnded,
                 accountName: this.poeAccountName, 
-                lastFetchAt: this.lastHistoryFetchAt,
+                lastFetchAt: ok ? Date.now() : 0,
                 league: targetLeague
             };
         });

@@ -15,7 +15,7 @@ import { addToTotals, recomputeTotalsFromEntries, renderHistoryTotals } from './
 import { applyFilters, renderHistoryActiveFilters } from './historyFilters';
 import { applySort } from './historyFilters';
 import { nextAllowedRefreshAt, updateHistoryRefreshButton, setRateLimitInfo, parseRateLimitHeaders } from './historyRateLimit';
-import { updateSessionUI } from './sessionManager';
+import { currentLogin, setHistoryAccess, updateSessionUI } from './sessionManager';
 import { sendHistoryToPopout } from './historyPopout';
 import { recomputeChartSeriesFromStore, drawHistoryChart, updateHistoryChartFromTotals } from './historyChart';
 import { formatLeagueLabel } from './historyLeague';
@@ -23,8 +23,8 @@ import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED, LEAGUE_ENDED_MESSAGE, LEAGUE_ENDE
 import { groupHistoryEntries, expandGroupsForDisplay } from './historyGrouping';
 
 // Tab activation, manual refresh and the timer can all overlap. Each league
-// selection owns its own store, so an old response never blocks a new league.
-const pendingRefreshes = new WeakSet<object>();
+// selection has its own store. A new sign-in supersedes any in-flight fetch.
+const pendingRefreshes = new WeakMap<object, number>();
 
 function isPoe1Mode(): boolean {
   try {
@@ -76,7 +76,10 @@ async function handleRateLimitedResponse(
   if (info) {
     (info as HTMLElement).style.display = "";
     const until = nextAllowedRefreshAt();
+    const login = currentLogin();
+    const store = historyState.store;
     const tick = () => {
+      if (currentLogin() !== login || historyState.store !== store) return;
       const ms = Math.max(0, until - Date.now());
       const s = Math.ceil(ms / 1000);
       const mins = Math.floor(s / 60);
@@ -94,7 +97,9 @@ async function handleRateLimitedResponse(
 
   try { updateHistoryRefreshButton(); } catch {}
 
-  if (historyState.store.entries && historyState.store.entries.length > 0) {
+  if (!historyState.store.entries?.length) {
+    histList.innerHTML = '<div class="no-mods" style="padding:8px;">Trade history is rate limited. Wait for the countdown before refreshing.</div>';
+  } else {
     const all = (historyState.store.entries || []).slice().reverse();
     historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
     
@@ -244,7 +249,8 @@ export async function refreshHistory(
     return;
   }
   
-  if (pendingRefreshes.has(historyState.store)) return;
+  const login = currentLogin();
+  if (login === null || pendingRefreshes.get(historyState.store) === login) return;
   // Show loading state only if we don't already have items displayed
   if (!historyState.items || historyState.items.length === 0) {
     (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Loading…</div>';
@@ -252,8 +258,8 @@ export async function refreshHistory(
   
   const league = historyState.league;
   const store = historyState.store;
-  const isCurrent = () => historyState.league === league && historyState.store === store;
-  pendingRefreshes.add(store);
+  const isCurrent = () => currentLogin() === login && historyState.league === league && historyState.store === store;
+  pendingRefreshes.set(store, login);
   try {
     const res = await (window as any).electronAPI.poeFetchHistory(league);
     // Changing leagues while a request is in flight must never mix two histories.
@@ -328,96 +334,41 @@ export async function refreshHistory(
     if (!(res as any)?.ok) {
       historyState.lastRefreshAt = Date.now();
       
-      // Check if we got a 401 Unauthorized response (expired session)
-      const is401 = (res as any)?.status === 401;
-      
-      // Handle 401 specifically - cookie expired
-      if (is401) {
-        // Force button to Login state immediately since we know session is expired
-        const loginBtn = document.getElementById("poeLoginBtn") as HTMLButtonElement | null;
-        if (loginBtn) {
-          loginBtn.disabled = false;
-          loginBtn.textContent = 'Login';
-          loginBtn.title = 'Login to pathofexile.com';
-          loginBtn.classList.remove('logout-state');
-          loginBtn.classList.add('login-state');
-        }
-        
-        // Show clear message about expired session
-        if (historyState.store.entries && historyState.store.entries.length > 0) {
-          // Re-render from cache
-          const all = (historyState.store.entries || []).slice().reverse();
-          historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-          historyState.selectedIndex = 0;
-          renderListCallback(renderDetailCallback);
-          renderDetailCallback(0);
-          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-            try { updateHistoryChartFromTotals(totals); } catch {}
-          }, { entries: historyState.items });
-          renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-            renderListCallback(renderDetailCallback);
-            renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-              try { updateHistoryChartFromTotals(totals); } catch {}
-            }, { entries: historyState.items });
-          });
-          try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
-        } else {
-          // No cached data, show login prompt
-          (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Your session has expired. Please log in again to pathofexile.com.</div>';
-        }
-        
-        // Show error badge with clear message
-        const info = document.getElementById("historyInfoBadge");
-        if (info) {
-          (info as HTMLElement).style.display = "";
-          (info as HTMLElement).textContent = "Session expired • Please login again";
-          setTimeout(() => {
-            if (info) (info as HTMLElement).style.display = "none";
-          }, 6000);
-        }
+      // Only a current 401 invalidates the login. A failed request, a busy
+      // site or an unexpected page shouldn't make a signed-in user log in again.
+      if (res?.status === 401) {
+        setHistoryAccess(false);
       } else {
-        // Other errors (not 401)
-        // Update session UI for non-401 errors
-        const loggedIn = await updateSessionUI();
-        if (!isCurrent()) return;
-        
-        // If not logged in and no cached data, show login prompt
-        if (!loggedIn && (!historyState.items || historyState.items.length === 0)) {
-          (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Please log in to pathofexile.com to view history.</div>';
-        } else if (historyState.store.entries && historyState.store.entries.length > 0) {
-          // Re-render from cache
-          const all = (historyState.store.entries || []).slice().reverse();
-          historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-          historyState.selectedIndex = 0;
-          renderListCallback(renderDetailCallback);
-          renderDetailCallback(0);
-          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-            try { updateHistoryChartFromTotals(totals); } catch {}
-          }, { entries: historyState.items });
-          renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-            renderListCallback(renderDetailCallback);
-            renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-              try { updateHistoryChartFromTotals(totals); } catch {}
-            }, { entries: historyState.items });
-          });
-          try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
-        }
-        
-        // Show error badge
-        const info = document.getElementById("historyInfoBadge");
-        if (info) {
-          (info as HTMLElement).style.display = "";
-          (info as HTMLElement).textContent = loggedIn ? "Fetch failed" : "Not logged in";
-          setTimeout(() => {
-            if (info) (info as HTMLElement).style.display = "none";
-          }, 4000);
+        showInfoBadge('Fetch failed');
+        if (!historyState.store.entries.length) {
+          histList.innerHTML = '<div class="no-mods" style="padding:8px;">Could not load Merchant History. Try refreshing later.</div>';
         }
       }
-      
+
+      if (historyState.store.entries.length) {
+        // Re-render from cache
+        const all = (historyState.store.entries || []).slice().reverse();
+        historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+        historyState.selectedIndex = 0;
+        renderListCallback(renderDetailCallback);
+        renderDetailCallback(0);
+        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+          try { updateHistoryChartFromTotals(totals); } catch {}
+        }, { entries: historyState.items });
+        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+          renderListCallback(renderDetailCallback);
+          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+            try { updateHistoryChartFromTotals(totals); } catch {}
+          }, { entries: historyState.items });
+        });
+        try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+      }
+
       try { updateHistoryRefreshButton(); } catch {}
       return;
     }
     
+    setHistoryAccess(true);
     // Successful empty responses count towards the same cooldown as trades.
     const lf = Number((res as any)?.lastFetchAt || 0) || 0;
     if (lf) historyState.remoteLastFetchAt = lf;
@@ -710,7 +661,7 @@ export async function refreshHistory(
     
     try { updateHistoryRefreshButton(); } catch {}
   } finally {
-    pendingRefreshes.delete(store);
+    if (pendingRefreshes.get(store) === login) pendingRefreshes.delete(store);
   }
 }
 

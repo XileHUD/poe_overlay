@@ -390,8 +390,8 @@ async function refreshSelectedLeague(league: string): Promise<void> {
   setTimeout(() => { 
     try { 
       attachLoginButtonLogic(async () => {
-        if (historyState.leagueExplicitlySet) await performFullRefresh();
         startAutoRefreshLoop();
+        if (historyState.leagueExplicitlySet) await performFullRefresh();
       });
       // If already logged in on startup, auto-start refresh loop
       (async () => {

@@ -26,8 +26,11 @@ export class PoeSessionHelper {
 
   async hasSession(): Promise<boolean> {
     try {
-      const cookies = await session.defaultSession.cookies.get({ domain: 'pathofexile.com', name: 'POESESSID' });
-      return cookies && cookies.length > 0 && !!cookies[0].value;
+      const root = this.safeOverlayVersion() === 'poe1' ? 'trade' : 'trade2';
+      const cookies = await session.defaultSession.cookies.get({
+        url: `https://www.pathofexile.com/api/${root}/history/`, name: 'POESESSID'
+      });
+      return cookies.length > 0;
     } catch { return false; }
   }
 
@@ -122,12 +125,17 @@ export class PoeSessionHelper {
       }
 
       if (statusCode === 200) {
-        // Success - record this request
+        // Even an unexpected body consumes one request.
         rateLimiter.recordRequest();
         
-        let json: any = null; 
-        try { json = JSON.parse(body); } catch {}
-        return { ok: true, status: statusCode, data: json ?? body, headers };
+        // A redirect can end at a sign-in page with HTTP 200. Only history
+        // JSON (including a valid empty list) confirms a successful sync.
+        let data;
+        try { data = JSON.parse(body); } catch {}
+        if (!Array.isArray(data) && !Array.isArray(data?.result) && !Array.isArray(data?.entries)) {
+          return { ok: false, status: statusCode, error: 'Unexpected history response', headers };
+        }
+        return { ok: true, status: statusCode, data, headers };
       }
 
       if (statusCode === 429) {
@@ -172,13 +180,6 @@ export class PoeSessionHelper {
     }
   }
 
-  async isAuthenticatedProbe(defaultLeague: string): Promise<boolean> {
-    try {
-      const probe = await this.fetchHistory(defaultLeague);
-      return !!probe.ok && probe.status === 200;
-    } catch { return false; }
-  }
-
   private safeOverlayVersion(): OverlayVersion {
     try {
       const value = this.getOverlayVersion();
@@ -189,7 +190,7 @@ export class PoeSessionHelper {
   }
 
   openLoginWindow(): Promise<{ loggedIn: boolean; accountName?: string | null }>{
-    return new Promise(async (resolve) => {
+    return new Promise((resolve) => {
       // Calculate position to the right of overlay (or left if not enough space)
       let x = 100, y = 100;
       try {
@@ -240,7 +241,7 @@ export class PoeSessionHelper {
         webPreferences: { nodeIntegration: false, contextIsolation: true }
       });
       
-      // When window closes, just check if cookie exists (don't probe API - that triggers CF challenges)
+      // The usual history refresh checks access after the window closes.
       loginWin.on('closed', async () => {
         const hasCookie = await this.hasSession();
         if (hasCookie) {
