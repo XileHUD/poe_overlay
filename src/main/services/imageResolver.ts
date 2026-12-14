@@ -1,5 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { pathToFileURL } from 'url';
+import { app } from 'electron';
 
 interface ImageIndex {
   built: boolean;
@@ -16,6 +18,56 @@ const index: ImageIndex = { built: false, map: {}, mtime: 0 };
 function bundledImagesDir(): string {
   const res = (process as any).resourcesPath || process.cwd();
   return path.join(res, 'bundled-images');
+}
+
+// Resolve both IPC lookups and local-image URLs here. In a packaged build
+// the index lists every image name, including aliases with identical bytes.
+export function createBundledImageResolver(getDataDir: () => string, getVersion: () => string) {
+  const root = bundledImagesDir();
+  let manifest: Record<string, string> | undefined;
+  let roots: string[] | undefined;
+
+  return (file: string): string | null => {
+    if (!file || typeof file !== 'string') return null;
+    const name = file.replace(/\\/g, '/').replace(/^\/+/, '');
+    if (!name || name.includes(':') || name.split('/').includes('..')) return null;
+
+    if (!manifest) {
+      const indexFile = path.join(root, '..', 'image-index.json');
+      manifest = {};
+      if (fs.existsSync(indexFile)) {
+        try {
+          manifest = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
+        } catch (err) {
+          console.warn('[ImageResolver] Cannot read packaged image index', err);
+        }
+      }
+    }
+
+    const target = manifest?.[name];
+    if (typeof target === 'string') return pathToFileURL(path.join(root, target)).href;
+
+    // Development builds and custom data folders do not need a manifest.
+    // Only resolve the game data directory when the bundled lookup misses.
+    roots ??= Array.from(new Set([
+      root, path.join(app.getAppPath(), 'bundled-images'),
+      path.resolve(__dirname, '../../../bundled-images'),
+      path.resolve(__dirname, '../../../../bundled-images'),
+      ...['.', '..', '../..'].map(dir => path.resolve(dir, 'bundled-images'))
+    ]));
+    for (const dir of roots) {
+      const candidate = path.join(dir, name);
+      if (fs.existsSync(candidate)) return pathToFileURL(candidate).href;
+    }
+    const data = getDataDir();
+    const extra = [data, path.join(data, 'images'), path.join(data, '..', 'images'),
+      path.resolve('tmp', 'collector-images', getVersion())];
+    for (const dir of extra) {
+      const candidate = path.join(dir, name);
+      if (fs.existsSync(candidate)) return pathToFileURL(candidate).href;
+    }
+    return null;
+  };
 }
 
 /**
