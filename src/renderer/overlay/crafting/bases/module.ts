@@ -1,3 +1,4 @@
+import { poe2ModifierCategory } from '../../../../shared/poe2Categories';
 // Bases panel module: encapsulates Bases UI logic with filters and sorting
 import { applyFilterChipChrome, type ChipChrome } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
@@ -24,6 +25,7 @@ export type BaseItem = {
   grants?: { name: string; level?: number }[];
   category?: string;
   requiredLevel?: number;
+  requirements?: string;
   __tags?: string[];
   __sortVal?: number;
 };
@@ -66,6 +68,15 @@ function deriveDefenseSuffix(base: BaseItem): string | null {
 }
 
 function buildModifierSlugCandidates(base: BaseItem, parentKey: string): string[] {
+  const category = base.category || parentKey;
+  const exact = poe2ModifierCategory(category, base.name);
+  if (exact) return [exact];
+  if (category === 'Relics') return [base.name.replace(/ /g, '_')];
+  if (category === 'Waystones') {
+    const tier = Number(/Tier (\d+)/i.exec(base.name)?.[1]);
+    return [tier > 10 ? 'Waystones_Top' : tier > 5 ? 'Waystones_Mid' : 'Waystones_Low'];
+  }
+  if (['Jewels', 'Wombgifts', 'Pinnacle_Keys', 'Map_Fragments', 'Inscribed_Ultimatum', 'Trial_Coins'].includes(category)) return [];
   const ordered: string[] = [];
   const explicitCategory = normalizeCategorySlug(base?.category);
   const parent = normalizeCategorySlug(parentKey === "All" ? base?.category : parentKey);
@@ -200,6 +211,7 @@ export function render(groups: BaseGroups): void {
     const textParts = [base.name, ...(base.implicitMods||[]), ...(base.properties||[]).map(p=>p.name+':'+p.value), ...(base.grants||[]).map(g=>'Grants '+g.name)].join(' ');
     const add = (t?: string)=>{ if(t) tags.add(t); };
     if(/Armour/i.test(textParts)) add('Armour');
+    if(/Runic Ward/i.test(textParts)) add('Runic Ward');
     if(/Evasion/i.test(textParts)) add('Evasion');
     if(/Energy Shield|Energy\s*Shield/i.test(textParts)) add('ES');
     if(/Block/i.test(textParts)) add('Block');
@@ -339,7 +351,10 @@ export function render(groups: BaseGroups): void {
     const cat=selectEl.value;
     const f=(searchEl.value||'').toLowerCase().trim(); listEl.innerHTML='';
     let basesArr: BaseItem[] = cat==='All' ? rawCategoryKeys.flatMap(k=> (state.groups as any)[k]||[]) : ((state.groups as any)[cat]||[]);
-    let arr=basesArr.filter(b=>(!f || b.name.toLowerCase().includes(f) || (b.implicitMods||[]).some(m=>m.toLowerCase().includes(f)) || (b.grants||[]).some(g=>g.name.toLowerCase().includes(f))) && baseMatchesTags(b) && matchesDefenseQuick(b));
+    let arr=basesArr.filter(b=>(!f || b.name.toLowerCase().includes(f)
+      || b.category?.replace(/_/g,' ').toLowerCase().includes(f)
+      || b.properties?.some(p => p.name.toLowerCase().includes(f))
+      || (b.implicitMods||[]).some(m=>m.toLowerCase().includes(f)) || (b.grants||[]).some(g=>g.name.toLowerCase().includes(f))) && baseMatchesTags(b) && matchesDefenseQuick(b));
     if(sortTag==='Level'){
       // Level sort based on requiredLevel
       arr.forEach(b=>{ (b as any).__sortVal = b.requiredLevel ?? -Infinity; });
@@ -409,14 +424,14 @@ export function render(groups: BaseGroups): void {
   const slugCandidates = buildModifierSlugCandidates(b, cat);
       const primarySlug = slugCandidates.length ? slugCandidates[0] : '';
       const sortBadge = (sortTag && sortTag!=='Level' && (b as any).__sortVal!==-Infinity)?` <span style='font-size:11px; color:var(--accent-blue);'>(${(b as any).__sortVal})</span>`:'';
-      const requiredLvl = b.requiredLevel ? ` <span class='req-level-clickable' data-req-level='${b.requiredLevel}' style='font-size:11px; color:var(--text-secondary); cursor:pointer; text-decoration:${sortTag==='Level'?'underline':'none'};' title='Click to sort by level'>(Requires Level ${b.requiredLevel})</span>` : '';
+      const requiredLvl = b.requiredLevel ? ` <span class='req-level-clickable' data-req-level='${b.requiredLevel}' style='font-size:11px; color:var(--text-secondary); cursor:pointer; text-decoration:${sortTag==='Level'?'underline':'none'};' title='Click to sort by level'>(Requires ${escapeHtml(b.requirements || `Level ${b.requiredLevel}`)})</span>` : '';
       const safeName = escapeHtml(b.name || '');
       const safeSlug = escapeHtml(primarySlug);
       const modButton = primarySlug
         ? `<button class='base-modifiers-btn' data-mod-cat='${safeSlug}' title='Open modifiers for ${safeName}' aria-label='Open modifiers for ${safeName}' style='border:1px solid var(--border-color); background:var(--bg-tertiary); color:var(--text-secondary); width:26px; height:26px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; cursor:pointer; transition:background 0.15s ease;'>✦</button>`
         : '';
       const headerLine = `<div style='display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;'>
-        <div style='font-weight:600; font-size:15px;'>${b.name}${requiredLvl}${sortBadge}</div>
+        <div style='font-weight:600; font-size:15px;'>${safeName}${requiredLvl}${sortBadge}</div>
         ${modButton}
       </div>`;
       const right = `<div style='flex:1; display:flex; flex-direction:column;'>

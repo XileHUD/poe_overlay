@@ -1,3 +1,4 @@
+import { poe2ModifierCategory } from '../shared/poe2Categories.js';
 const POE1_BASETYPE_CATEGORY_OVERRIDES: Record<string, string> = {
     'bone ring': 'Bone_Ring',
     'replica bone ring': 'Bone_Ring',
@@ -214,7 +215,7 @@ export class ItemParser {
         
         const itemClass = this.extractItemClass(lines);
         const rarity = this.extractRarity(lines);
-        const { name, baseType } = this.extractNameAndBase(lines);
+        const { name, baseType } = this.extractNameAndBase(lines, rarity);
         const quality = this.extractQuality(lines);
         const requirements = this.extractRequirements(lines);
         const itemLevel = this.extractItemLevel(lines, itemClass, rarity);
@@ -290,7 +291,7 @@ export class ItemParser {
         return rarityLine ? rarityLine.replace('Rarity:', '').trim() : '';
     }
 
-    private extractNameAndBase(lines: string[]): { name: string; baseType: string } {
+    private extractNameAndBase(lines: string[], rarity: string): { name: string; baseType: string } {
         // Find rarity line and get the next two non-empty lines
         const rarityIndex = lines.findIndex(line => line.startsWith('Rarity:'));
         if (rarityIndex === -1) return { name: '', baseType: '' };
@@ -300,6 +301,8 @@ export class ItemParser {
         
         for (let i = rarityIndex + 1; i < lines.length; i++) {
             const line = lines[i];
+            // In PoE2, everything after the first separator is item data.
+            if (this.game === 'poe2' && line.startsWith('--------')) break;
             if (line && !line.startsWith('--------')) {
                 if (!name) {
                     name = line;
@@ -310,6 +313,7 @@ export class ItemParser {
             }
         }
 
+        if (this.game === 'poe2' && rarity === 'Normal' && !baseType) baseType = name;
         return { name, baseType };
     }
 
@@ -898,6 +902,7 @@ export class ItemParser {
         }
 
         if (hasStr && hasDex && hasInt) {
+            if (this.game === 'poe2' && itemClass === 'Body Armours') return 'str_dex_int';
             // If all three stats are present, drop the lowest requirement and normalize the pair
             const attrs = [
                 { type: 'str', value: requirements.str ?? 0 },
@@ -947,6 +952,10 @@ export class ItemParser {
 
     private determineCategory(itemClass: string, attributeType: string, baseType: string, name: string): string {
         // Special-case early exits before unknown check
+        if (this.game === 'poe2') {
+            const category = poe2ModifierCategory(itemClass, `${baseType} ${name}`.replace(/\s+/g, ' '));
+            if (category) return category;
+        }
         // Augments (Runes / Soul Cores / Idols / Thesis)
         if (/^Socketable$/i.test(itemClass)) {
             return 'Augments';
@@ -1068,25 +1077,6 @@ export class ItemParser {
                 if (bt.includes(key)) return relicMap[key];
             }
             return 'Relics';
-        }
-
-        // Tablet: detect specific precursor tablet variants by baseType/name.
-        // Clipboard copies show Item Class: Tablet and the name like
-        // "Brimming Breach Precursor Tablet of the Invasion".
-        // We must map variant keywords ONLY for tablets; other gear detection unchanged.
-        if (baseCategory === 'Tablet') {
-            const source = (name + ' ' + baseType).trim().toLowerCase();
-            // Normalize multiple spaces
-            const bt = source.replace(/\s+/g, ' ');
-            // Order matters: match the more specific prefixed variants first.
-            if (/breach precursor tablet/.test(bt)) return 'Breach_Precursor_Tablet';
-            if (/expedition precursor tablet/.test(bt)) return 'Expedition_Precursor_Tablet';
-            if (/delirium precursor tablet/.test(bt)) return 'Delirium_Precursor_Tablet';
-            if (/ritual precursor tablet/.test(bt)) return 'Ritual_Precursor_Tablet';
-            if (/overseer precursor tablet/.test(bt)) return 'Overseer_Precursor_Tablet';
-            // Generic (no other domain keyword besides optional prefixes like Brimming etc.)
-            if (/precursor tablet/.test(bt)) return 'Precursor_Tablet';
-            return 'Tablet';
         }
 
         // Waystones: group to single category

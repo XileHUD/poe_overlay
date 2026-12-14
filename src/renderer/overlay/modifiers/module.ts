@@ -1,6 +1,7 @@
 import { escapeHtml, applyFilterChipChrome, type ChipChrome } from '../utils';
 import { buildPoe2ChipChrome, buildPoe2ExcludeChrome } from '../shared/filterChips';
-import { getDomainToggles, getPrimaryToggles, getOverflowToggles, domainMatchesToggle, isBaseDomain, type OverlayGameVersion } from './versionConfig';
+import { getDomainToggles, isBaseDomain, type OverlayGameVersion } from './versionConfig';
+export { getPrimaryToggles, getOverflowToggles } from './versionConfig';
 import { renderModifierVirtualList, cleanupModifierVirtualScroll, type ModSection as VirtualModSection } from './virtualScroll';
 
 // Modifier panel controller + render pipeline extracted from overlay.html
@@ -2895,6 +2896,10 @@ export function formatDomainName(domain: string){
   if(d==='prefix') return 'Prefix'; if(d==='suffix') return 'Suffix';
   if(d==='local') return 'Local'; if(d==='explicit') return 'Explicit'; if(d==='implicit') return 'Implicit';
   if(d==='socketable') return 'Augment';
+  if(d==='bloodmark') return 'Bloodmarks';
+  if(d==='corruption_upgrade') return 'Orb of Sacrifice';
+  if(d==='perfect_essence') return 'Perfect Essence / Alloy';
+  if(d==='liquid') return 'Liquid Emotions';
   
   // Handle Eldritch domains
   if(d.includes('eldritch')) {

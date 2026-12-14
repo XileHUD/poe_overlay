@@ -15,6 +15,8 @@ type UniqueItem = {
   typeLine: string;
   image?: string;
   imageLocal?: string;
+  requiredLevel?: number;
+  implicitMods?: string[];
   explicitMods?: string[];
 };
 
@@ -125,7 +127,7 @@ export function render(groups: UniqueGroups): void {
   };
   order.forEach(sec => {
     ((state.groups as any)[sec]||[]).forEach((item: UniqueItem) => {
-      const mods = (item.explicitMods || []).join(' ');
+      const mods = [...(item.implicitMods || []), ...(item.explicitMods || [])].join(' ');
       const tagsForItem = considerTags(mods);
       tagsForItem.forEach(t=>{ uniqueTags.add(t); tagCounts[t] = (tagCounts[t]||0) + 1; });
     });
@@ -195,7 +197,7 @@ export function render(groups: UniqueGroups): void {
 
   function itemMatchesTags(item: UniqueItem): boolean {
     if (selectedTags.size === 0) return true;
-    const modsRaw = (item.explicitMods || []).join(' ');
+    const modsRaw = [...(item.implicitMods || []), ...(item.explicitMods || [])].join(' ');
     const mods = modsRaw.replace(/<img[^>]*>/gi,' ').replace(/<[^>]+>/g,' ').replace(/https?:\/\/\S+/g,' ');
     return [...selectedTags].some(tag => {
       switch(tag) {
@@ -234,7 +236,7 @@ export function render(groups: UniqueGroups): void {
     const order = ["Weapon","Armour","Other"];
     order.forEach(sec => {
       const list = ((state.groups as any)[sec]||[]).filter((u: UniqueItem) => {
-        const matchesSearch = !f || u.name.toLowerCase().includes(f) || (u.typeLine||'').toLowerCase().includes(f) || (u.explicitMods||[]).some(m=>m.toLowerCase().includes(f));
+        const matchesSearch = !f || u.name.toLowerCase().includes(f) || (u.typeLine||'').toLowerCase().includes(f) || [...(u.implicitMods||[]), ...(u.explicitMods||[])].some(m=>m.toLowerCase().includes(f));
         return matchesSearch && itemMatchesTags(u);
       });
       if (!list.length) return;
@@ -258,11 +260,13 @@ export function render(groups: UniqueGroups): void {
   // Use imageLocal if available, fallback to image (legacy)
   const imgSrc = getImagePath(u);
   const imgBlock = imgSrc ? `<div style='flex:0 0 118px; display:flex; align-items:flex-start; justify-content:center;'><img class='unique-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${(u.imageLocal || u.image || '').replace(/'/g,"&#39;")}' alt='' decoding='async' style='width:118px; height:118px; object-fit:contain; image-rendering:crisp-edges;'></div>` : `<div style='flex:0 0 118px;'></div>`;
+  const implicitHtml = (u.implicitMods || []).map(m => highlightNumbers(sanitizeCraftingHtml(m))).join('<br>');
   const cleanedMods = (u.explicitMods||[]).map(m=> m.replace(/<img[^>]*>/ig,'').trim()).filter(Boolean);
   const modsHtml = `<div style='font-size:11px;'>${cleanedMods.map((m: string)=> highlightNumbers(sanitizeCraftingHtml(m)) ).join('<br>')}</div>`;
         const right = `<div style='flex:1; display:flex; flex-direction:column;'>
           <div style='font-weight:600; font-size:15px; margin-bottom:4px;'>${u.name}</div>
-          <div style='font-size:11px; color:var(--text-muted); margin-bottom:6px;'>${u.typeLine||''}</div>
+          <div style='font-size:11px; color:var(--text-muted); margin-bottom:6px;'>${u.typeLine||''}${u.requiredLevel ? ' • Requires Level ' + u.requiredLevel : ''}</div>
+          ${implicitHtml ? `<div style="font-size:11px;color:var(--accent-blue);margin-bottom:5px;">${implicitHtml}</div>` : ''}
           ${modsHtml}
         </div>`;
         card.innerHTML = imgBlock + right;

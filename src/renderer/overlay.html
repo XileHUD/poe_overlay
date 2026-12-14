@@ -716,41 +716,6 @@
         updateLastContext({ view: 'crafting', action: `crafting:${actionKey}` });
     }
 
-    // ===== Domain Toggle Configuration (mirrors main process config) =====
-    const POE2_TOGGLES = [
-        { id: 'toggleAll', label: 'All', domain: 'all' },
-        { id: 'toggleBase', label: 'Base', domain: 'normal' },
-        { id: 'toggleDesecrated', label: 'Dese', domain: 'desecrated' },
-        { id: 'toggleEssence', label: 'Ess', domain: 'essence' },
-        { id: 'toggleCorrupted', label: 'Corr', domain: 'corrupted' }
-    ];
-
-    const POE1_PRIMARY_TOGGLES = [
-        { id: 'toggleAll', label: 'All', domain: 'all' },
-        { id: 'toggleNormal', label: 'Normal', domain: 'normal' },
-        { id: 'toggleEldritch', label: 'Eldritch', domain: ['eldritch_eater', 'eldritch_searing'] },
-        { id: 'toggleCrafting', label: 'Crafting', domain: 'master' }
-    ];
-
-    const POE1_OVERFLOW_TOGGLES = [
-        { id: 'toggleShaper', label: 'Shaper', domain: 'shaper' },
-        { id: 'toggleElder', label: 'Elder', domain: 'elder' },
-        { id: 'toggleCrusader', label: 'Crusader', domain: 'crusader' },
-        { id: 'toggleRedeemer', label: 'Redeemer', domain: 'redeemer' },
-        { id: 'toggleHunter', label: 'Hunter', domain: 'hunter' },
-        { id: 'toggleWarlord', label: 'Warlord', domain: 'warlord' },
-        { id: 'toggleVeiled', label: 'Veiled', domain: 'veiled' },
-        { id: 'toggleCorrupted', label: 'Corrupted', domain: 'corrupted' },
-        { id: 'toggleSynthesis', label: 'Synthesis', domain: 'synthesis' },
-        { id: 'toggleDelve', label: 'Delve', domain: 'delve' },
-        { id: 'toggleIncursion', label: 'Incursion', domain: 'incursion' },
-        { id: 'toggleEssence', label: 'Essence', domain: 'essence' },
-        { id: 'toggleScourge', label: 'Scourge', domain: 'scourge' },
-        { id: 'toggleBestiary', label: 'Bestiary', domain: 'bestiary' },
-        { id: 'toggleSentinel', label: 'Sentinel', domain: 'sentinel' },
-        { id: 'toggleInfamous', label: 'Infamous', domain: 'infamous' }
-    ];
-
     let allDomainButtonIds = [];
     let overflowMenuOpen = false;
 
@@ -764,8 +729,8 @@
         if (label) container.appendChild(label);
 
         const isPoe1 = overlayVersionMode === 'poe1';
-        const primaryToggles = isPoe1 ? POE1_PRIMARY_TOGGLES : POE2_TOGGLES;
-        const overflowToggles = isPoe1 ? POE1_OVERFLOW_TOGGLES : [];
+        const primaryToggles = window.OverlayModifiers.getPrimaryToggles(overlayVersionMode);
+        const overflowToggles = window.OverlayModifiers.getOverflowToggles(overlayVersionMode);
         const preferredDefaultId = isPoe1 ? 'toggleNormal' : 'toggleAll';
         const defaultToggleId = primaryToggles.some(toggle => toggle.id === preferredDefaultId)
             ? preferredDefaultId
@@ -782,12 +747,13 @@
             // Store domain as JSON if it's an array
             btn.dataset.domain = Array.isArray(toggle.domain) ? JSON.stringify(toggle.domain) : toggle.domain;
             btn.textContent = toggle.label;
+            if (toggle.description) btn.title = toggle.description;
             container.appendChild(btn);
             allDomainButtonIds.push(toggle.id);
         });
 
-        // Add overflow menu for PoE1
-        if (isPoe1 && overflowToggles.length > 0) {
+        // Additional filters are available in both games.
+        if (overflowToggles.length > 0) {
             const moreBtn = document.createElement('button');
             moreBtn.id = 'toggleMoreDomains';
             moreBtn.className = 'domain-toggle more-domains-btn';
@@ -835,7 +801,8 @@
         allDomainButtonIds.forEach(id => {
             const btn = document.getElementById(id);
             if (btn) {
-                btn.addEventListener('click', () => {
+                btn.addEventListener('click', (event) => {
+                    if (btn.classList.contains('overflow-item')) event.stopPropagation();
                     if ((btn instanceof HTMLButtonElement && btn.disabled) || btn.classList.contains('disabled')) {
                         return;
                     }
@@ -1635,12 +1602,7 @@
         STRONGBOX: 'relic',
         STRONGBOX_UNIQUES: 'relic',
         EXPEDITION_LOGBOOK: 'tablet',
-        PRECURSOR_TABLET: 'tablet',
-        EXPEDITION_PRECURSOR_TABLET: 'tablet',
-        BREACH_PRECURSOR_TABLET: 'tablet',
-        RITUAL_PRECURSOR_TABLET: 'tablet',
-        OVERSEER_PRECURSOR_TABLET: 'tablet',
-        DELIRIUM_PRECURSOR_TABLET: 'tablet',
+        PROSPEROS_COIN: 'jewel',
         TAPESTRY_RELIC: 'relic',
         AMPHORA_RELIC: 'relic',
         COFFER_RELIC: 'relic',
@@ -1754,7 +1716,7 @@
         if (baseKey.includes('RELIC')) return 'relic';
         if (baseKey.includes('WAYSTONE')) return 'waystone';
         if (baseKey.includes('TABLET') || baseKey.endsWith('LOGBOOK')) return 'tablet';
-        if (/EMERALD|RUBY|SAPPHIRE|JEWEL|TIME_LOST/.test(baseKey)) return 'jewel';
+        if (/EMERALD|RUBY|SAPPHIRE|DIAMOND|JEWEL|TIME_LOST/.test(baseKey)) return 'jewel';
         return CATEGORY_ICON_FALLBACK;
     }
 
@@ -2319,8 +2281,8 @@
                     if (/(_RELIC)$/.test(u)) return 'relics';
                     if (u === 'RELICS') return 'relics';
                     if (u === 'LIFE_FLASKS' || u === 'MANA_FLASKS' || u === 'CHARMS') return 'flasks';
-                    if (u === 'PRECURSOR_TABLET' || /_PRECURSOR_TABLET$/.test(u)) return 'tablets';
-                    if (u === 'JEWELS' || /^RUBY$/.test(u) || /^EMERALD$/.test(u) || /^SAPPHIRE$/.test(u) || /^TIME-LOST_RUBY$/.test(u) || /^TIME-LOST_EMERALD$/.test(u) || /^TIME-LOST_SAPPHIRE$/.test(u)) return 'jewels';
+                    if (/_TABLET$/.test(u)) return 'tablets';
+                    if (u === 'JEWELS' || /^(TIME-LOST_)?DIAMOND$/.test(u) || /^RUBY$/.test(u) || /^EMERALD$/.test(u) || /^SAPPHIRE$/.test(u) || /^TIME-LOST_RUBY$/.test(u) || /^TIME-LOST_EMERALD$/.test(u) || /^TIME-LOST_SAPPHIRE$/.test(u)) return 'jewels';
                     if (u === 'STRONGBOX' || u === 'STRONGBOX_UNIQUES' || u === 'EXPEDITION_LOGBOOK') return 'mechanics';
                     return 'gear';
                 }

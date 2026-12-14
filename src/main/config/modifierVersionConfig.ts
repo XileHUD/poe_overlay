@@ -1,3 +1,5 @@
+import { POE2_PRIMARY_TOGGLES, POE2_OVERFLOW_TOGGLES } from '../../shared/poe2Domains.js';
+
 /**
  * Version-specific configuration for modifier domains, toggles, and categories.
  * Keeps PoE1 and PoE2 differences clean and maintainable.
@@ -40,16 +42,8 @@ export interface VersionConfig {
 
 // ===== PoE2 Configuration =====
 const POE2_CONFIG: VersionConfig = {
-  primaryToggles: [
-    { id: 'toggleAll', label: 'All', domain: 'all' },
-    { id: 'toggleBase', label: 'Base', domain: 'normal', description: 'Normal item modifiers' },
-    { id: 'toggleDesecrated', label: 'Desecrated', domain: 'desecrated', description: 'Desecration modifiers' },
-    { id: 'toggleEssence', label: 'Essence', domain: 'essence', description: 'Essence modifiers' },
-    { id: 'toggleCorrupted', label: 'Corrupted', domain: 'corrupted', description: 'Corruption modifiers' }
-  ],
-  
-  overflowToggles: [],
-  
+  primaryToggles: POE2_PRIMARY_TOGGLES,
+  overflowToggles: POE2_OVERFLOW_TOGGLES,
   domainMetadata: {
     normal: { name: 'Normal', color: '#9E9E9E' },
     desecrated: { name: 'Desecrated', color: '#9C27B0' },
@@ -231,6 +225,7 @@ export function getToggleIdForDomain(version: OverlayGameVersion, domain: string
  * For PoE2: excludes desecrated, essence, corrupted, socketable.
  */
 export function isBaseDomain(version: OverlayGameVersion, domain: string): boolean {
+  if (version === 'poe2') return domain.toLowerCase() === 'normal';
   const normalizedDomain = domain.toLowerCase();
   const config = getVersionConfig(version);
   
