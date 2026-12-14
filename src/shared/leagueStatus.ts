@@ -5,7 +5,7 @@
  * 
  * When a new league launches:
  * 1. Set the appropriate LEAGUE_ENDED flag to false (POE1 or POE2)
- * 2. Update league constants in historyLeague.ts
+ * 2. Update shared/poe2Leagues.ts for PoE2 or historyLeague.ts for PoE1
  * 3. Push update
  * 
  * When a league ends:

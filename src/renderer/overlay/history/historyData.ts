@@ -55,15 +55,6 @@ export interface HistoryState {
 }
 
 /**
- * Get default league based on game version
- * NOTE: This is called lazily to ensure overlay version mode is set before reading it
- */
-function getVersionDefaultLeague(): string {
-  const mode = (window as any).__overlayVersionMode;
-  return mode === 'poe1' ? 'Keepers of the Flame' : 'Runes of Aldur';
-}
-
-/**
  * Global history state
  * NOTE: league field is initialized to empty string and will be set by initializeHistoryLeagueState()
  * This prevents using the wrong default if overlay version mode hasn't been set yet.
@@ -174,7 +165,10 @@ export async function initHistoryFromLocal(
 ): Promise<void> {
   console.log('[HistoryData] initHistoryFromLocal - loading history for league:', historyState.league);
   try {
-    const saved = await (window as any).electronAPI?.historyLoad?.(historyState.league);
+    const league = historyState.league;
+    const loadingStore = historyState.store;
+    const saved = await (window as any).electronAPI?.historyLoad?.(league);
+    if (league !== historyState.league || historyState.store !== loadingStore || (saved?.league && saved.league !== league)) return;
     console.log('[HistoryData] historyLoad returned:', saved ? 'data' : 'null', 'for league:', historyState.league);
     if (saved && typeof saved === 'object') {
   const entries = Array.isArray((saved as any).entries) ? (saved as any).entries : [];

@@ -190,24 +190,8 @@ function startAutoRefreshLoop(): void {
     autoRefreshManager.stopAutoRefresh();
     return;
   }
-  autoRefreshManager.startAutoRefresh(
-    async () => {
-      // Call the SAME wrapper that tab-switching uses
-      // This ensures consistent behavior between manual and auto refresh
-      try {
-        const globalRefresh = (window as any).refreshHistoryIfAllowed;
-        if (typeof globalRefresh === 'function') {
-          await globalRefresh('auto-refresh');
-        } else {
-          console.warn('[Auto-refresh] Global refreshHistoryIfAllowed not available');
-        }
-      } catch (e) {
-        console.error('[Auto-refresh] Failed:', e);
-      }
-    },
-    // Keep fixed cadence; server-side rate limits will gate fetches
-    () => Date.now()
-  );
+  if (!historyState.leagueExplicitlySet) return;
+  autoRefreshManager.startAutoRefresh(() => performGuardedRefresh('auto-refresh'), nextAllowedRefreshAt);
 }
 
 function prepareUiForManualLeagueChange(league: string): void {
@@ -319,26 +303,7 @@ async function ensureHistoryAutoRefresh(): Promise<void> {
   }
 }
 
-// Initialize on load
-(async function init() {
-  console.log('[History] Module init starting - current overlayMode:', (window as any).__overlayVersionMode);
-  
-  // Load saved rate limit headers for display (before any fetch)
-  try {
-    const savedHeaders = await (window as any).electronAPI.poeGetSavedRateLimitHeaders();
-    if (savedHeaders) {
-      console.log('[History] Loaded saved rate limit headers from storage');
-      setRateLimitInfo(savedHeaders);
-    }
-  } catch (e) {
-    console.warn('[History] Failed to load saved rate limit headers:', e);
-  }
-  
-  // Initialize league state BEFORE loading from disk
-  await initializeHistoryLeagueState();
-  console.log('[History] League state initialized, league is:', historyState.league);
-
-  // Load from disk
+async function loadLeagueHistory(): Promise<void> {
   await initHistoryFromLocal(
     () => recomputeTotalsFromEntries(historyState.store),
     () => {
@@ -368,18 +333,55 @@ async function ensureHistoryAutoRefresh(): Promise<void> {
       drawChart: () => drawHistoryChart()
     }
   );
+}
+
+async function refreshSelectedLeague(league: string): Promise<void> {
+  await loadLeagueHistory();
+  if (historyState.league !== league) return;
+  await performFullRefresh();
+  if (historyState.league === league) await ensureHistoryAutoRefresh();
+}
+
+// Initialize on load
+(async function init() {
+  console.log('[History] Module init starting - current overlayMode:', (window as any).__overlayVersionMode);
+
+  const api = (window as any).electronAPI;
+  try {
+    const [enabled, minutes] = await Promise.all([
+      api.getSetting('merchantHistoryAutoFetch'), api.getSetting('merchantHistoryRefreshInterval')
+    ]);
+    autoRefreshManager.configure(enabled !== false, minutes);
+    api.onMerchantHistoryConfigChanged?.(({ autoFetch, interval }: { autoFetch: boolean; interval: number }) => {
+      autoRefreshManager.configure(autoFetch, interval);
+      if (autoFetch) void ensureHistoryAutoRefresh();
+    });
+  } catch (err) {
+    console.warn('[History] Failed to load automatic refresh settings', err);
+  }
+
+  // Load saved rate limit headers for display (before any fetch)
+  try {
+    const savedHeaders = await (window as any).electronAPI.poeGetSavedRateLimitHeaders();
+    if (savedHeaders) {
+      console.log('[History] Loaded saved rate limit headers from storage');
+      setRateLimitInfo(savedHeaders);
+    }
+  } catch (e) {
+    console.warn('[History] Failed to load saved rate limit headers:', e);
+  }
+
+  // Initialize league state BEFORE loading from disk
+  await initializeHistoryLeagueState();
+  console.log('[History] League state initialized, league is:', historyState.league);
+
+  await loadLeagueHistory();
 
   await initializeHistoryLeagueControls({
     onManualChangePrep: ({ league }) => {
       prepareUiForManualLeagueChange(league);
     },
-    onManualLeagueChange: async () => {
-      await performFullRefresh();
-      const loggedIn = await updateSessionUI();
-      if (loggedIn) {
-        startAutoRefreshLoop();
-      }
-    }
+    onManualLeagueChange: ({ league }) => refreshSelectedLeague(league)
   });
 
   try { updateHistoryRefreshButton(); } catch {}
@@ -387,8 +389,8 @@ async function ensureHistoryAutoRefresh(): Promise<void> {
   // Initialize session UI and login button
   setTimeout(() => { 
     try { 
-      attachLoginButtonLogic(() => {
-        console.log('[Login] Starting auto-refresh system');
+      attachLoginButtonLogic(async () => {
+        if (historyState.leagueExplicitlySet) await performFullRefresh();
         startAutoRefreshLoop();
       });
       // If already logged in on startup, auto-start refresh loop
@@ -432,36 +434,7 @@ async function ensureHistoryAutoRefresh(): Promise<void> {
             }, 5000);
           }
           
-          // Reload history after cleanup
-          await initHistoryFromLocal(
-            () => recomputeTotalsFromEntries(historyState.store),
-            () => {
-              const all = (historyState.store.entries || []).slice().reverse();
-              historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-              applyGrouping();
-              historyState.selectedIndex = 0;
-              historyState.selectedOriginalIndex = 0;
-            },
-            {
-              renderList: () => renderHistoryList((idx) => renderHistoryDetail(idx)),
-              renderDetail: (idx: number) => renderHistoryDetail(idx),
-              renderTotals: () => {
-                renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-                  try { updateHistoryChartFromTotals(totals); } catch {}
-                }, { entries: historyState.items });
-              },
-              renderFilters: () => {
-                renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-                  renderHistoryList((idx) => renderHistoryDetail(idx));
-                  renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-                    try { updateHistoryChartFromTotals(totals); } catch {}
-                  }, { entries: historyState.items });
-                });
-              },
-              recomputeChartSeries: () => recomputeChartSeriesFromStore(),
-              drawChart: () => drawHistoryChart()
-            }
-          );
+          await loadLeagueHistory();
         }
         
         // Mark as done
@@ -479,35 +452,7 @@ async function ensureHistoryAutoRefresh(): Promise<void> {
       
       // Reload history from disk to get cleaned data
       (async () => {
-        await initHistoryFromLocal(
-          () => recomputeTotalsFromEntries(historyState.store),
-          () => {
-            const all = (historyState.store.entries || []).slice().reverse();
-            historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-            applyGrouping();
-            historyState.selectedIndex = 0;
-            historyState.selectedOriginalIndex = 0;
-          },
-          {
-            renderList: () => renderHistoryList((idx) => renderHistoryDetail(idx)),
-            renderDetail: (idx: number) => renderHistoryDetail(idx),
-            renderTotals: () => {
-              renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-                try { updateHistoryChartFromTotals(totals); } catch {}
-              }, { entries: historyState.items });
-            },
-            renderFilters: () => {
-              renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-                renderHistoryList((idx) => renderHistoryDetail(idx));
-                renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-                  try { updateHistoryChartFromTotals(totals); } catch {}
-                }, { entries: historyState.items });
-              });
-            },
-            recomputeChartSeries: () => recomputeChartSeriesFromStore(),
-            drawChart: () => drawHistoryChart()
-          }
-        );
+        await loadLeagueHistory();
         console.log('[History] Data reloaded after cleanup');
       })();
     });
@@ -708,47 +653,12 @@ export function addToTotalsWrapper(price?: Price): void {
 export async function handleLeagueChangeFromSettings(league: string, source: 'auto' | 'manual'): Promise<void> {
   console.log('[History] Handling league change from settings:', league, source);
 
-  // Use the shared league preference logic so invalid legacy leagues can't be applied.
-  try {
-    await setLeaguePreference(league, source === 'manual' ? 'manual' : 'auto', {
-      persist: false,
-      resetStore: true,
-      reason: 'sync'
-    });
-  } catch (err) {
-    console.warn('[History] Failed to apply league preference from settings; falling back to direct assignment', err);
-    historyState.league = league;
-    historyState.leagueSource = source;
-    historyState.leagueExplicitlySet = true;
-    historyState.items = [];
-    historyState.selectedIndex = 0;
-    historyState.store = {
-      entries: [],
-      totals: {},
-      lastSync: Date.now()
-    };
-  }
-
-  // Update UI
+  const result = await setLeaguePreference(league, source, {
+    persist: false, resetStore: true, reason: 'sync'
+  });
+  if (!result.leagueChanged && !result.sourceChanged) return;
   prepareUiForManualLeagueChange(historyState.league);
-
-  // Update league button/controls
-  const leagueButton = document.getElementById('historyLeagueBtn') as HTMLButtonElement | null;
-  if (leagueButton) {
-    leagueButton.textContent = `League: ${formatLeagueLabel(historyState.league)}`;
-    if (source === 'manual') {
-      leagueButton.classList.add('is-manual');
-    } else {
-      leagueButton.classList.remove('is-manual');
-    }
-  }
-
-  // Refresh history with new league
-  try {
-    await performFullRefresh();
-  } catch (err) {
-    console.error('[History] Failed to refresh after league change:', err);
-  }
+  await refreshSelectedLeague(historyState.league);
 }
 
 // Re-export utility functions that might be used externally

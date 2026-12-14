@@ -12,6 +12,7 @@ import { join } from 'path';
 import * as https from 'https';
 import { registerOverlayWindow, unregisterOverlayWindow } from './windowZManager.js';
 import type { SettingsService } from '../services/settingsService.js';
+import { POE2_SOFTCORE_LEAGUE, POE2_TRADE_LEAGUES, resolvePoe2Preference } from '../../shared/poe2Leagues.js';
 import { isOverlayVersion, type OverlayVersion } from '../../types/overlayVersion.js';
 
 // Optional updater (will be active in packaged builds)
@@ -23,12 +24,10 @@ interface LeagueOption {
   label: string;
 }
 
-const POE2_LEAGUES: LeagueOption[] = [
-  { value: 'Runes of Aldur', label: 'Runes of Aldur (Softcore)' },
-  { value: 'HC Runes of Aldur', label: 'HC Runes of Aldur' },
-  { value: 'Standard', label: 'Standard (Legacy)' },
-  { value: 'Hardcore', label: 'Hardcore (Legacy)' }
-];
+const POE2_LEAGUES: LeagueOption[] = POE2_TRADE_LEAGUES.map(value => ({
+  value,
+  label: value === POE2_SOFTCORE_LEAGUE ? `${value} (Softcore)` : value
+}));
 
 const POE1_LEAGUES: LeagueOption[] = [
   { value: 'Allflame', label: 'Allflame (Softcore)' },
@@ -297,27 +296,9 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
   const trimmedStoredLeague = typeof storedMerchantLeague === 'string' ? storedMerchantLeague.trim() : '';
   const hasManualStoredLeague = storedMerchantLeagueSource === 'manual' && trimmedStoredLeague.length > 0;
 
-  // Migrate PoE2 legacy league selections (Legacy of the Vaal -> Runes of Aldur)
-  let migratedStoredLeague = trimmedStoredLeague;
-  if (currentOverlayVersion === 'poe2' && migratedStoredLeague) {
-    if (/^hc\s*legacy of the vaal$/i.test(migratedStoredLeague)) {
-      migratedStoredLeague = 'HC Runes of Aldur';
-    } else if (/^legacy of the vaal$/i.test(migratedStoredLeague)) {
-      migratedStoredLeague = 'Runes of Aldur';
-    }
-    if (migratedStoredLeague !== trimmedStoredLeague) {
-      try {
-        settingsService.set(leagueKey, migratedStoredLeague);
-        if (storedMerchantLeagueSource === 'manual') {
-          settingsService.set(sourceKey, 'manual');
-        }
-      } catch (err) {
-        console.warn('[Settings] Failed to migrate PoE2 league preference:', err);
-      }
-    }
-  }
-
-  let merchantHistoryLeague = migratedStoredLeague || defaultLeague;
+  let merchantHistoryLeague = currentOverlayVersion === 'poe2'
+    ? resolvePoe2Preference(trimmedStoredLeague) || defaultLeague
+    : trimmedStoredLeague || defaultLeague;
   const displayLeagueOptions: LeagueOption[] = [...leagueOptions];
 
   if (merchantHistoryLeague && !displayLeagueOptions.some((option) => option.value === merchantHistoryLeague)) {
@@ -366,6 +347,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     Number(merchantHistoryRefreshInterval),
     overlayVersion,
     displayLeagueOptions,
+    hasManualStoredLeague,
     Boolean(myModsEnabled),
     Boolean(autoUpdateEnabled)
   );
@@ -768,6 +750,7 @@ function buildSettingsSplashHtml(
   merchantHistoryRefreshInterval: number,
   overlayVersion: OverlayVersion,
   leagueOptions: LeagueOption[],
+  hasManualStoredLeague: boolean,
   myModsEnabled: boolean,
   autoUpdateEnabled: boolean
 ): string {
@@ -1704,7 +1687,7 @@ function buildSettingsSplashHtml(
         ${leagueOptionsMarkup}
       </select>
     </div>
-    <button class="btn btn-green" id="saveLeagueBtn" style="margin-top: 10px; display: none;">Save League</button>
+    <button class="btn btn-green" id="saveLeagueBtn" style="margin-top: 10px; display: ${hasManualStoredLeague ? 'none' : 'inline-block'};">Save League</button>
     
     <!-- Info about incomplete item data -->
     <div style="margin-top: 16px; padding: 12px 14px; background: rgba(33, 150, 243, 0.08); border-left: 3px solid rgba(33, 150, 243, 0.5); border-radius: 4px; font-size: 12px; line-height: 1.65; color: var(--text-secondary);">
@@ -2180,11 +2163,11 @@ function buildSettingsSplashHtml(
       // League selection
   const leagueSelect = document.getElementById('leagueSelect');
   const saveLeagueBtn = document.getElementById('saveLeagueBtn');
-  let originalLeague = ${JSON.stringify(merchantHistoryLeague)};
+  let originalLeague = ${JSON.stringify(hasManualStoredLeague ? merchantHistoryLeague : null)};
       
       // Set initial value
       if (leagueSelect) {
-        leagueSelect.value = originalLeague;
+        if (originalLeague) leagueSelect.value = originalLeague;
       }
       if (leagueSelect && saveLeagueBtn) {
         leagueSelect.addEventListener('change', () => {

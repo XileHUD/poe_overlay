@@ -18,9 +18,13 @@ import { nextAllowedRefreshAt, updateHistoryRefreshButton, setRateLimitInfo, par
 import { updateSessionUI } from './sessionManager';
 import { sendHistoryToPopout } from './historyPopout';
 import { recomputeChartSeriesFromStore, drawHistoryChart, updateHistoryChartFromTotals } from './historyChart';
-import { getLeaguePreference, setLeaguePreference, showLeaguePrompt, formatLeagueLabel } from './historyLeague';
+import { formatLeagueLabel } from './historyLeague';
 import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED, LEAGUE_ENDED_MESSAGE, LEAGUE_ENDED_TOOLTIP } from '../../../shared/leagueStatus';
 import { groupHistoryEntries, expandGroupsForDisplay } from './historyGrouping';
+
+// Tab activation, manual refresh and the timer can all overlap. Each league
+// selection owns its own store, so an old response never blocks a new league.
+const pendingRefreshes = new WeakSet<object>();
 
 function isPoe1Mode(): boolean {
   try {
@@ -156,14 +160,7 @@ export async function refreshHistory(
     (histList as HTMLElement).innerHTML = `
       <div class="no-mods" style="padding:16px;line-height:1.6;">
         <div style="font-size:14px;font-weight:500;margin-bottom:12px;">👋 Welcome to Merchant History!</div>
-        <div style="font-size:13px;color:#bbb;margin-bottom:8px;">
-          Before fetching your trade history, please select your league:
-        </div>
-        <div style="font-size:12px;color:#999;">
-          1. Click the <strong>Settings</strong> icon (top-left gear)<br/>
-          2. Select your league under <strong>"Merchant History League"</strong><br/>
-          3. Come back here and click <strong>Refresh</strong>
-        </div>
+        <div style="font-size:13px;color:#bbb;">Select your trade league above, then sign in to see your trades.</div>
       </div>`;
     console.log('[History] League not explicitly set – showing welcome message');
     return;
@@ -247,15 +244,25 @@ export async function refreshHistory(
     return;
   }
   
+  if (pendingRefreshes.has(historyState.store)) return;
   // Show loading state only if we don't already have items displayed
   if (!historyState.items || historyState.items.length === 0) {
     (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Loading…</div>';
   }
   
+  const league = historyState.league;
+  const store = historyState.store;
+  const isCurrent = () => historyState.league === league && historyState.store === store;
+  pendingRefreshes.add(store);
   try {
-    let rows: any[] = [];
-    let res: any = await (window as any).electronAPI.poeFetchHistory(historyState.league);
+    const res = await (window as any).electronAPI.poeFetchHistory(league);
+    // Changing leagues while a request is in flight must never mix two histories.
+    if (!isCurrent() || (res?.league && res.league !== league)) return;
     
+    if (res?.loginRequired) {
+      await updateSessionUI();
+      return;
+    }
     // Track last response status for debugging
     if (res?.status !== undefined) {
       historyState.lastResponseStatus = res.status;
@@ -279,6 +286,7 @@ export async function refreshHistory(
       } catch (e) {
         console.warn('[History] Failed to save endedLeague:', e);
       }
+      if (!isCurrent()) return;
       
       // Show cached data if available
       if (historyState.store.entries && historyState.store.entries.length > 0) {
@@ -371,6 +379,7 @@ export async function refreshHistory(
         // Other errors (not 401)
         // Update session UI for non-401 errors
         const loggedIn = await updateSessionUI();
+        if (!isCurrent()) return;
         
         // If not logged in and no cached data, show login prompt
         if (!loggedIn && (!historyState.items || historyState.items.length === 0)) {
@@ -409,16 +418,29 @@ export async function refreshHistory(
       return;
     }
     
-    // Sync league with response if main defaulted to stored preference
-    const responseLeagueRaw = typeof (res as any)?.league === 'string' ? String((res as any).league).trim() : '';
-    if (responseLeagueRaw && responseLeagueRaw !== historyState.league) {
-      await setLeaguePreference(responseLeagueRaw, historyState.leagueSource === 'manual' ? 'manual' : 'auto', { persist: false, reason: 'sync' });
+    // Successful empty responses count towards the same cooldown as trades.
+    const lf = Number((res as any)?.lastFetchAt || 0) || 0;
+    if (lf) historyState.remoteLastFetchAt = lf;
+
+    const mi = Number((res as any)?.minInterval || 0) || 0;
+    if (mi > 0) historyState.globalMinInterval = mi;
+
+    // Store rate limit info from headers for display
+    if ((res as any)?.headers) {
+      try { setRateLimitInfo((res as any).headers); } catch {}
+      try {
+        const until = parseRateLimitHeaders((res as any).headers, (res as any)?.status);
+        if (typeof until === 'number') {
+          historyState.rateLimitUntil = until > Date.now() ? until : 0;
+        }
+      } catch (e) {
+        console.warn('[History] Failed to interpret rate limit headers', e);
+      }
     }
 
-    // ========== Extract Rows from Response ==========
-    rows = extractRowsFromResponse(res);
+    const rows = extractRowsFromResponse(res);
 
-    // If no data found, show league selection prompt (no auto-detection to avoid rate-limit loops)
+    // A quiet league may have no trades. Keep any local history visible.
     if (!rows || rows.length === 0) {
       const hasExistingEntries = Array.isArray(historyState.store.entries) && historyState.store.entries.length > 0;
       const leagueLabel = formatLeagueLabel(historyState.league);
@@ -434,43 +456,16 @@ export async function refreshHistory(
         console.warn('[History] Failed to save timestamp after empty response:', e);
       }
 
+      if (!isCurrent()) return;
       if (!hasExistingEntries) {
-        (histList as HTMLElement).innerHTML =
-          `<div class="no-mods" style="padding:8px;">We checked ${leagueLabel} but there are no merchant trades yet.<br/><br/>` +
-          `This is normal at league start or right after logging in. We'll keep auto-refreshing in the background and update as soon as data appears.` +
-          `<br/><br/>If you play in a different league (Softcore vs Hardcore), open <strong>Settings</strong> (gear icon) and switch it there.</div>`;
-        showInfoBadge(`No trades returned for ${leagueLabel} yet. We'll keep checking automatically.`);
+        histList.innerHTML = `<div class="no-mods" style="padding:8px;">No merchant trades yet in ${leagueLabel}. Use the league button above to change leagues.</div>`;
       } else {
-        (histList as HTMLElement).innerHTML =
-          `<div class="no-mods" style="padding:8px;">No history returned for ${leagueLabel}.<br/><br/>` +
-          `This usually means the selected league doesn't match your character (Softcore vs Hardcore).` +
-          `<br/><br/>Pick the correct league in <strong>Settings</strong> (top-left gear icon) to keep data accurate.</div>`;
-        showInfoBadge(`No trades found for ${leagueLabel}. Double-check your league choice; we'll keep auto-refreshing just in case.`);
-        showLeaguePrompt('empty-data', { previousLeague: historyState.league });
+        renderListCallback(renderDetailCallback);
+        showInfoBadge('No new trades. Showing saved history.');
       }
 
       try { updateHistoryRefreshButton(); } catch {}
       return;
-    }
-    
-    // ========== Success: Process Metadata ==========
-    const lf = Number((res as any)?.lastFetchAt || 0) || 0;
-    if (lf) historyState.remoteLastFetchAt = lf;
-    
-    const mi = Number((res as any)?.minInterval || 0) || 0;
-    if (mi > 0) historyState.globalMinInterval = mi;
-    
-    // Store rate limit info from headers for display
-    if ((res as any)?.headers) {
-      try { setRateLimitInfo((res as any).headers); } catch {}
-      try {
-        const until = parseRateLimitHeaders((res as any).headers, (res as any)?.status);
-        if (typeof until === 'number') {
-          historyState.rateLimitUntil = until > Date.now() ? until : 0;
-        }
-      } catch (e) {
-        console.warn('[History] Failed to interpret rate limit headers', e);
-      }
     }
     
     // ========== Normalize and Merge Data ==========
@@ -679,6 +674,7 @@ export async function refreshHistory(
       updateHistoryRefreshButton();
     } catch {}
     
+    if (!isCurrent()) return;
     // Send updated data to popout if it exists
     try {
       sendHistoryToPopout(historyState);
@@ -686,6 +682,7 @@ export async function refreshHistory(
 
     return true;
   } catch (e) {
+    if (!isCurrent()) return;
     console.error('[History] Exception during refresh:', e);
     
     // Re-render from cache if we have it
@@ -712,6 +709,8 @@ export async function refreshHistory(
     }
     
     try { updateHistoryRefreshButton(); } catch {}
+  } finally {
+    pendingRefreshes.delete(store);
   }
 }
 
@@ -735,11 +734,10 @@ export async function refreshHistoryIfAllowed(
     }
   } catch {}
   
-  const isAutoRefresh = origin === 'auto-refresh';
   const now = Date.now();
   const nextAt = nextAllowedRefreshAt();
   
-  if (!isAutoRefresh && now < nextAt) {
+  if (now < nextAt) {
     // Rate limited - just re-render from cache
     const all = (historyState.store.entries || []).slice().reverse();
     historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);

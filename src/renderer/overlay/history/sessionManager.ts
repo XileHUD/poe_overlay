@@ -58,6 +58,11 @@ export async function updateSessionUI(): Promise<boolean> {
       loginBtn.title = 'Logout of pathofexile.com';
       loginBtn.classList.remove('login-state');
       loginBtn.classList.add('logout-state');
+      const badge = document.getElementById('historyInfoBadge');
+      if (badge && /^(Not logged in|Session expired)/.test(badge.textContent || '')) {
+        badge.style.display = 'none';
+        badge.textContent = '';
+      }
       return true;
     }
     

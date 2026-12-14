@@ -2,6 +2,7 @@ import { BrowserWindow, session } from 'electron';
 import { httpGetRaw } from './http';
 import { rateLimiter } from '../services/rateLimiter';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
+import { isEndedPoe2League } from '../../shared/poe2Leagues.js';
 import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED } from '../../shared/leagueStatus.js';
 
 export interface PoeHistoryResponse { 
@@ -60,8 +61,8 @@ export class PoeSessionHelper {
     const overlayVersion = this.safeOverlayVersion();
     const leagueEnded = (overlayVersion === 'poe1' ? POE1_LEAGUE_ENDED : POE2_LEAGUE_ENDED) && !isPermanentLeague;
     
-    if (leagueEnded) {
-      console.log(`[PoeSession] Global ${overlayVersion === 'poe1' ? 'POE1' : 'POE2'}_LEAGUE_ENDED flag is true, blocking fetch for "${league}"`);
+    if (leagueEnded || (overlayVersion === 'poe2' && isEndedPoe2League(league))) {
+      console.log(`[PoeSession] Blocking fetch for ended league "${league}"`);
       return {
         ok: false,
         status: 410,

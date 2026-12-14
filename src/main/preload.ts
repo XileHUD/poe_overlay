@@ -117,6 +117,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
         ipcRenderer.on('history-league-changed', (_event, data) => callback(data));
     },
 
+    onMerchantHistoryConfigChanged: (callback: (data: { autoFetch: boolean; interval: number }) => void) => {
+        ipcRenderer.on('merchant-history-config-changed', (_event, data) => callback(data));
+    },
+
     // Local merchant history store (per-league)
     historyLoad: (league?: string) => ipcRenderer.invoke('history-load', league),
     historySave: (store: any, league?: string) => ipcRenderer.invoke('history-save', store, league),

@@ -91,10 +91,12 @@ body.view-history #historyActiveFilters {
     pointer-events: auto !important;
 }
 
-#historyLeagueBtn.is-manual::after {
-    content: ' (manual)';
-    font-size: 10px;
-    color: var(--accent-blue);
+#historyLeagueBtn {
+    -webkit-app-region: no-drag;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 .history-league-prompt {

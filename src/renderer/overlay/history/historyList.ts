@@ -62,7 +62,7 @@ export function renderHistoryList(renderDetailCallback: (idx: number) => void): 
   const cntEl = document.getElementById("historyTradeCount");
   if (cntEl) {
     const totalCount = (historyState.store?.entries || []).length;
-    (cntEl as HTMLElement).textContent = totalCount ? `${totalCount} trades` : "";
+    (cntEl as HTMLElement).textContent = totalCount ? `${totalCount} ${totalCount === 1 ? "trade" : "trades"}` : "";
   }
   
   // Show empty state if no items
