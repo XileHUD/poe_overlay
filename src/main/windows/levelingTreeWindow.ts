@@ -10,6 +10,14 @@ import { registerOverlayWindow, unregisterOverlayWindow, bringToFront } from '..
 import * as fs from 'fs';
 import * as path from 'path';
 import { app } from 'electron';
+import {
+  getSkillTree,
+  getTreeTemplate,
+  resolvePoe1TreeVersion,
+  resolvePoe2TreeVersion,
+  type TreeVersionKey,
+} from '../../shared/pob/treeLoader.js';
+import type { SkillTreeData, ViewBox } from '../../shared/pob/treeSvg.js';
 
 const TREE_WINDOW_BOUNDS_FILE = path.join(app.getPath('userData'), 'tree-window-bounds.json');
 
@@ -2284,71 +2292,58 @@ export function sendTreeData(treeSpecs: any[], gameVersion: 'poe1' | 'poe2' = 'p
   }
 
   let treeSvg = '';
-  let viewBox = '';
-  let treeData: any = null;
+  let viewBox: ViewBox | '' = '';
+  let treeData: SkillTreeData | null = null;
 
   try {
-    const template = require('../../shared/pob/treeLoader');
-    
+    let selectedKey: TreeVersionKey;
+
     // Use appropriate tree based on game version and tree version
     if (gameVersion === 'poe2') {
       // Detect PoE2 tree version from allocated nodes
       let useLegacyTree = false;
       let pobUrlVersion: number | undefined;
-      
+
       if (treeSpecs && treeSpecs.length > 0) {
         const firstSpec = treeSpecs[0];
         const allocatedNodes = (firstSpec as any)?.allocatedNodes || (firstSpec as any)?.parsedUrl?.nodes || [];
-        
+
         // Extract PoB URL version if available
         if ((firstSpec as any)?.parsedUrl?.version !== undefined) {
           pobUrlVersion = (firstSpec as any).parsedUrl.version;
         }
-        
+
         if (allocatedNodes.length > 0) {
-          const detected = template.detectPoe2TreeVersion(allocatedNodes, buildSource, pobUrlVersion);
-          useLegacyTree = detected.version === 'legacy';
-          console.log(`[Tree Window] Detected PoE2 tree version: ${detected.version} (source: ${buildSource || 'unknown'})`);
+          const detectedVersion = resolvePoe2TreeVersion(allocatedNodes, buildSource, pobUrlVersion);
+          useLegacyTree = detectedVersion === 'legacy';
+          console.log(`[Tree Window] Detected PoE2 tree version: ${detectedVersion} (source: ${buildSource || 'unknown'})`);
         }
       }
-      
+
       if (useLegacyTree) {
-        treeSvg = template.poe2TemplateLegacy?.svg || '';
-        viewBox = template.poe2TemplateLegacy?.viewBox || '';
-        treeData = template.skillTreePoe2Legacy;
+        selectedKey = 'poe2_legacy';
         console.log('[Tree Window] Using PoE2 Legacy tree template');
       } else {
-        treeSvg = template.poe2Templatev44?.svg || '';
-        viewBox = template.poe2Templatev44?.viewBox || '';
-        treeData = template.skillTreePoe2v44;
+        selectedKey = 'poe2_v4.4';
         console.log('[Tree Window] Using PoE2 v4.4 tree template');
       }
     } else {
-      // For PoE1, use tree version to select the correct tree
-      if (treeVersion === '3_28') {
-        treeSvg = template.template328?.svg || '';
-        viewBox = template.template328?.viewBox || '';
-        treeData = template.skillTree328;
-        console.log('[Tree Window] Using PoE1 3.28 tree template');
-      } else if (treeVersion === '3_27') {
-        treeSvg = template.template327?.svg || '';
-        viewBox = template.template327?.viewBox || '';
-        treeData = template.skillTree327;
-        console.log('[Tree Window] Using PoE1 3.27 tree template');
-      } else if (treeVersion === '3_26') {
-        treeSvg = template.template326?.svg || '';
-        viewBox = template.template326?.viewBox || '';
-        treeData = template.skillTree326;
-        console.log('[Tree Window] Using PoE1 3.26 tree template');
-      } else {
-        // Default to latest (3.28)
-        treeSvg = template.template328?.svg || '';
-        viewBox = template.template328?.viewBox || '';
-        treeData = template.skillTree328;
-        console.log('[Tree Window] Using PoE1 3.28 tree template (default)');
-      }
+      // For PoE1, use tree version to select the correct tree (unknown values default to latest 3.28)
+      const isKnownPoe1Version = treeVersion === '3_28' || treeVersion === '3_27' || treeVersion === '3_26';
+      selectedKey = resolvePoe1TreeVersion(treeVersion, '3_28');
+      const versionLabel = selectedKey === '3_28' ? '3.28' : selectedKey === '3_27' ? '3.27' : '3.26';
+      console.log(
+        isKnownPoe1Version
+          ? `[Tree Window] Using PoE1 ${versionLabel} tree template`
+          : '[Tree Window] Using PoE1 3.28 tree template (default)'
+      );
     }
-    
+
+    const selectedTemplate = getTreeTemplate(selectedKey);
+    treeSvg = selectedTemplate?.svg || '';
+    viewBox = selectedTemplate?.viewBox || '';
+    treeData = getSkillTree(selectedKey);
+
     console.log('[Tree Window] Prepared template for payload', {
       gameVersion,
       treeVersion,

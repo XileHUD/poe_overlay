@@ -5,7 +5,8 @@ import type { SettingsService } from '../services/settingsService.js';
 import { getActiveBuild } from '../../shared/pob/buildManager.js';
 import gemsData from '../../data/leveling-data/gems.json';
 import gemColoursData from '../../data/leveling-data/gem-colours.json';
-import gemAcquisitionData from '../../data/leveling-data/gem-acquisition.json';
+import { loadLevelingData } from '../../shared/pob/levelingData.js';
+import type gemAcquisitionData from '../../data/leveling-data/gem-acquisition.json';
 
 interface LevelingGemsWindowOptions {
   settingsService: SettingsService;
@@ -234,10 +235,10 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
 
   // Filter acquisition data to only include gems used in this build
   const filteredAcquisition: Record<string, any> = {};
-  const acquisitionDataAsRecord = gemAcquisitionData as Record<string, any>;
+  const acquisitions: Record<string, unknown> = loadLevelingData<typeof gemAcquisitionData>('gem-acquisition.json');
   for (const gemName of uniqueGemNames) {
-    if (acquisitionDataAsRecord[gemName]) {
-      filteredAcquisition[gemName] = acquisitionDataAsRecord[gemName];
+    if (acquisitions[gemName]) {
+      filteredAcquisition[gemName] = acquisitions[gemName];
     }
   }
 

@@ -14,6 +14,7 @@ import fs from 'fs';
 import path from 'path';
 import { app } from 'electron';
 import { execSync } from 'child_process';
+import { StringDecoder } from 'string_decoder';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 import { 
   parsePobCode, 
@@ -28,9 +29,9 @@ import {
   setActiveBuild,
   getActiveBuild,
   getAllBuilds,
-  nodeLookup326,
-  nodeLookup327,
-  nodeLookupPoe2,
+  getNodeLookup,
+  resolvePoe1TreeVersion,
+  resolvePoe2TreeVersion,
   migrateLegacyBuild,
   extractWeaponType,
   processWeaponBases,
@@ -46,6 +47,21 @@ import type {
   TreeSpec,
   PobBuildEntry
 } from '../../shared/pob/types.js';
+
+const CLIENT_TXT_STARTUP_TAIL_BYTES = 50_000;
+const CLIENT_TXT_CHUNK_BYTES = 64 * 1024;
+const CLIENT_TXT_MAX_LINE_CHARS = 64 * 1024;
+const CLIENT_TXT_YIELD_CHUNKS = 16;
+const CLIENT_TXT_POLL_INTERVAL_MS = 500;
+const CLIENT_TXT_RETRY_DELAY_MS = 500;
+const CLIENT_TXT_MAX_RETRIES = 3;
+const CLIENT_TXT_GENERATING_REGEX = /\[DEBUG Client \d+\] Generating level (\d+) area "([^"]+)" with seed (\d+)/;
+const CLIENT_TXT_LEVEL_REGEX = /\[INFO Client \d+\] : (.+?) \((\w+)\) is now level (\d+)/;
+
+const ULTRA_HOVER_ACTIVE_MS = 40;
+const ULTRA_HOVER_AWAY_MS = 70;
+const ULTRA_HOVER_NEAR_MARGIN_PX = 160;
+const ULTRA_HOVER_BOUNDS_REFRESH_MS = 1000;
 
 export interface LevelingWindowParams {
   settingsService: SettingsService;
@@ -64,7 +80,8 @@ export class LevelingWindow {
   private registeredHotkeys: string[] = [];
   // Ultra-mode hover tracker
   private ultraHoverInterval: NodeJS.Timeout | null = null;
-  private ultraHoverActive: boolean = false;
+  private ultraCachedBounds: Electron.Rectangle | null = null;
+  private ultraLastBoundsAt = 0;
   private ultraModeEnabled: boolean = false;
   private lastIgnoreMouseState: boolean = false;
   private setIgnoreMouseEventsListener?: (event: Electron.IpcMainEvent, ignore: boolean, options?: { forward: boolean }) => void;
@@ -177,7 +194,11 @@ export class LevelingWindow {
       this.window.setIgnoreMouseEvents(false);
     }
     this.lastIgnoreMouseState = enabled;
-    console.log(`[LevelingWindow] setIgnoreMouseEvents(${enabled ? 'ENABLED' : 'DISABLED'}) via ${source} (ultraMode=${this.ultraModeEnabled}, trackerActive=${this.ultraHoverActive})`);
+    if (!enabled && this.ultraHoverInterval && this.ultraModeEnabled && this.isVisible()) {
+      clearTimeout(this.ultraHoverInterval);
+      this.ultraHoverInterval = setTimeout(() => this.checkUltraHover(), ULTRA_HOVER_ACTIVE_MS);
+      this.ultraHoverInterval.unref();
+    }
   }
 
   toggle(): void {
@@ -298,7 +319,6 @@ export class LevelingWindow {
       webPreferences: {
         nodeIntegration: true,
         contextIsolation: false,
-        backgroundThrottling: false,
         webSecurity: false,
         devTools: true,
       },
@@ -351,6 +371,14 @@ export class LevelingWindow {
             currentAct: currentActIndex + 1
           });
         }
+      });
+
+      const invalidateBounds = () => { this.ultraCachedBounds = null; };
+      this.window.on('move', invalidateBounds);
+      this.window.on('resize', invalidateBounds);
+      this.window.on('hide', () => this.stopUltraHoverTracker());
+      this.window.on('show', () => {
+        if (this.ultraModeEnabled) this.startUltraHoverTracker();
       });
 
       this.window.on('moved', () => {
@@ -1632,9 +1660,21 @@ export class LevelingWindow {
     // to ensure it only runs when the leveling window is actually open
   }
 
-  private clientTxtWatcher: fs.FSWatcher | null = null;
   private clientTxtPath: string | null = null;
+  private clientTxtWatchListener: fs.BigIntStatsListener | null = null;
   private lastFilePosition: number = 0;
+  private lastFileIno: bigint | null = null;
+  private lastFileDev: bigint | null = null;
+  private clientTxtInitialized: boolean = false;
+  private clientTxtFileUnlinked: boolean = false;
+  private clientTxtPendingLine: string = '';
+  private clientTxtDiscardingOversizedLine: boolean = false;
+  private clientTxtDecoder: StringDecoder = new StringDecoder('utf8');
+  private clientTxtReadInFlight: Promise<void> | null = null;
+  private clientTxtReadPending: boolean = false;
+  private clientTxtWatchGeneration: number = 0;
+  private clientTxtRetryTimer: NodeJS.Timeout | null = null;
+  private clientTxtRetryCount: number = 0;
   private lastZoneAreaCode: string | null = null; // Track last zone area code (simple prev/current tracking)
 
   /**
@@ -1838,6 +1878,81 @@ export class LevelingWindow {
     }, 1000);
   }
 
+  private resetClientTxtStreamState(): void {
+    this.clientTxtPendingLine = '';
+    this.clientTxtDiscardingOversizedLine = false;
+    this.clientTxtDecoder = new StringDecoder('utf8');
+  }
+
+  private resetClientTxtFileState(): void {
+    this.lastFilePosition = 0;
+    this.lastFileIno = null;
+    this.lastFileDev = null;
+    this.resetClientTxtStreamState();
+  }
+
+  private clearClientTxtRetryTimer(): void {
+    if (this.clientTxtRetryTimer) {
+      clearTimeout(this.clientTxtRetryTimer);
+      this.clientTxtRetryTimer = null;
+    }
+  }
+
+  private scheduleClientTxtRetry(filePath: string, generation: number): void {
+    if (
+      generation !== this.clientTxtWatchGeneration ||
+      this.clientTxtPath !== filePath ||
+      this.clientTxtRetryCount >= CLIENT_TXT_MAX_RETRIES
+    ) {
+      return;
+    }
+    this.clientTxtRetryCount++;
+    this.clearClientTxtRetryTimer();
+    this.clientTxtRetryTimer = setTimeout(() => {
+      this.clientTxtRetryTimer = null;
+      if (generation !== this.clientTxtWatchGeneration || this.clientTxtPath !== filePath) {
+        return;
+      }
+      void this.handleClientTxtChange(filePath);
+    }, CLIENT_TXT_RETRY_DELAY_MS);
+    this.clientTxtRetryTimer.unref?.();
+  }
+
+  private detectStartupZoneFromText(recentContent: string, chunkSize: number): void {
+    const lines = recentContent.split('\n');
+
+    // Search backwards for the LAST "Generating level" entry
+    let lastZoneEntry: { areaCode: string; seed: string; level: string; zoneName: string | null } | null = null;
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const match = CLIENT_TXT_GENERATING_REGEX.exec(lines[i]);
+      if (match) {
+        lastZoneEntry = {
+          areaCode: match[2],
+          seed: match[3],
+          level: match[1],
+          zoneName: this.getZoneNameFromAreaCode(match[2])
+        };
+        console.log(`[STARTUP] Found zone entry: level ${match[1]}, area "${match[2]}", seed ${match[3]}`);
+        break;
+      }
+    }
+
+    if (lastZoneEntry && lastZoneEntry.zoneName) {
+      const actNumber = this.getActNumberFromAreaCode(lastZoneEntry.areaCode);
+      console.log(`[STARTUP] Detected current zone: ${lastZoneEntry.areaCode} → "${lastZoneEntry.zoneName}" (Act ${actNumber})`);
+
+      // Set as last zone (no dedup needed on startup)
+      this.lastZoneAreaCode = lastZoneEntry.areaCode;
+
+      // Send to renderer to auto-check the current zone
+      if (this.window && !this.window.isDestroyed()) {
+        this.window.webContents.send('zone-entered', { zoneId: lastZoneEntry.areaCode, zoneName: lastZoneEntry.zoneName, actNumber });
+      }
+    } else {
+      console.log(`[STARTUP] No recent zone detected in last ${chunkSize} bytes`);
+    }
+  }
+
   private startClientTxtWatcher() {
     // Stop any existing watcher
     this.stopClientTxtWatcher();
@@ -1848,138 +1963,243 @@ export class LevelingWindow {
       return;
     }
 
+    const generation = this.clientTxtWatchGeneration;
     this.clientTxtPath = clientPath;
     console.log(`Starting ${this.overlayVersion.toUpperCase()} Client.txt watcher at:`, clientPath);
-    
-    // Find the LAST "Generating level" entry in the file to detect current zone
-    try {
-      const stats = fs.statSync(clientPath);
-      const fileSize = stats.size;
-      
-      // Read last chunk of file (last 50KB should be enough to find recent zone)
-      const chunkSize = Math.min(50000, fileSize);
-      const buffer = Buffer.alloc(chunkSize);
-      const fd = fs.openSync(clientPath, 'r');
-      fs.readSync(fd, buffer, 0, chunkSize, fileSize - chunkSize);
-      fs.closeSync(fd);
-      
-      const recentContent = buffer.toString('utf8');
-      const lines = recentContent.split('\n');
-      
-      // Search backwards for the LAST "Generating level" entry
-      let lastZoneEntry = null;
-      for (let i = lines.length - 1; i >= 0; i--) {
-        const match = lines[i].match(/\[DEBUG Client \d+\] Generating level (\d+) area "([^"]+)" with seed (\d+)/);
-        if (match) {
-          lastZoneEntry = { areaCode: match[2], seed: match[3], level: match[1], zoneName: this.getZoneNameFromAreaCode(match[2]) };
-          console.log(`[STARTUP] Found zone entry: level ${match[1]}, area "${match[2]}", seed ${match[3]}`);
-          break;
-        }
-      }
-      
-      if (lastZoneEntry && lastZoneEntry.zoneName) {
-        const actNumber = this.getActNumberFromAreaCode(lastZoneEntry.areaCode);
-        console.log(`[STARTUP] Detected current zone: ${lastZoneEntry.areaCode} → "${lastZoneEntry.zoneName}" (Act ${actNumber})`);
-        
-        // Set as last zone (no dedup needed on startup)
-        this.lastZoneAreaCode = lastZoneEntry.areaCode;
-        
-        // Send to renderer to auto-check the current zone
-        if (this.window && !this.window.isDestroyed()) {
-          this.window.webContents.send('zone-entered', { zoneId: lastZoneEntry.areaCode, zoneName: lastZoneEntry.zoneName, actNumber });
-        }
-      } else {
-        console.log(`[STARTUP] No recent zone detected in last ${chunkSize} bytes`);
-      }
-      
-      // Set file position to end for future monitoring
-      this.lastFilePosition = fileSize;
-      console.log(`[STARTUP] File position set to: ${this.lastFilePosition}`);
-    } catch (error) {
-      console.error('[STARTUP] Error reading initial file state:', error);
-      this.lastFilePosition = 0;
-    }
 
-    // Use fs.watchFile (polling-based) instead of fs.watch for better reliability on Windows
-    // Check every 500ms for changes
-    fs.watchFile(clientPath, { interval: 500 }, (curr, prev) => {
-      if (curr.mtime > prev.mtime) {
-        this.handleClientTxtChange(clientPath);
-      }
-    });
-    
-    console.log('[CLIENT.TXT] Watcher started');
-  }
-
-  private handleClientTxtChange(filePath: string) {
-    try {
-      const stats = fs.statSync(filePath);
-      const currentSize = stats.size;
-
-      // Handle truncation or rotation: if file shrank, reset pointer to 0 to avoid missing new lines
-      if (currentSize < this.lastFilePosition) {
-        console.log('[CLIENT.TXT] File truncated, resetting position');
-        this.lastFilePosition = 0;
-      }
-
-      // Only read if file has grown beyond last position
-      if (currentSize === this.lastFilePosition) {
+    // Use fs.watchFile (polling-based) instead of fs.watch for better reliability on Windows.
+    const watchListener: fs.BigIntStatsListener = curr => {
+      if (generation !== this.clientTxtWatchGeneration || this.clientTxtPath !== clientPath) {
         return;
       }
 
-      const bytesToRead = currentSize - this.lastFilePosition;
+      if (curr.nlink === 0n) this.clientTxtFileUnlinked = true;
+      void this.handleClientTxtChange(clientPath);
+    };
 
-      // Read only the new content
-      const buffer = Buffer.alloc(bytesToRead);
-      const fd = fs.openSync(filePath, 'r');
-      const bytesRead = fs.readSync(fd, buffer, 0, buffer.length, this.lastFilePosition);
-      fs.closeSync(fd);
+    this.clientTxtWatchListener = watchListener;
+    fs.watchFile(clientPath, { bigint: true, persistent: false, interval: CLIENT_TXT_POLL_INTERVAL_MS }, watchListener);
 
-      const newContent = buffer.toString('utf8');
-      this.lastFilePosition = currentSize;
+    // Initial detection and retries use the same bounded asynchronous tail read.
+    void this.handleClientTxtChange(clientPath);
+  }
 
-      // CORRECT Zone Detection: Use "Generating level" pattern with area codes
-      // Format: [DEBUG Client XXXX] Generating level XX area "AREA_CODE" with seed XXXXXXXX
-      // Example: 2025/10/30 02:00:50 30813843 1186a003 [DEBUG Client 3488] Generating level 12 area "1_1_11_1" with seed 2987920182
-      // This is how Exile-UI does it - area codes are unique and never NULL
-      
-      const lines = newContent.split('\n');
-      
-      for (const line of lines) {
-        // PRIMARY DETECTION: Area code from "Generating level" entry (uses double quotes)
-        const generatingMatch = line.match(/\[DEBUG Client \d+\] Generating level (\d+) area "([^"]+)" with seed (\d+)/);
-        
-        if (generatingMatch) {
-          const [, areaLevel, areaCode] = generatingMatch;
-          
-          // Look up the zone name from the area code using the zone registry
-          const zoneName = this.getZoneNameFromAreaCode(areaCode);
-          const actNumber = this.getActNumberFromAreaCode(areaCode);
-          
-          if (!zoneName || actNumber === null) {
-            console.log(`[ZONE] Unknown area code: "${areaCode}"`);
-            continue;
-          }
-          
-          // Simple zone tracking: Only send if this is a DIFFERENT zone than last time
-          if (areaCode !== this.lastZoneAreaCode) {
-            console.log(`[ZONE] ${zoneName} (Act ${actNumber}) [${areaCode}]`);
-            
-            // Update last zone
-            this.lastZoneAreaCode = areaCode;
-            
-            // Send zone ID, zone NAME, and ACT NUMBER to renderer
-            if (this.window && !this.window.isDestroyed()) {
-              this.window.webContents.send('zone-entered', { zoneId: areaCode, zoneName, actNumber });
-            }
-          }
+  private handleClientTxtChange(filePath: string): Promise<void> {
+    if (this.clientTxtPath !== filePath) {
+      return Promise.resolve();
+    }
+
+    if (this.clientTxtReadInFlight) {
+      this.clientTxtReadPending = true;
+      return this.clientTxtReadInFlight;
+    }
+
+    const generation = this.clientTxtWatchGeneration;
+    let run!: Promise<void>;
+    run = (async () => {
+      try {
+        do {
+          this.clientTxtReadPending = false;
+          await this.readClientTxtDelta(filePath, generation);
+        } while (
+          this.clientTxtReadPending &&
+          generation === this.clientTxtWatchGeneration &&
+          this.clientTxtPath === filePath
+        );
+      } finally {
+        if (this.clientTxtReadInFlight === run) {
+          this.clientTxtReadInFlight = null;
+          this.clientTxtReadPending = false;
         }
       }
+    })();
 
-      // Level-up detection (same for both POE1 and POE2)
-      const levelRegex = /\[INFO Client \d+\] : (.+?) \((\w+)\) is now level (\d+)/g;
-      let match;
-      while ((match = levelRegex.exec(newContent)) !== null) {
+    this.clientTxtReadInFlight = run;
+    return run;
+  }
+
+  private async readClientTxtDelta(filePath: string, generation: number): Promise<void> {
+    let fh: fs.promises.FileHandle | null = null;
+    try {
+      fh = await fs.promises.open(filePath, 'r');
+      if (generation !== this.clientTxtWatchGeneration || this.clientTxtPath !== filePath) {
+        return;
+      }
+
+      const stats = await fh.stat({ bigint: true });
+      if (generation !== this.clientTxtWatchGeneration || this.clientTxtPath !== filePath) {
+        return;
+      }
+
+      const currentSize = Number(stats.size);
+      if (!this.clientTxtInitialized) {
+        // Skip historical level-ups. Only the latest zone matters at startup.
+        const size = Math.min(CLIENT_TXT_STARTUP_TAIL_BYTES, currentSize);
+        const tail = Buffer.allocUnsafe(size);
+        let total = 0;
+        while (total < size) {
+          const { bytesRead } = await fh.read(tail, total, size - total, currentSize - size + total);
+          if (generation !== this.clientTxtWatchGeneration) return;
+          if (!bytesRead) break;
+          total += bytesRead;
+        }
+        this.detectStartupZoneFromText(tail.toString('utf8', 0, total), total);
+        this.lastFilePosition = currentSize;
+        this.lastFileIno = stats.ino;
+        this.lastFileDev = stats.dev;
+        this.clientTxtInitialized = true;
+        this.clientTxtFileUnlinked = false;
+        this.clientTxtRetryCount = 0;
+        this.clearClientTxtRetryTimer();
+        return;
+      }
+
+      const rotatedByIdentity =
+        this.lastFileIno !== null &&
+        this.lastFileIno !== 0n &&
+        stats.ino !== 0n &&
+        (stats.ino !== this.lastFileIno || stats.dev !== this.lastFileDev);
+      const rotatedByUnlink = this.clientTxtFileUnlinked;
+      this.clientTxtFileUnlinked = false;
+
+      if (rotatedByUnlink || rotatedByIdentity || currentSize < this.lastFilePosition) {
+        this.resetClientTxtFileState();
+      }
+
+      this.lastFileIno = stats.ino;
+      this.lastFileDev = stats.dev;
+
+      // Only read if file has grown beyond last position
+      if (currentSize <= this.lastFilePosition) {
+        return;
+      }
+
+      let offset = this.lastFilePosition;
+      const bufferSize = Math.min(CLIENT_TXT_CHUNK_BYTES, currentSize - offset);
+      const buffer = Buffer.allocUnsafe(bufferSize);
+      let chunksRead = 0;
+
+      while (offset < currentSize) {
+        if (generation !== this.clientTxtWatchGeneration) return;
+
+        const toRead = Math.min(buffer.length, currentSize - offset);
+        const { bytesRead } = await fh.read(buffer, 0, toRead, offset);
+        if (generation !== this.clientTxtWatchGeneration) return;
+
+        if (bytesRead <= 0) {
+          const postStats = await fh.stat({ bigint: true });
+          if (generation !== this.clientTxtWatchGeneration || this.clientTxtPath !== filePath) {
+            return;
+          }
+          if (Number(postStats.size) < offset) {
+            console.log('[CLIENT.TXT] File truncated mid-read, resetting position');
+            this.lastFilePosition = 0;
+            this.resetClientTxtStreamState();
+            if (Number(postStats.size) > 0) {
+              this.clientTxtReadPending = true;
+            }
+          }
+          break;
+        }
+
+        offset += bytesRead;
+        this.lastFilePosition = offset;
+        this.clientTxtRetryCount = 0;
+        this.clearClientTxtRetryTimer();
+        this.processClientTxtChunk(buffer.subarray(0, bytesRead));
+        chunksRead++;
+
+        if (chunksRead % CLIENT_TXT_YIELD_CHUNKS === 0 && offset < currentSize) {
+          await new Promise<void>(resolve => setImmediate(resolve));
+        }
+      }
+    } catch (error: any) {
+      if (generation !== this.clientTxtWatchGeneration || this.clientTxtPath !== filePath) {
+        return;
+      }
+      // Provide more detailed error information
+      if (error.code === 'EACCES' || error.code === 'EPERM' || error.code === 'EBUSY' || error.code === 'EAGAIN') {
+        console.error('[Client.txt] Access denied - file may be locked by antivirus or permissions issue:', error.message);
+        this.scheduleClientTxtRetry(filePath, generation);
+      } else if (error.code === 'ENOENT') {
+        console.error('[Client.txt] File not found - it may have been moved or deleted:', error.message);
+        if (this.clientTxtInitialized) {
+          this.clientTxtFileUnlinked = false;
+          this.resetClientTxtFileState();
+        }
+      } else {
+        console.error('[Client.txt] Error reading file changes:', error);
+      }
+    } finally {
+      if (fh) {
+        try {
+          await fh.close();
+        } catch {
+          // Ignore close errors
+        }
+      }
+    }
+  }
+
+  private processClientTxtChunk(chunk: Buffer): void {
+    // Keep at most one partial line. The decoder also carries partial UTF-8.
+    const text = this.clientTxtPendingLine + this.clientTxtDecoder.write(chunk);
+    let start = 0;
+    let end: number;
+    while ((end = text.indexOf('\n', start)) !== -1) {
+      if (!this.clientTxtDiscardingOversizedLine && end - start <= CLIENT_TXT_MAX_LINE_CHARS) {
+        this.processClientTxtLine(text.slice(start, end));
+      }
+      this.clientTxtDiscardingOversizedLine = false;
+      start = end + 1;
+    }
+    if (text.length - start > CLIENT_TXT_MAX_LINE_CHARS) this.clientTxtDiscardingOversizedLine = true;
+    this.clientTxtPendingLine = this.clientTxtDiscardingOversizedLine ? '' : text.slice(start);
+  }
+
+  private processClientTxtLine(rawLine: string): void {
+    if (!rawLine) return;
+    const line = rawLine.endsWith('\r') ? rawLine.slice(0, -1) : rawLine;
+    if (!line) return;
+
+    // CORRECT Zone Detection: Use "Generating level" pattern with area codes
+    // Format: [DEBUG Client XXXX] Generating level XX area "AREA_CODE" with seed XXXXXXXX
+    // Example: 2025/10/30 02:00:50 30813843 1186a003 [DEBUG Client 3488] Generating level 12 area "1_1_11_1" with seed 2987920182
+    // This is how Exile-UI does it - area codes are unique and never NULL
+    if (line.includes('Generating level')) {
+      const generatingMatch = CLIENT_TXT_GENERATING_REGEX.exec(line);
+      if (generatingMatch) {
+        const [, , areaCode] = generatingMatch;
+
+        // Look up the zone name from the area code using the zone registry
+        const zoneName = this.getZoneNameFromAreaCode(areaCode);
+        const actNumber = this.getActNumberFromAreaCode(areaCode);
+
+        if (!zoneName || actNumber === null) {
+          console.log(`[ZONE] Unknown area code: "${areaCode}"`);
+          return;
+        }
+
+        // Simple zone tracking: Only send if this is a DIFFERENT zone than last time
+        if (areaCode !== this.lastZoneAreaCode) {
+          console.log(`[ZONE] ${zoneName} (Act ${actNumber}) [${areaCode}]`);
+
+          // Update last zone
+          this.lastZoneAreaCode = areaCode;
+
+          // Send zone ID, zone NAME, and ACT NUMBER to renderer
+          if (this.window && !this.window.isDestroyed()) {
+            this.window.webContents.send('zone-entered', { zoneId: areaCode, zoneName, actNumber });
+          }
+        }
+        return;
+      }
+    }
+
+    // Level-up detection (same for both POE1 and POE2)
+    if (line.includes('is now level')) {
+      const match = CLIENT_TXT_LEVEL_REGEX.exec(line);
+      if (match) {
         const [, characterName, className, levelStr] = match;
         const level = parseInt(levelStr, 10);
         console.log(`Character level up: ${characterName} (${className}) → Level ${level}`);
@@ -2000,88 +2220,92 @@ export class LevelingWindow {
             level: level
           });
         }
-        
+
         // Update gems window with new character level
         updateLevelingGemsWindowCharacterLevel(level);
-        
+
         // Update tree and gear windows context with new level
         const saved = this.settingsService.get(this.getLevelingWindowKey());
         const currentAct = (saved as any)?.currentActIndex + 1 || 1;
         updateTreeWindowContext(currentAct, level);
         updateGearWindowContext(currentAct, level);
       }
-    } catch (error: any) {
-      // Provide more detailed error information
-      if (error.code === 'EACCES' || error.code === 'EPERM') {
-        console.error('[Client.txt] Access denied - file may be locked by antivirus or permissions issue:', error.message);
-      } else if (error.code === 'ENOENT') {
-        console.error('[Client.txt] File not found - it may have been moved or deleted:', error.message);
-      } else {
-        console.error('[Client.txt] Error reading file changes:', error);
-      }
     }
   }
 
   private stopClientTxtWatcher() {
+    this.clientTxtWatchGeneration++;
+    this.lastZoneAreaCode = null;
+    this.clientTxtReadPending = false;
+    this.clientTxtReadInFlight = null;
+    this.clientTxtFileUnlinked = false;
+    this.clientTxtInitialized = false;
+    this.clientTxtRetryCount = 0;
+    this.clearClientTxtRetryTimer();
+    this.resetClientTxtFileState();
     if (this.clientTxtPath) {
       console.log('Stopping file watcher for:', this.clientTxtPath);
-      fs.unwatchFile(this.clientTxtPath);
+      if (this.clientTxtWatchListener) {
+        fs.unwatchFile(this.clientTxtPath, this.clientTxtWatchListener);
+        this.clientTxtWatchListener = null;
+      } else {
+        fs.unwatchFile(this.clientTxtPath);
+      }
       this.clientTxtPath = null;
-    }
-    if (this.clientTxtWatcher) {
-      this.clientTxtWatcher.close();
-      this.clientTxtWatcher = null;
     }
   }
 
   // Toggle window click-through based on cursor hovering the ultra header area
   private startUltraHoverTracker() {
-    // Safety: don't start if already running
-    if (this.ultraHoverInterval) return;
-    
-    this.ultraHoverActive = true;
-    const headerHeight = 72; // px, matches ultra header stack
-    const pollIntervalMs = 40;
-    console.log('[LevelingWindow] startUltraHoverTracker (ultra mode hover interval active)');
+    if (!this.isVisible() || !this.window || this.window.isDestroyed() || !this.ultraModeEnabled) return;
+    if (this.ultraHoverInterval) {
+      clearTimeout(this.ultraHoverInterval);
+      this.ultraHoverInterval = null;
+    }
+    this.ultraCachedBounds = null;
+    this.checkUltraHover();
+  }
 
-    this.ultraHoverInterval = setInterval(() => {
-      // Safety: stop tracker if flag was cleared (shouldn't happen, but defensive)
-      if (!this.ultraHoverActive) {
-        this.stopUltraHoverTracker();
-        this.applyIgnoreMouseEvents(false, 'ultra-hover-stop-flag');
-        return;
-      }
-      
-      if (!this.window || this.window.isDestroyed()) return;
-      try {
-        const bounds = this.window.getBounds();
-        const pt = screen.getCursorScreenPoint();
-        const withinX = pt.x >= bounds.x && pt.x <= bounds.x + bounds.width;
-        const withinY = pt.y >= bounds.y && pt.y <= bounds.y + headerHeight;
-        const overHeader = withinX && withinY;
+  private checkUltraHover(): void {
+    this.ultraHoverInterval = null;
+    if (!this.window || this.window.isDestroyed() || !this.isVisible() || !this.ultraModeEnabled) {
+      this.stopUltraHoverTracker();
+      return;
+    }
 
-        if (overHeader) {
-          this.applyIgnoreMouseEvents(false, 'ultra-hover-header');
-        } else {
-          this.applyIgnoreMouseEvents(true, 'ultra-hover-body');
-        }
-      } catch (e) {
-        // Fail-safe: keep window interactive and stop tracker
-        this.stopUltraHoverTracker();
-        this.applyIgnoreMouseEvents(false, 'ultra-hover-error');
+    let delay = ULTRA_HOVER_AWAY_MS;
+    try {
+      const now = Date.now();
+      const pt = screen.getCursorScreenPoint();
+      if (!this.ultraCachedBounds || now - this.ultraLastBoundsAt >= ULTRA_HOVER_BOUNDS_REFRESH_MS) {
+        this.ultraCachedBounds = this.window.getBounds();
+        this.ultraLastBoundsAt = now;
       }
-    }, pollIntervalMs);
+
+      const { x, y, width } = this.ultraCachedBounds;
+      const headerHeight = 72; // Existing Ultra header hit area in CSS pixels
+      const inside = (margin: number) =>
+        pt.x >= x - margin && pt.x <= x + width + margin &&
+        pt.y >= y - margin && pt.y <= y + headerHeight + margin;
+      this.applyIgnoreMouseEvents(!inside(0), 'ultra-hover');
+
+      // Keep the fallback fast enough to catch a click after a quick mouse move.
+      if (inside(ULTRA_HOVER_NEAR_MARGIN_PX)) delay = ULTRA_HOVER_ACTIVE_MS;
+    } catch {
+      // Cursor information may be temporarily unavailable during a desktop switch.
+      this.ultraCachedBounds = null;
+    }
+    this.ultraHoverInterval = setTimeout(() => this.checkUltraHover(), delay);
+    this.ultraHoverInterval.unref();
   }
 
   private stopUltraHoverTracker() {
-    this.ultraHoverActive = false;
     if (this.ultraHoverInterval) {
-      clearInterval(this.ultraHoverInterval);
+      clearTimeout(this.ultraHoverInterval);
       this.ultraHoverInterval = null;
     }
-    // Always reset clickthrough when stopping tracker
+    this.ultraCachedBounds = null;
     this.applyIgnoreMouseEvents(false, 'stopUltraHoverTracker');
-    console.log('[LevelingWindow] stopUltraHoverTracker (hover interval cleared)');
   }
 
   /**
@@ -2422,16 +2646,15 @@ export class LevelingWindow {
       console.log('[PoB Import] Tree specs available:', (treeSpecsToUse || []).map((s: any) => s?.title || 'Untitled').join(', '));
       console.log('[PoB Import] Using', firstTreeSpec.parsedUrl?.nodes ? 'tree URL nodes (ordered)' : 'XML nodes (unordered)');
 
-      // Get node lookup based on game version
+      // Match the parser's choice of tree. History-based progression needs no tree data.
       const gameVersion = this.overlayVersion;
-      const nodeLookup = gameVersion === 'poe2' ? nodeLookupPoe2 : nodeLookup326;
-
-      // Calculate tree progression by act
-      // For Maxroll builds with history, use history-based progression to respect allocation order
-      // For PoB builds with tree URL, the nodes are already in allocation order!
+      const treeKey = gameVersion === 'poe1'
+        ? resolvePoe1TreeVersion(build.treeVersion)
+        : resolvePoe2TreeVersion(allocatedNodes, 'pob', firstTreeSpec.parsedUrl?.version) === 'legacy'
+          ? 'poe2_legacy' : 'poe2_v4.4';
       const treeProgression = firstTreeSpec.maxrollHistory
         ? calculateTreeProgressionFromHistory(firstTreeSpec.maxrollHistory, build.level)
-        : calculateTreeProgressionByAct(allocatedNodes, build.level, build.className, nodeLookup);
+        : calculateTreeProgressionByAct(allocatedNodes, build.level, build.className, getNodeLookup(treeKey));
 
       console.log('[PoB Import] Tree progression calculated for', treeProgression.length, 'acts', 
         firstTreeSpec.maxrollHistory ? '(using Maxroll history)' : firstTreeSpec.parsedUrl?.nodes ? '(using PoB URL order)' : '(sorted by distance)');
