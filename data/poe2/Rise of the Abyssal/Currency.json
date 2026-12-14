@@ -2,12 +2,36 @@
   "slug": "Currency",
   "currency": [
     {
+      "name": "Adaptive Alloy",
+      "slug": "Adaptive_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Staff: Gain (42-52)% of Damage as Extra Fire Damage while you are missing Runic Ward",
+        "Wand: Gain (21-26)% of Damage as Extra Fire Damage while you are missing Runic Ward",
+        "Sceptre: (30-50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill",
+        "Gloves: (10-15)% increased Attack Speed while missing Runic Ward"
+      ],
+      "imageLocal": "currency/adaptive_alloy.webp"
+    },
+    {
       "name": "Albino Rhoa Feather",
       "slug": "Albino_Rhoa_Feather",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [],
       "imageLocal": "currency/albino_rhoa_feather.webp"
+    },
+    {
+      "name": "Altered Collarbone",
+      "slug": "Altered_Collarbone",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Desecrates a Rare Amulet, Ring or Belt with a chance for otherworldly modifiers"
+      ],
+      "imageLocal": "currency/altered_collarbone.webp"
     },
     {
       "name": "Ancient Collarbone",
@@ -21,12 +45,90 @@
       "imageLocal": "currency/ancient_collarbone.webp"
     },
     {
+      "name": "Ancient Concentrated Liquid Fear",
+      "slug": "Ancient_Concentrated_Liquid_Fear",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus",
+        "Sapphire Suffix: Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus",
+        "Emerald Suffix: Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus"
+      ],
+      "imageLocal": "currency/ancient_concentrated_liquid_fear.webp"
+    },
+    {
+      "name": "Ancient Concentrated Liquid Isolation",
+      "slug": "Ancient_Concentrated_Liquid_Isolation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: Increases and Reductions to Cold and Lightning Damage in Radius are transformed to apply to Fire Damage",
+        "Sapphire Prefix: Increases and Reductions to Fire and Lightning Damage in Radius are transformed to apply to Cold Damage",
+        "Emerald Prefix: Increases and Reductions to Cold and Fire Damage in Radius are transformed to apply to Lightning Damage"
+      ],
+      "imageLocal": "currency/ancient_concentrated_liquid_isolation.webp"
+    },
+    {
+      "name": "Ancient Concentrated Liquid Suffering",
+      "slug": "Ancient_Concentrated_Liquid_Suffering",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: Notable Passive Skills in Radius also grant +1 to Maximum Rage",
+        "Sapphire Prefix: Notable Passive Skills in Radius also grant (2-3)% increased Area of Effect",
+        "Emerald Suffix: Notable Passive Skills in Radius also grant 1% increased Movement Speed"
+      ],
+      "imageLocal": "currency/ancient_concentrated_liquid_suffering.webp"
+    },
+    {
+      "name": "Ancient Diluted Liquid Greed",
+      "slug": "Ancient_Diluted_Liquid_Greed",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: Small Passive Skills in Radius also grant (1-2)% increased Global Physical Damage",
+        "Sapphire Prefix: Small Passive Skills in Radius also grant (1-2)% increased Chaos Damage",
+        "Emerald Prefix: Small Passive Skills in Radius also grant (1-2)% increased Elemental Damage"
+      ],
+      "imageLocal": "currency/ancient_diluted_liquid_greed.webp"
+    },
+    {
+      "name": "Ancient Diluted Liquid Guilt",
+      "slug": "Ancient_Diluted_Liquid_Guilt",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: Small Passive Skills in Radius also grant (1-2)% increased Fire Damage",
+        "Sapphire Prefix: Small Passive Skills in Radius also grant (1-2)% increased Cold Damage",
+        "Emerald Prefix: Small Passive Skills in Radius also grant (1-2)% increased Lightning Damage"
+      ],
+      "imageLocal": "currency/ancient_diluted_liquid_guilt.webp"
+    },
+    {
+      "name": "Ancient Diluted Liquid Ire",
+      "slug": "Ancient_Diluted_Liquid_Ire",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: Small Passive Skills in Radius also grant (2-3)% increased Armour",
+        "Sapphire Prefix: Small Passive Skills in Radius also grant (2-3)% increased maximum Energy Shield",
+        "Emerald Prefix: Small Passive Skills in Radius also grant (2-3)% increased Evasion Rating"
+      ],
+      "imageLocal": "currency/ancient_diluted_liquid_ire.webp"
+    },
+    {
       "name": "Ancient Infuser",
       "slug": "Ancient_Infuser",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
-        "Modifies a Precursor Tablet unpredictably, with a chance to destroy it"
+        "Modifies a Tablet unpredictably and Corrupts it"
       ],
       "imageLocal": "currency/ancient_infuser.webp"
     },
@@ -40,6 +142,104 @@
       ],
       "minimum_modifier_level": 40,
       "imageLocal": "currency/ancient_jawbone.webp"
+    },
+    {
+      "name": "Ancient Liquid Despair",
+      "slug": "Ancient_Liquid_Despair",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit",
+        "Sapphire Suffix: Notable Passive Skills in Radius also grant (3-5)% increased Skill Effect Duration",
+        "Emerald Prefix: Notable Passive Skills in Radius also grant (4-6)% increased Magnitude of Ailments you inflict"
+      ],
+      "imageLocal": "currency/ancient_liquid_despair.webp"
+    },
+    {
+      "name": "Ancient Liquid Disgust",
+      "slug": "Ancient_Liquid_Disgust",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: Notable Passive Skills in Radius also grant (3-5)% increased Life Regeneration rate",
+        "Sapphire Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill",
+        "Emerald Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill"
+      ],
+      "imageLocal": "currency/ancient_liquid_disgust.webp"
+    },
+    {
+      "name": "Ancient Liquid Envy",
+      "slug": "Ancient_Liquid_Envy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: Notable Passive Skills in Radius also grant (2-3)% of Skill Mana Costs Converted to Life Costs",
+        "Sapphire Prefix: Small Passive Skills in Radius also grant (1-2)% increased Spell Damage",
+        "Emerald Suffix: Notable Passive Skills in Radius also grant (1-3)% increased Cooldown Recovery Rate"
+      ],
+      "imageLocal": "currency/ancient_liquid_envy.webp"
+    },
+    {
+      "name": "Ancient Liquid Paranoia",
+      "slug": "Ancient_Liquid_Paranoia",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: Small Passive Skills in Radius also grant (1-2)% increased Attack Damage",
+        "Sapphire Suffix: Notable Passive Skills in Radius also grant (1-2)% increased Cast Speed",
+        "Emerald Suffix: Notable Passive Skills in Radius also grant (1-2)% increased Attack Speed"
+      ],
+      "imageLocal": "currency/ancient_liquid_paranoia.webp"
+    },
+    {
+      "name": "Ancient Potent Liquid Contempt",
+      "slug": "Ancient_Potent_Liquid_Contempt",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted Fractured modifier",
+        "Ruby Prefix: +1 Suffix Modifier allowed",
+        "Ruby Suffix: +1 Prefix Modifier allowed",
+        "Sapphire Prefix: +1 Suffix Modifier allowed",
+        "Sapphire Suffix: +1 Prefix Modifier allowed",
+        "Emerald Prefix: +1 Suffix Modifier allowed",
+        "Emerald Suffix: +1 Prefix Modifier allowed",
+        "Diamond Prefix: +1 Suffix Modifier allowed",
+        "Diamond Suffix: +1 Prefix Modifier allowed"
+      ],
+      "imageLocal": "currency/ancient_potent_liquid_contempt.webp"
+    },
+    {
+      "name": "Ancient Potent Liquid Ferocity",
+      "slug": "Ancient_Potent_Liquid_Ferocity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: Notable Passive Skills in Radius also grant +(5-7)% to Fire Resistance",
+        "Sapphire Suffix: Notable Passive Skills in Radius also grant +(5-7)% to Cold Resistance",
+        "Emerald Suffix: Notable Passive Skills in Radius also grant +(5-7)% to Lightning Resistance",
+        "Diamond Suffix: Notable Passive Skills in Radius also grant +(4-5)% to Chaos Resistance"
+      ],
+      "imageLocal": "currency/ancient_potent_liquid_ferocity.webp"
+    },
+    {
+      "name": "Ancient Potent Liquid Melancholy",
+      "slug": "Ancient_Potent_Liquid_Melancholy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: Upgrades Radius to Large 25% reduced Effect of Small Passive Skills in Radius local jewel effect base radius [300]",
+        "Sapphire Prefix: Upgrades Radius to Large 25% reduced Effect of Small Passive Skills in Radius local jewel effect base radius [300]",
+        "Emerald Prefix: Upgrades Radius to Large 25% reduced Effect of Small Passive Skills in Radius local jewel effect base radius [300]",
+        "Diamond Prefix: Upgrades Radius to Large 25% reduced Effect of Small Passive Skills in Radius local jewel effect base radius [300]"
+      ],
+      "imageLocal": "currency/ancient_potent_liquid_melancholy.webp"
     },
     {
       "name": "Ancient Rib",
@@ -101,6 +301,24 @@
       "imageLocal": "currency/artificers_shard.webp"
     },
     {
+      "name": "Auric Gold",
+      "slug": "Auric_Gold",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Greater Forgemark in place of a modifier of your choice on an Amulet or Ring"
+      ],
+      "imageLocal": "currency/auric_gold.webp"
+    },
+    {
+      "name": "Azmeri Reliquary Key",
+      "slug": "Azmeri_Reliquary_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/azmeri_reliquary_key.webp"
+    },
+    {
       "name": "Black Scythe Artifact",
       "slug": "Black_Scythe_Artifact",
       "stack_current": 1,
@@ -119,6 +337,64 @@
       "imageLocal": "currency/blacksmiths_whetstone.webp"
     },
     {
+      "name": "Blazing Flux",
+      "slug": "Blazing_Flux",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Transforms a random Cold or Lightning Resistance modifier on an item to an equivalent Fire Resistance modifier"
+      ],
+      "imageLocal": "currency/blazing_flux.webp"
+    },
+    {
+      "name": "Bloodstone of Sevira",
+      "slug": "Bloodstone_of_Sevira",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [],
+      "imageLocal": "currency/bloodstone_of_sevira.webp"
+    },
+    {
+      "name": "Bloodvial of Eldra",
+      "slug": "Bloodvial_of_Eldra",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Bloodmark in place of a suffix modifier of your choice on an Armour Item"
+      ],
+      "imageLocal": "currency/bloodvial_of_eldra.webp"
+    },
+    {
+      "name": "Bloodvial of Komaki",
+      "slug": "Bloodvial_of_Komaki",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Bloodmark in place of a suffix modifier of your choice on a Weapon"
+      ],
+      "imageLocal": "currency/bloodvial_of_komaki.webp"
+    },
+    {
+      "name": "Bloodvial of Rithva",
+      "slug": "Bloodvial_of_Rithva",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Ring"
+      ],
+      "imageLocal": "currency/bloodvial_of_rithva.webp"
+    },
+    {
+      "name": "Bloodvial of Sevira",
+      "slug": "Bloodvial_of_Sevira",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Belt"
+      ],
+      "imageLocal": "currency/bloodvial_of_sevira.webp"
+    },
+    {
       "name": "Breach Splinter",
       "slug": "Breach_Splinter",
       "stack_current": 1,
@@ -133,6 +409,18 @@
       "stack_max": 20,
       "explicitMods": [],
       "imageLocal": "currency/broken_circle_artifact.webp"
+    },
+    {
+      "name": "Celestial Alloy",
+      "slug": "Celestial_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Staff or Wand: +(142-188) to maximum Mana +1 to Level of all Spell Skills",
+        "Martial Weapon: +(327-427) to Accuracy Rating (5-8)% increased Critical Hit Chance"
+      ],
+      "imageLocal": "currency/celestial_alloy.webp"
     },
     {
       "name": "Chance Shard",
@@ -153,6 +441,59 @@
       "imageLocal": "currency/chaos_orb.webp"
     },
     {
+      "name": "Chilling Flux",
+      "slug": "Chilling_Flux",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Transforms a random Fire or Lightning Resistance modifier on an item to an equivalent Cold Resistance modifier"
+      ],
+      "imageLocal": "currency/chilling_flux.webp"
+    },
+    {
+      "name": "Concentrated Liquid Fear",
+      "slug": "Concentrated_Liquid_Fear",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 22% Delirious Rare Monsters have a 25% Surpassing chance to have an additional Modifier",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: (12-18)% increased Critical Damage Bonus",
+        "Sapphire Suffix: (12-18)% increased Critical Damage Bonus",
+        "Emerald Suffix: (12-18)% increased Critical Damage Bonus"
+      ],
+      "imageLocal": "currency/concentrated_liquid_fear.webp"
+    },
+    {
+      "name": "Concentrated Liquid Isolation",
+      "slug": "Concentrated_Liquid_Isolation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 50% Delirious",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: +1% to Maximum Fire Resistance",
+        "Sapphire Suffix: +1% to Maximum Cold Resistance",
+        "Emerald Suffix: +1% to Maximum Lightning Resistance",
+        "Diamond Suffix: +1% to Maximum Chaos Resistance"
+      ],
+      "imageLocal": "currency/concentrated_liquid_isolation.webp"
+    },
+    {
+      "name": "Concentrated Liquid Suffering",
+      "slug": "Concentrated_Liquid_Suffering",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 25% Delirious Unique Monsters in your Maps have 1 additional Rare Modifiers",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: +(1-2) to Maximum Rage",
+        "Sapphire Prefix: (4-6)% increased Area of Effect",
+        "Emerald Suffix: (1-2)% increased Movement Speed"
+      ],
+      "imageLocal": "currency/concentrated_liquid_suffering.webp"
+    },
+    {
       "name": "Core Destabiliser",
       "slug": "Core_Destabiliser",
       "stack_current": 1,
@@ -161,6 +502,66 @@
         "Modifies a Soul Core unpredictably, with a chance to destroy it"
       ],
       "imageLocal": "currency/core_destabiliser.webp"
+    },
+    {
+      "name": "Crackling Flux",
+      "slug": "Crackling_Flux",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Transforms a random Fire or Cold Resistance modifier on an item to an equivalent Lightning Resistance modifier"
+      ],
+      "imageLocal": "currency/crackling_flux.webp"
+    },
+    {
+      "name": "Crimson Copper",
+      "slug": "Crimson_Copper",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Apply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver, allowing you to upgrade the tier of the modifier at the Reforging Bench"
+      ],
+      "imageLocal": "currency/crimson_copper.webp"
+    },
+    {
+      "name": "Crimson Iron",
+      "slug": "Crimson_Iron",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+      ],
+      "imageLocal": "currency/crimson_iron.webp"
+    },
+    {
+      "name": "Crimson Leather",
+      "slug": "Crimson_Leather",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Apply an Upgrading Forgemark to a modifier of your choice on an Armour or Belt, allowing you to upgrade the tier of the modifier at the Reforging Bench"
+      ],
+      "imageLocal": "currency/crimson_leather.webp"
+    },
+    {
+      "name": "Crimson Silver",
+      "slug": "Crimson_Silver",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Apply an Upgrading Forgemark to a modifier of your choice on an Amulet or Ring, allowing you to upgrade the tier of the modifier at the Reforging Bench"
+      ],
+      "imageLocal": "currency/crimson_silver.webp"
+    },
+    {
+      "name": "Cryptic Key",
+      "slug": "Cryptic_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [
+        "Opens an unopened Strongbox allowing it to be opened an additional time"
+      ],
+      "imageLocal": "currency/cryptic_key.webp"
     },
     {
       "name": "Crystallised Corruption",
@@ -173,6 +574,62 @@
       "imageLocal": "currency/crystallised_corruption.webp"
     },
     {
+      "name": "Cyclonic Alloy",
+      "slug": "Cyclonic_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Body Armour: (15-30)% reduced Slowing Potency of Debuffs on You",
+        "Boots: (15-19)% increased Skill Effect Duration",
+        "Gloves: (20-25)% increased Duration of Damaging Ailments on Enemies",
+        "Helmet: (35-42)% increased Archon Buff duration"
+      ],
+      "imageLocal": "currency/cyclonic_alloy.webp"
+    },
+    {
+      "name": "Diluted Liquid Greed",
+      "slug": "Diluted_Liquid_Greed",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 10% Delirious 8% increased Rarity of Items found",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: (8-12)% increased Global Physical Damage",
+        "Sapphire Prefix: (8-12)% increased Chaos Damage",
+        "Emerald Prefix: (8-12)% increased Elemental Damage"
+      ],
+      "imageLocal": "currency/diluted_liquid_greed.webp"
+    },
+    {
+      "name": "Diluted Liquid Guilt",
+      "slug": "Diluted_Liquid_Guilt",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 9% Delirious 8% increased Pack Size",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: (8-12)% increased Fire Damage",
+        "Sapphire Prefix: (8-12)% increased Cold Damage",
+        "Emerald Prefix: (8-12)% increased Lightning Damage"
+      ],
+      "imageLocal": "currency/diluted_liquid_guilt.webp"
+    },
+    {
+      "name": "Diluted Liquid Ire",
+      "slug": "Diluted_Liquid_Ire",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 7% Delirious 20% increased Magic Monsters",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: (12-18)% increased Armour",
+        "Sapphire Prefix: (12-18)% increased maximum Energy Shield",
+        "Emerald Prefix: (12-18)% increased Evasion Rating"
+      ],
+      "imageLocal": "currency/diluted_liquid_ire.webp"
+    },
+    {
       "name": "Divine Orb",
       "slug": "Divine_Orb",
       "stack_current": 1,
@@ -181,6 +638,16 @@
         "Randomises the numeric values of modifiers on an item"
       ],
       "imageLocal": "currency/divine_orb.webp"
+    },
+    {
+      "name": "Eternal Gold",
+      "slug": "Eternal_Gold",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Perfect Forgemark in place of a modifier of your choice on an Amulet or Ring"
+      ],
+      "imageLocal": "currency/eternal_gold.webp"
     },
     {
       "name": "Exalted Orb",
@@ -193,6 +660,14 @@
       "imageLocal": "currency/exalted_orb.webp"
     },
     {
+      "name": "Exceptional Verisium",
+      "slug": "Exceptional_Verisium",
+      "stack_current": 1,
+      "stack_max": 50,
+      "explicitMods": [],
+      "imageLocal": "currency/exceptional_verisium.webp"
+    },
+    {
       "name": "Exotic Coinage",
       "slug": "Exotic_Coinage",
       "stack_current": 1,
@@ -201,12 +676,26 @@
       "imageLocal": "currency/exotic_coinage.webp"
     },
     {
+      "name": "Expansive Alloy",
+      "slug": "Expansive_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Gloves: Remnants can be collected from (35-50)% further away",
+        "Body Armour: (35-50)% increased Presence Area of Effect",
+        "Helmet: (18-29)% increased Mana Cost Efficiency",
+        "Boots: Temporary Minion Skills have +(1-2) to Limit of Minions summoned"
+      ],
+      "imageLocal": "currency/expansive_alloy.webp"
+    },
+    {
       "name": "Fracturing Orb",
       "slug": "Fracturing_Orb",
       "stack_current": 1,
       "stack_max": 20,
       "explicitMods": [
-        "Fracture a random modifier on a rare item with at least 4 modifiers, locking it in place."
+        "Fracture a random modifier on a rare item with at least 4 Fracturable modifiers, locking it in place."
       ],
       "imageLocal": "currency/fracturing_orb.webp"
     },
@@ -279,7 +768,7 @@
         "Removes a random modifier and augments a Rare item with a new random modifier"
       ],
       "minimum_modifier_level": 35,
-      "imageLocal": "currency/greater_chaos_orb.webp"
+      "imageLocal": "currency/chaos_orb.webp"
     },
     {
       "name": "Greater Exalted Orb",
@@ -290,7 +779,7 @@
         "Augments a Rare item with a new random modifier"
       ],
       "minimum_modifier_level": 35,
-      "imageLocal": "currency/greater_exalted_orb.webp"
+      "imageLocal": "currency/exalted_orb.webp"
     },
     {
       "name": "Greater Jeweller's Orb",
@@ -310,8 +799,8 @@
       "explicitMods": [
         "Augments a Magic item with a new random modifier"
       ],
-      "minimum_modifier_level": 55,
-      "imageLocal": "currency/greater_orb_of_augmentation.webp"
+      "minimum_modifier_level": 44,
+      "imageLocal": "currency/orb_of_augmentation.webp"
     },
     {
       "name": "Greater Orb of Transmutation",
@@ -321,8 +810,8 @@
       "explicitMods": [
         "Upgrades a Normal item to a Magic item with 1 modifier"
       ],
-      "minimum_modifier_level": 55,
-      "imageLocal": "currency/greater_orb_of_transmutation.webp"
+      "minimum_modifier_level": 44,
+      "imageLocal": "currency/orb_of_transmutation.webp"
     },
     {
       "name": "Greater Regal Orb",
@@ -333,7 +822,7 @@
         "Upgrades a Magic item to a Rare item, adding 1 modifier"
       ],
       "minimum_modifier_level": 35,
-      "imageLocal": "currency/greater_regal_orb.webp"
+      "imageLocal": "currency/regal_orb.webp"
     },
     {
       "name": "Hinekora's Lock",
@@ -341,9 +830,39 @@
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
-        "Allows an item to foresee the result of the next Currency item used on it<br>\nModifying the item in any way removes the ability to foresee"
+        "Allows an item to foresee the result of the next Currency item used on it Modifying the item in any way removes the ability to foresee"
       ],
       "imageLocal": "currency/hinekoras_lock.webp"
+    },
+    {
+      "name": "Incurable Hide",
+      "slug": "Incurable_Hide",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Greater Forgemark in place of a modifier of your choice on an Armour or Belt"
+      ],
+      "imageLocal": "currency/incurable_hide.webp"
+    },
+    {
+      "name": "Kamasa's Orb of Sacrifice",
+      "slug": "Kamasas_Orb_of_Sacrifice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Corruption Enchantment on a Rare Amulet, Ring or Belt and removes a random Modifier"
+      ],
+      "imageLocal": "currency/kamasas_orb_of_sacrifice.webp"
+    },
+    {
+      "name": "Kopec's Orb of Sacrifice",
+      "slug": "Kopecs_Orb_of_Sacrifice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Corruption Enchantment on a Rare Armour and removes a random Modifier"
+      ],
+      "imageLocal": "currency/kopecs_orb_of_sacrifice.webp"
     },
     {
       "name": "Lesser Jeweller's Orb",
@@ -356,6 +875,90 @@
       "imageLocal": "currency/lesser_jewellers_orb.webp"
     },
     {
+      "name": "Liquid Despair",
+      "slug": "Liquid_Despair",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 20% Delirious 30% increased Stack size of Simulacrum Splinters found in your Maps",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: Gain 1 Rage on Melee Hit",
+        "Sapphire Suffix: (6-9)% increased Skill Effect Duration",
+        "Emerald Prefix: (8-12)% increased Magnitude of Ailments you inflict"
+      ],
+      "imageLocal": "currency/liquid_despair.webp"
+    },
+    {
+      "name": "Liquid Disgust",
+      "slug": "Liquid_Disgust",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 18% Delirious 30% increased Tablets found in Area",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: (6-9)% increased Life Regeneration rate",
+        "Sapphire Suffix: Recover (1-2)% of maximum Mana on Kill",
+        "Emerald Suffix: Recover (1-2)% of maximum Life on Kill"
+      ],
+      "imageLocal": "currency/liquid_disgust.webp"
+    },
+    {
+      "name": "Liquid Envy",
+      "slug": "Liquid_Envy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 15% Delirious 30% increased Waystones found in Area",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: (4-6)% of Skill Mana Costs Converted to Life Costs",
+        "Sapphire Prefix: (8-12)% increased Spell Damage",
+        "Emerald Suffix: (3-5)% increased Cooldown Recovery Rate"
+      ],
+      "imageLocal": "currency/liquid_envy.webp"
+    },
+    {
+      "name": "Liquid Paranoia",
+      "slug": "Liquid_Paranoia",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 12% Delirious 15% increased Rare Monsters",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: (8-12)% increased Attack Damage",
+        "Sapphire Suffix: (2-4)% increased Cast Speed",
+        "Emerald Suffix: (2-4)% increased Attack Speed"
+      ],
+      "imageLocal": "currency/liquid_paranoia.webp"
+    },
+    {
+      "name": "Liquid Verisium",
+      "slug": "Liquid_Verisium",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Immediately start a Runic Remnant Encounter with a random Runic Inscription"
+      ],
+      "imageLocal": "currency/liquid_verisium.webp"
+    },
+    {
+      "name": "Mark of Silas",
+      "slug": "Mark_of_Silas",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [
+        "Apply a Bloodmoon to a Castle, draining the garrison power over time"
+      ],
+      "imageLocal": "currency/mark_of_silas.webp"
+    },
+    {
+      "name": "Medved's Crest of the Circle",
+      "slug": "Medveds_Crest_of_the_Circle",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [],
+      "imageLocal": "currency/medveds_crest_of_the_circle.webp"
+    },
+    {
       "name": "Mirror of Kalandra",
       "slug": "Mirror_of_Kalandra",
       "stack_current": 1,
@@ -364,6 +967,37 @@
         "Creates a Mirrored copy of an item"
       ],
       "imageLocal": "currency/mirror_of_kalandra.webp"
+    },
+    {
+      "name": "Mystic Alloy",
+      "slug": "Mystic_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Helmet: Spell Skills have (10-15)% increased Area of Effect",
+        "Gloves: (10-15)% increased Area of Effect for Attacks",
+        "Boots: +(10-15) to Spirit",
+        "Quiver: Projectile Attacks have (25-35)% chance to Chain",
+        "Caster Weapon: +1 to maximum number of Elemental Infusions"
+      ],
+      "imageLocal": "currency/mystic_alloy.webp"
+    },
+    {
+      "name": "Olroth's Crest of the Sun",
+      "slug": "Olroths_Crest_of_the_Sun",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [],
+      "imageLocal": "currency/olroths_crest_of_the_sun.webp"
+    },
+    {
+      "name": "Olroth's Reliquary Key",
+      "slug": "Olroths_Reliquary_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/olroths_reliquary_key.webp"
     },
     {
       "name": "Orb of Alchemy",
@@ -411,7 +1045,7 @@
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
-        "Destroys an Equipment item, returning any Augments socketed in it"
+        "Destroys an Equipment item, returning any non Socket-Bound Augments socketed in it"
       ],
       "imageLocal": "currency/orb_of_extraction.webp"
     },
@@ -442,7 +1076,7 @@
         "Removes a random modifier and augments a Rare item with a new random modifier"
       ],
       "minimum_modifier_level": 50,
-      "imageLocal": "currency/perfect_chaos_orb.webp"
+      "imageLocal": "currency/chaos_orb.webp"
     },
     {
       "name": "Perfect Exalted Orb",
@@ -453,7 +1087,17 @@
         "Augments a Rare item with a new random modifier"
       ],
       "minimum_modifier_level": 50,
-      "imageLocal": "currency/perfect_exalted_orb.webp"
+      "imageLocal": "currency/exalted_orb.webp"
+    },
+    {
+      "name": "Perfect Flux",
+      "slug": "Perfect_Flux",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades the Skills on an item to Level 20"
+      ],
+      "imageLocal": "currency/perfect_flux.webp"
     },
     {
       "name": "Perfect Jeweller's Orb",
@@ -474,7 +1118,7 @@
         "Augments a Magic item with a new random modifier"
       ],
       "minimum_modifier_level": 70,
-      "imageLocal": "currency/perfect_orb_of_augmentation.webp"
+      "imageLocal": "currency/orb_of_augmentation.webp"
     },
     {
       "name": "Perfect Orb of Transmutation",
@@ -485,7 +1129,7 @@
         "Upgrades a Normal item to a Magic item with 1 modifier"
       ],
       "minimum_modifier_level": 70,
-      "imageLocal": "currency/perfect_orb_of_transmutation.webp"
+      "imageLocal": "currency/orb_of_transmutation.webp"
     },
     {
       "name": "Perfect Regal Orb",
@@ -496,7 +1140,7 @@
         "Upgrades a Magic item to a Rare item, adding 1 modifier"
       ],
       "minimum_modifier_level": 50,
-      "imageLocal": "currency/perfect_regal_orb.webp"
+      "imageLocal": "currency/regal_orb.webp"
     },
     {
       "name": "Petition Splinter",
@@ -505,6 +1149,58 @@
       "stack_max": 300,
       "explicitMods": [],
       "imageLocal": "currency/petition_splinter.webp"
+    },
+    {
+      "name": "Potent Liquid Contempt",
+      "slug": "Potent_Liquid_Contempt",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 50% Delirious",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted Fractured modifier",
+        "Ruby Prefix: +1 Suffix Modifier allowed",
+        "Ruby Suffix: +1 Prefix Modifier allowed",
+        "Sapphire Prefix: +1 Suffix Modifier allowed",
+        "Sapphire Suffix: +1 Prefix Modifier allowed",
+        "Emerald Prefix: +1 Suffix Modifier allowed",
+        "Emerald Suffix: +1 Prefix Modifier allowed",
+        "Diamond Prefix: +1 Suffix Modifier allowed",
+        "Diamond Suffix: +1 Prefix Modifier allowed"
+      ],
+      "imageLocal": "currency/potent_liquid_contempt.webp"
+    },
+    {
+      "name": "Potent Liquid Ferocity",
+      "slug": "Potent_Liquid_Ferocity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 50% Delirious",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Prefix: (40-60)% increased Effect of Suffixes",
+        "Ruby Suffix: (40-60)% increased Effect of Prefixes",
+        "Sapphire Prefix: (40-60)% increased Effect of Suffixes",
+        "Sapphire Suffix: (40-60)% increased Effect of Prefixes",
+        "Emerald Prefix: (40-60)% increased Effect of Suffixes",
+        "Emerald Suffix: (40-60)% increased Effect of Prefixes",
+        "Diamond Prefix: (40-60)% increased Effect of Suffixes",
+        "Diamond Suffix: (40-60)% increased Effect of Prefixes"
+      ],
+      "imageLocal": "currency/potent_liquid_ferocity.webp"
+    },
+    {
+      "name": "Potent Liquid Melancholy",
+      "slug": "Potent_Liquid_Melancholy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Players in Area are 50% Delirious",
+        "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier",
+        "Ruby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree",
+        "Sapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree",
+        "Emerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree"
+      ],
+      "imageLocal": "currency/potent_liquid_melancholy.webp"
     },
     {
       "name": "Preserved Collarbone",
@@ -557,6 +1253,43 @@
       "imageLocal": "currency/preserved_vertebrae.webp"
     },
     {
+      "name": "Prismatic Alloy",
+      "slug": "Prismatic_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Gloves: Damage Penetrates (9-15)% Elemental Resistances",
+        "Martial Weapon: (20-30)% increased Magnitude of Ailments you inflict",
+        "Focus, Staff or Wand: (40-50)% increased Exposure Effect",
+        "Sceptre: Minions have (40-49)% increased Magnitude of Damaging Ailments"
+      ],
+      "imageLocal": "currency/prismatic_alloy.webp"
+    },
+    {
+      "name": "Protective Alloy",
+      "slug": "Protective_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Belt: Recover (32-45) Runic Ward when a Charm is used",
+        "Weapons: +(51-74) to maximum Runic Ward",
+        "Shield: Recover (10-15) Runic Ward when you Block"
+      ],
+      "imageLocal": "currency/protective_alloy.webp"
+    },
+    {
+      "name": "Raw Bloodstone",
+      "slug": "Raw_Bloodstone",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Forgemark in place of a modifier of your choice on a Jewel"
+      ],
+      "imageLocal": "currency/raw_bloodstone.webp"
+    },
+    {
       "name": "Regal Orb",
       "slug": "Regal_Orb",
       "stack_current": 1,
@@ -575,12 +1308,81 @@
       "imageLocal": "currency/regal_shard.webp"
     },
     {
+      "name": "Revered Starlit Ore",
+      "slug": "Revered_Starlit_Ore",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/revered_starlit_ore.webp"
+    },
+    {
+      "name": "Ritualistic Reliquary Key",
+      "slug": "Ritualistic_Reliquary_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/ritualistic_reliquary_key.webp"
+    },
+    {
+      "name": "Rogue's Marker",
+      "slug": "Rogues_Marker",
+      "stack_current": 1,
+      "stack_max": 50000,
+      "explicitMods": [
+        "Creates a portal to the Rogue Harbour from a Town or Hideout Used as Currency for services in the Rogue Harbour"
+      ],
+      "imageLocal": "currency/rogues_marker.webp"
+    },
+    {
+      "name": "Runic Alloy",
+      "slug": "Runic_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Ring: +(37-49) to maximum Runic Ward",
+        "Amulet: (6-10)% increased maximum Runic Ward",
+        "Belt: (15-20)% increased Runic Ward Regeneration Rate"
+      ],
+      "imageLocal": "currency/runic_alloy.webp"
+    },
+    {
       "name": "Runic Splinter",
       "slug": "Runic_Splinter",
       "stack_current": 1,
       "stack_max": 300,
       "explicitMods": [],
       "imageLocal": "currency/runic_splinter.webp"
+    },
+    {
+      "name": "Sacred Bloom",
+      "slug": "Sacred_Bloom",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [
+        "Adds a Viridian Wildwood to a Map and all Maps connected to it"
+      ],
+      "imageLocal": "currency/sacred_bloom.webp"
+    },
+    {
+      "name": "Sanguine Iron",
+      "slug": "Sanguine_Iron",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Greater Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+      ],
+      "imageLocal": "currency/sanguine_iron.webp"
+    },
+    {
+      "name": "Scarlet Hide",
+      "slug": "Scarlet_Hide",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Forgemark in place of a modifier of your choice on an Armour or Belt"
+      ],
+      "imageLocal": "currency/scarlet_hide.webp"
     },
     {
       "name": "Scroll of Wisdom",
@@ -593,12 +1395,51 @@
       "imageLocal": "currency/scroll_of_wisdom.webp"
     },
     {
+      "name": "Shattered Triskelion",
+      "slug": "Shattered_Triskelion",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/shattered_triskelion.webp"
+    },
+    {
       "name": "Simulacrum Splinter",
       "slug": "Simulacrum_Splinter",
       "stack_current": 1,
       "stack_max": 300,
       "explicitMods": [],
       "imageLocal": "currency/simulacrum_splinter.webp"
+    },
+    {
+      "name": "Sovereign Alloy",
+      "slug": "Sovereign_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Weapons: (20-30)% increased effect of Socketed Augment Items",
+        "Armour: (24-30)% increased Runic Ward",
+        "Jewellery or Belt: (20-30)% increased Explicit Resistance Modifier magnitudes"
+      ],
+      "imageLocal": "currency/sovereign_alloy.webp"
+    },
+    {
+      "name": "Sovereign Iron",
+      "slug": "Sovereign_Iron",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Perfect Forgemark in place of a modifier of your choice on a Weapon or Quiver"
+      ],
+      "imageLocal": "currency/sovereign_iron.webp"
+    },
+    {
+      "name": "Starlit Ore",
+      "slug": "Starlit_Ore",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/starlit_ore.webp"
     },
     {
       "name": "Sun Artifact",
@@ -609,6 +1450,245 @@
       "imageLocal": "currency/sun_artifact.webp"
     },
     {
+      "name": "Swift Alloy",
+      "slug": "Swift_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Gloves: (9-12)% increased Cast Speed",
+        "Ring: (7-9)% increased Attack Speed",
+        "Shield or Focus: (30-49)% increased Totem Placement speed"
+      ],
+      "imageLocal": "currency/swift_alloy.webp"
+    },
+    {
+      "name": "Tangmazu's Reliquary Key",
+      "slug": "Tangmazus_Reliquary_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/tangmazus_reliquary_key.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 10)",
+      "slug": "Thaumaturgic_Flux_%28Level_10%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 10"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 11)",
+      "slug": "Thaumaturgic_Flux_%28Level_11%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 11"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 12)",
+      "slug": "Thaumaturgic_Flux_%28Level_12%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 12"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 13)",
+      "slug": "Thaumaturgic_Flux_%28Level_13%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 13"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 14)",
+      "slug": "Thaumaturgic_Flux_%28Level_14%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 14"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 15)",
+      "slug": "Thaumaturgic_Flux_%28Level_15%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 15"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 16)",
+      "slug": "Thaumaturgic_Flux_%28Level_16%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 16"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 17)",
+      "slug": "Thaumaturgic_Flux_%28Level_17%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 17"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 18)",
+      "slug": "Thaumaturgic_Flux_%28Level_18%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 18"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 19)",
+      "slug": "Thaumaturgic_Flux_%28Level_19%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 19"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 20)",
+      "slug": "Thaumaturgic_Flux_%28Level_20%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 20"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 5)",
+      "slug": "Thaumaturgic_Flux_%28Level_5%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 5"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 6)",
+      "slug": "Thaumaturgic_Flux_%28Level_6%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 6"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 7)",
+      "slug": "Thaumaturgic_Flux_%28Level_7%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 7"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 8)",
+      "slug": "Thaumaturgic_Flux_%28Level_8%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 8"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "Thaumaturgic Flux (Level 9)",
+      "slug": "Thaumaturgic_Flux_%28Level_9%29",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Upgrades a Kalguuran Skill Gem to level 9"
+      ],
+      "imageLocal": "currency/thaumaturgic_flux_level_5.webp"
+    },
+    {
+      "name": "The Arbiter's Reliquary Key",
+      "slug": "The_Arbiters_Reliquary_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/the_arbiters_reliquary_key.webp"
+    },
+    {
+      "name": "The Runebinder's Alloy",
+      "slug": "The_Runebinders_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Staff: (25-50)% chance to gain Nature's Archon when your Plants Overgrow",
+        "Wand: +1 to Limit for Elemental Skills",
+        "Sceptre: +(3-4) maximum stacks of Puppet Master",
+        "Crossbow: +2 to Ballista Totem Limit",
+        "Bow: (40-50)% increased Effect of your Mark Skills"
+      ],
+      "imageLocal": "currency/the_runebinders_alloy.webp"
+    },
+    {
+      "name": "The Runefather's Alloy",
+      "slug": "The_Runefathers_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Mace: (60-75)% chance for Skills to retain 40% of Glory on use",
+        "Quarterstaff: Tempest Bells are destroyed after an additional (4-5) Hits",
+        "Spear: +(8-10) to Weapon Range",
+        "Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+      ],
+      "imageLocal": "currency/the_runefathers_alloy.webp"
+    },
+    {
+      "name": "The Trialmaster's Reliquary Key",
+      "slug": "The_Trialmasters_Reliquary_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/the_trialmasters_reliquary_key.webp"
+    },
+    {
+      "name": "Transcendent Alloy",
+      "slug": "Transcendent_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Staff: (39-47)% increased Cast Speed Gain (11-16)% of Elemental Damage as Extra Cold Damage",
+        "Focus or Wand: (26-31)% increased Cast Speed Gain (7-11)% of Elemental Damage as Extra Cold Damage",
+        "Martial Weapon: (15-20)% increased Physical Damage +(7-10) to all Attributes"
+      ],
+      "imageLocal": "currency/transcendent_alloy.webp"
+    },
+    {
       "name": "Transmutation Shard",
       "slug": "Transmutation_Shard",
       "stack_current": 1,
@@ -617,24 +1697,80 @@
       "imageLocal": "currency/transmutation_shard.webp"
     },
     {
+      "name": "Twilight Reliquary Key",
+      "slug": "Twilight_Reliquary_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/twilight_reliquary_key.webp"
+    },
+    {
+      "name": "Uhtred's Crest of the Chalice",
+      "slug": "Uhtreds_Crest_of_the_Chalice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [],
+      "imageLocal": "currency/uhtreds_crest_of_the_chalice.webp"
+    },
+    {
+      "name": "Undying Hide",
+      "slug": "Undying_Hide",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Perfect Forgemark in place of a modifier of your choice on an Armour or Belt"
+      ],
+      "imageLocal": "currency/undying_hide.webp"
+    },
+    {
+      "name": "Vaal Arcanist's Infuser",
+      "slug": "Vaal_Arcanists_Infuser",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Improves the quality of a wand, staff or sceptre, exceeding maximum quality by up to 10% with a chance of Corrupting it"
+      ],
+      "imageLocal": "currency/vaal_arcanists_infuser.webp"
+    },
+    {
+      "name": "Vaal Armourer's Infuser",
+      "slug": "Vaal_Armourers_Infuser",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Improves the quality of an Armour, exceeding maximum quality by up to 10% with a chance of Corrupting it"
+      ],
+      "imageLocal": "currency/vaal_armourers_infuser.webp"
+    },
+    {
+      "name": "Vaal Blacksmith's Infuser",
+      "slug": "Vaal_Blacksmiths_Infuser",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Improves the quality of a Martial Weapon, exceeding maximum quality by up to 10% with a chance of Corrupting it"
+      ],
+      "imageLocal": "currency/vaal_blacksmiths_infuser.webp"
+    },
+    {
+      "name": "Vaal Catalysing Infuser",
+      "slug": "Vaal_Catalysing_Infuser",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Improves the quality of a ring or amulet, exceeding maximum quality by up to 10% with a chance of Corrupting it"
+      ],
+      "imageLocal": "currency/vaal_catalysing_infuser.webp"
+    },
+    {
       "name": "Vaal Cultivation Orb",
       "slug": "Vaal_Cultivation_Orb",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
-        "Replaces up to 2 modifiers on a Corrupted Vaal Unique<br>\nReplaces other Uniques with a Corrupted Unique of the same Item Class"
+        "Replaces up to 2 modifiers on a Corrupted Vaal Unique Replaces other Uniques with a Corrupted Unique of the same Item Class"
       ],
       "imageLocal": "currency/vaal_cultivation_orb.webp"
-    },
-    {
-      "name": "Vaal Infuser",
-      "slug": "Vaal_Infuser",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Improves the quality of a Martial Weapon, Caster Weapon or Armour<br>\nabove 20% with a chance of Corrupting it"
-      ],
-      "imageLocal": "currency/vaal_infuser.webp"
     },
     {
       "name": "Vaal Orb",
@@ -645,6 +1781,124 @@
         "Modifies an item unpredictably and Corrupts it"
       ],
       "imageLocal": "currency/vaal_orb.webp"
+    },
+    {
+      "name": "Vaal Siphoner",
+      "slug": "Vaal_Siphoner",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Adds a kill threshold to a Corrupted Rare Jewellery item, when threshold is met Siphons a random modifier and improves the numeric values of other modifiers"
+      ],
+      "imageLocal": "currency/vaal_siphoner.webp"
+    },
+    {
+      "name": "Venerable Starlit Ore",
+      "slug": "Venerable_Starlit_Ore",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/venerable_starlit_ore.webp"
+    },
+    {
+      "name": "Veridical Starlit Ore",
+      "slug": "Veridical_Starlit_Ore",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/veridical_starlit_ore.webp"
+    },
+    {
+      "name": "Verisium",
+      "slug": "Verisium",
+      "stack_current": 1,
+      "stack_max": 1000,
+      "explicitMods": [],
+      "imageLocal": "currency/verisium.webp"
+    },
+    {
+      "name": "Vermilion Gold",
+      "slug": "Vermilion_Gold",
+      "stack_current": 1,
+      "stack_max": 20,
+      "explicitMods": [
+        "Applies a Forgemark in place of a modifier of your choice on an Amulet or Ring"
+      ],
+      "imageLocal": "currency/vermilion_gold.webp"
+    },
+    {
+      "name": "Void Flux",
+      "slug": "Void_Flux",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Transforms a random Fire, Cold or Lightning Resistance modifier on an item to an equivalent Chaos resistance modifier"
+      ],
+      "imageLocal": "currency/void_flux.webp"
+    },
+    {
+      "name": "Vorana's Crest of the Scythe",
+      "slug": "Voranas_Crest_of_the_Scythe",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [],
+      "imageLocal": "currency/voranas_crest_of_the_scythe.webp"
+    },
+    {
+      "name": "Warding Starlit Ore",
+      "slug": "Warding_Starlit_Ore",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/warding_starlit_ore.webp"
+    },
+    {
+      "name": "Xesht's Reliquary Key",
+      "slug": "Xeshts_Reliquary_Key",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [],
+      "imageLocal": "currency/xeshts_reliquary_key.webp"
+    },
+    {
+      "name": "Yaomac's Orb of Sacrifice",
+      "slug": "Yaomacs_Orb_of_Sacrifice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Corruption Enchantment on a Rare Weapon or Quiver and removes a random Modifier"
+      ],
+      "imageLocal": "currency/yaomacs_orb_of_sacrifice.webp"
+    },
+    {
+      "name": "Yugul's Orb of Sacrifice",
+      "slug": "Yuguls_Orb_of_Sacrifice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Corruption Enchantment on a Rare Jewel and removes a random Modifier"
+      ],
+      "imageLocal": "currency/yuguls_orb_of_sacrifice.webp"
+    },
+    {
+      "name": "Zarokh's Reliquary Key: Against the Darkness",
+      "slug": "Zarokhs_Reliquary_Key%3A_Against_the_Darkness",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [
+        "Chest drops Against the Darkness"
+      ],
+      "imageLocal": "currency/zarokhs_reliquary_key_against_the_darkness.webp"
+    },
+    {
+      "name": "Zarokh's Reliquary Key: Temporalis",
+      "slug": "Zarokhs_Reliquary_Key%3A_Temporalis",
+      "stack_current": null,
+      "stack_max": null,
+      "explicitMods": [
+        "Chest drops Temporalis"
+      ],
+      "imageLocal": "currency/zarokhs_reliquary_key_temporalis.webp"
     }
   ]
 }

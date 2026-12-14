@@ -3,12 +3,13 @@
     "category": "Staves",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "# to maximum Mana",
+    "text_plain": "+# to maximum Mana",
     "tier": 11,
     "ilvl": 70,
     "weight": 11000,
-    "weight_pct": 33.932,
+    "weight_pct": 54.879,
     "tags": [
+      "resource",
       "mana"
     ],
     "family": "IncreasedMana",
@@ -16,79 +17,79 @@
       {
         "tier_name": "Beryl",
         "tier_level": 1,
-        "text_plain": "1 +(20—28) to maximum Mana",
+        "text_plain": "1 +(20-28) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Cobalt",
         "tier_level": 6,
-        "text_plain": "6 +(29—48) to maximum Mana",
+        "text_plain": "6 +(29-48) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Azure",
         "tier_level": 16,
-        "text_plain": "16 +(49—68) to maximum Mana",
+        "text_plain": "16 +(49-68) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Sapphire",
         "tier_level": 25,
-        "text_plain": "25 +(69—108) to maximum Mana",
+        "text_plain": "25 +(69-108) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Cerulean",
         "tier_level": 33,
-        "text_plain": "33 +(109—128) to maximum Mana",
+        "text_plain": "33 +(109-128) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Aqua",
         "tier_level": 38,
-        "text_plain": "38 +(129—158) to maximum Mana",
+        "text_plain": "38 +(129-158) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Opalescent",
         "tier_level": 46,
-        "text_plain": "46 +(159—178) to maximum Mana",
+        "text_plain": "46 +(159-178) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Gentian",
         "tier_level": 54,
-        "text_plain": "54 +(179—208) to maximum Mana",
+        "text_plain": "54 +(179-208) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Chalybeous",
         "tier_level": 60,
-        "text_plain": "60 +(209—248) to maximum Mana",
+        "text_plain": "60 +(209-248) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Mazarine",
         "tier_level": 65,
-        "text_plain": "65 +(249—298) to maximum Mana",
+        "text_plain": "65 +(249-298) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       },
       {
         "tier_name": "Blue",
         "tier_level": 70,
-        "text_plain": "70 +(299—328) to maximum Mana",
+        "text_plain": "70 +(299-328) to maximum Mana",
         "weight": 1000,
-        "weight_pct": 3.085
+        "weight_pct": 4.989
       }
     ]
   },
@@ -96,72 +97,69 @@
     "category": "Staves",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "#% increased Spell Damage",
+    "text_plain": "#% more Spell Damage",
     "tier": 8,
     "ilvl": 80,
-    "weight": 4350,
-    "weight_pct": 13.418,
-    "tags": [
-      "damage",
-      "caster"
-    ],
+    "weight": 8,
+    "weight_pct": 0.04,
+    "tags": [],
     "family": "WeaponCasterDamagePrefix",
     "tiers": [
       {
         "tier_name": "Apprentice's",
         "tier_level": 1,
-        "text_plain": "1 (50—68)% increased Spell Damage",
-        "weight": 1000,
-        "weight_pct": 3.085
+        "text_plain": "1 (32-37)% more Spell Damage",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Adept's",
         "tier_level": 8,
-        "text_plain": "8 (69—88)% increased Spell Damage",
-        "weight": 1000,
-        "weight_pct": 3.085
+        "text_plain": "8 (38-43)% more Spell Damage",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Scholar's",
         "tier_level": 16,
-        "text_plain": "16 (89—108)% increased Spell Damage",
-        "weight": 1000,
-        "weight_pct": 3.085
+        "text_plain": "16 (44-50)% more Spell Damage",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Professor's",
         "tier_level": 33,
-        "text_plain": "33 (109—128)% increased Spell Damage",
-        "weight": 600,
-        "weight_pct": 1.851
+        "text_plain": "33 (51-57)% more Spell Damage",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Occultist's",
         "tier_level": 46,
-        "text_plain": "46 (129—148)% increased Spell Damage",
-        "weight": 400,
-        "weight_pct": 1.234
+        "text_plain": "46 (58-66)% more Spell Damage",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Incanter's",
         "tier_level": 60,
-        "text_plain": "60 (149—188)% increased Spell Damage",
-        "weight": 200,
-        "weight_pct": 0.617
+        "text_plain": "60 (67-76)% more Spell Damage",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Glyphic",
         "tier_level": 70,
-        "text_plain": "70 (189—208)% increased Spell Damage",
-        "weight": 100,
-        "weight_pct": 0.308
+        "text_plain": "70 (77-87)% more Spell Damage",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Runic",
         "tier_level": 80,
-        "text_plain": "80 (209—238)% increased Spell Damage",
-        "weight": 50,
-        "weight_pct": 0.154
+        "text_plain": "80 (88-99)% more Spell Damage",
+        "weight": 1,
+        "weight_pct": 0.005
       }
     ]
   },
@@ -169,66 +167,62 @@
     "category": "Staves",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "#% increased Spell Damage# to maximum Mana",
+    "text_plain": "#% more Spell Damage / +# to maximum Mana",
     "tier": 7,
     "ilvl": 79,
-    "weight": 4300,
-    "weight_pct": 13.264,
-    "tags": [
-      "mana",
-      "damage",
-      "caster"
-    ],
+    "weight": 7,
+    "weight_pct": 0.035,
+    "tags": [],
     "family": "SpellDamageAndMana",
     "tiers": [
       {
         "tier_name": "Caster's",
         "tier_level": 2,
-        "text_plain": "2 (30—38)% increased Spell Damage+(34—40) to maximum Mana",
-        "weight": 1000,
-        "weight_pct": 3.085
+        "text_plain": "2 (11-14)% more Spell Damage / +(34-40) to maximum Mana",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Conjuror's",
         "tier_level": 11,
-        "text_plain": "11 (39—48)% increased Spell Damage+(41—48) to maximum Mana",
-        "weight": 1000,
-        "weight_pct": 3.085
+        "text_plain": "11 (15-18)% more Spell Damage / +(41-48) to maximum Mana",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Wizard's",
         "tier_level": 23,
-        "text_plain": "23 (49—58)% increased Spell Damage+(49—56) to maximum Mana",
-        "weight": 1000,
-        "weight_pct": 3.085
+        "text_plain": "23 (19-21)% more Spell Damage / +(49-56) to maximum Mana",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Warlock's",
         "tier_level": 38,
-        "text_plain": "38 (59—68)% increased Spell Damage+(57—66) to maximum Mana",
-        "weight": 600,
-        "weight_pct": 1.851
+        "text_plain": "38 (22-25)% more Spell Damage / +(57-66) to maximum Mana",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Mage's",
         "tier_level": 48,
-        "text_plain": "48 (69—78)% increased Spell Damage+(67—74) to maximum Mana",
-        "weight": 400,
-        "weight_pct": 1.234
+        "text_plain": "48 (26-30)% more Spell Damage / +(67-74) to maximum Mana",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Archmage's",
         "tier_level": 63,
-        "text_plain": "63 (79—88)% increased Spell Damage+(75—82) to maximum Mana",
-        "weight": 200,
-        "weight_pct": 0.617
+        "text_plain": "63 (31-34)% more Spell Damage / +(75-82) to maximum Mana",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
         "tier_name": "Lich's",
         "tier_level": 79,
-        "text_plain": "79 (89—98)% increased Spell Damage+(83—90) to maximum Mana",
-        "weight": 100,
-        "weight_pct": 0.308
+        "text_plain": "79 (35-40)% more Spell Damage / +(83-90) to maximum Mana",
+        "weight": 1,
+        "weight_pct": 0.005
       }
     ]
   },
@@ -236,297 +230,312 @@
     "category": "Staves",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "#% increased Fire Damage#% increased Cold Damage#% increased Lightning Damage#% increased Chaos Damage#% increased Spell Physical Damage",
-    "tier": 40,
-    "ilvl": 81,
-    "weight": 12750,
-    "weight_pct": 39.33,
+    "text_plain": "+# to Level of all Spell Skills",
+    "tier": 4,
+    "ilvl": 78,
+    "weight": 4,
+    "weight_pct": 0.02,
     "tags": [
-      "damage",
-      "elemental",
-      "fire"
+      "caster",
+      "gem"
     ],
-    "family": "WeaponDamageTypePrefix",
+    "family": "IncreaseSocketedGemLevel",
     "tiers": [
       {
+        "tier_name": "Mage's",
+        "tier_level": 5,
+        "text_plain": "5 +1 to Level of all Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
+        "tier_name": "Enchanter's",
+        "tier_level": 33,
+        "text_plain": "33 +2 to Level of all Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
+        "tier_name": "Evoker's",
+        "tier_level": 55,
+        "text_plain": "55 +3 to Level of all Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
+        "tier_name": "Sorceror's",
+        "tier_level": 78,
+        "text_plain": "78 +4 to Level of all Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "+# to Level of all Fire Spell Skills",
+    "tier": 5,
+    "ilvl": 78,
+    "weight": 5,
+    "weight_pct": 0.025,
+    "tags": [
+      "elemental",
+      "fire",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "Scorching",
+        "tier_level": 2,
+        "text_plain": "2 +1 to Level of all Fire Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
         "tier_name": "Searing",
+        "tier_level": 18,
+        "text_plain": "18 +2 to Level of all Fire Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
+        "tier_name": "Blazing",
+        "tier_level": 36,
+        "text_plain": "36 +3 to Level of all Fire Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
+        "tier_name": "Immolating",
+        "tier_level": 55,
+        "text_plain": "55 +4 to Level of all Fire Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
+        "tier_name": "Infernal",
+        "tier_level": 78,
+        "text_plain": "78 +5 to Level of all Fire Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "+# to Level of all Cold Spell Skills",
+    "tier": 5,
+    "ilvl": 78,
+    "weight": 5,
+    "weight_pct": 0.025,
+    "tags": [
+      "elemental",
+      "cold",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "Icy",
         "tier_level": 2,
-        "text_plain": "2 (50—68)% increased Fire Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "text_plain": "2 +1 to Level of all Cold Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Sizzling",
-        "tier_level": 8,
-        "text_plain": "8 (69—88)% increased Fire Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "tier_name": "Snowing",
+        "tier_level": 18,
+        "text_plain": "18 +2 to Level of all Cold Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Blistering",
-        "tier_level": 16,
-        "text_plain": "16 (89—108)% increased Fire Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "tier_name": "Frostbitten",
+        "tier_level": 36,
+        "text_plain": "36 +3 to Level of all Cold Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Cauterising",
-        "tier_level": 33,
-        "text_plain": "33 (109—128)% increased Fire Damage",
-        "weight": 400,
-        "weight_pct": 1.234
+        "tier_name": "Glacial",
+        "tier_level": 55,
+        "text_plain": "55 +4 to Level of all Cold Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Smoldering",
-        "tier_level": 46,
-        "text_plain": "46 (129—148)% increased Fire Damage",
-        "weight": 300,
-        "weight_pct": 0.925
-      },
+        "tier_name": "Winter's",
+        "tier_level": 78,
+        "text_plain": "78 +5 to Level of all Cold Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "+# to Level of all Lightning Spell Skills",
+    "tier": 5,
+    "ilvl": 78,
+    "weight": 5,
+    "weight_pct": 0.025,
+    "tags": [
+      "elemental",
+      "lightning",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
       {
-        "tier_name": "Magmatic",
-        "tier_level": 60,
-        "text_plain": "60 (149—188)% increased Fire Damage",
-        "weight": 200,
-        "weight_pct": 0.617
-      },
-      {
-        "tier_name": "Volcanic",
-        "tier_level": 70,
-        "text_plain": "70 (189—208)% increased Fire Damage",
-        "weight": 100,
-        "weight_pct": 0.308
-      },
-      {
-        "tier_name": "Pyromancer's",
-        "tier_level": 81,
-        "text_plain": "81 (209—238)% increased Fire Damage",
-        "weight": 50,
-        "weight_pct": 0.154
-      },
-      {
-        "tier_name": "Bitter",
+        "tier_name": "Sparking",
         "tier_level": 2,
-        "text_plain": "2 (50—68)% increased Cold Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "text_plain": "2 +1 to Level of all Lightning Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Biting",
-        "tier_level": 8,
-        "text_plain": "8 (69—88)% increased Cold Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "tier_name": "Static",
+        "tier_level": 18,
+        "text_plain": "18 +2 to Level of all Lightning Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Alpine",
-        "tier_level": 16,
-        "text_plain": "16 (89—108)% increased Cold Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "tier_name": "Electric",
+        "tier_level": 36,
+        "text_plain": "36 +3 to Level of all Lightning Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Snowy",
-        "tier_level": 33,
-        "text_plain": "33 (109—128)% increased Cold Damage",
-        "weight": 400,
-        "weight_pct": 1.234
+        "tier_name": "Storming",
+        "tier_level": 55,
+        "text_plain": "55 +4 to Level of all Lightning Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Hailing",
-        "tier_level": 46,
-        "text_plain": "46 (129—148)% increased Cold Damage",
-        "weight": 300,
-        "weight_pct": 0.925
-      },
+        "tier_name": "Thunderous",
+        "tier_level": 78,
+        "text_plain": "78 +5 to Level of all Lightning Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "+# to Level of all Chaos Spell Skills",
+    "tier": 5,
+    "ilvl": 78,
+    "weight": 5,
+    "weight_pct": 0.025,
+    "tags": [
+      "chaos",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
       {
-        "tier_name": "Arctic",
-        "tier_level": 60,
-        "text_plain": "60 (149—188)% increased Cold Damage",
-        "weight": 200,
-        "weight_pct": 0.617
-      },
-      {
-        "tier_name": "Crystalline",
-        "tier_level": 70,
-        "text_plain": "70 (189—208)% increased Cold Damage",
-        "weight": 100,
-        "weight_pct": 0.308
-      },
-      {
-        "tier_name": "Cryomancer's",
-        "tier_level": 81,
-        "text_plain": "81 (209—238)% increased Cold Damage",
-        "weight": 50,
-        "weight_pct": 0.154
-      },
-      {
-        "tier_name": "Charged",
+        "tier_name": "Chaotic",
         "tier_level": 2,
-        "text_plain": "2 (50—68)% increased Lightning Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "text_plain": "2 +1 to Level of all Chaos Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Hissing",
-        "tier_level": 8,
-        "text_plain": "8 (69—88)% increased Lightning Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "tier_name": "Ruinous",
+        "tier_level": 18,
+        "text_plain": "18 +2 to Level of all Chaos Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Bolting",
-        "tier_level": 16,
-        "text_plain": "16 (89—108)% increased Lightning Damage",
-        "weight": 500,
-        "weight_pct": 1.542
+        "tier_name": "Cataclysmic",
+        "tier_level": 36,
+        "text_plain": "36 +3 to Level of all Chaos Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Coursing",
-        "tier_level": 33,
-        "text_plain": "33 (109—128)% increased Lightning Damage",
-        "weight": 400,
-        "weight_pct": 1.234
+        "tier_name": "Annihilating",
+        "tier_level": 55,
+        "text_plain": "55 +4 to Level of all Chaos Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Striking",
-        "tier_level": 46,
-        "text_plain": "46 (129—148)% increased Lightning Damage",
-        "weight": 300,
-        "weight_pct": 0.925
-      },
-      {
-        "tier_name": "Smiting",
-        "tier_level": 60,
-        "text_plain": "60 (149—188)% increased Lightning Damage",
-        "weight": 200,
-        "weight_pct": 0.617
-      },
-      {
-        "tier_name": "Ionising",
-        "tier_level": 70,
-        "text_plain": "70 (189—208)% increased Lightning Damage",
-        "weight": 100,
-        "weight_pct": 0.308
-      },
-      {
-        "tier_name": "Electromancer's",
-        "tier_level": 81,
-        "text_plain": "81 (209—238)% increased Lightning Damage",
-        "weight": 50,
-        "weight_pct": 0.154
-      },
-      {
-        "tier_name": "Impure",
-        "tier_level": 2,
-        "text_plain": "2 (50—68)% increased Chaos Damage",
-        "weight": 500,
-        "weight_pct": 1.542
-      },
-      {
-        "tier_name": "Tainted",
-        "tier_level": 8,
-        "text_plain": "8 (69—88)% increased Chaos Damage",
-        "weight": 500,
-        "weight_pct": 1.542
-      },
-      {
-        "tier_name": "Clouded",
-        "tier_level": 16,
-        "text_plain": "16 (89—108)% increased Chaos Damage",
-        "weight": 500,
-        "weight_pct": 1.542
-      },
-      {
-        "tier_name": "Darkened",
-        "tier_level": 33,
-        "text_plain": "33 (109—128)% increased Chaos Damage",
-        "weight": 400,
-        "weight_pct": 1.234
-      },
-      {
-        "tier_name": "Malignant",
-        "tier_level": 46,
-        "text_plain": "46 (129—148)% increased Chaos Damage",
-        "weight": 300,
-        "weight_pct": 0.925
-      },
-      {
-        "tier_name": "Vile",
-        "tier_level": 60,
-        "text_plain": "60 (149—188)% increased Chaos Damage",
-        "weight": 200,
-        "weight_pct": 0.617
-      },
-      {
-        "tier_name": "Twisted",
-        "tier_level": 70,
-        "text_plain": "70 (189—208)% increased Chaos Damage",
-        "weight": 100,
-        "weight_pct": 0.308
-      },
-      {
-        "tier_name": "Malevolent",
-        "tier_level": 81,
-        "text_plain": "81 (209—238)% increased Chaos Damage",
-        "weight": 50,
-        "weight_pct": 0.154
-      },
-      {
-        "tier_name": "Punishing",
-        "tier_level": 2,
-        "text_plain": "2 (50—68)% increased Spell Physical Damage",
-        "weight": 500,
-        "weight_pct": 1.542
-      },
-      {
-        "tier_name": "Unforgiving",
-        "tier_level": 8,
-        "text_plain": "8 (69—88)% increased Spell Physical Damage",
-        "weight": 500,
-        "weight_pct": 1.542
-      },
-      {
-        "tier_name": "Vengeful",
-        "tier_level": 16,
-        "text_plain": "16 (89—108)% increased Spell Physical Damage",
-        "weight": 500,
-        "weight_pct": 1.542
-      },
-      {
-        "tier_name": "Sadistic",
-        "tier_level": 33,
-        "text_plain": "33 (109—128)% increased Spell Physical Damage",
-        "weight": 400,
-        "weight_pct": 1.234
-      },
-      {
-        "tier_name": "Pitiless",
-        "tier_level": 46,
-        "text_plain": "46 (129—148)% increased Spell Physical Damage",
-        "weight": 300,
-        "weight_pct": 0.925
-      },
+        "tier_name": "Apocalyptic",
+        "tier_level": 78,
+        "text_plain": "78 +5 to Level of all Chaos Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "+# to Level of all Physical Spell Skills",
+    "tier": 5,
+    "ilvl": 78,
+    "weight": 5,
+    "weight_pct": 0.025,
+    "tags": [
+      "physical",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
       {
         "tier_name": "Agonising",
-        "tier_level": 60,
-        "text_plain": "60 (149—188)% increased Spell Physical Damage",
-        "weight": 200,
-        "weight_pct": 0.617
+        "tier_level": 2,
+        "text_plain": "2 +1 to Level of all Physical Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Oppressor's",
-        "tier_level": 70,
-        "text_plain": "70 (189—208)% increased Spell Physical Damage",
-        "weight": 100,
-        "weight_pct": 0.308
+        "tier_name": "Torturous",
+        "tier_level": 18,
+        "text_plain": "18 +2 to Level of all Physical Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       },
       {
-        "tier_name": "Torturer's",
-        "tier_level": 81,
-        "text_plain": "81 (209—238)% increased Spell Physical Damage",
-        "weight": 50,
-        "weight_pct": 0.154
+        "tier_name": "Tormenting",
+        "tier_level": 36,
+        "text_plain": "36 +3 to Level of all Physical Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
+        "tier_name": "Desolating",
+        "tier_level": 55,
+        "text_plain": "55 +4 to Level of all Physical Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
+      },
+      {
+        "tier_name": "Ravaging",
+        "tier_level": 78,
+        "text_plain": "78 +5 to Level of all Physical Spell Skills",
+        "weight": 1,
+        "weight_pct": 0.005
       }
     ]
   },
@@ -537,9 +546,10 @@
     "text_plain": "Gain #% of Damage as Extra Fire Damage",
     "tier": 6,
     "ilvl": 80,
-    "weight": 6,
-    "weight_pct": 0.019,
+    "weight": 3000,
+    "weight_pct": 14.967,
     "tags": [
+      "elemental_damage",
       "damage",
       "elemental",
       "fire"
@@ -549,44 +559,44 @@
       {
         "tier_name": "Fervent",
         "tier_level": 5,
-        "text_plain": "5 Gain (26—30)% of Damage as Extra Fire Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "5 Gain (26-30)% of Damage as Extra Fire Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Ardent",
         "tier_level": 16,
-        "text_plain": "16 Gain (31—36)% of Damage as Extra Fire Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "16 Gain (31-36)% of Damage as Extra Fire Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Fanatic's",
         "tier_level": 33,
-        "text_plain": "33 Gain (37—42)% of Damage as Extra Fire Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "33 Gain (37-42)% of Damage as Extra Fire Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Zealot's",
         "tier_level": 46,
-        "text_plain": "46 Gain (43—48)% of Damage as Extra Fire Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "46 Gain (43-48)% of Damage as Extra Fire Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Infernal",
         "tier_level": 60,
-        "text_plain": "60 Gain (49—54)% of Damage as Extra Fire Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "60 Gain (49-54)% of Damage as Extra Fire Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Flamebound",
         "tier_level": 80,
-        "text_plain": "80 Gain (55—60)% of Damage as Extra Fire Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "80 Gain (55-60)% of Damage as Extra Fire Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       }
     ]
   },
@@ -597,9 +607,10 @@
     "text_plain": "Gain #% of Damage as Extra Cold Damage",
     "tier": 6,
     "ilvl": 80,
-    "weight": 6,
-    "weight_pct": 0.019,
+    "weight": 3000,
+    "weight_pct": 14.967,
     "tags": [
+      "elemental_damage",
       "damage",
       "elemental",
       "cold"
@@ -609,44 +620,44 @@
       {
         "tier_name": "Malignant",
         "tier_level": 5,
-        "text_plain": "5 Gain (26—30)% of Damage as Extra Cold Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "5 Gain (26-30)% of Damage as Extra Cold Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Pernicious",
         "tier_level": 16,
-        "text_plain": "16 Gain (31—36)% of Damage as Extra Cold Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "16 Gain (31-36)% of Damage as Extra Cold Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Destructive",
         "tier_level": 33,
-        "text_plain": "33 Gain (37—42)% of Damage as Extra Cold Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "33 Gain (37-42)% of Damage as Extra Cold Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Malicious",
         "tier_level": 46,
-        "text_plain": "46 Gain (43—48)% of Damage as Extra Cold Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "46 Gain (43-48)% of Damage as Extra Cold Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Ruthless",
         "tier_level": 60,
-        "text_plain": "60 Gain (49—54)% of Damage as Extra Cold Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "60 Gain (49-54)% of Damage as Extra Cold Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Frostbound",
         "tier_level": 80,
-        "text_plain": "80 Gain (55—60)% of Damage as Extra Cold Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "80 Gain (55-60)% of Damage as Extra Cold Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       }
     ]
   },
@@ -657,9 +668,10 @@
     "text_plain": "Gain #% of Damage as Extra Lightning Damage",
     "tier": 6,
     "ilvl": 80,
-    "weight": 6,
-    "weight_pct": 0.019,
+    "weight": 3000,
+    "weight_pct": 14.967,
     "tags": [
+      "elemental_damage",
       "damage",
       "elemental",
       "lightning"
@@ -669,44 +681,44 @@
       {
         "tier_name": "Deadly",
         "tier_level": 5,
-        "text_plain": "5 Gain (26—30)% of Damage as Extra Lightning Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "5 Gain (26-30)% of Damage as Extra Lightning Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Lethal",
         "tier_level": 16,
-        "text_plain": "16 Gain (31—36)% of Damage as Extra Lightning Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "16 Gain (31-36)% of Damage as Extra Lightning Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Fatal",
         "tier_level": 33,
-        "text_plain": "33 Gain (37—42)% of Damage as Extra Lightning Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "33 Gain (37-42)% of Damage as Extra Lightning Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Vorpal",
         "tier_level": 46,
-        "text_plain": "46 Gain (43—48)% of Damage as Extra Lightning Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "46 Gain (43-48)% of Damage as Extra Lightning Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Electrifying",
         "tier_level": 60,
-        "text_plain": "60 Gain (49—54)% of Damage as Extra Lightning Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "60 Gain (49-54)% of Damage as Extra Lightning Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       },
       {
         "tier_name": "Stormbound",
         "tier_level": 80,
-        "text_plain": "80 Gain (55—60)% of Damage as Extra Lightning Damage",
-        "weight": 1,
-        "weight_pct": 0.003
+        "text_plain": "80 Gain (55-60)% of Damage as Extra Lightning Damage",
+        "weight": 500,
+        "weight_pct": 2.495
       }
     ]
   },
@@ -714,11 +726,11 @@
     "category": "Staves",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "# to Intelligence",
+    "text_plain": "+# to Intelligence",
     "tier": 8,
     "ilvl": 74,
     "weight": 8000,
-    "weight_pct": 13.498,
+    "weight_pct": 13.442,
     "tags": [
       "attribute"
     ],
@@ -727,58 +739,58 @@
       {
         "tier_name": "of the Pupil",
         "tier_level": 1,
-        "text_plain": "1 +(5—8) to Intelligence",
+        "text_plain": "1 +(5-8) to Intelligence",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Student",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Intelligence",
+        "text_plain": "11 +(9-12) to Intelligence",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Prodigy",
         "tier_level": 22,
-        "text_plain": "22 +(13—16) to Intelligence",
+        "text_plain": "22 +(13-16) to Intelligence",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Augur",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Intelligence",
+        "text_plain": "33 +(17-20) to Intelligence",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Philosopher",
         "tier_level": 44,
-        "text_plain": "44 +(21—24) to Intelligence",
+        "text_plain": "44 +(21-24) to Intelligence",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Sage",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Intelligence",
+        "text_plain": "55 +(25-27) to Intelligence",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Savant",
         "tier_level": 66,
-        "text_plain": "66 +(28—30) to Intelligence",
+        "text_plain": "66 +(28-30) to Intelligence",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Virtuoso",
         "tier_level": 74,
-        "text_plain": "74 +(31—33) to Intelligence",
+        "text_plain": "74 +(31-33) to Intelligence",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       }
     ]
   },
@@ -790,7 +802,7 @@
     "tier": 5,
     "ilvl": 60,
     "weight": 5000,
-    "weight_pct": 8.436,
+    "weight_pct": 8.402,
     "tags": [],
     "family": "LocalAttributeRequirements",
     "tiers": [
@@ -799,255 +811,35 @@
         "tier_level": 24,
         "text_plain": "24 15% reduced Attribute Requirements",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Apt",
         "tier_level": 32,
         "text_plain": "32 20% reduced Attribute Requirements",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Talented",
         "tier_level": 40,
         "text_plain": "40 25% reduced Attribute Requirements",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Skilled",
         "tier_level": 52,
         "text_plain": "52 30% reduced Attribute Requirements",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Proficient",
         "tier_level": 60,
         "text_plain": "60 35% reduced Attribute Requirements",
         "weight": 1000,
-        "weight_pct": 1.687
-      }
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "normal",
-    "side": "suffix",
-    "text_plain": "# to Level of all Spell Skills# to Level of all Fire Spell Skills# to Level of all Cold Spell Skills# to Level of all Lightning Spell Skills# to Level of all Chaos Spell Skills# to Level of all Physical Spell Skills",
-    "tier": 29,
-    "ilvl": 81,
-    "weight": 13500,
-    "weight_pct": 22.778,
-    "tags": [
-      "caster",
-      "gem"
-    ],
-    "family": "IncreaseSocketedGemLevel",
-    "tiers": [
-      {
-        "tier_name": "of the Mage",
-        "tier_level": 5,
-        "text_plain": "5 +2 to Level of all Spell Skills",
-        "weight": 200,
-        "weight_pct": 0.337
-      },
-      {
-        "tier_name": "of the Enchanter",
-        "tier_level": 25,
-        "text_plain": "25 +3 to Level of all Spell Skills",
-        "weight": 150,
-        "weight_pct": 0.253
-      },
-      {
-        "tier_name": "of the Evoker",
-        "tier_level": 55,
-        "text_plain": "55 +4 to Level of all Spell Skills",
-        "weight": 100,
-        "weight_pct": 0.169
-      },
-      {
-        "tier_name": "of the Sorcerer",
-        "tier_level": 78,
-        "text_plain": "78 +(5—6) to Level of all Spell Skills",
-        "weight": 50,
-        "weight_pct": 0.084
-      },
-      {
-        "tier_name": "of Coals",
-        "tier_level": 2,
-        "text_plain": "2 +1 to Level of all Fire Spell Skills",
-        "weight": 1000,
-        "weight_pct": 1.687
-      },
-      {
-        "tier_name": "of Cinders",
-        "tier_level": 18,
-        "text_plain": "18 +2 to Level of all Fire Spell Skills",
-        "weight": 750,
-        "weight_pct": 1.265
-      },
-      {
-        "tier_name": "of Flames",
-        "tier_level": 36,
-        "text_plain": "36 +(3—4) to Level of all Fire Spell Skills",
-        "weight": 500,
-        "weight_pct": 0.844
-      },
-      {
-        "tier_name": "of Immolation",
-        "tier_level": 55,
-        "text_plain": "55 +(5—6) to Level of all Fire Spell Skills",
-        "weight": 250,
-        "weight_pct": 0.422
-      },
-      {
-        "tier_name": "of Inferno",
-        "tier_level": 81,
-        "text_plain": "81 +7 to Level of all Fire Spell Skills",
-        "weight": 100,
-        "weight_pct": 0.169
-      },
-      {
-        "tier_name": "of Snow",
-        "tier_level": 2,
-        "text_plain": "2 +1 to Level of all Cold Spell Skills",
-        "weight": 1000,
-        "weight_pct": 1.687
-      },
-      {
-        "tier_name": "of Sleet",
-        "tier_level": 18,
-        "text_plain": "18 +2 to Level of all Cold Spell Skills",
-        "weight": 750,
-        "weight_pct": 1.265
-      },
-      {
-        "tier_name": "of Ice",
-        "tier_level": 36,
-        "text_plain": "36 +(3—4) to Level of all Cold Spell Skills",
-        "weight": 500,
-        "weight_pct": 0.844
-      },
-      {
-        "tier_name": "of Rime",
-        "tier_level": 55,
-        "text_plain": "55 +(5—6) to Level of all Cold Spell Skills",
-        "weight": 250,
-        "weight_pct": 0.422
-      },
-      {
-        "tier_name": "of Frostbite",
-        "tier_level": 81,
-        "text_plain": "81 +7 to Level of all Cold Spell Skills",
-        "weight": 100,
-        "weight_pct": 0.169
-      },
-      {
-        "tier_name": "of Sparks",
-        "tier_level": 2,
-        "text_plain": "2 +1 to Level of all Lightning Spell Skills",
-        "weight": 1000,
-        "weight_pct": 1.687
-      },
-      {
-        "tier_name": "of Static",
-        "tier_level": 18,
-        "text_plain": "18 +2 to Level of all Lightning Spell Skills",
-        "weight": 750,
-        "weight_pct": 1.265
-      },
-      {
-        "tier_name": "of Electricity",
-        "tier_level": 36,
-        "text_plain": "36 +(3—4) to Level of all Lightning Spell Skills",
-        "weight": 500,
-        "weight_pct": 0.844
-      },
-      {
-        "tier_name": "of Voltage",
-        "tier_level": 55,
-        "text_plain": "55 +(5—6) to Level of all Lightning Spell Skills",
-        "weight": 250,
-        "weight_pct": 0.422
-      },
-      {
-        "tier_name": "of Thunder",
-        "tier_level": 81,
-        "text_plain": "81 +7 to Level of all Lightning Spell Skills",
-        "weight": 100,
-        "weight_pct": 0.169
-      },
-      {
-        "tier_name": "of Anarchy",
-        "tier_level": 2,
-        "text_plain": "2 +1 to Level of all Chaos Spell Skills",
-        "weight": 1000,
-        "weight_pct": 1.687
-      },
-      {
-        "tier_name": "of Turmoil",
-        "tier_level": 18,
-        "text_plain": "18 +2 to Level of all Chaos Spell Skills",
-        "weight": 750,
-        "weight_pct": 1.265
-      },
-      {
-        "tier_name": "of Ruin",
-        "tier_level": 36,
-        "text_plain": "36 +(3—4) to Level of all Chaos Spell Skills",
-        "weight": 500,
-        "weight_pct": 0.844
-      },
-      {
-        "tier_name": "of Havoc",
-        "tier_level": 55,
-        "text_plain": "55 +(5—6) to Level of all Chaos Spell Skills",
-        "weight": 250,
-        "weight_pct": 0.422
-      },
-      {
-        "tier_name": "of Armageddon",
-        "tier_level": 81,
-        "text_plain": "81 +7 to Level of all Chaos Spell Skills",
-        "weight": 100,
-        "weight_pct": 0.169
-      },
-      {
-        "tier_name": "of Agony",
-        "tier_level": 2,
-        "text_plain": "2 +1 to Level of all Physical Spell Skills",
-        "weight": 1000,
-        "weight_pct": 1.687
-      },
-      {
-        "tier_name": "of Suffering",
-        "tier_level": 18,
-        "text_plain": "18 +2 to Level of all Physical Spell Skills",
-        "weight": 750,
-        "weight_pct": 1.265
-      },
-      {
-        "tier_name": "of Torment",
-        "tier_level": 36,
-        "text_plain": "36 +(3—4) to Level of all Physical Spell Skills",
-        "weight": 500,
-        "weight_pct": 0.844
-      },
-      {
-        "tier_name": "of Desolation",
-        "tier_level": 55,
-        "text_plain": "55 +(5—6) to Level of all Physical Spell Skills",
-        "weight": 250,
-        "weight_pct": 0.422
-      },
-      {
-        "tier_name": "of Grief",
-        "tier_level": 81,
-        "text_plain": "81 +7 to Level of all Physical Spell Skills",
-        "weight": 100,
-        "weight_pct": 0.169
+        "weight_pct": 1.68
       }
     ]
   },
@@ -1058,9 +850,10 @@
     "text_plain": "#% increased Mana Regeneration Rate",
     "tier": 6,
     "ilvl": 79,
-    "weight": 6,
-    "weight_pct": 0.01,
+    "weight": 6000,
+    "weight_pct": 10.082,
     "tags": [
+      "resource",
       "mana"
     ],
     "family": "ManaRegeneration",
@@ -1068,44 +861,44 @@
       {
         "tier_name": "of Excitement",
         "tier_level": 1,
-        "text_plain": "1 (15—29)% increased Mana Regeneration Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "1 (15-29)% increased Mana Regeneration Rate",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Joy",
         "tier_level": 18,
-        "text_plain": "18 (30—44)% increased Mana Regeneration Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "18 (30-44)% increased Mana Regeneration Rate",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Elation",
         "tier_level": 29,
-        "text_plain": "29 (45—59)% increased Mana Regeneration Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "29 (45-59)% increased Mana Regeneration Rate",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Bliss",
         "tier_level": 42,
-        "text_plain": "42 (60—74)% increased Mana Regeneration Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "42 (60-74)% increased Mana Regeneration Rate",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Euphoria",
         "tier_level": 55,
-        "text_plain": "55 (75—89)% increased Mana Regeneration Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "55 (75-89)% increased Mana Regeneration Rate",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Nirvana",
         "tier_level": 79,
-        "text_plain": "79 (90—104)% increased Mana Regeneration Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "79 (90-104)% increased Mana Regeneration Rate",
+        "weight": 1000,
+        "weight_pct": 1.68
       }
     ]
   },
@@ -1117,8 +910,9 @@
     "tier": 8,
     "ilvl": 77,
     "weight": 6000,
-    "weight_pct": 10.124,
+    "weight_pct": 10.082,
     "tags": [
+      "resource",
       "life"
     ],
     "family": "LifeGainedFromEnemyDeath",
@@ -1126,58 +920,58 @@
       {
         "tier_name": "of Success",
         "tier_level": 1,
-        "text_plain": "1 Gain (4—6) Life per enemy killed",
+        "text_plain": "1 Gain (4-6) Life per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Victory",
         "tier_level": 11,
-        "text_plain": "11 Gain (7—9) Life per enemy killed",
+        "text_plain": "11 Gain (7-9) Life per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Triumph",
         "tier_level": 22,
-        "text_plain": "22 Gain (10—18) Life per enemy killed",
+        "text_plain": "22 Gain (10-18) Life per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Conquest",
         "tier_level": 33,
-        "text_plain": "33 Gain (19—28) Life per enemy killed",
+        "text_plain": "33 Gain (19-28) Life per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Vanquishing",
         "tier_level": 44,
-        "text_plain": "44 Gain (29—40) Life per enemy killed",
+        "text_plain": "44 Gain (29-40) Life per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Valour",
         "tier_level": 55,
-        "text_plain": "55 Gain (41—53) Life per enemy killed",
+        "text_plain": "55 Gain (41-53) Life per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Glory",
         "tier_level": 66,
-        "text_plain": "66 Gain (54—68) Life per enemy killed",
+        "text_plain": "66 Gain (54-68) Life per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Legend",
         "tier_level": 77,
-        "text_plain": "77 Gain (69—84) Life per enemy killed",
+        "text_plain": "77 Gain (69-84) Life per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       }
     ]
   },
@@ -1189,8 +983,9 @@
     "tier": 8,
     "ilvl": 78,
     "weight": 6000,
-    "weight_pct": 10.124,
+    "weight_pct": 10.082,
     "tags": [
+      "resource",
       "mana"
     ],
     "family": "ManaGainedFromEnemyDeath",
@@ -1198,58 +993,58 @@
       {
         "tier_name": "of Absorption",
         "tier_level": 1,
-        "text_plain": "1 Gain (2—3) Mana per enemy killed",
+        "text_plain": "1 Gain (2-3) Mana per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Osmosis",
         "tier_level": 12,
-        "text_plain": "12 Gain (4—5) Mana per enemy killed",
+        "text_plain": "12 Gain (4-5) Mana per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Infusion",
         "tier_level": 23,
-        "text_plain": "23 Gain (6—9) Mana per enemy killed",
+        "text_plain": "23 Gain (6-9) Mana per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Enveloping",
         "tier_level": 34,
-        "text_plain": "34 Gain (10—14) Mana per enemy killed",
+        "text_plain": "34 Gain (10-14) Mana per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Consumption",
         "tier_level": 45,
-        "text_plain": "45 Gain (15—20) Mana per enemy killed",
+        "text_plain": "45 Gain (15-20) Mana per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Siphoning",
         "tier_level": 56,
-        "text_plain": "56 Gain (21—27) Mana per enemy killed",
+        "text_plain": "56 Gain (21-27) Mana per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Devouring",
         "tier_level": 67,
-        "text_plain": "67 Gain (28—35) Mana per enemy killed",
+        "text_plain": "67 Gain (28-35) Mana per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       },
       {
         "tier_name": "of Assimilation",
         "tier_level": 78,
-        "text_plain": "78 Gain (36—45) Mana per enemy killed",
+        "text_plain": "78 Gain (36-45) Mana per enemy killed",
         "weight": 750,
-        "weight_pct": 1.265
+        "weight_pct": 1.26
       }
     ]
   },
@@ -1261,8 +1056,9 @@
     "tier": 7,
     "ilvl": 80,
     "weight": 5750,
-    "weight_pct": 9.702,
+    "weight_pct": 9.662,
     "tags": [
+      "caster_speed",
       "caster",
       "speed"
     ],
@@ -1271,51 +1067,51 @@
       {
         "tier_name": "of Talent",
         "tier_level": 1,
-        "text_plain": "1 (14—19)% increased Cast Speed",
+        "text_plain": "1 (14-18)% increased Cast Speed",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Nimbleness",
         "tier_level": 15,
-        "text_plain": "15 (20—25)% increased Cast Speed",
+        "text_plain": "15 (19-23)% increased Cast Speed",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Expertise",
         "tier_level": 30,
-        "text_plain": "30 (26—31)% increased Cast Speed",
+        "text_plain": "30 (24-28)% increased Cast Speed",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Sortilege",
         "tier_level": 45,
-        "text_plain": "45 (32—37)% increased Cast Speed",
+        "text_plain": "45 (29-33)% increased Cast Speed",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Legerdemain",
         "tier_level": 60,
-        "text_plain": "60 (38—43)% increased Cast Speed",
+        "text_plain": "60 (34-37)% increased Cast Speed",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Prestidigitation",
         "tier_level": 70,
-        "text_plain": "70 (44—49)% increased Cast Speed",
+        "text_plain": "70 (38-42)% increased Cast Speed",
         "weight": 500,
-        "weight_pct": 0.844
+        "weight_pct": 0.84
       },
       {
         "tier_name": "of Finesse",
         "tier_level": 80,
-        "text_plain": "80 (50—52)% increased Cast Speed",
+        "text_plain": "80 (43-48)% increased Cast Speed",
         "weight": 250,
-        "weight_pct": 0.422
+        "weight_pct": 0.42
       }
     ]
   },
@@ -1326,9 +1122,10 @@
     "text_plain": "#% increased Critical Hit Chance for Spells",
     "tier": 6,
     "ilvl": 76,
-    "weight": 6,
-    "weight_pct": 0.01,
+    "weight": 3875,
+    "weight_pct": 6.511,
     "tags": [
+      "caster_critical",
       "caster",
       "critical"
     ],
@@ -1337,44 +1134,44 @@
       {
         "tier_name": "of Menace",
         "tier_level": 11,
-        "text_plain": "11 (40—49)% increased Critical Hit Chance for Spells",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "11 (40-49)% increased Critical Hit Chance for Spells",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Havoc",
         "tier_level": 21,
-        "text_plain": "21 (50—59)% increased Critical Hit Chance for Spells",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "21 (50-59)% increased Critical Hit Chance for Spells",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Disaster",
         "tier_level": 28,
-        "text_plain": "28 (60—69)% increased Critical Hit Chance for Spells",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "28 (60-69)% increased Critical Hit Chance for Spells",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Calamity",
         "tier_level": 41,
-        "text_plain": "41 (70—79)% increased Critical Hit Chance for Spells",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "41 (70-79)% increased Critical Hit Chance for Spells",
+        "weight": 500,
+        "weight_pct": 0.84
       },
       {
         "tier_name": "of Ruin",
         "tier_level": 59,
-        "text_plain": "59 (80—89)% increased Critical Hit Chance for Spells",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "59 (80-89)% increased Critical Hit Chance for Spells",
+        "weight": 250,
+        "weight_pct": 0.42
       },
       {
         "tier_name": "of Unmaking",
         "tier_level": 76,
-        "text_plain": "76 (90—109)% increased Critical Hit Chance for Spells",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "76 (90-109)% increased Critical Hit Chance for Spells",
+        "weight": 125,
+        "weight_pct": 0.21
       }
     ]
   },
@@ -1385,9 +1182,10 @@
     "text_plain": "#% increased Critical Spell Damage Bonus",
     "tier": 6,
     "ilvl": 73,
-    "weight": 6,
-    "weight_pct": 0.01,
+    "weight": 3875,
+    "weight_pct": 6.511,
     "tags": [
+      "caster_critical",
       "caster",
       "critical"
     ],
@@ -1396,44 +1194,44 @@
       {
         "tier_name": "of Ire",
         "tier_level": 8,
-        "text_plain": "8 (15—21)% increased Critical Spell Damage Bonus",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "8 (15-21)% increased Critical Spell Damage Bonus",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Anger",
         "tier_level": 21,
-        "text_plain": "21 (23—29)% increased Critical Spell Damage Bonus",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "21 (23-29)% increased Critical Spell Damage Bonus",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Rage",
         "tier_level": 30,
-        "text_plain": "30 (30—36)% increased Critical Spell Damage Bonus",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "30 (30-36)% increased Critical Spell Damage Bonus",
+        "weight": 1000,
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Fury",
         "tier_level": 44,
-        "text_plain": "44 (38—44)% increased Critical Spell Damage Bonus",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "44 (38-44)% increased Critical Spell Damage Bonus",
+        "weight": 500,
+        "weight_pct": 0.84
       },
       {
         "tier_name": "of Ferocity",
         "tier_level": 59,
-        "text_plain": "59 (45—51)% increased Critical Spell Damage Bonus",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "59 (45-51)% increased Critical Spell Damage Bonus",
+        "weight": 250,
+        "weight_pct": 0.42
       },
       {
         "tier_name": "of Destruction",
         "tier_level": 73,
-        "text_plain": "73 (53—59)% increased Critical Spell Damage Bonus",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "73 (53-59)% increased Critical Spell Damage Bonus",
+        "weight": 125,
+        "weight_pct": 0.21
       }
     ]
   },
@@ -1441,12 +1239,13 @@
     "category": "Staves",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% increased Mana Regeneration Rate#% increased Light Radius",
+    "text_plain": "#% increased Mana Regeneration Rate / #% increased Light Radius",
     "tier": 3,
     "ilvl": 30,
     "weight": 3000,
-    "weight_pct": 5.062,
+    "weight_pct": 5.041,
     "tags": [
+      "resource",
       "mana"
     ],
     "family": "LightRadiusAndManaRegeneration",
@@ -1454,23 +1253,23 @@
       {
         "tier_name": "of Warmth",
         "tier_level": 8,
-        "text_plain": "8 (8—12)% increased Mana Regeneration Rate5% increased Light Radius",
+        "text_plain": "8 (8-12)% increased Mana Regeneration Rate / 5% increased Light Radius",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Kindling",
         "tier_level": 15,
-        "text_plain": "15 (13—17)% increased Mana Regeneration Rate10% increased Light Radius",
+        "text_plain": "15 (13-17)% increased Mana Regeneration Rate / 10% increased Light Radius",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Hearth",
         "tier_level": 30,
-        "text_plain": "30 (18—22)% increased Mana Regeneration Rate15% increased Light Radius",
+        "text_plain": "30 (18-22)% increased Mana Regeneration Rate / 15% increased Light Radius",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       }
     ]
   },
@@ -1482,44 +1281,48 @@
     "tier": 5,
     "ilvl": 75,
     "weight": 4000,
-    "weight_pct": 6.749,
-    "tags": [],
+    "weight_pct": 6.721,
+    "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+    ],
     "family": "IgniteChanceIncrease",
     "tiers": [
       {
         "tier_name": "of Ignition",
         "tier_level": 15,
-        "text_plain": "15 (51—60)% increased Flammability Magnitude",
+        "text_plain": "15 (51-60)% increased Flammability Magnitude",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Scorching",
         "tier_level": 30,
-        "text_plain": "30 (61—70)% increased Flammability Magnitude",
+        "text_plain": "30 (61-70)% increased Flammability Magnitude",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Incineration",
         "tier_level": 45,
-        "text_plain": "45 (71—80)% increased Flammability Magnitude",
+        "text_plain": "45 (71-80)% increased Flammability Magnitude",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Combustion",
         "tier_level": 60,
-        "text_plain": "60 (81—90)% increased Flammability Magnitude",
+        "text_plain": "60 (81-90)% increased Flammability Magnitude",
         "weight": 500,
-        "weight_pct": 0.844
+        "weight_pct": 0.84
       },
       {
         "tier_name": "of Conflagration",
         "tier_level": 75,
-        "text_plain": "75 (91—100)% increased Flammability Magnitude",
+        "text_plain": "75 (91-100)% increased Flammability Magnitude",
         "weight": 500,
-        "weight_pct": 0.844
+        "weight_pct": 0.84
       }
     ]
   },
@@ -1531,44 +1334,48 @@
     "tier": 5,
     "ilvl": 75,
     "weight": 4000,
-    "weight_pct": 6.749,
-    "tags": [],
+    "weight_pct": 6.721,
+    "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+    ],
     "family": "FreezeDamageIncrease",
     "tiers": [
       {
         "tier_name": "of Freezing",
         "tier_level": 15,
-        "text_plain": "15 (31—40)% increased Freeze Buildup",
+        "text_plain": "15 (31-40)% increased Freeze Buildup",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Bleakness",
         "tier_level": 30,
-        "text_plain": "30 (41—50)% increased Freeze Buildup",
+        "text_plain": "30 (41-50)% increased Freeze Buildup",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Glacier",
         "tier_level": 45,
-        "text_plain": "45 (51—60)% increased Freeze Buildup",
+        "text_plain": "45 (51-60)% increased Freeze Buildup",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of the Hyperboreal",
         "tier_level": 60,
-        "text_plain": "60 (61—70)% increased Freeze Buildup",
+        "text_plain": "60 (61-70)% increased Freeze Buildup",
         "weight": 500,
-        "weight_pct": 0.844
+        "weight_pct": 0.84
       },
       {
         "tier_name": "of the Arctic",
         "tier_level": 75,
-        "text_plain": "75 (71—80)% increased Freeze Buildup",
+        "text_plain": "75 (71-80)% increased Freeze Buildup",
         "weight": 500,
-        "weight_pct": 0.844
+        "weight_pct": 0.84
       }
     ]
   },
@@ -1580,44 +1387,251 @@
     "tier": 5,
     "ilvl": 75,
     "weight": 4000,
-    "weight_pct": 6.749,
-    "tags": [],
+    "weight_pct": 6.721,
+    "tags": [
+      "elemental",
+      "lightning",
+      "ailment"
+    ],
     "family": "ShockChanceIncrease",
     "tiers": [
       {
         "tier_name": "of Shocking",
         "tier_level": 15,
-        "text_plain": "15 (51—60)% increased chance to Shock",
+        "text_plain": "15 (51-60)% increased chance to Shock",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Zapping",
         "tier_level": 30,
-        "text_plain": "30 (61—70)% increased chance to Shock",
+        "text_plain": "30 (61-70)% increased chance to Shock",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Electrocution",
         "tier_level": 45,
-        "text_plain": "45 (71—80)% increased chance to Shock",
+        "text_plain": "45 (71-80)% increased chance to Shock",
         "weight": 1000,
-        "weight_pct": 1.687
+        "weight_pct": 1.68
       },
       {
         "tier_name": "of Voltages",
         "tier_level": 60,
-        "text_plain": "60 (81—90)% increased chance to Shock",
+        "text_plain": "60 (81-90)% increased chance to Shock",
         "weight": 500,
-        "weight_pct": 0.844
+        "weight_pct": 0.84
       },
       {
         "tier_name": "of the Thunderbolt",
         "tier_level": 75,
-        "text_plain": "75 (91—100)% increased chance to Shock",
+        "text_plain": "75 (91-100)% increased chance to Shock",
         "weight": 500,
-        "weight_pct": 0.844
+        "weight_pct": 0.84
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "(30-50)% chance when you gain a Power Charge to gain an additional Power Charge",
+    "tier": 1,
+    "ilvl": 50,
+    "weight": 1,
+    "weight_pct": 0.002,
+    "tags": [],
+    "family": "AdditionalChargeChance",
+    "tiers": [
+      {
+        "tier_name": "of Power",
+        "tier_level": 50,
+        "text_plain": "50 (30-50)% chance when you gain a Power Charge to gain an additional Power Charge",
+        "weight": 1,
+        "weight_pct": 0.002
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "#% increased Curse Magnitudes",
+    "tier": 2,
+    "ilvl": 75,
+    "weight": 2,
+    "weight_pct": 0.003,
+    "tags": [
+      "caster",
+      "curse"
+    ],
+    "family": "CurseEffectiveness",
+    "tiers": [
+      {
+        "tier_name": "of Affliction",
+        "tier_level": 45,
+        "text_plain": "45 (13-18)% increased Curse Magnitudes",
+        "weight": 1,
+        "weight_pct": 0.002
+      },
+      {
+        "tier_name": "of Torment",
+        "tier_level": 75,
+        "text_plain": "75 (19-25)% increased Curse Magnitudes",
+        "weight": 1,
+        "weight_pct": 0.002
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "#% increased Withered Magnitude",
+    "tier": 2,
+    "ilvl": 78,
+    "weight": 2,
+    "weight_pct": 0.003,
+    "tags": [
+      "chaos"
+    ],
+    "family": "WitheredEffect",
+    "tiers": [
+      {
+        "tier_name": "of Turmoil",
+        "tier_level": 50,
+        "text_plain": "50 (19-29)% increased Withered Magnitude",
+        "weight": 1,
+        "weight_pct": 0.002
+      },
+      {
+        "tier_name": "of Entropy",
+        "tier_level": 78,
+        "text_plain": "78 (31-37)% increased Withered Magnitude",
+        "weight": 1,
+        "weight_pct": 0.002
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "#% increased Decay inflicted",
+    "tier": 2,
+    "ilvl": 75,
+    "weight": 2,
+    "weight_pct": 0.003,
+    "tags": [],
+    "family": "IncreasedDecay",
+    "tiers": [
+      {
+        "tier_name": "of Rot",
+        "tier_level": 45,
+        "text_plain": "45 (31-37)% increased Decay inflicted",
+        "weight": 1,
+        "weight_pct": 0.002
+      },
+      {
+        "tier_name": "of Putrefaction",
+        "tier_level": 75,
+        "text_plain": "75 (41-57)% increased Decay inflicted",
+        "weight": 1,
+        "weight_pct": 0.002
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "#% increased Exposure Effect",
+    "tier": 2,
+    "ilvl": 70,
+    "weight": 2,
+    "weight_pct": 0.003,
+    "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning"
+    ],
+    "family": "ExposureEffect",
+    "tiers": [
+      {
+        "tier_name": "of Decline",
+        "tier_level": 40,
+        "text_plain": "40 (25-40)% increased Exposure Effect",
+        "weight": 1,
+        "weight_pct": 0.002
+      },
+      {
+        "tier_name": "of the Storms",
+        "tier_level": 70,
+        "text_plain": "70 (41-55)% increased Exposure Effect",
+        "weight": 1,
+        "weight_pct": 0.002
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "+# to maximum number of Elemental Infusions",
+    "tier": 2,
+    "ilvl": 79,
+    "weight": 2,
+    "weight_pct": 0.003,
+    "tags": [
+      "elemental"
+    ],
+    "family": "ElementalInfusion",
+    "tiers": [
+      {
+        "tier_name": "of Collection",
+        "tier_level": 65,
+        "text_plain": "65 +1 to maximum number of Elemental Infusions",
+        "weight": 1,
+        "weight_pct": 0.002
+      },
+      {
+        "tier_name": "of Hording",
+        "tier_level": 79,
+        "text_plain": "79 +2 to maximum number of Elemental Infusions",
+        "weight": 1,
+        "weight_pct": 0.002
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "#% chance for Spell Skills to fire # additional Projectiles",
+    "tier": 2,
+    "ilvl": 78,
+    "weight": 2,
+    "weight_pct": 0.003,
+    "tags": [
+      "caster"
+    ],
+    "family": "SpellsFire2AdditionalProjectileChance",
+    "tiers": [
+      {
+        "tier_name": "of Splintering",
+        "tier_level": 45,
+        "text_plain": "45 (10-15)% chance for Spell Skills to fire 2 additional Projectiles",
+        "weight": 1,
+        "weight_pct": 0.002
+      },
+      {
+        "tier_name": "of Abundance",
+        "tier_level": 78,
+        "text_plain": "78 (16-20)% chance for Spell Skills to fire 2 additional Projectiles",
+        "weight": 1,
+        "weight_pct": 0.002
       }
     ]
   },
@@ -1625,20 +1639,43 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "prefix",
-    "text_plain": "+(35—50) to Spirit",
+    "text_plain": "Gain (40-50)% of Damage as Extra Chaos Damage",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "amanamu_mod"
+      "chaos_damage",
+      "damage",
+      "chaos"
     ],
+    "family": "ChaosDamage",
+    "tiers": [
+      {
+        "tier_name": "Amanamu's",
+        "tier_level": 65,
+        "text_plain": "65 Gain (40-50)% of Damage as Extra Chaos Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "desecrated",
+    "side": "prefix",
+    "text_plain": "+(35-50) to Spirit",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
     "family": "BaseSpirit",
     "tiers": [
       {
         "tier_name": "Amanamu's",
         "tier_level": 65,
-        "text_plain": "65 +(35—50) to Spirit",
+        "text_plain": "65 +(35-50) to Spirit",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1648,34 +1685,18 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "prefix",
-    "text_plain": "#% increased Spell Damage with Spells that cost Life#% increased Spell Damage per # maximum Mana#% increased Spell Damage per # Maximum Life",
-    "tier": 3,
+    "text_plain": "(71-81)% more Spell Damage with Spells that cost Life",
+    "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [
-      "amanamu_mod"
-    ],
+    "tags": [],
     "family": "WeaponCasterDamagePrefix",
     "tiers": [
       {
         "tier_name": "Amanamu's",
         "tier_level": 65,
-        "text_plain": "65 (148—178)% increased Spell Damage with Spells that cost Life",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Kurgal's",
-        "tier_level": 65,
-        "text_plain": "65 (4—5)% increased Spell Damage per 100 maximum Mana",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Ulaman's",
-        "tier_level": 65,
-        "text_plain": "65 (4—5)% increased Spell Damage per 100 Maximum Life",
+        "text_plain": "65 (71-81)% more Spell Damage with Spells that cost Life",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1685,13 +1706,12 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "prefix",
-    "text_plain": "+(1—2) to maximum number of Elemental Infusions",
+    "text_plain": "+(1-2) to maximum number of Elemental Infusions",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "kurgal_mod",
       "elemental"
     ],
     "family": "ElementalInfusion",
@@ -1699,7 +1719,7 @@
       {
         "tier_name": "Kurgal's",
         "tier_level": 65,
-        "text_plain": "65 +(1—2) to maximum number of Elemental Infusions",
+        "text_plain": "65 +(1-2) to maximum number of Elemental Infusions",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1709,13 +1729,66 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "prefix",
-    "text_plain": "(40—64)% increased Magnitude of Damaging Ailments you inflict",
+    "text_plain": "(4-5)% increased Spell Damage per 100 maximum Mana",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "ulaman_mod",
+      "caster_damage",
+      "resource",
+      "mana",
+      "damage",
+      "caster"
+    ],
+    "family": "WeaponCasterDamagePrefix",
+    "tiers": [
+      {
+        "tier_name": "Kurgal's",
+        "tier_level": 65,
+        "text_plain": "65 (4-5)% increased Spell Damage per 100 maximum Mana",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "desecrated",
+    "side": "prefix",
+    "text_plain": "(4-5)% increased Spell Damage per 100 Maximum Life",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_damage",
+      "resource",
+      "life",
+      "damage",
+      "caster"
+    ],
+    "family": "WeaponCasterDamagePrefix",
+    "tiers": [
+      {
+        "tier_name": "Ulaman's",
+        "tier_level": 65,
+        "text_plain": "65 (4-5)% increased Spell Damage per 100 Maximum Life",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "desecrated",
+    "side": "prefix",
+    "text_plain": "(40-64)% increased Magnitude of Damaging Ailments you inflict",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
       "ailment"
     ],
     "family": "AilmentEffect",
@@ -1723,7 +1796,7 @@
       {
         "tier_name": "Ulaman's",
         "tier_level": 65,
-        "text_plain": "65 (40—64)% increased Magnitude of Damaging Ailments you inflict",
+        "text_plain": "65 (40-64)% increased Magnitude of Damaging Ailments you inflict",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1733,20 +1806,18 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "(25—35)% increased Archon Buff duration",
+    "text_plain": "(25-35)% increased Archon Buff duration",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [
-      "amanamu_mod"
-    ],
+    "tags": [],
     "family": "ArchonDuration",
     "tiers": [
       {
         "tier_name": "of Amanamu",
         "tier_level": 65,
-        "text_plain": "65 (25—35)% increased Archon Buff duration",
+        "text_plain": "65 (25-35)% increased Archon Buff duration",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1756,20 +1827,20 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "+(12—16)% to Block chance",
+    "text_plain": "+(20-25)% to Block chance",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "amanamu_mod"
+      "block"
     ],
     "family": "AdditionalBlock",
     "tiers": [
       {
         "tier_name": "of Amanamu",
         "tier_level": 65,
-        "text_plain": "65 +(12—16)% to Block chance",
+        "text_plain": "65 +(20-25)% to Block chance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1779,13 +1850,13 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "(25—35)% of Spell Mana Cost Converted to Life Cost",
+    "text_plain": "(25-35)% of Spell Mana Cost Converted to Life Cost",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "amanamu_mod",
+      "resource",
       "life",
       "caster"
     ],
@@ -1794,7 +1865,7 @@
       {
         "tier_name": "of Amanamu",
         "tier_level": 65,
-        "text_plain": "65 (25—35)% of Spell Mana Cost Converted to Life Cost",
+        "text_plain": "65 (25-35)% of Spell Mana Cost Converted to Life Cost",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1804,20 +1875,18 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "Archon recovery period expires (25—35)% faster",
+    "text_plain": "Archon recovery period expires (25-35)% faster",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [
-      "kurgal_mod"
-    ],
+    "tags": [],
     "family": "ArchonDelayRecovery",
     "tiers": [
       {
         "tier_name": "of Kurgal",
         "tier_level": 65,
-        "text_plain": "65 Archon recovery period expires (25—35)% faster",
+        "text_plain": "65 Archon recovery period expires (25-35)% faster",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1827,13 +1896,59 @@
     "category": "Staves",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "(30—40)% increased Cast Speed when on Low Life",
+    "text_plain": "+(3-4) maximum stacks of Puppet Master",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "ulaman_mod",
+      "minion"
+    ],
+    "family": "MaximumPuppeteerStacks",
+    "tiers": [
+      {
+        "tier_name": "of Kurgal",
+        "tier_level": 65,
+        "text_plain": "65 +(3-4) maximum stacks of Puppet Master",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "(25-35)% chance for Spell Skills to fire 2 additional Projectiles",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster"
+    ],
+    "family": "SpellsFire2AdditionalProjectileChance",
+    "tiers": [
+      {
+        "tier_name": "of Ulaman",
+        "tier_level": 65,
+        "text_plain": "65 (25-35)% chance for Spell Skills to fire 2 additional Projectiles",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "(30-40)% increased Cast Speed when on Low Life",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_speed",
       "caster",
       "speed"
     ],
@@ -1842,7 +1957,7 @@
       {
         "tier_name": "of Ulaman",
         "tier_level": 65,
-        "text_plain": "65 (30—40)% increased Cast Speed when on Low Life",
+        "text_plain": "65 (30-40)% increased Cast Speed when on Low Life",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1850,23 +1965,20 @@
   },
   {
     "category": "Staves",
-    "domain": "desecrated",
+    "domain": "bloodmark",
     "side": "suffix",
-    "text_plain": "(25—35)% chance for Spell Skills to fire 2 additional Projectiles",
+    "text_plain": "Physical Spell Hits inflict Bleeding",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [
-      "ulaman_mod",
-      "caster"
-    ],
-    "family": "SpellsFire2AdditionalProjectileChance",
+    "tags": [],
+    "family": "PhysicalSpellsInflictBleed",
     "tiers": [
       {
-        "tier_name": "of Ulaman",
+        "tier_name": "of Blood",
         "tier_level": 65,
-        "text_plain": "65 (25—35)% chance for Spell Skills to fire 2 additional Projectiles",
+        "text_plain": "65 Physical Spell Hits inflict Bleeding",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1874,37 +1986,737 @@
   },
   {
     "category": "Staves",
-    "domain": "essence",
-    "side": "prefix",
-    "text_plain": "#% increased Spell Damage",
-    "tier": 3,
-    "ilvl": 60,
+    "domain": "bloodmark",
+    "side": "suffix",
+    "text_plain": "Trigger Elemental Discharge when you Consume Ignite",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "GrantedSkill",
+    "tiers": [
+      {
+        "tier_name": "of Blood",
+        "tier_level": 65,
+        "text_plain": "65 Trigger Elemental Discharge when you Consume Ignite",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bloodmark",
+    "side": "suffix",
+    "text_plain": "Trigger Accelerated Growth when you Drench an enemy",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "GrantedSkill",
+    "tiers": [
+      {
+        "tier_name": "of Blood",
+        "tier_level": 65,
+        "text_plain": "65 Trigger Accelerated Growth when you Drench an enemy",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(10-20)% reduced Attribute Requirements",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LocalAttributeRequirements",
+    "tiers": [
+      {
+        "tier_name": "CorruptionReducedLocalAttributeRequirements1",
+        "tier_level": 1,
+        "text_plain": "1 (10-20)% reduced Attribute Requirements",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1 to Level of all Fire Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
+      "elemental",
+      "fire",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionGlobalFireSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Fire Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1 to Level of all Cold Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "cold",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionGlobalColdSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Cold Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1 to Level of all Lightning Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "lightning",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionGlobalLightningSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Lightning Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1 to Level of all Chaos Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "chaos",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionGlobalChaosSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Chaos Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1 to Level of all Physical Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "physical",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionGlobalPhysicalSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Physical Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(40-60)% increased Spell Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_damage",
       "damage",
       "caster"
     ],
     "family": "WeaponCasterDamagePrefix",
     "tiers": [
       {
-        "tier_name": "Lesser Essence of Sorcery",
-        "tier_level": 8,
-        "text_plain": "8 (69—88)% increased Spell Damage",
+        "tier_name": "CorruptionSpellDamageOnTwoHandWeapon1",
+        "tier_level": 1,
+        "text_plain": "1 (40-60)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(20-30)% increased Flammability Magnitude",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+    ],
+    "family": "IgniteChanceIncrease",
+    "tiers": [
       {
-        "tier_name": "Essence of Sorcery",
-        "tier_level": 33,
-        "text_plain": "33 (109—128)% increased Spell Damage",
+        "tier_name": "CorruptionIgniteChanceIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 (20-30)% increased Flammability Magnitude",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(20-30)% increased Freeze Buildup",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+    ],
+    "family": "FreezeDamageIncrease",
+    "tiers": [
       {
-        "tier_name": "Greater Essence of Sorcery",
-        "tier_level": 60,
-        "text_plain": "60 (149—188)% increased Spell Damage",
+        "tier_name": "CorruptionFreezeDamageIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 (20-30)% increased Freeze Buildup",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(20-30)% increased chance to Shock",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "lightning",
+      "ailment"
+    ],
+    "family": "ShockChanceIncrease",
+    "tiers": [
+      {
+        "tier_name": "CorruptionShockChanceIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 (20-30)% increased chance to Shock",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(20-30)% increased Critical Hit Chance for Spells",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_critical",
+      "caster",
+      "critical"
+    ],
+    "family": "SpellCriticalStrikeChanceIncrease",
+    "tiers": [
+      {
+        "tier_name": "CorruptionSpellCriticalStrikeChance1",
+        "tier_level": 1,
+        "text_plain": "1 (20-30)% increased Critical Hit Chance for Spells",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Gain (20-25) Life per enemy killed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "life"
+    ],
+    "family": "LifeGainedFromEnemyDeath",
+    "tiers": [
+      {
+        "tier_name": "CorruptionLifeGainedFromEnemyDeath1",
+        "tier_level": 1,
+        "text_plain": "1 Gain (20-25) Life per enemy killed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Gain (10-15) Mana per enemy killed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "mana"
+    ],
+    "family": "ManaGainedFromEnemyDeath",
+    "tiers": [
+      {
+        "tier_name": "CorruptionManaGainedFromEnemyDeath1",
+        "tier_level": 1,
+        "text_plain": "1 Gain (10-15) Mana per enemy killed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(10-15)% increased Cast Speed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_speed",
+      "caster",
+      "speed"
+    ],
+    "family": "IncreasedCastSpeed",
+    "tiers": [
+      {
+        "tier_name": "CorruptionIncreasedCastSpeed1",
+        "tier_level": 1,
+        "text_plain": "1 (10-15)% increased Cast Speed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(50-75)% increased Freeze Buildup",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+    ],
+    "family": "FreezeDamageIncrease",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeFreezeDamageIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 (50-75)% increased Freeze Buildup",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+2 to Level of all Chaos Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "chaos",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeGlobalChaosSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +2 to Level of all Chaos Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+2 to Level of all Cold Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "cold",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeGlobalColdSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +2 to Level of all Cold Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+2 to Level of all Fire Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "fire",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeGlobalFireSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +2 to Level of all Fire Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+2 to Level of all Lightning Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "lightning",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeGlobalLightningSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +2 to Level of all Lightning Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+2 to Level of all Physical Spell Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "physical",
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeGlobalPhysicalSpellGemsLevel1",
+        "tier_level": 1,
+        "text_plain": "1 +2 to Level of all Physical Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(45-65)% increased Ignite Magnitude",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_damage",
+      "damage",
+      "elemental",
+      "fire",
+      "ailment"
+    ],
+    "family": "IgniteEffect",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeIgniteChanceIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 (45-65)% increased Ignite Magnitude",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(20-35)% increased Cast Speed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_speed",
+      "caster",
+      "speed"
+    ],
+    "family": "IncreasedCastSpeed",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeIncreasedCastSpeed1",
+        "tier_level": 1,
+        "text_plain": "1 (20-35)% increased Cast Speed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "Gain (40-55) Life per enemy killed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "life"
+    ],
+    "family": "LifeGainedFromEnemyDeath",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeLifeGainedFromEnemyDeath1",
+        "tier_level": 1,
+        "text_plain": "1 Gain (40-55) Life per enemy killed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "Gain (20-30) Mana per enemy killed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "mana"
+    ],
+    "family": "ManaGainedFromEnemyDeath",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeManaGainedFromEnemyDeath1",
+        "tier_level": 1,
+        "text_plain": "1 Gain (20-30) Mana per enemy killed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(30-50)% reduced Attribute Requirements",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LocalAttributeRequirements",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeReducedLocalAttributeRequirements1",
+        "tier_level": 1,
+        "text_plain": "1 (30-50)% reduced Attribute Requirements",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(25-50)% increased Magnitude of Shock you inflict",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "lightning",
+      "ailment"
+    ],
+    "family": "ShockEffect",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeShockChanceIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 (25-50)% increased Magnitude of Shock you inflict",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(50-75)% increased Critical Hit Chance for Spells",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_critical",
+      "caster",
+      "critical"
+    ],
+    "family": "SpellCriticalStrikeChanceIncrease",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeSpellCriticalStrikeChance1",
+        "tier_level": 1,
+        "text_plain": "1 (50-75)% increased Critical Hit Chance for Spells",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(120-180)% increased Spell Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_damage",
+      "damage",
+      "caster"
+    ],
+    "family": "WeaponCasterDamagePrefix",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeSpellDamageOnTwoHandWeapon1",
+        "tier_level": 1,
+        "text_plain": "1 (120-180)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1914,18 +2726,32 @@
     "category": "Staves",
     "domain": "essence",
     "side": "prefix",
-    "text_plain": "Mark of the Abyssal Lord",
-    "tier": 1,
-    "ilvl": 1,
+    "text_plain": "#% more Spell Damage",
+    "tier": 3,
+    "ilvl": 60,
     "weight": 0,
     "weight_pct": 0,
     "tags": [],
-    "family": "EssenceAbyss",
+    "family": "WeaponCasterDamagePrefix",
     "tiers": [
       {
-        "tier_name": "Essence of the Abyss",
-        "tier_level": 1,
-        "text_plain": "1 Mark of the Abyssal Lord",
+        "tier_name": "Lesser Essence of Sorcery",
+        "tier_level": 8,
+        "text_plain": "8 (38-43)% more Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Sorcery",
+        "tier_level": 33,
+        "text_plain": "33 (51-57)% more Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Greater Essence of Sorcery",
+        "tier_level": 60,
+        "text_plain": "60 (67-76)% more Spell Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1935,7 +2761,7 @@
     "category": "Staves",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "# to Strength, Dexterity or Intelligence",
+    "text_plain": "+# to Strength, Dexterity or Intelligence",
     "tier": 3,
     "ilvl": 55,
     "weight": 0,
@@ -1948,21 +2774,21 @@
       {
         "tier_name": "Lesser Essence of the Infinite",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Strength, Dexterity or Intelligence",
+        "text_plain": "11 +(9-12) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of the Infinite",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Strength, Dexterity or Intelligence",
+        "text_plain": "33 +(17-20) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of the Infinite",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Strength, Dexterity or Intelligence",
+        "text_plain": "55 +(25-27) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1972,7 +2798,7 @@
     "category": "Staves",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "# to Strength, Dexterity or Intelligence",
+    "text_plain": "+# to Strength, Dexterity or Intelligence",
     "tier": 3,
     "ilvl": 55,
     "weight": 0,
@@ -1985,21 +2811,21 @@
       {
         "tier_name": "Lesser Essence of the Infinite",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Strength, Dexterity or Intelligence",
+        "text_plain": "11 +(9-12) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of the Infinite",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Strength, Dexterity or Intelligence",
+        "text_plain": "33 +(17-20) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of the Infinite",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Strength, Dexterity or Intelligence",
+        "text_plain": "55 +(25-27) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2009,7 +2835,7 @@
     "category": "Staves",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "# to Strength, Dexterity or Intelligence",
+    "text_plain": "+# to Strength, Dexterity or Intelligence",
     "tier": 3,
     "ilvl": 55,
     "weight": 0,
@@ -2022,45 +2848,21 @@
       {
         "tier_name": "Lesser Essence of the Infinite",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Strength, Dexterity or Intelligence",
+        "text_plain": "11 +(9-12) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of the Infinite",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Strength, Dexterity or Intelligence",
+        "text_plain": "33 +(17-20) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of the Infinite",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Strength, Dexterity or Intelligence",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "essence",
-    "side": "suffix",
-    "text_plain": "+5 to Level of all Spell Skills",
-    "tier": 1,
-    "ilvl": 72,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "caster",
-      "gem"
-    ],
-    "family": "IncreaseSocketedGemLevel",
-    "tiers": [
-      {
-        "tier_name": "Perfect Essence of Sorcery",
-        "tier_level": 72,
-        "text_plain": "72 +5 to Level of all Spell Skills",
+        "text_plain": "55 +(25-27) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2076,6 +2878,7 @@
     "weight": 0,
     "weight_pct": 0,
     "tags": [
+      "caster_critical",
       "caster",
       "critical"
     ],
@@ -2084,21 +2887,21 @@
       {
         "tier_name": "Lesser Essence of Seeking",
         "tier_level": 21,
-        "text_plain": "21 (50—59)% increased Critical Hit Chance for Spells",
+        "text_plain": "21 (50-59)% increased Critical Hit Chance for Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of Seeking",
         "tier_level": 28,
-        "text_plain": "28 (60—69)% increased Critical Hit Chance for Spells",
+        "text_plain": "28 (60-69)% increased Critical Hit Chance for Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of Seeking",
         "tier_level": 41,
-        "text_plain": "41 (70—79)% increased Critical Hit Chance for Spells",
+        "text_plain": "41 (70-79)% increased Critical Hit Chance for Spells",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2107,6 +2910,140 @@
   {
     "category": "Staves",
     "domain": "essence",
+    "side": "suffix",
+    "text_plain": "#% increased Cast Speed",
+    "tier": 3,
+    "ilvl": 60,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_speed",
+      "caster",
+      "speed"
+    ],
+    "family": "IncreasedCastSpeed",
+    "tiers": [
+      {
+        "tier_name": "Lesser Essence of Alacrity",
+        "tier_level": 15,
+        "text_plain": "15 (19-23)% increased Cast Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Alacrity",
+        "tier_level": 30,
+        "text_plain": "30 (24-28)% increased Cast Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Greater Essence of Alacrity",
+        "tier_level": 60,
+        "text_plain": "60 (34-37)% increased Cast Speed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "prefix",
+    "text_plain": "+3 to Level of all Spell Skills",
+    "tier": 1,
+    "ilvl": 72,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster",
+      "gem"
+    ],
+    "family": "IncreaseSocketedGemLevel",
+    "tiers": [
+      {
+        "tier_name": "Perfect Essence of Sorcery",
+        "tier_level": 72,
+        "text_plain": "72 +3 to Level of all Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "prefix",
+    "text_plain": "Mark of the Abyssal Lord",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "EssenceAbyss",
+    "tiers": [
+      {
+        "tier_name": "Essence of the Abyss",
+        "tier_level": 1,
+        "text_plain": "1 Mark of the Abyssal Lord",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "prefix",
+    "text_plain": "Gain (42-52)% of Damage as Extra Fire Damage while you are missing Runic Ward",
+    "tier": 1,
+    "ilvl": 25,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_damage",
+      "damage",
+      "elemental",
+      "fire"
+    ],
+    "family": "FireDamage",
+    "tiers": [
+      {
+        "tier_name": "Adaptive Alloy",
+        "tier_level": 25,
+        "text_plain": "25 Gain (42-52)% of Damage as Extra Fire Damage while you are missing Runic Ward",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "prefix",
+    "text_plain": "+(142-188) to maximum Mana / +1 to Level of all Spell Skills",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "mana"
+    ],
+    "family": "IncreasedMana",
+    "tiers": [
+      {
+        "tier_name": "Celestial Alloy",
+        "tier_level": 65,
+        "text_plain": "65 +(142-188) to maximum Mana / +1 to Level of all Spell Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
     "side": "suffix",
     "text_plain": "Mark of the Abyssal Lord",
     "tier": 1,
@@ -2127,52 +3064,15 @@
   },
   {
     "category": "Staves",
-    "domain": "essence",
+    "domain": "perfect_essence",
     "side": "suffix",
-    "text_plain": "#% increased Cast Speed",
-    "tier": 3,
-    "ilvl": 60,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "caster",
-      "speed"
-    ],
-    "family": "IncreasedCastSpeed",
-    "tiers": [
-      {
-        "tier_name": "Lesser Essence of Alacrity",
-        "tier_level": 15,
-        "text_plain": "15 (20—25)% increased Cast Speed",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Essence of Alacrity",
-        "tier_level": 30,
-        "text_plain": "30 (26—31)% increased Cast Speed",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Greater Essence of Alacrity",
-        "tier_level": 60,
-        "text_plain": "60 (38—43)% increased Cast Speed",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "essence",
-    "side": "suffix",
-    "text_plain": "(28—32)% increased Mana Cost Efficiency",
+    "text_plain": "(28-32)% increased Mana Cost Efficiency",
     "tier": 1,
     "ilvl": 72,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
+      "resource",
       "mana"
     ],
     "family": "ManaCostEfficiency",
@@ -2180,7 +3080,353 @@
       {
         "tier_name": "Perfect Essence of Alacrity",
         "tier_level": 72,
-        "text_plain": "72 (28—32)% increased Mana Cost Efficiency",
+        "text_plain": "72 (28-32)% increased Mana Cost Efficiency",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "suffix",
+    "text_plain": "+(51-74) to maximum Runic Ward",
+    "tier": 1,
+    "ilvl": 25,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "runic_ward"
+    ],
+    "family": "BaseRunicWard",
+    "tiers": [
+      {
+        "tier_name": "Protective Alloy",
+        "tier_level": 25,
+        "text_plain": "25 +(51-74) to maximum Runic Ward",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "suffix",
+    "text_plain": "(40-50)% increased Exposure Effect",
+    "tier": 1,
+    "ilvl": 45,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning"
+    ],
+    "family": "ExposureEffect",
+    "tiers": [
+      {
+        "tier_name": "Prismatic Alloy",
+        "tier_level": 45,
+        "text_plain": "45 (40-50)% increased Exposure Effect",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "suffix",
+    "text_plain": "+1 to maximum number of Elemental Infusions",
+    "tier": 1,
+    "ilvl": 45,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental"
+    ],
+    "family": "ElementalInfusion",
+    "tiers": [
+      {
+        "tier_name": "Mystic Alloy",
+        "tier_level": 45,
+        "text_plain": "45 +1 to maximum number of Elemental Infusions",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "suffix",
+    "text_plain": "(20-30)% increased effect of Socketed Augment Items",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "SoulCore",
+    "tiers": [
+      {
+        "tier_name": "Sovereign Alloy",
+        "tier_level": 65,
+        "text_plain": "65 (20-30)% increased effect of Socketed Augment Items",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "suffix",
+    "text_plain": "(39-47)% increased Cast Speed / Gain (11-16)% of Elemental Damage as Extra Cold Damage",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IncreasedCastSpeed",
+    "tiers": [
+      {
+        "tier_name": "Transcendent Alloy",
+        "tier_level": 65,
+        "text_plain": "65 (39-47)% increased Cast Speed / Gain (11-16)% of Elemental Damage as Extra Cold Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "perfect_essence",
+    "side": "suffix",
+    "text_plain": "(25-50)% chance to gain Nature's Archon when your Plants Overgrow",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChanceToGainNaturesArchon",
+    "tiers": [
+      {
+        "tier_name": "The Runebinder's Alloy",
+        "tier_level": 65,
+        "text_plain": "65 (25-50)% chance to gain Nature's Archon when your Plants Overgrow",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "prefix",
+    "text_plain": "(25-30)% increased Explicit Speed Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "speed"
+    ],
+    "family": "SpeedModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "Thrud's",
+        "tier_level": 65,
+        "text_plain": "65 (25-30)% increased Explicit Speed Modifier magnitudes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "prefix",
+    "text_plain": "(20-30)% increased Explicit Critical Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "critical"
+    ],
+    "family": "CriticalModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "Thrud's",
+        "tier_level": 65,
+        "text_plain": "65 (20-30)% increased Explicit Critical Modifier magnitudes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "suffix",
+    "text_plain": "(10-15)% increased Explicit Physical Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "physical"
+    ],
+    "family": "PhysicalModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "of Destruction",
+        "tier_level": 65,
+        "text_plain": "65 (10-15)% increased Explicit Physical Modifier magnitudes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "suffix",
+    "text_plain": "(15-20)% increased Explicit Fire Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "fire"
+    ],
+    "family": "ElementalModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "of Destruction",
+        "tier_level": 65,
+        "text_plain": "65 (15-20)% increased Explicit Fire Modifier magnitudes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "suffix",
+    "text_plain": "(15-20)% increased Explicit Lightning Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "lightning"
+    ],
+    "family": "ElementalModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "of Destruction",
+        "tier_level": 65,
+        "text_plain": "65 (15-20)% increased Explicit Lightning Modifier magnitudes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "suffix",
+    "text_plain": "(15-20)% increased Explicit Cold Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "cold"
+    ],
+    "family": "ElementalModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "of Destruction",
+        "tier_level": 65,
+        "text_plain": "65 (15-20)% increased Explicit Cold Modifier magnitudes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "suffix",
+    "text_plain": "(15-20)% increased Explicit Elemental Damage Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental"
+    ],
+    "family": "ElementalModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "of Destruction",
+        "tier_level": 65,
+        "text_plain": "65 (15-20)% increased Explicit Elemental Damage Modifier magnitudes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "suffix",
+    "text_plain": "(15-20)% increased Explicit Chaos Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "chaos"
+    ],
+    "family": "ChaosModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "of Destruction",
+        "tier_level": 65,
+        "text_plain": "65 (15-20)% increased Explicit Chaos Modifier magnitudes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "destruction",
+    "side": "suffix",
+    "text_plain": "(25-30)% increased Explicit Mana Modifier magnitudes",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "mana"
+    ],
+    "family": "ManaModifierEffect",
+    "tiers": [
+      {
+        "tier_name": "of Destruction",
+        "tier_level": 65,
+        "text_plain": "65 (25-30)% increased Explicit Mana Modifier magnitudes",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2191,7 +3437,7 @@
     "domain": "socketable",
     "side": "none",
     "text_plain": "Gain #% of Damage as Extra Fire Damage",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2201,21 +3447,28 @@
       {
         "tier_name": "Lesser Desert Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 6% of Damage as Extra Fire Damage",
+        "text_plain": "1 Gain 12% of Damage as Extra Fire Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Desert Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 8% of Damage as Extra Fire Damage",
+        "text_plain": "1 Gain 14% of Damage as Extra Fire Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Desert Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 10% of Damage as Extra Fire Damage",
+        "text_plain": "1 Gain 16% of Damage as Extra Fire Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Desert Rune",
+        "tier_level": 1,
+        "text_plain": "1 Gain 18% of Damage as Extra Fire Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2226,7 +3479,7 @@
     "domain": "socketable",
     "side": "none",
     "text_plain": "Gain #% of Damage as Extra Cold Damage",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2236,21 +3489,28 @@
       {
         "tier_name": "Lesser Glacial Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 6% of Damage as Extra Cold Damage",
+        "text_plain": "1 Gain 12% of Damage as Extra Cold Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Glacial Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 8% of Damage as Extra Cold Damage",
+        "text_plain": "1 Gain 14% of Damage as Extra Cold Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Glacial Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 10% of Damage as Extra Cold Damage",
+        "text_plain": "1 Gain 16% of Damage as Extra Cold Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Glacial Rune",
+        "tier_level": 1,
+        "text_plain": "1 Gain 18% of Damage as Extra Cold Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2261,7 +3521,7 @@
     "domain": "socketable",
     "side": "none",
     "text_plain": "Gain #% of Damage as Extra Lightning Damage",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2271,21 +3531,28 @@
       {
         "tier_name": "Lesser Storm Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 6% of Damage as Extra Lightning Damage",
+        "text_plain": "1 Gain 12% of Damage as Extra Lightning Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Storm Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 8% of Damage as Extra Lightning Damage",
+        "text_plain": "1 Gain 14% of Damage as Extra Lightning Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Storm Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain 10% of Damage as Extra Lightning Damage",
+        "text_plain": "1 Gain 16% of Damage as Extra Lightning Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Storm Rune",
+        "tier_level": 1,
+        "text_plain": "1 Gain 18% of Damage as Extra Lightning Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2296,7 +3563,7 @@
     "domain": "socketable",
     "side": "none",
     "text_plain": "#% increased Spell Damage",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2306,21 +3573,28 @@
       {
         "tier_name": "Lesser Iron Rune",
         "tier_level": 1,
-        "text_plain": "1 20% increased Spell Damage",
+        "text_plain": "1 25% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Iron Rune",
         "tier_level": 1,
-        "text_plain": "1 25% increased Spell Damage",
+        "text_plain": "1 40% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Iron Rune",
         "tier_level": 1,
-        "text_plain": "1 30% increased Spell Damage",
+        "text_plain": "1 50% increased Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Iron Rune",
+        "tier_level": 1,
+        "text_plain": "1 60% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2330,8 +3604,8 @@
     "category": "Staves",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "# to maximum Energy Shield",
-    "tier": 3,
+    "text_plain": "+# to maximum Energy Shield",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2341,21 +3615,28 @@
       {
         "tier_name": "Lesser Body Rune",
         "tier_level": 1,
-        "text_plain": "1 +25 to maximum Energy Shield",
+        "text_plain": "1 +30 to maximum Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Body Rune",
         "tier_level": 1,
-        "text_plain": "1 +30 to maximum Energy Shield",
+        "text_plain": "1 +45 to maximum Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Body Rune",
         "tier_level": 1,
-        "text_plain": "1 +35 to maximum Energy Shield",
+        "text_plain": "1 +60 to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Body Rune",
+        "tier_level": 1,
+        "text_plain": "1 +75 to maximum Energy Shield",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2365,8 +3646,8 @@
     "category": "Staves",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "# to maximum Mana",
-    "tier": 3,
+    "text_plain": "+# to maximum Mana",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2376,21 +3657,28 @@
       {
         "tier_name": "Lesser Mind Rune",
         "tier_level": 1,
-        "text_plain": "1 +30 to maximum Mana",
+        "text_plain": "1 +45 to maximum Mana",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Mind Rune",
         "tier_level": 1,
-        "text_plain": "1 +40 to maximum Mana",
+        "text_plain": "1 +60 to maximum Mana",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Mind Rune",
         "tier_level": 1,
-        "text_plain": "1 +50 to maximum Mana",
+        "text_plain": "1 +75 to maximum Mana",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Mind Rune",
+        "tier_level": 1,
+        "text_plain": "1 +90 to maximum Mana",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2401,7 +3689,7 @@
     "domain": "socketable",
     "side": "none",
     "text_plain": "#% increased Energy Shield Recharge Rate",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2411,21 +3699,28 @@
       {
         "tier_name": "Lesser Rebirth Rune",
         "tier_level": 1,
-        "text_plain": "1 12% increased Energy Shield Recharge Rate",
+        "text_plain": "1 6% increased Energy Shield Recharge Rate",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Rebirth Rune",
         "tier_level": 1,
-        "text_plain": "1 15% increased Energy Shield Recharge Rate",
+        "text_plain": "1 8% increased Energy Shield Recharge Rate",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Rebirth Rune",
         "tier_level": 1,
-        "text_plain": "1 18% increased Energy Shield Recharge Rate",
+        "text_plain": "1 10% increased Energy Shield Recharge Rate",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Rebirth Rune",
+        "tier_level": 1,
+        "text_plain": "1 12% increased Energy Shield Recharge Rate",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2436,7 +3731,7 @@
     "domain": "socketable",
     "side": "none",
     "text_plain": "#% increased Mana Regeneration Rate",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2446,21 +3741,28 @@
       {
         "tier_name": "Lesser Inspiration Rune",
         "tier_level": 1,
-        "text_plain": "1 16% increased Mana Regeneration Rate",
+        "text_plain": "1 20% increased Mana Regeneration Rate",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Inspiration Rune",
         "tier_level": 1,
-        "text_plain": "1 20% increased Mana Regeneration Rate",
+        "text_plain": "1 25% increased Mana Regeneration Rate",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Inspiration Rune",
         "tier_level": 1,
-        "text_plain": "1 24% increased Mana Regeneration Rate",
+        "text_plain": "1 30% increased Mana Regeneration Rate",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Inspiration Rune",
+        "tier_level": 1,
+        "text_plain": "1 35% increased Mana Regeneration Rate",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2470,8 +3772,8 @@
     "category": "Staves",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "Gain additional Stun Threshold equal to #% of maximum Energy Shield",
-    "tier": 3,
+    "text_plain": "Add #% of maximum Energy Shield to your Stun Threshold",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2481,21 +3783,28 @@
       {
         "tier_name": "Lesser Stone Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain additional Stun Threshold equal to 10% of maximum Energy Shield",
+        "text_plain": "1 Add 10% of maximum Energy Shield to your Stun Threshold",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Stone Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain additional Stun Threshold equal to 12% of maximum Energy Shield",
+        "text_plain": "1 Add 12% of maximum Energy Shield to your Stun Threshold",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Stone Rune",
         "tier_level": 1,
-        "text_plain": "1 Gain additional Stun Threshold equal to 14% of maximum Energy Shield",
+        "text_plain": "1 Add 14% of maximum Energy Shield to your Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Stone Rune",
+        "tier_level": 1,
+        "text_plain": "1 Add 16% of maximum Energy Shield to your Stun Threshold",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2506,7 +3815,7 @@
     "domain": "socketable",
     "side": "none",
     "text_plain": "#% increased Critical Hit Chance for Spells",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2533,6 +3842,13 @@
         "text_plain": "1 24% increased Critical Hit Chance for Spells",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Vision Rune",
+        "tier_level": 1,
+        "text_plain": "1 28% increased Critical Hit Chance for Spells",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -2540,8 +3856,29 @@
     "category": "Staves",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "# to Strength",
-    "tier": 3,
+    "text_plain": "20% increased Critical Hit Chance for Spells",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "SoulCoreofVizoma",
+    "tiers": [
+      {
+        "tier_name": "Soul Core of Vizoma",
+        "tier_level": 1,
+        "text_plain": "1 20% increased Critical Hit Chance for Spells",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+# to Strength",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2558,14 +3895,21 @@
       {
         "tier_name": "Robust Rune",
         "tier_level": 1,
-        "text_plain": "1 +8 to Strength",
+        "text_plain": "1 +9 to Strength",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Robust Rune",
         "tier_level": 1,
-        "text_plain": "1 +10 to Strength",
+        "text_plain": "1 +12 to Strength",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Robust Rune",
+        "tier_level": 1,
+        "text_plain": "1 +15 to Strength",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2575,8 +3919,8 @@
     "category": "Staves",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "# to Dexterity",
-    "tier": 3,
+    "text_plain": "+# to Dexterity",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2593,14 +3937,21 @@
       {
         "tier_name": "Adept Rune",
         "tier_level": 1,
-        "text_plain": "1 +8 to Dexterity",
+        "text_plain": "1 +9 to Dexterity",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Adept Rune",
         "tier_level": 1,
-        "text_plain": "1 +10 to Dexterity",
+        "text_plain": "1 +12 to Dexterity",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Adept Rune",
+        "tier_level": 1,
+        "text_plain": "1 +15 to Dexterity",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2610,8 +3961,8 @@
     "category": "Staves",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "# to Intelligence",
-    "tier": 3,
+    "text_plain": "+# to Intelligence",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2628,14 +3979,21 @@
       {
         "tier_name": "Resolve Rune",
         "tier_level": 1,
-        "text_plain": "1 +8 to Intelligence",
+        "text_plain": "1 +9 to Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Resolve Rune",
         "tier_level": 1,
-        "text_plain": "1 +10 to Intelligence",
+        "text_plain": "1 +12 to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Resolve Rune",
+        "tier_level": 1,
+        "text_plain": "1 +15 to Intelligence",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2666,7 +4024,7 @@
     "category": "Staves",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "Gain 5% of Damage as Extra Damage of all Elements",
+    "text_plain": "Gain 7% of Damage as Extra Damage of all Elements",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -2677,7 +4035,7 @@
       {
         "tier_name": "Saqawal's Rune of the Sky",
         "tier_level": 1,
-        "text_plain": "1 Gain 5% of Damage as Extra Damage of all Elements",
+        "text_plain": "1 Gain 7% of Damage as Extra Damage of all Elements",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2720,6 +4078,69 @@
         "tier_name": "Thane Girt's Rune of Wildness",
         "tier_level": 1,
         "text_plain": "1 25% chance for Spell Skills to fire 2 additional Projectiles",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Gain 20% of Damage as Extra Damage of a random Element / -20% to all Elemental Resistances",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IdoloftheSycophant",
+    "tiers": [
+      {
+        "tier_name": "Idol of the Sycophant",
+        "tier_level": 1,
+        "text_plain": "1 Gain 20% of Damage as Extra Damage of a random Element / -20% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "25% reduced Spirit / Meta Skills gain 40% increased Energy",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IdoloftheMartyr",
+    "tiers": [
+      {
+        "tier_name": "Idol of the Martyr",
+        "tier_level": 1,
+        "text_plain": "1 25% reduced Spirit / Meta Skills gain 40% increased Energy",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana / 30% reduced maximum Mana",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IdolofthePharisee",
+    "tiers": [
+      {
+        "tier_name": "Idol of the Pharisee",
+        "tier_level": 1,
+        "text_plain": "1 Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana / 30% reduced maximum Mana",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2811,10 +4232,703 @@
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Totem Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofAutomation",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Automation",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Totem Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Curse Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofMalediction",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Malediction",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Curse Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Mark Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofTargeting",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Targeting",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Mark Skills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Warcry Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofRallying",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Rallying",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Warcry Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Herald Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofRadiance",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Radiance",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Herald Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Strike Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofSevering",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Severing",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Strike Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Nova Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofRippling",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Rippling",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Nova Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Slam Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofQuaking",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Quaking",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Slam Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Grenade Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofMunitions",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Munitions",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Grenade Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Hazard Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofSnares",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Snares",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Hazard Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Plant Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofAbundance",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Abundance",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Plant Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Wind Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofSqualls",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Squalls",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Wind Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 to Level of all Storm Skill Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JiquanisSoulCoreofThundering",
+    "tiers": [
+      {
+        "tier_name": "Jiquani's Soul Core of Thundering",
+        "tier_level": 1,
+        "text_plain": "1 +1 to Level of all Storm Skill Gems",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Upgrades a socketed Rune",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MasterworkRune",
+    "tiers": [
+      {
+        "tier_name": "Masterwork Rune",
+        "tier_level": 1,
+        "text_plain": "1 Upgrades a socketed Rune",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Spell damage Penetrates 25% of enemy Elemental Resistances while on Low Runic Ward",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "WardingRuneofDesperation",
+    "tiers": [
+      {
+        "tier_name": "Warding Rune of Desperation",
+        "tier_level": 1,
+        "text_plain": "1 Spell damage Penetrates 25% of enemy Elemental Resistances while on Low Runic Ward",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "60% less Mana Regeneration Rate / Mana Recovery from Regeneration is also applied to Runic Ward",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "WardingRuneofEquinox",
+    "tiers": [
+      {
+        "tier_name": "Warding Rune of Equinox",
+        "tier_level": 1,
+        "text_plain": "1 60% less Mana Regeneration Rate / Mana Recovery from Regeneration is also applied to Runic Ward",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Gain 15% of maximum Life as Extra maximum Runic Ward / 15% less maximum Life",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "WardingRuneofHollowing",
+    "tiers": [
+      {
+        "tier_name": "Warding Rune of Hollowing",
+        "tier_level": 1,
+        "text_plain": "1 Gain 15% of maximum Life as Extra maximum Runic Ward / 15% less maximum Life",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "PassionofAldur",
+    "tiers": [
+      {
+        "tier_name": "Passion of Aldur",
+        "tier_level": 1,
+        "text_plain": "1 Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "BreathofAldur",
+    "tiers": [
+      {
+        "tier_name": "Breath of Aldur",
+        "tier_level": 1,
+        "text_plain": "1 When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IreofAldur",
+    "tiers": [
+      {
+        "tier_name": "Ire of Aldur",
+        "tier_level": 1,
+        "text_plain": "1 Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "BetrayalofAldur",
+    "tiers": [
+      {
+        "tier_name": "Betrayal of Aldur",
+        "tier_level": 1,
+        "text_plain": "1 Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "30% chance to create an additional Remnant",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AncientRuneofDiscovery",
+    "tiers": [
+      {
+        "tier_name": "Ancient Rune of Discovery",
+        "tier_level": 1,
+        "text_plain": "1 30% chance to create an additional Remnant",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+80 to maximum Life",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofVitality",
+    "tiers": [
+      {
+        "tier_name": "Rune of Vitality",
+        "tier_level": 1,
+        "text_plain": "1 +80 to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 Charm Slots",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofLiberation",
+    "tiers": [
+      {
+        "tier_name": "Rune of Liberation",
+        "tier_level": 1,
+        "text_plain": "1 +1 Charm Slots",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Archon recovery period expires 30% faster",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofRenown",
+    "tiers": [
+      {
+        "tier_name": "Rune of Renown",
+        "tier_level": 1,
+        "text_plain": "1 Archon recovery period expires 30% faster",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "50% increased Spell Damage while your Companion is in your Presence",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofConsistency",
+    "tiers": [
+      {
+        "tier_name": "Rune of Consistency",
+        "tier_level": 1,
+        "text_plain": "1 50% increased Spell Damage while your Companion is in your Presence",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Remnants you create have 25% reduced effect / Remnants can be collected from 50% further away",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofReach",
+    "tiers": [
+      {
+        "tier_name": "Rune of Reach",
+        "tier_level": 1,
+        "text_plain": "1 Remnants you create have 25% reduced effect / Remnants can be collected from 50% further away",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+1 Suffix Modifier allowed / local maximum mods allowed + [1]",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "SerlesTriumph",
+    "tiers": [
+      {
+        "tier_name": "Serle's Triumph",
+        "tier_level": 1,
+        "text_plain": "1 +1 Suffix Modifier allowed / local maximum mods allowed + [1]",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Can have 1 additional Crafted Modifiers",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AstridsCreativity",
+    "tiers": [
+      {
+        "tier_name": "Astrid's Creativity",
+        "tier_level": 1,
+        "text_plain": "1 Can have 1 additional Crafted Modifiers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Can roll Destruction modifiers",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ThrudsMight",
+    "tiers": [
+      {
+        "tier_name": "Thrud's Might",
+        "tier_level": 1,
+        "text_plain": "1 Can roll Destruction modifiers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AldursLegacy",
+    "tiers": [
+      {
+        "tier_name": "Aldur's Legacy",
+        "tier_level": 1,
+        "text_plain": "1 When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Gain 30% of Physical Damage as Extra Fire Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofDuskVigil",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Dusk Vigil",
+        "tier_level": 1,
+        "text_plain": "1 Gain 30% of Physical Damage as Extra Fire Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Enemies you Heavy Stun are permanently Crushed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofErvigsCane",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Ervig's Cane",
+        "tier_level": 1,
+        "text_plain": "1 Enemies you Heavy Stun are permanently Crushed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "#% increased Ignite Magnitude",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2824,21 +4938,28 @@
       {
         "tier_name": "Lesser Desert Rune",
         "tier_level": 1,
-        "text_plain": "1 25% increased Ignite Magnitude",
+        "text_plain": "1 30% increased Ignite Magnitude",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Desert Rune",
         "tier_level": 1,
-        "text_plain": "1 25% increased Ignite Magnitude",
+        "text_plain": "1 30% increased Ignite Magnitude",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Desert Rune",
         "tier_level": 1,
-        "text_plain": "1 25% increased Ignite Magnitude",
+        "text_plain": "1 30% increased Ignite Magnitude",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Desert Rune",
+        "tier_level": 1,
+        "text_plain": "1 30% increased Ignite Magnitude",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2846,10 +4967,10 @@
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "#% increased Freeze Buildup",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2876,15 +4997,22 @@
         "text_plain": "1 30% increased Freeze Buildup",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Glacial Rune",
+        "tier_level": 1,
+        "text_plain": "1 30% increased Freeze Buildup",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "#% increased Magnitude of Shock you inflict",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2911,15 +5039,22 @@
         "text_plain": "1 30% increased Magnitude of Shock you inflict",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Storm Rune",
+        "tier_level": 1,
+        "text_plain": "1 30% increased Magnitude of Shock you inflict",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "Break Armour on Critical Hit with Spells equal to #% of Physical Damage dealt",
-    "tier": 3,
+    "text_plain": "#% increased Immobilisation Buildup",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2929,21 +5064,28 @@
       {
         "tier_name": "Lesser Iron Rune",
         "tier_level": 1,
-        "text_plain": "1 Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
+        "text_plain": "1 15% increased Immobilisation Buildup",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Iron Rune",
         "tier_level": 1,
-        "text_plain": "1 Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
+        "text_plain": "1 15% increased Immobilisation Buildup",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Iron Rune",
         "tier_level": 1,
-        "text_plain": "1 Break Armour on Critical Hit with Spells equal to 12% of Physical Damage dealt",
+        "text_plain": "1 15% increased Immobilisation Buildup",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Iron Rune",
+        "tier_level": 1,
+        "text_plain": "1 15% increased Immobilisation Buildup",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2951,10 +5093,10 @@
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "#% increased maximum Life",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -2981,15 +5123,22 @@
         "text_plain": "1 5% increased maximum Life",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Body Rune",
+        "tier_level": 1,
+        "text_plain": "1 5% increased maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "#% increased maximum Mana",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3016,15 +5165,22 @@
         "text_plain": "1 5% increased maximum Mana",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Mind Rune",
+        "tier_level": 1,
+        "text_plain": "1 5% increased maximum Mana",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "#% of Damage taken Recouped as Life",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3051,15 +5207,22 @@
         "text_plain": "1 8% of Damage taken Recouped as Life",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Rebirth Rune",
+        "tier_level": 1,
+        "text_plain": "1 8% of Damage taken Recouped as Life",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "#% increased Mana Cost Efficiency",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3086,15 +5249,22 @@
         "text_plain": "1 16% increased Mana Cost Efficiency",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Inspiration Rune",
+        "tier_level": 1,
+        "text_plain": "1 16% increased Mana Cost Efficiency",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "#% increased Immobilisation buildup",
-    "tier": 3,
+    "text_plain": "#% increased Immobilisation Buildup",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3104,21 +5274,28 @@
       {
         "tier_name": "Lesser Stone Rune",
         "tier_level": 1,
-        "text_plain": "1 30% increased Immobilisation buildup",
+        "text_plain": "1 30% increased Immobilisation Buildup",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Stone Rune",
         "tier_level": 1,
-        "text_plain": "1 30% increased Immobilisation buildup",
+        "text_plain": "1 30% increased Immobilisation Buildup",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Stone Rune",
         "tier_level": 1,
-        "text_plain": "1 30% increased Immobilisation buildup",
+        "text_plain": "1 30% increased Immobilisation Buildup",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Stone Rune",
+        "tier_level": 1,
+        "text_plain": "1 30% increased Immobilisation Buildup",
         "weight": 0,
         "weight_pct": 0
       }
@@ -3126,10 +5303,10 @@
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "#% increased Critical Damage Bonus",
-    "tier": 3,
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3156,15 +5333,22 @@
         "text_plain": "1 25% increased Critical Damage Bonus",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Vision Rune",
+        "tier_level": 1,
+        "text_plain": "1 25% increased Critical Damage Bonus",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "# to Armour",
-    "tier": 3,
+    "text_plain": "+# to Armour",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3191,15 +5375,22 @@
         "text_plain": "1 +100 to Armour",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Robust Rune",
+        "tier_level": 1,
+        "text_plain": "1 +100 to Armour",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "# to Evasion Rating",
-    "tier": 3,
+    "text_plain": "+# to Evasion Rating",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3226,15 +5417,22 @@
         "text_plain": "1 +80 to Evasion Rating",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Adept Rune",
+        "tier_level": 1,
+        "text_plain": "1 +80 to Evasion Rating",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "# to maximum Energy Shield",
-    "tier": 3,
+    "text_plain": "+# to maximum Energy Shield",
+    "tier": 4,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3261,12 +5459,19 @@
         "text_plain": "1 +50 to maximum Energy Shield",
         "weight": 0,
         "weight_pct": 0
+      },
+      {
+        "tier_name": "Perfect Resolve Rune",
+        "tier_level": 1,
+        "text_plain": "1 +50 to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "Archon recovery period expires 30% faster",
     "tier": 1,
@@ -3287,9 +5492,9 @@
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "12% chance when collecting an Elemental Infusion to gain anadditional Elemental Infusion of the same type",
+    "text_plain": "12% chance when collecting an Elemental Infusion to gain an / additional Elemental Infusion of the same type",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -3300,7 +5505,7 @@
       {
         "tier_name": "Saqawal's Rune of the Sky",
         "tier_level": 1,
-        "text_plain": "1 12% chance when collecting an Elemental Infusion to gain anadditional Elemental Infusion of the same type",
+        "text_plain": "1 12% chance when collecting an Elemental Infusion to gain an / additional Elemental Infusion of the same type",
         "weight": 0,
         "weight_pct": 0
       }
@@ -3308,7 +5513,7 @@
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "Gain 8% of Damage as Extra Physical Damage",
     "tier": 1,
@@ -3329,7 +5534,7 @@
   },
   {
     "category": "Staves",
-    "domain": "unknown",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "Every Rage also grants 1% increased Spell Damage",
     "tier": 1,
@@ -3350,257 +5555,400 @@
   },
   {
     "category": "Staves",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "(10—20)% reduced Attribute Requirements",
+    "text_plain": "Gain 20% of Damage as Extra Chaos Damage / -20% to Chaos Resistance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
-    "family": "LocalAttributeRequirements",
+    "family": "IdoloftheSycophant",
     "tiers": [
       {
-        "tier_name": "CorruptionReducedLocalAttributeRequirements1",
+        "tier_name": "Idol of the Sycophant",
         "tier_level": 1,
-        "text_plain": "1 (10—20)% reduced Attribute Requirements",
-        "weight": 1,
-        "weight_pct": 7.143
+        "text_plain": "1 Gain 20% of Damage as Extra Chaos Damage / -20% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "# to Level of all Fire Spell Skills# to Level of all Cold Spell Skills# to Level of all Lightning Spell Skills# to Level of all Chaos Spell Skills# to Level of all Physical Spell Skills",
-    "tier": 5,
-    "ilvl": 1,
-    "weight": 5,
-    "weight_pct": 35.714,
-    "tags": [
-      "elemental",
-      "fire",
-      "caster",
-      "gem"
-    ],
-    "family": "IncreaseSocketedGemLevel",
-    "tiers": [
-      {
-        "tier_name": "CorruptionGlobalFireSpellGemsLevel1",
-        "tier_level": 1,
-        "text_plain": "1 +1 to Level of all Fire Spell Skills",
-        "weight": 1,
-        "weight_pct": 7.143
-      },
-      {
-        "tier_name": "CorruptionGlobalColdSpellGemsLevel1",
-        "tier_level": 1,
-        "text_plain": "1 +1 to Level of all Cold Spell Skills",
-        "weight": 1,
-        "weight_pct": 7.143
-      },
-      {
-        "tier_name": "CorruptionGlobalLightningSpellGemsLevel1",
-        "tier_level": 1,
-        "text_plain": "1 +1 to Level of all Lightning Spell Skills",
-        "weight": 1,
-        "weight_pct": 7.143
-      },
-      {
-        "tier_name": "CorruptionGlobalChaosSpellGemsLevel1",
-        "tier_level": 1,
-        "text_plain": "1 +1 to Level of all Chaos Spell Skills",
-        "weight": 1,
-        "weight_pct": 7.143
-      },
-      {
-        "tier_name": "CorruptionGlobalPhysicalSpellGemsLevel1",
-        "tier_level": 1,
-        "text_plain": "1 +1 to Level of all Physical Spell Skills",
-        "weight": 1,
-        "weight_pct": 7.143
-      }
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "(40—60)% increased Spell Damage",
+    "text_plain": "Invocated skills have 25% increased Maximum Energy / Meta Skills have 25% reduced Reservation Efficiency",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
-    "tags": [
-      "damage",
-      "caster"
-    ],
-    "family": "WeaponCasterDamagePrefix",
-    "tiers": [
-      {
-        "tier_name": "CorruptionSpellDamageOnTwoHandWeapon1",
-        "tier_level": 1,
-        "text_plain": "1 (40—60)% increased Spell Damage",
-        "weight": 1,
-        "weight_pct": 7.143
-      }
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "(20—30)% increased Flammability Magnitude",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
-    "family": "IgniteChanceIncrease",
+    "family": "IdoloftheMartyr",
     "tiers": [
       {
-        "tier_name": "CorruptionIgniteChanceIncrease1",
+        "tier_name": "Idol of the Martyr",
         "tier_level": 1,
-        "text_plain": "1 (20—30)% increased Flammability Magnitude",
-        "weight": 1,
-        "weight_pct": 7.143
+        "text_plain": "1 Invocated skills have 25% increased Maximum Energy / Meta Skills have 25% reduced Reservation Efficiency",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "(20—30)% increased Freeze Buildup",
+    "text_plain": "30% reduced Mana Cost Efficiency / 12% increased Skill Speed while on Low Mana",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
-    "family": "FreezeDamageIncrease",
+    "family": "IdolofthePharisee",
     "tiers": [
       {
-        "tier_name": "CorruptionFreezeDamageIncrease1",
+        "tier_name": "Idol of the Pharisee",
         "tier_level": 1,
-        "text_plain": "1 (20—30)% increased Freeze Buildup",
-        "weight": 1,
-        "weight_pct": 7.143
+        "text_plain": "1 30% reduced Mana Cost Efficiency / 12% increased Skill Speed while on Low Mana",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "(20—30)% increased chance to Shock",
+    "text_plain": "12% increased Elemental Damage",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
-    "family": "ShockChanceIncrease",
+    "family": "WardingRuneofDesperation",
     "tiers": [
       {
-        "tier_name": "CorruptionShockChanceIncrease1",
+        "tier_name": "Warding Rune of Desperation",
         "tier_level": 1,
-        "text_plain": "1 (20—30)% increased chance to Shock",
-        "weight": 1,
-        "weight_pct": 7.143
+        "text_plain": "1 12% increased Elemental Damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "(20—30)% increased Critical Hit Chance for Spells",
+    "text_plain": "20% increased Runic Ward Regeneration Rate if you've dealt a Critical Hit Recently",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
-    "tags": [
-      "caster",
-      "critical"
-    ],
-    "family": "SpellCriticalStrikeChanceIncrease",
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "WardingRuneofEquinox",
     "tiers": [
       {
-        "tier_name": "CorruptionSpellCriticalStrikeChance1",
+        "tier_name": "Warding Rune of Equinox",
         "tier_level": 1,
-        "text_plain": "1 (20—30)% increased Critical Hit Chance for Spells",
-        "weight": 1,
-        "weight_pct": 7.143
+        "text_plain": "1 20% increased Runic Ward Regeneration Rate if you've dealt a Critical Hit Recently",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "Gain (20—25) Life per enemy killed",
+    "text_plain": "+1% to all Maximum Elemental Resistances while on full Runic Ward",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
-    "tags": [
-      "life"
-    ],
-    "family": "LifeGainedFromEnemyDeath",
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "WardingRuneofHollowing",
     "tiers": [
       {
-        "tier_name": "CorruptionLifeGainedFromEnemyDeath1",
+        "tier_name": "Warding Rune of Hollowing",
         "tier_level": 1,
-        "text_plain": "1 Gain (20—25) Life per enemy killed",
-        "weight": 1,
-        "weight_pct": 7.143
+        "text_plain": "1 +1% to all Maximum Elemental Resistances while on full Runic Ward",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "Gain (10—15) Mana per enemy killed",
+    "text_plain": "25% increased Fire Damage",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
-    "tags": [
-      "mana"
-    ],
-    "family": "ManaGainedFromEnemyDeath",
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "PassionofAldur",
     "tiers": [
       {
-        "tier_name": "CorruptionManaGainedFromEnemyDeath1",
+        "tier_name": "Passion of Aldur",
         "tier_level": 1,
-        "text_plain": "1 Gain (10—15) Mana per enemy killed",
-        "weight": 1,
-        "weight_pct": 7.143
+        "text_plain": "1 25% increased Fire Damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Staves",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "(10—15)% increased Cast Speed",
+    "text_plain": "25% increased Cold Damage",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 7.143,
-    "tags": [
-      "caster",
-      "speed"
-    ],
-    "family": "IncreasedCastSpeed",
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "BreathofAldur",
     "tiers": [
       {
-        "tier_name": "CorruptionIncreasedCastSpeed1",
+        "tier_name": "Breath of Aldur",
         "tier_level": 1,
-        "text_plain": "1 (10—15)% increased Cast Speed",
-        "weight": 1,
-        "weight_pct": 7.143
+        "text_plain": "1 25% increased Cold Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "25% increased Lightning Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IreofAldur",
+    "tiers": [
+      {
+        "tier_name": "Ire of Aldur",
+        "tier_level": 1,
+        "text_plain": "1 25% increased Lightning Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "25% increased Chaos Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "BetrayalofAldur",
+    "tiers": [
+      {
+        "tier_name": "Betrayal of Aldur",
+        "tier_level": 1,
+        "text_plain": "1 25% increased Chaos Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "+1 to maximum number of Elemental Infusions",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AncientRuneofDiscovery",
+    "tiers": [
+      {
+        "tier_name": "Ancient Rune of Discovery",
+        "tier_level": 1,
+        "text_plain": "1 +1 to maximum number of Elemental Infusions",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "15% increased amount of Life Leeched",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofVitality",
+    "tiers": [
+      {
+        "tier_name": "Rune of Vitality",
+        "tier_level": 1,
+        "text_plain": "1 15% increased amount of Life Leeched",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "Charms gain 0.25 charges per Second",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofLiberation",
+    "tiers": [
+      {
+        "tier_name": "Rune of Liberation",
+        "tier_level": 1,
+        "text_plain": "1 Charms gain 0.25 charges per Second",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "30% increased Archon Buff duration",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofRenown",
+    "tiers": [
+      {
+        "tier_name": "Rune of Renown",
+        "tier_level": 1,
+        "text_plain": "1 30% increased Archon Buff duration",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "8% increased Mana Recovery rate while your Companion is in your Presence",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofConsistency",
+    "tiers": [
+      {
+        "tier_name": "Rune of Consistency",
+        "tier_level": 1,
+        "text_plain": "1 8% increased Mana Recovery rate while your Companion is in your Presence",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "20% increased Exposure Effect",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofReach",
+    "tiers": [
+      {
+        "tier_name": "Rune of Reach",
+        "tier_level": 1,
+        "text_plain": "1 20% increased Exposure Effect",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "+5% to all Elemental Resistances",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ThrudsMight",
+    "tiers": [
+      {
+        "tier_name": "Thrud's Might",
+        "tier_level": 1,
+        "text_plain": "1 +5% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "Triggered Spells deal 20% increased Spell Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofDuskVigil",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Dusk Vigil",
+        "tier_level": 1,
+        "text_plain": "1 Triggered Spells deal 20% increased Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "Cannot be Light Stunned while Channeling",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofErvigsCane",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Ervig's Cane",
+        "tier_level": 1,
+        "text_plain": "1 Cannot be Light Stunned while Channeling",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   }

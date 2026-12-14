@@ -8,9 +8,24 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "All Equipment: +8 to Dexterity"
+        "All Equipment: +9 to Dexterity",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 1 to 16 Lightning damage to Attacks",
+        "Wand or Staff: +80 to Evasion Rating",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/adept_rune.webp"
+    },
+    {
+      "name": "Aldur's Legacy",
+      "slug": "Aldurs_Legacy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "All Equipment: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power"
+      ],
+      "imageLocal": "augments/aldurs_legacy.webp"
     },
     {
       "name": "Amanamu's Gaze",
@@ -19,11 +34,249 @@
       "stack_max": null,
       "level_req": 60,
       "implicitMods": [
+        "Limited to: 1 Ancient Augment",
         "Helmets: Remove a Damaging Ailment when you use a Command Skill",
         "Body Armours: +2 to Armour per 1 Spirit",
         "Boots: 1% increased Movement Speed per 15 Spirit, up to a maximum of 40% Other Modifiers to Movement Speed except for Sprinting do not apply"
       ],
       "imageLocal": "augments/amanamus_gaze.webp"
+    },
+    {
+      "name": "Ancient Rune of Animosity",
+      "slug": "Ancient_Rune_of_Animosity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Talismans: Gain 2 Druidic Prowess when you Heavy Stun a Rare or Unique Enemy",
+        "Bonded:",
+        "Talismans: 40% increased Stun Buildup"
+      ],
+      "imageLocal": "augments/ancient_rune_of_animosity.webp"
+    },
+    {
+      "name": "Ancient Rune of Blades",
+      "slug": "Ancient_Rune_of_Blades",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Sword: 20% reduced Movement Speed Penalty while Readied",
+        "Bonded:",
+        "Sword: Sword Skills used from Ready Stance have 10% chance to be Echoed"
+      ],
+      "imageLocal": "augments/ancient_rune_of_dueling.webp"
+    },
+    {
+      "name": "Ancient Rune of Control",
+      "slug": "Ancient_Rune_of_Control",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Quarterstaves: 50% increased Immobilisation Buildup",
+        "Bonded:",
+        "Quarterstaves: 30% increased Damage against Immobilised Enemies"
+      ],
+      "imageLocal": "augments/ancient_rune_of_control.webp"
+    },
+    {
+      "name": "Ancient Rune of Decay",
+      "slug": "Ancient_Rune_of_Decay",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Wands: 25% increased Withered Magnitude",
+        "Bonded:",
+        "Wands: 15% increased Decay inflicted"
+      ],
+      "imageLocal": "augments/ancient_rune_of_decay.webp"
+    },
+    {
+      "name": "Ancient Rune of Detonation",
+      "slug": "Ancient_Rune_of_Detonation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Crossbows: Grenades have 10% chance to activate a second time",
+        "Bonded:",
+        "Crossbows: 40% increased Crossbow Reload speed"
+      ],
+      "imageLocal": "augments/ancient_rune_of_detonation.webp"
+    },
+    {
+      "name": "Ancient Rune of Discovery",
+      "slug": "Ancient_Rune_of_Discovery",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Staves: 30% chance to create an additional Remnant",
+        "Bonded:",
+        "Staves: +1 to maximum number of Elemental Infusions"
+      ],
+      "imageLocal": "augments/ancient_rune_of_discovery.webp"
+    },
+    {
+      "name": "Ancient Rune of Dueling",
+      "slug": "Ancient_Rune_of_Dueling",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Parrying Shields: 30% increased Parried Debuff Magnitude",
+        "Bonded:",
+        "Parrying Shields: 15% increased Block chance"
+      ],
+      "imageLocal": "augments/ancient_rune_of_dueling.webp"
+    },
+    {
+      "name": "Ancient Rune of Extraction",
+      "slug": "Ancient_Rune_of_Extraction",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Daggers: 30% Surpassing chance to extract an additional Impale",
+        "Bonded:",
+        "Daggers: Break 30% increased Armour"
+      ],
+      "imageLocal": "augments/ancient_rune_of_splinters.webp"
+    },
+    {
+      "name": "Ancient Rune of Mechanism",
+      "slug": "Ancient_Rune_of_Mechanism",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Traps: Traps have 15% Surpassing Chance to Rearm",
+        "Bonded:",
+        "Traps: 20% increased Impale Magnitude"
+      ],
+      "imageLocal": "augments/ancient_rune_of_the_titan.webp"
+    },
+    {
+      "name": "Ancient Rune of Prowess",
+      "slug": "Ancient_Rune_of_Prowess",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Spears: 30% chance when you gain a Charge to gain an additional Charge",
+        "Bonded:",
+        "Spears: 30% increased Endurance, Frenzy and Power Charge Duration"
+      ],
+      "imageLocal": "augments/ancient_rune_of_prowess.webp"
+    },
+    {
+      "name": "Ancient Rune of Retaliation",
+      "slug": "Ancient_Rune_of_Retaliation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Shields: 8% increased Attack Speed if you have Blocked Recently",
+        "Bonded:",
+        "Shields: +3% to maximum Block chance"
+      ],
+      "imageLocal": "augments/ancient_rune_of_retaliation.webp"
+    },
+    {
+      "name": "Ancient Rune of Shattering",
+      "slug": "Ancient_Rune_of_Shattering",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "One Hand Maces: 40% increased effect of Fully Broken Armour",
+        "Bonded:",
+        "One Hand Maces: Break 50% increased Armour"
+      ],
+      "imageLocal": "augments/ancient_rune_of_shattering.webp"
+    },
+    {
+      "name": "Ancient Rune of Splinters",
+      "slug": "Ancient_Rune_of_Splinters",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Bows: Bow Attacks have +50% Surpassing chance to fire an additional Projectile",
+        "Bonded:",
+        "Bows: 30% increased Projectile Speed"
+      ],
+      "imageLocal": "augments/ancient_rune_of_splinters.webp"
+    },
+    {
+      "name": "Ancient Rune of Witchcraft",
+      "slug": "Ancient_Rune_of_Witchcraft",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Foci: 40% increased Area of Effect of Curses",
+        "Bonded:",
+        "Foci: 15% faster Curse Activation"
+      ],
+      "imageLocal": "augments/ancient_rune_of_witchcraft.webp"
+    },
+    {
+      "name": "Ancient Rune of the Horde",
+      "slug": "Ancient_Rune_of_the_Horde",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Sceptres: Minions have 8% increased Attack and Cast Speed",
+        "Bonded:",
+        "Sceptres: Minions have 10% increased Movement Speed"
+      ],
+      "imageLocal": "augments/ancient_rune_of_the_horde.webp"
+    },
+    {
+      "name": "Ancient Rune of the Titan",
+      "slug": "Ancient_Rune_of_the_Titan",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Two Hand Maces: 10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+        "Bonded:",
+        "Two Hand Maces: 15% increased Area of Effect for Attacks"
+      ],
+      "imageLocal": "augments/ancient_rune_of_the_titan.webp"
+    },
+    {
+      "name": "Astrid's Creativity",
+      "slug": "Astrids_Creativity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "All Equipment: Can have 1 additional Crafted Modifiers"
+      ],
+      "imageLocal": "augments/astrids_creativity.webp"
     },
     {
       "name": "Atmohua's Soul Core of Retreat",
@@ -32,10 +285,63 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Body Armours: 30% faster start of Energy Shield Recharge",
-        "Foci: 30% faster start of Energy Shield Recharge"
+        "Limited to: 1",
+        "Body Armours: 40% increased Energy Shield from Equipped Focus",
+        "Foci: 30% increased Energy Shield from Equipped Body Armour"
       ],
       "imageLocal": "augments/atmohuas_soul_core_of_retreat.webp"
+    },
+    {
+      "name": "Atziri's Soul Core of Alacrity",
+      "slug": "Atziris_Soul_Core_of_Alacrity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Gloves: 1% increased Skill Speed for each Corrupted Item Equipped, Corrupting will always result in change"
+      ],
+      "imageLocal": "augments/atziris_soul_core_of_alacrity.webp"
+    },
+    {
+      "name": "Atziri's Soul Core of Devotion",
+      "slug": "Atziris_Soul_Core_of_Devotion",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Helmets: Corrupting will always result in change, 1% increased Spirit for each Corrupted Item Equipped"
+      ],
+      "imageLocal": "augments/atziris_soul_core_of_devotion.webp"
+    },
+    {
+      "name": "Atziri's Soul Core of Inoculation",
+      "slug": "Atziris_Soul_Core_of_Inoculation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Boots: +2% to Chaos Resistance for each Corrupted Item Equipped, Corrupting will always result in change"
+      ],
+      "imageLocal": "augments/atziris_soul_core_of_inoculation.webp"
+    },
+    {
+      "name": "Atziri's Soul Core of Vitality",
+      "slug": "Atziris_Soul_Core_of_Vitality",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Body Armours: 1% increased Maximum Life for each Corrupted Item Equipped, Corrupting will always result in change"
+      ],
+      "imageLocal": "augments/atziris_soul_core_of_vitality.webp"
     },
     {
       "name": "Bear Idol",
@@ -44,10 +350,27 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Helmets: 8% increased Area of Effect",
-        "Sceptres: Allies in your Presence deal 12 to 18 added Attack Physical Damage"
+        "Helmets: 10% increased Area of Effect",
+        "Sceptres: Allies in your Presence deal 12 to 18 added Attack Physical Damage",
+        "Bonded:",
+        "Helmets: 12% increased Reservation Efficiency of Companion Skills",
+        "Sceptres: 40% increased Attack Damage while Shapeshifted"
       ],
       "imageLocal": "augments/bear_talisman.webp"
+    },
+    {
+      "name": "Betrayal of Aldur",
+      "slug": "Betrayal_of_Aldur",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Socket-bound",
+        "Weapon: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers",
+        "Bonded:",
+        "Weapon: 25% increased Chaos Damage"
+      ],
+      "imageLocal": "augments/betrayal_of_aldur.webp"
     },
     {
       "name": "Boar Idol",
@@ -57,7 +380,10 @@
       "level_req": null,
       "implicitMods": [
         "Gloves: Gain 1 Rage on Melee Hit",
-        "Sceptres: Allies in your Presence Regenerate 8 Life per second"
+        "Sceptres: Allies in your Presence Regenerate 0.5% of your Maximum Life per second",
+        "Bonded:",
+        "Gloves: 25% increased Warcry Cooldown Recovery Rate",
+        "Sceptres: 25% increased Life Regeneration rate while Shapeshifted"
       ],
       "imageLocal": "augments/boar_talisman.webp"
     },
@@ -68,11 +394,114 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "Martial Weapon: Leeches 2.5% of Physical Damage as Life",
-        "Wand or Staff: +30 to maximum Energy Shield",
-        "Armour: +30 to maximum Life"
+        "Martial Weapon: Leeches 6% of Physical Damage as Life",
+        "Wand or Staff: +45 to maximum Energy Shield",
+        "Armour: +60 to maximum Life",
+        "Bonded:",
+        "Martial Weapon: 5% increased maximum Life",
+        "Wand or Staff: 5% increased maximum Life",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/body_rune.webp"
+    },
+    {
+      "name": "Breath of Aldur",
+      "slug": "Breath_of_Aldur",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Socket-bound",
+        "Weapon: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers",
+        "Bonded:",
+        "Weapon: 25% increased Cold Damage"
+      ],
+      "imageLocal": "augments/breath_of_aldur.webp"
+    },
+    {
+      "name": "Cadigan's Epiphany",
+      "slug": "Cadigans_Epiphany",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Gloves: Destroys all Augment Sockets on the item to create a Jewel Socket"
+      ],
+      "imageLocal": "augments/cadigans_epiphany.webp"
+    },
+    {
+      "name": "Carved Cunning",
+      "slug": "Carved_Cunning",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1 Ancient Augment",
+        "Helmets: Enemies which are on Full Life cannot Evade your Hits",
+        "Body Armours: Prevent +5% of Damage from Deflected Hits if you've Deflected no Hits Recently",
+        "Boots: Gain Onslaught for 4 seconds when your Marks Activate",
+        "Bonded:",
+        "Helmets: 30% increased Accuracy Rating",
+        "Body Armours: 8% increased Deflection Rating",
+        "Boots: Buffs on you expire 10% slower"
+      ],
+      "imageLocal": "augments/carved_cunning.webp"
+    },
+    {
+      "name": "Carved Majesty",
+      "slug": "Carved_Majesty",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1 Ancient Augment",
+        "Body Armours: +3 to Spirit per Idol socketed in your Equipment",
+        "Gloves: Companions gain Onslaught for 4 seconds on Hitting your Marked targets",
+        "Boots: 1% increased Movement Speed while Sprinting per Persistent Minion",
+        "Bonded:",
+        "Body Armours: 5% increased Spirit",
+        "Gloves: Companions deal 30% increased Damage",
+        "Boots: Minions have 12% increased maximum Life"
+      ],
+      "imageLocal": "augments/carved_majesty.webp"
+    },
+    {
+      "name": "Carved Mischief",
+      "slug": "Carved_Mischief",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1 Ancient Augment",
+        "Helmets: Gain Guard equal to 10% of maximum Life for 4 seconds on taking Savage Hit",
+        "Gloves: +5% to maximum Block chance if you've Blocked a Hit with a Blocking Skill Recently",
+        "Body Armours: 200% increased Stun Threshold if you've been Stunned Recently",
+        "Bonded:",
+        "Helmets: Buffs on you expire 10% slower",
+        "Gloves: 20% increased Block chance",
+        "Body Armours: 25% increased Stun Threshold"
+      ],
+      "imageLocal": "augments/carved_mischief.webp"
+    },
+    {
+      "name": "Carved Tenacity",
+      "slug": "Carved_Tenacity",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1 Ancient Augment",
+        "Helmets: Enemies have no Critical Damage Bonus for 4 seconds after you Blind them",
+        "Gloves: Enemies you Critically Hit get 100% reduced Life Regeneration Rate for 4 seconds",
+        "Boots: Your speed is unaffected by Slows while Sprinting",
+        "Bonded:",
+        "Helmets: 20% increased Blind Effect",
+        "Gloves: 15% increased Critical Hit Chance",
+        "Boots: 8% increased Movement Speed while Sprinting"
+      ],
+      "imageLocal": "augments/carved_tenacity.webp"
     },
     {
       "name": "Cat Idol",
@@ -81,10 +510,26 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Gloves: 15% increased Accuracy Rating",
-        "Sceptres: Allies in your Presence have 14% increased Critical Hit Chance"
+        "Gloves: 25% increased Accuracy Rating",
+        "Sceptres: Allies in your Presence have 14% increased Critical Hit Chance",
+        "Bonded:",
+        "Gloves: 30% increased Charm Charges gained",
+        "Sceptres: 25% increased Critical Hit Chance while Shapeshifted"
       ],
       "imageLocal": "augments/cat_talisman.webp"
+    },
+    {
+      "name": "Charging Rune",
+      "slug": "Charging_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Armour: 12% increased Runic Ward Regeneration Rate",
+        "Bonded:",
+        "Armour: Regenerate 15 Runic Ward per second"
+      ],
+      "imageLocal": "augments/charging_rune.webp"
     },
     {
       "name": "Cholotl's Soul Core of War",
@@ -93,7 +538,8 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Bows: 20% increased Projectile Speed"
+        "Limited to: 1",
+        "Bows: Projectiles have 20% chance to Chain an additional time from terrain"
       ],
       "imageLocal": "augments/cholotls_soul_core_of_war.webp"
     },
@@ -104,6 +550,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Martial Weapon: Adds 19 to 29 Chaos damage"
       ],
       "imageLocal": "augments/citaqualotls_soul_core_of_foulness.webp"
@@ -115,6 +562,7 @@
       "stack_max": null,
       "level_req": 60,
       "implicitMods": [
+        "Limited to: 1 Ancient Augment",
         "Body Armours: You Recoup 50% of Damage taken by your Offerings as Life",
         "Gloves: One of your Persistent Minions revives when an Offering expires",
         "Boots: Sacrifice 10% of maximum Life to gain that much Guard when you Dodge Roll"
@@ -128,7 +576,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Bows: Bow Attacks fire an additional Arrow"
+        "Limited to: 1",
+        "Bows: Bow Attacks fire 1 additional Arrows",
+        "Bonded:",
+        "Bows: 20% increased Projectile Speed"
       ],
       "imageLocal": "augments/countess_seskes_rune_of_archery.webp"
     },
@@ -139,7 +590,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Gloves: 20% increased Magnitude of Damaging Ailments you inflict"
+        "Limited to: 1",
+        "Gloves: 20% increased Magnitude of Damaging Ailments you inflict",
+        "Bonded:",
+        "Gloves: 15% increased Duration of Damaging Ailments on Enemies"
       ],
       "imageLocal": "augments/courtesan_mannans_rune_of_cruelty.webp"
     },
@@ -150,7 +604,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Body Armours: 50% increased Energy Shield Recharge Rate"
+        "Limited to: 1",
+        "Body Armours: 30% increased Energy Shield Recharge Rate",
+        "Bonded:",
+        "Body Armours: Add 50% of maximum Energy Shield to your Stun Threshold, Add 50% of maximum Energy Shield to your Ailment Threshold"
       ],
       "imageLocal": "augments/craiceanns_rune_of_recovery.webp"
     },
@@ -161,7 +618,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Body Armours: 50% reduced effect of Curses on you"
+        "Limited to: 1",
+        "Body Armours: 50% reduced effect of Curses on you",
+        "Bonded:",
+        "Body Armours: 8% increased Curse Magnitudes"
       ],
       "imageLocal": "augments/craiceanns_rune_of_warding.webp"
     },
@@ -173,10 +633,86 @@
       "level_req": 15,
       "implicitMods": [
         "Martial Weapon: Adds 7 to 11 Fire Damage",
-        "Wand or Staff: Gain 8% of Damage as Extra Fire Damage",
-        "Armour: +12% to Fire Resistance"
+        "Wand or Staff: Gain 14% of Damage as Extra Fire Damage",
+        "Armour: +14% to Fire Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Ignite Magnitude",
+        "Wand or Staff: 30% increased Ignite Magnitude",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/desert_rune.webp"
+    },
+    {
+      "name": "Emergent Instinct",
+      "slug": "Emergent_Instinct",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1 Ancient Augment",
+        "Helmets: Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits",
+        "Gloves: Regenerate 5% of maximum Life per Second if you have used a Command Skill Recently",
+        "Body Armours: Thorns Damage is Lucky against targets with Fully Broken Armour",
+        "Bonded:",
+        "Helmets: 30% increased Immobilisation Buildup",
+        "Gloves: 20% increased Life Regeneration rate",
+        "Body Armours: 30% increased Thorns damage"
+      ],
+      "imageLocal": "augments/emergent_instinct.webp"
+    },
+    {
+      "name": "Emergent Possibility",
+      "slug": "Emergent_Possibility",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1 Ancient Augment",
+        "Body Armours: 15% of Chaos Damage from Hits taken as Damage of a random Element",
+        "Gloves: Gain 1% of Damage as Extra Damage of a random Element per Rune Socketed in Equipped Items",
+        "Boots: 50% increased Runic Ward Regeneration Rate while Sprinting",
+        "Bonded:",
+        "Body Armours: +13% to Chaos Resistance",
+        "Gloves: 20% increased Elemental Damage",
+        "Boots: 15% increased Runic Ward Cost Efficiency"
+      ],
+      "imageLocal": "augments/emergent_possibility.webp"
+    },
+    {
+      "name": "Emergent Protection",
+      "slug": "Emergent_Protection",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1 Ancient Augment",
+        "Helmets: Gain 1 Endurance Charge on reaching Low Life, only once every 2 seconds",
+        "Gloves: Banners also grant 2% of Life Regenerated per second to affected targets",
+        "Boots: When you stop Sprinting, gain Guard equal to 4% of maximum Life per second spent Sprinting, up to a maximum of 20%, for 4 seconds",
+        "Bonded:",
+        "Helmets: 40% increased Endurance Charge Duration",
+        "Gloves: Regenerate 0.5% of maximum Life per second",
+        "Boots: 20% increased Guard gained"
+      ],
+      "imageLocal": "augments/emergent_protection.webp"
+    },
+    {
+      "name": "Emergent Vigour",
+      "slug": "Emergent_Vigour",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1 Ancient Augment",
+        "Helmets: +1 to maximum Life per 8 Armour on Equipped Helmet",
+        "Body Armours: Gain Maximum Energy Shield equal to 50% of total Strength Requirements of Equipped Armour Items",
+        "Boots: Hits against you have no Critical Damage Bonus while on Consecrated Ground",
+        "Bonded:",
+        "Helmets: +20 to Spirit",
+        "Body Armours: +20 to Strength",
+        "Boots: 20% increased Effect of Consecrated Ground you create"
+      ],
+      "imageLocal": "augments/emergent_vigour.webp"
     },
     {
       "name": "Estazunti's Soul Core of Convalescence",
@@ -185,8 +721,9 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Boots: 12% increased speed of Recoup Effects",
-        "Helmets: 8% of Damage taken Recouped as Life"
+        "Limited to: 1",
+        "Boots: 15% increased speed of Recoup Effects",
+        "Helmets: 10% of Damage taken Recouped as Life"
       ],
       "imageLocal": "augments/estazuntis_soul_core_of_convalescence.webp"
     },
@@ -197,7 +734,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Boots: 8% increased Deflection Rating while moving"
+        "Limited to: 1",
+        "Boots: 8% increased Deflection Rating while moving",
+        "Bonded:",
+        "Boots: Prevent +3% of Damage from Deflected Hits"
       ],
       "imageLocal": "augments/farruls_rune_of_grace.webp"
     },
@@ -208,7 +748,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Boots: 5% increased Movement Speed"
+        "Limited to: 1",
+        "Boots: 5% increased Movement Speed",
+        "Bonded:",
+        "Boots: 10% increased Cooldown Recovery Rate"
       ],
       "imageLocal": "augments/farruls_rune_of_the_chase.webp"
     },
@@ -219,7 +762,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Martial Weapon: 50% increased Attack Damage against Rare or Unique Enemies"
+        "Limited to: 1",
+        "Martial Weapon: 50% increased Attack Damage against Rare or Unique Enemies",
+        "Bonded:",
+        "Martial Weapon: +1 to Level of all Attack Skills"
       ],
       "imageLocal": "augments/farruls_rune_of_the_hunt.webp"
     },
@@ -230,8 +776,12 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Martial Weapon: Gain 13% of Damage as Extra Chaos Damage",
-        "Wand or Staff: Gain 13% of Damage as Extra Chaos Damage"
+        "Wand or Staff: Gain 13% of Damage as Extra Chaos Damage",
+        "Bonded:",
+        "Martial Weapon: Gain 8% of Damage as Extra Physical Damage",
+        "Wand or Staff: Gain 8% of Damage as Extra Physical Damage"
       ],
       "imageLocal": "augments/fenumus_rune_of_agony.webp"
     },
@@ -242,7 +792,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Gloves: 20% increased Withered Magnitude"
+        "Limited to: 1",
+        "Gloves: 20% increased Withered Magnitude",
+        "Bonded:",
+        "Gloves: +7% to Chaos Resistance"
       ],
       "imageLocal": "augments/fenumus_rune_of_draining.webp"
     },
@@ -253,7 +806,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Gloves: 8% increased Cast Speed"
+        "Limited to: 1",
+        "Gloves: 8% increased Cast Speed",
+        "Bonded:",
+        "Gloves: 20% increased Mana Cost Efficiency while on Low Mana"
       ],
       "imageLocal": "augments/fenumus_rune_of_spinning.webp"
     },
@@ -264,8 +820,12 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Body Armours: +2% to Quality of all Skills",
-        "Sceptres: 30% increased Presence Area of Effect"
+        "Limited to: 1",
+        "Body Armours: Other Idols socketed in this item gain the benefits of their Bonded modifiers, display additional socketable mods for idols [1]",
+        "Sceptres: 50% increased Presence Area of Effect",
+        "Bonded:",
+        "Body Armours: +5% to Quality of all Skills",
+        "Sceptres: Minions have 30% increased Area of Effect"
       ],
       "imageLocal": "augments/fox_talisman.webp"
     },
@@ -277,8 +837,12 @@
       "level_req": 15,
       "implicitMods": [
         "Martial Weapon: Adds 6 to 10 Cold Damage",
-        "Wand or Staff: Gain 8% of Damage as Extra Cold Damage",
-        "Armour: +12% to Cold Resistance"
+        "Wand or Staff: Gain 14% of Damage as Extra Cold Damage",
+        "Armour: +14% to Cold Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Freeze Buildup",
+        "Wand or Staff: 30% increased Freeze Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/glacial_rune.webp"
     },
@@ -289,7 +853,11 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "All Equipment: +10 to Dexterity"
+        "All Equipment: +12 to Dexterity",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 1 to 16 Lightning damage to Attacks",
+        "Wand or Staff: +80 to Evasion Rating",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_adept_rune.webp"
     },
@@ -300,11 +868,28 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "Martial Weapon: Leeches 3% of Physical Damage as Life",
-        "Wand or Staff: +35 to maximum Energy Shield",
-        "Armour: +40 to maximum Life"
+        "Martial Weapon: Leeches 7% of Physical Damage as Life",
+        "Wand or Staff: +60 to maximum Energy Shield",
+        "Armour: +75 to maximum Life",
+        "Bonded:",
+        "Martial Weapon: 5% increased maximum Life",
+        "Wand or Staff: 5% increased maximum Life",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_body_rune.webp"
+    },
+    {
+      "name": "Greater Charging Rune",
+      "slug": "Greater_Charging_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Armour: 16% increased Runic Ward Regeneration Rate",
+        "Bonded:",
+        "Armour: Regenerate 20 Runic Ward per second"
+      ],
+      "imageLocal": "augments/greater_charging_rune.webp"
     },
     {
       "name": "Greater Desert Rune",
@@ -314,8 +899,12 @@
       "level_req": 30,
       "implicitMods": [
         "Martial Weapon: Adds 13 to 16 Fire Damage",
-        "Wand or Staff: Gain 10% of Damage as Extra Fire Damage",
-        "Armour: +14% to Fire Resistance"
+        "Wand or Staff: Gain 16% of Damage as Extra Fire Damage",
+        "Armour: +18% to Fire Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Ignite Magnitude",
+        "Wand or Staff: 30% increased Ignite Magnitude",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_desert_rune.webp"
     },
@@ -327,8 +916,12 @@
       "level_req": 30,
       "implicitMods": [
         "Martial Weapon: Adds 9 to 15 Cold Damage",
-        "Wand or Staff: Gain 10% of Damage as Extra Cold Damage",
-        "Armour: +14% to Cold Resistance"
+        "Wand or Staff: Gain 16% of Damage as Extra Cold Damage",
+        "Armour: +18% to Cold Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Freeze Buildup",
+        "Wand or Staff: 30% increased Freeze Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_glacial_rune.webp"
     },
@@ -339,9 +932,13 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "Martial Weapon: Gain 24 Mana per enemy killed",
-        "Wand or Staff: 24% increased Mana Regeneration Rate",
-        "Armour: 18% increased Mana Regeneration Rate"
+        "Martial Weapon: Gain 30 Mana per enemy killed",
+        "Wand or Staff: 30% increased Mana Regeneration Rate",
+        "Armour: 18% increased Mana Regeneration Rate",
+        "Bonded:",
+        "Martial Weapon: 12% of Skill Mana Costs Converted to Life Costs",
+        "Wand or Staff: 16% increased Mana Cost Efficiency",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_inspiration_rune.webp"
     },
@@ -353,8 +950,12 @@
       "level_req": 30,
       "implicitMods": [
         "Martial Weapon: 18% increased Physical Damage",
-        "Wand or Staff: 30% increased Spell Damage",
-        "Armour: 18% increased Armour, Evasion and Energy Shield"
+        "Wand or Staff: 50% increased Spell Damage",
+        "Armour: 18% increased Armour, Evasion and Energy Shield",
+        "Bonded:",
+        "Martial Weapon: 20% increased effect of Fully Broken Armour",
+        "Wand or Staff: 15% increased Immobilisation Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_iron_rune.webp"
     },
@@ -365,9 +966,13 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "Martial Weapon: Leeches 2.5% of Physical Damage as Mana",
-        "Wand or Staff: +50 to maximum Mana",
-        "Armour: +35 to maximum Mana"
+        "Martial Weapon: Leeches 7% of Physical Damage as Mana",
+        "Wand or Staff: +75 to maximum Mana",
+        "Armour: +40 to maximum Mana",
+        "Bonded:",
+        "Martial Weapon: 5% increased maximum Mana",
+        "Wand or Staff: 5% increased maximum Mana",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_mind_rune.webp"
     },
@@ -378,9 +983,13 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "Martial Weapon: Gain 30 Life per enemy killed",
-        "Wand or Staff: 18% increased Energy Shield Recharge Rate",
-        "Armour: Regenerate 0.35% of maximum Life per second"
+        "Martial Weapon: Gain 35 Life per enemy killed",
+        "Wand or Staff: 10% increased Energy Shield Recharge Rate",
+        "Armour: Regenerate 0.45% of maximum Life per second",
+        "Bonded:",
+        "Martial Weapon: Regenerate 0.4% of maximum Life per second",
+        "Wand or Staff: 8% of Damage taken Recouped as Life",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_rebirth_rune.webp"
     },
@@ -391,7 +1000,11 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "All Equipment: +10 to Intelligence"
+        "All Equipment: +12 to Intelligence",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 5 to 8 Cold damage to Attacks",
+        "Wand or Staff: +50 to maximum Energy Shield",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_resolve_rune.webp"
     },
@@ -402,7 +1015,11 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "All Equipment: +10 to Strength"
+        "All Equipment: +12 to Strength",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 6 to 10 Fire damage to Attacks",
+        "Wand or Staff: +100 to Armour",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_robust_rune.webp"
     },
@@ -414,7 +1031,10 @@
       "level_req": null,
       "implicitMods": [
         "Martial Weapon: 8% increased Skill Speed",
-        "Armour: Debuffs on you expire 8% faster"
+        "Armour: Debuffs on you expire 8% faster",
+        "Bonded:",
+        "Martial Weapon: 15% increased Reservation Efficiency of Herald Skills",
+        "Armour: 15% increased Elemental Ailment Threshold"
       ],
       "imageLocal": "augments/greater_rune_of_alacrity.webp"
     },
@@ -425,8 +1045,11 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Minions gain 10% of their Physical Damage as Extra Lightning Damage",
-        "Armour: Minions take 10% of Physical Damage as Lightning Damage"
+        "Martial Weapon: Minions Gain 10% of their Physical Damage as Extra Lightning Damage",
+        "Armour: Minions take 10% of Physical Damage as Lightning Damage",
+        "Bonded:",
+        "Martial Weapon: Minions deal 20% increased Damage",
+        "Armour: Minions have +10% to all Elemental Resistances"
       ],
       "imageLocal": "augments/greater_rune_of_leadership.webp"
     },
@@ -438,7 +1061,10 @@
       "level_req": null,
       "implicitMods": [
         "Martial Weapon: Attacks with this Weapon have 10% chance to inflict Exposure",
-        "Armour: 10% reduced effect of Shock on you"
+        "Armour: 10% reduced effect of Shock on you",
+        "Bonded:",
+        "Martial Weapon: 20% increased Exposure Effect",
+        "Armour: 10% reduced Shock duration on you"
       ],
       "imageLocal": "augments/greater_rune_of_nobility.webp"
     },
@@ -450,7 +1076,10 @@
       "level_req": null,
       "implicitMods": [
         "Martial Weapon: Meta Skills gain 10% increased Energy",
-        "Armour: 1 to 100 Lightning Thorns damage"
+        "Armour: 1 to 100 Lightning Thorns damage",
+        "Bonded:",
+        "Martial Weapon: Invocated Spells have 25% chance to consume half as much Energy",
+        "Armour: 15% increased Thorns damage"
       ],
       "imageLocal": "augments/greater_rune_of_tithing.webp"
     },
@@ -461,9 +1090,13 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "Martial Weapon: Causes 30% increased Stun Buildup",
-        "Wand or Staff: Gain additional Stun Threshold equal to 14% of maximum Energy Shield",
-        "Armour: +80 to Stun Threshold"
+        "Martial Weapon: Causes 40% increased Stun Buildup",
+        "Wand or Staff: Add 14% of maximum Energy Shield to your Stun Threshold",
+        "Armour: +110 to Stun and Ailment Threshold",
+        "Bonded:",
+        "Martial Weapon: 40% increased Damage against Immobilised Enemies",
+        "Wand or Staff: 30% increased Immobilisation Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_stone_rune.webp"
     },
@@ -475,8 +1108,12 @@
       "level_req": 30,
       "implicitMods": [
         "Martial Weapon: Adds 1 to 30 Lightning Damage",
-        "Wand or Staff: Gain 10% of Damage as Extra Lightning Damage",
-        "Armour: +14% to Lightning Resistance"
+        "Wand or Staff: Gain 16% of Damage as Extra Lightning Damage",
+        "Armour: +18% to Lightning Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Magnitude of Shock you inflict",
+        "Wand or Staff: 30% increased Magnitude of Shock you inflict",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_storm_rune.webp"
     },
@@ -499,11 +1136,28 @@
       "stack_max": 10,
       "level_req": 30,
       "implicitMods": [
-        "Martial Weapon: +110 to Accuracy Rating",
+        "Martial Weapon: +120 to Accuracy Rating",
         "Wand or Staff: 24% increased Critical Hit Chance for Spells",
-        "Armour: 12% increased Life and Mana Recovery from Flasks"
+        "Armour: 16% increased Life and Mana Recovery from Flasks",
+        "Bonded:",
+        "Martial Weapon: Attacks have +1% to Critical Hit Chance",
+        "Wand or Staff: 25% increased Critical Damage Bonus",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/greater_vision_rune.webp"
+    },
+    {
+      "name": "Greater Ward Rune",
+      "slug": "Greater_Ward_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Armour: +25 to maximum Runic Ward",
+        "Bonded:",
+        "Armour: 15% increased Global Armour, Evasion and Energy Shield"
+      ],
+      "imageLocal": "augments/greater_ward_rune.webp"
     },
     {
       "name": "Guatelitzi's Soul Core of Endurance",
@@ -512,6 +1166,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Martial Weapon: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
         "Wand or Staff: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge"
       ],
@@ -524,11 +1179,28 @@
       "stack_max": null,
       "level_req": 60,
       "implicitMods": [
-        "Helmets: Gain Armour equal to 25% of Life Lost from Hits in the past 8 seconds",
+        "Limited to: 1 Ancient Augment",
+        "Helmets: Gain Armour equal to 35% of Life Lost from Hits in the past 8 seconds",
         "Body Armours: 10% of Physical Damage prevented Recouped as Life",
         "Boots: Lose 5% of maximum Life per second while Sprinting, 25% increased Movement Speed while Sprinting"
       ],
       "imageLocal": "augments/guatelitzis_thesis.webp"
+    },
+    {
+      "name": "Hawk Idol",
+      "slug": "Hawk_Idol",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Body Armours: 10% increased Deflection Rating",
+        "Sceptres: Companions have 12% increased Attack Speed",
+        "Bonded:",
+        "Body Armours: +12% to Cold Resistance",
+        "Sceptres: 8% increased Attack Speed while your Companion is in your Presence"
+      ],
+      "imageLocal": "augments/hawk_idol.webp"
     },
     {
       "name": "Hayoxi's Soul Core of Heatproofing",
@@ -537,6 +1209,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Helmets: +40% of Armour also applies to Cold Damage"
       ],
       "imageLocal": "augments/hayoxis_soul_core_of_heatproofing.webp"
@@ -548,9 +1221,28 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Wand or Staff: +1 to Level of all Spell Skills"
+        "Limited to: 1",
+        "Wand or Staff: +1 to Level of all Spell Skills",
+        "Bonded:",
+        "Wand or Staff: Archon recovery period expires 30% faster"
       ],
       "imageLocal": "augments/hedgewitch_assandras_rune_of_wisdom.webp"
+    },
+    {
+      "name": "Idol of Alira",
+      "slug": "Idol_of_Alira",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Helmets: 15% chance when you gain a Power Charge to gain an additional Power Charge",
+        "Sceptres: If you would gain a Power Charge, Allies in your Presence gain that Charge instead",
+        "Bonded:",
+        "Helmets: +1 to Maximum Power Charges",
+        "Sceptres: 40% increased maximum Energy Shield if you've consumed a Power Charge Recently"
+      ],
+      "imageLocal": "augments/idol_of_alira.webp"
     },
     {
       "name": "Idol of Eeshta",
@@ -559,7 +1251,12 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Helmets: 12% increased Cost Efficiency"
+        "Limited to: 1",
+        "Helmets: 15% increased Cost Efficiency",
+        "Sceptres: 15% increased Mana Recovery rate while your Companion is in your Presence",
+        "Bonded:",
+        "Helmets: Meta Skills have 15% increased Reservation Efficiency",
+        "Sceptres: 8% increased Life Recovery Rate while your Companion is in your Presence"
       ],
       "imageLocal": "augments/talisman_of_eeshta.webp"
     },
@@ -570,9 +1267,48 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Helmets: Enemies you Curse take 6% increased Damage"
+        "Limited to: 1",
+        "Helmets: Enemies you Curse take 6% increased Damage",
+        "Sceptres: 20% increased Curse Duration",
+        "Bonded:",
+        "Helmets: 20% increased Area of Effect of Curses",
+        "Sceptres: Curse zones erupt after 20% reduced delay"
       ],
       "imageLocal": "augments/talisman_of_egrin.webp"
+    },
+    {
+      "name": "Idol of Eramir",
+      "slug": "Idol_of_Eramir",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Body Armours: Skills have 10% chance to not remove Charges but still count as consuming them",
+        "Sceptres: Allies in your Presence share Charges with you",
+        "Bonded:",
+        "Body Armours: 15% chance for Charms you use to not consume Charges",
+        "Sceptres: 25% increased Endurance, Frenzy and Power Charge Duration"
+      ],
+      "imageLocal": "augments/idol_of_eramir.webp"
+    },
+    {
+      "name": "Idol of Greust",
+      "slug": "Idol_of_Greust",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Parrying Shields: Gain Deflection Rating equal to 20% of Evasion Rating",
+        "Other Shields: +25% of Armour also applies to Elemental Damage",
+        "Sceptres: Companions deal 10% more Damage for each different type of dead Companion you have",
+        "Bonded:",
+        "Parrying Shields: 12% increased Damage for each type of Elemental Ailment on Enemy",
+        "Other Shields: 12% increased Damage for each type of Elemental Ailment on Enemy",
+        "Sceptres: Recover 3% of maximum Life when one of your Minions is Revived"
+      ],
+      "imageLocal": "augments/idol_of_greust.webp"
     },
     {
       "name": "Idol of Grold",
@@ -581,9 +1317,30 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Gloves: 20% increased total Power counted by Warcries"
+        "Limited to: 1",
+        "Boots: 50% increased total Power counted by Warcries",
+        "Sceptres: 15% increased Damage per each different Companion in your Presence",
+        "Bonded:",
+        "Boots: 30% increased Glory generation",
+        "Sceptres: 15% increased Reservation Efficiency of Companion Skills"
       ],
       "imageLocal": "augments/talisman_of_grold.webp"
+    },
+    {
+      "name": "Idol of Kraityn",
+      "slug": "Idol_of_Kraityn",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Gloves: 15% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+        "Sceptres: If you would gain a Frenzy Charge, Allies in your Presence gain that Charge instead",
+        "Bonded:",
+        "Gloves: +1 to Maximum Frenzy Charges",
+        "Sceptres: 40% increased Evasion Rating if you've consumed a Frenzy Charge Recently"
+      ],
+      "imageLocal": "augments/idol_of_kraityn.webp"
     },
     {
       "name": "Idol of Maxarius",
@@ -592,9 +1349,30 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Body Armours: +1 Charm Slot"
+        "Limited to: 1",
+        "Body Armours: +1 Charm Slots",
+        "Sceptres: Flasks gain 0.3 charges per Second",
+        "Bonded:",
+        "Body Armours: Storm Skills have +1 to Limit",
+        "Sceptres: 20% increased Life and Mana Recovery from Flasks"
       ],
       "imageLocal": "augments/talisman_of_maxarius.webp"
+    },
+    {
+      "name": "Idol of Oak",
+      "slug": "Idol_of_Oak",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Boots: 15% chance when you gain an Endurance Charge to gain an additional Endurance Charge",
+        "Sceptres: If you would gain an Endurance Charge, Allies in your Presence gain that Charge instead",
+        "Bonded:",
+        "Boots: +1 to Maximum Endurance Charges",
+        "Sceptres: 40% increased Armour if you've consumed an Endurance Charge Recently"
+      ],
+      "imageLocal": "augments/idol_of_oak.webp"
     },
     {
       "name": "Idol of Ralakesh",
@@ -603,9 +1381,32 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Helmets: 8% increased Reservation Efficiency of Minion Skills"
+        "Limited to: 1",
+        "Helmets: 8% increased Reservation Efficiency of Minion Skills",
+        "Sceptres: 40% increased Armour, Evasion and Energy Shield while your Companion is in your Presence",
+        "Bonded:",
+        "Helmets: Minions Revive 8% faster",
+        "Sceptres: Companions have 25% increased maximum Life"
       ],
       "imageLocal": "augments/talisman_of_ralakesh.webp"
+    },
+    {
+      "name": "Idol of Silk",
+      "slug": "Idol_of_Silk",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Shields: 15% increased Block chance while your Companion is in your Presence",
+        "Bucklers: companions gain onslaught when you parry [1]",
+        "Sceptres: Companions in your Presence gain 1 Rage on hit",
+        "Bonded:",
+        "Shields: +3% to maximum Block chance",
+        "Bucklers: 30% increased Parry Range",
+        "Sceptres: Companions have 30% increased Area of Effect"
+      ],
+      "imageLocal": "augments/idol_of_silk.webp"
     },
     {
       "name": "Idol of Sirrius",
@@ -614,7 +1415,12 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Gloves: 8% increased Attack Speed"
+        "Limited to: 1",
+        "Gloves: 8% increased Attack Speed",
+        "Sceptres: Allies in your Presence have 8% increased Movement Speed",
+        "Bonded:",
+        "Gloves: 20% reduced Slowing Potency of Debuffs on You",
+        "Sceptres: 4% increased Movement Speed"
       ],
       "imageLocal": "augments/talisman_of_sirrius.webp"
     },
@@ -625,9 +1431,78 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Martial Weapon: 25% reduced Poison Duration, Targets can be affected by +1 of your Poisons at the same time"
+        "Limited to: 1",
+        "Martial Weapon: Poisons you inflict deal Damage 10% slower, Targets can be affected by +1 of your Poisons at the same time",
+        "Sceptres: Allies in your Presence deal 13 to 27 added Attack Chaos Damage",
+        "Bonded:",
+        "Martial Weapon: Gain 13% of Physical Damage as extra Chaos Damage",
+        "Sceptres: 15% increased Withered Magnitude"
       ],
       "imageLocal": "augments/talisman_of_thruldana.webp"
+    },
+    {
+      "name": "Idol of Yeena",
+      "slug": "Idol_of_Yeena",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Boots: 30% increased Skill Effect Duration for Plant Skills",
+        "Sceptres: Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time",
+        "Bonded:",
+        "Boots: Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time",
+        "Sceptres: 30% increased Skill Effect Duration for Plant Skills"
+      ],
+      "imageLocal": "augments/idol_of_yeena.webp"
+    },
+    {
+      "name": "Idol of the Martyr",
+      "slug": "Idol_of_the_Martyr",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Martial Weapon, Wand or Staff: 25% reduced Spirit, Meta Skills gain 40% increased Energy",
+        "Sceptres: 40% reduced Presence Area of Effect, Aura Skills have 25% increased Magnitudes",
+        "Bonded:",
+        "Martial Weapon, Wand or Staff: Invocated skills have 25% increased Maximum Energy, Meta Skills have 25% reduced Reservation Efficiency",
+        "Sceptres: Allies in your Presence Regenerate 3% of your Maximum Life per second, 25% reduced Life Regeneration rate"
+      ],
+      "imageLocal": "augments/idol_of_the_martyr.webp"
+    },
+    {
+      "name": "Idol of the Pharisee",
+      "slug": "Idol_of_the_Pharisee",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Martial Weapon, Wand or Staff: Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana, 30% reduced maximum Mana",
+        "Sceptres: 30% reduced Mana Cost Efficiency of Command Skills, Minions deal 60% increased Damage with Command Skills",
+        "Bonded:",
+        "Martial Weapon, Wand or Staff: 30% reduced Mana Cost Efficiency, 12% increased Skill Speed while on Low Mana",
+        "Sceptres: Temporary Minion Skills have +2 to Limit of Minions summoned, 25% reduced Reservation Efficiency of Minion Skills"
+      ],
+      "imageLocal": "augments/idol_of_the_pharisee.webp"
+    },
+    {
+      "name": "Idol of the Sycophant",
+      "slug": "Idol_of_the_Sycophant",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Martial Weapon, Wand or Staff: Gain 20% of Damage as Extra Damage of a random Element, -20% to all Elemental Resistances",
+        "Sceptres: Companions in your Presence have -20% to all Elemental Resistances, Companions in your Presence Gain 20% of Damage as Extra Damage of a random Element",
+        "Bonded:",
+        "Martial Weapon, Wand or Staff: Gain 20% of Damage as Extra Chaos Damage, -20% to Chaos Resistance",
+        "Sceptres: Allies in your Presence Gain 20% of Damage as Extra Chaos Damage, Companions in your Presence have -20% to Chaos Resistance"
+      ],
+      "imageLocal": "augments/idol_of_the_sycophant.webp"
     },
     {
       "name": "Inspiration Rune",
@@ -636,11 +1511,29 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "Martial Weapon: Gain 16 Mana per enemy killed",
-        "Wand or Staff: 20% increased Mana Regeneration Rate",
-        "Armour: 15% increased Mana Regeneration Rate"
+        "Martial Weapon: Gain 20 Mana per enemy killed",
+        "Wand or Staff: 25% increased Mana Regeneration Rate",
+        "Armour: 15% increased Mana Regeneration Rate",
+        "Bonded:",
+        "Martial Weapon: 12% of Skill Mana Costs Converted to Life Costs",
+        "Wand or Staff: 16% increased Mana Cost Efficiency",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/inspiration_rune.webp"
+    },
+    {
+      "name": "Ire of Aldur",
+      "slug": "Ire_of_Aldur",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Socket-bound",
+        "Weapon: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers",
+        "Bonded:",
+        "Weapon: 25% increased Lightning Damage"
+      ],
+      "imageLocal": "augments/ire_of_aldur.webp"
     },
     {
       "name": "Iron Rune",
@@ -650,10 +1543,170 @@
       "level_req": 15,
       "implicitMods": [
         "Martial Weapon: 16% increased Physical Damage",
-        "Wand or Staff: 25% increased Spell Damage",
-        "Armour: 16% increased Armour, Evasion and Energy Shield"
+        "Wand or Staff: 40% increased Spell Damage",
+        "Armour: 16% increased Armour, Evasion and Energy Shield",
+        "Bonded:",
+        "Martial Weapon: 20% increased effect of Fully Broken Armour",
+        "Wand or Staff: 15% increased Immobilisation Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/iron_rune.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Abundance",
+      "slug": "Jiquanis_Soul_Core_of_Abundance",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Plant Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_abundance.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Automation",
+      "slug": "Jiquanis_Soul_Core_of_Automation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Totem Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_automation.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Malediction",
+      "slug": "Jiquanis_Soul_Core_of_Malediction",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Curse Skills"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_malediction.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Munitions",
+      "slug": "Jiquanis_Soul_Core_of_Munitions",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Grenade Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_munitions.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Quaking",
+      "slug": "Jiquanis_Soul_Core_of_Quaking",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Slam Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_quaking.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Radiance",
+      "slug": "Jiquanis_Soul_Core_of_Radiance",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Herald Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_radiance.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Rallying",
+      "slug": "Jiquanis_Soul_Core_of_Rallying",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Warcry Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_rallying.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Rippling",
+      "slug": "Jiquanis_Soul_Core_of_Rippling",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Nova Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_rippling.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Severing",
+      "slug": "Jiquanis_Soul_Core_of_Severing",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Strike Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_severing.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Snares",
+      "slug": "Jiquanis_Soul_Core_of_Snares",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Hazard Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_snares.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Squalls",
+      "slug": "Jiquanis_Soul_Core_of_Squalls",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Wind Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_squalls.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Targeting",
+      "slug": "Jiquanis_Soul_Core_of_Targeting",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Mark Skills"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_targeting.webp"
+    },
+    {
+      "name": "Jiquani's Soul Core of Thundering",
+      "slug": "Jiquanis_Soul_Core_of_Thundering",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 to Level of all Storm Skill Gems"
+      ],
+      "imageLocal": "augments/jiquanis_soul_core_of_thundering.webp"
     },
     {
       "name": "Jiquani's Thesis",
@@ -662,11 +1715,42 @@
       "stack_max": null,
       "level_req": 60,
       "implicitMods": [
-        "Helmets: +1 to maximum Mana per 2 Item Energy Shield on Equipped Helmet",
-        "Gloves: Energy Shield Recharge starts after spending a total of  2000 Mana, no more than once every 2 seconds",
-        "Boots: Increases and Reductions to Movement Speed also  apply to Energy Shield Recharge Rate"
+        "Limited to: 1 Ancient Augment",
+        "Helmets: +1 to maximum Mana per 3 Item Armour on Equipped Helmet",
+        "Gloves: Energy Shield Recharge starts after spending a total of 2000 Mana, no more than once every 2 seconds",
+        "Boots: Increases and Reductions to Movement Speed also apply to Energy Shield Recharge Rate"
       ],
       "imageLocal": "augments/jiquanis_thesis.webp"
+    },
+    {
+      "name": "Katla's Gloom",
+      "slug": "Katlas_Gloom",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Gloves: Can roll Decay modifiers",
+        "Bonded:",
+        "Gloves: 25% reduced Effect of Non-Damaging Ailments on you"
+      ],
+      "imageLocal": "augments/katlas_gloom.webp"
+    },
+    {
+      "name": "Kolr's Hunt",
+      "slug": "Kolrs_Hunt",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Gloves: Can roll Marksman modifiers",
+        "Bonded:",
+        "Gloves: 20% increased Projectile Damage"
+      ],
+      "imageLocal": "augments/kolrs_hunt.webp"
     },
     {
       "name": "Kurgal's Gaze",
@@ -675,6 +1759,7 @@
       "stack_max": null,
       "level_req": 60,
       "implicitMods": [
+        "Limited to: 1 Ancient Augment",
         "Helmets: Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate",
         "Gloves: 40% increased effect of Arcane Surge on you",
         "Boots: 15% increased Mana Cost Efficiency if you haven't Dodge Rolled Recently"
@@ -688,9 +1773,1107 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Martial Weapon: Adds 19 to 28 Cold Damage"
+        "Limited to: 1",
+        "Martial Weapon: Adds 19 to 28 Cold Damage against Chilled Enemies",
+        "Bonded:",
+        "Martial Weapon: +2% to Maximum Cold Resistance"
       ],
       "imageLocal": "augments/lady_hestras_rune_of_winter.webp"
+    },
+    {
+      "name": "Legacy of Adonia's Ego",
+      "slug": "Legacy_of_Adonias_Ego",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Wands: +1 to Maximum Power Charges",
+        "Bonded:",
+        "Wands: +65 to maximum Mana"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Aegis Aurora",
+      "slug": "Legacy_of_Aegis_Aurora",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Shields: +5% Chance to Block",
+        "Bonded:",
+        "Shields: 20% increased Energy Shield Recharge Rate"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Alkem Eira",
+      "slug": "Legacy_of_Alkem_Eira",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Shields: 30% of damage Blocked is Recouped as Mana",
+        "Bonded:",
+        "Shields: 20% of damage Blocked is Recouped as Mana"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Amor Mandragora",
+      "slug": "Legacy_of_Amor_Mandragora",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Talismans: Gain 1 Druidic Prowess for every 20 total Rage spent",
+        "Bonded:",
+        "Talismans: Enemies in your Presence are Hindered"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Ashrend",
+      "slug": "Legacy_of_Ashrend",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: Cannot be Ignited, -10 Physical Damage taken from Attack Hits",
+        "Bonded:",
+        "Body Armours: +35% to Fire Resistance"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Blackbraid",
+      "slug": "Legacy_of_Blackbraid",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: +50% of Armour also applies to Elemental Damage",
+        "Bonded:",
+        "Body Armours: +15% to all Elemental Resistances"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Bluetongue",
+      "slug": "Legacy_of_Bluetongue",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "One Hand Swords: 75% increased Damage while on Low Mana",
+        "Bonded:",
+        "One Hand Swords: 5% increased maximum Mana"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Brain Rattler",
+      "slug": "Legacy_of_Brain_Rattler",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Two Hand Maces: All damage with this Weapon causes Electrocution buildup",
+        "Bonded:",
+        "Two Hand Maces: Damage Penetrates 10% Lightning Resistance"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Bramblejack",
+      "slug": "Legacy_of_Bramblejack",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: 250% of Melee Physical Damage taken reflected to Attacker",
+        "Bonded:",
+        "Body Armours: Regenerate 3% of maximum Life per second while Surrounded"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Briarpatch",
+      "slug": "Legacy_of_Briarpatch",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Boots: +15% to Thorns Critical Hit Chance",
+        "Bonded:",
+        "Boots: 15% increased Thorns Critical Damage Bonus"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Briskwrap",
+      "slug": "Legacy_of_Briskwrap",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: Gain Deflection Rating equal to 30% of Evasion Rating",
+        "Bonded:",
+        "Body Armours: 35% increased Flask Mana Recovery rate"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Bristleboar",
+      "slug": "Legacy_of_Bristleboar",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: Every Rage also grants 1 Life Regeneration per second, Gain 5 Rage when Hit by an Enemy",
+        "Bonded:",
+        "Body Armours: +3 to Maximum Rage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Brynhand's Mark",
+      "slug": "Legacy_of_Brynhands_Mark",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "One Hand Maces: Causes Double Stun Buildup",
+        "Bonded:",
+        "One Hand Maces: Adds 14 to 20 Physical Damage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Bushwhack",
+      "slug": "Legacy_of_Bushwhack",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Boots: Physical Damage is Pinning",
+        "Bonded:",
+        "Boots: +20 to Dexterity"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Candlemaker",
+      "slug": "Legacy_of_Candlemaker",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Gloves: 40% increased Fire Damage, Flammability Magnitude is doubled",
+        "Bonded:",
+        "Gloves: 20% increased Ignite Duration on Enemies"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Chernobog's Pillar",
+      "slug": "Legacy_of_Chernobogs_Pillar",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Shields: Gain 1% of damage as Fire damage per 2% Chance to Block",
+        "Bonded:",
+        "Shields: +30% to Chaos Resistance"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Crown of Thorns",
+      "slug": "Legacy_of_Crown_of_Thorns",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: Pain Attunement",
+        "Bonded:",
+        "Helmets: 17 to 26 Physical Thorns damage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Cursecarver",
+      "slug": "Legacy_of_Cursecarver",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Wands: +3 to Level of all Curse Skills",
+        "Bonded:",
+        "Wands: 35% increased Mana Regeneration Rate"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Deathblow",
+      "slug": "Legacy_of_Deathblow",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Gloves: Culling Strike",
+        "Bonded:",
+        "Gloves: Gain 30 Life per enemy killed"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Deidbell",
+      "slug": "Legacy_of_Deidbell",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: Warcries Explode Corpses dealing 10% of their Life as Physical Damage",
+        "Bonded:",
+        "Helmets: Warcry Skills have 20% increased Area of Effect"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Dionadair",
+      "slug": "Legacy_of_Dionadair",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Shields: Stun Threshold is Doubled while Blocking",
+        "Bonded:",
+        "Shields: 15% increased Stun Threshold"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Duality",
+      "slug": "Legacy_of_Duality",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Quarterstaves: Gain 250 Guard for 0.5 seconds per Combo expended when using Skills",
+        "Bonded:",
+        "Quarterstaves: Gain Finality for 0.2 seconds per Combo expended when using Skills"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Dunkelhalt",
+      "slug": "Legacy_of_Dunkelhalt",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Bucklers: 50% increased Parried Debuff Magnitude",
+        "Bonded:",
+        "Bucklers: 50% increased Parry Damage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Dusk Vigil",
+      "slug": "Legacy_of_Dusk_Vigil",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Staves: Gain 30% of Physical Damage as Extra Fire Damage",
+        "Bonded:",
+        "Staves: Triggered Spells deal 20% increased Spell Damage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Edyrn's Tusks",
+      "slug": "Legacy_of_Edyrns_Tusks",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: 120 to 160 Physical Thorns damage",
+        "Bonded:",
+        "Body Armours: 35% increased Thorns damage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Elevore",
+      "slug": "Legacy_of_Elevore",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: Use a Random Charm when you Deflect a Hit",
+        "Bonded:",
+        "Helmets: Charms gain 0.5 charges per Second"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Erian's Cobble",
+      "slug": "Legacy_of_Erians_Cobble",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: +30 to Accuracy Rating, +10 to maximum Life, +10 to maximum Mana, 10% increased Rarity of Items found, 10% increased Critical Hit Chance, +5 to all Attributes, +5% to all Elemental Resistances, 3 Life Regeneration per second",
+        "Bonded:",
+        "Helmets: +20 to Armour, +20 to Evasion Rating, +20 to maximum Energy Shield"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Ervig's Cane",
+      "slug": "Legacy_of_Ervigs_Cane",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Staves: Enemies you Heavy Stun are permanently Crushed",
+        "Bonded:",
+        "Staves: Cannot be Light Stunned while Channeling"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Eyes of the Runefather",
+      "slug": "Legacy_of_Eyes_of_the_Runefather",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Shields: Off-hand Hits inflict Runefather's Challenge",
+        "Bonded:",
+        "Shields: +45% to Cold Resistance"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Ezomyte Peak",
+      "slug": "Legacy_of_Ezomyte_Peak",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: 15% increased Area of Effect, Unwavering Stance",
+        "Bonded:",
+        "Helmets: 50% reduced Slowing Potency of Debuffs on You"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Facebreaker",
+      "slug": "Legacy_of_Facebreaker",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Gloves: +1 to Armour per Strength",
+        "Bonded:",
+        "Gloves: 1% increased Damage per 15 Strength"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Foxshade",
+      "slug": "Legacy_of_Foxshade",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: 10% increased Movement Speed when on Full Life, 100% increased Evasion Rating when on Full Life",
+        "Bonded:",
+        "Body Armours: 20% increased Evasion Rating"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Gatecrasher",
+      "slug": "Legacy_of_Gatecrasher",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Crossbows: Physical Damage from Hits also Contributes to Shock Chance",
+        "Bonded:",
+        "Crossbows: Loads an additional bolt"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Greentusk",
+      "slug": "Legacy_of_Greentusk",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "One Hand Swords: Parried Debuff lasts for an additional +1 second",
+        "Bonded:",
+        "One Hand Swords: 20% increased Parry Hit Area of Effect"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Greymake",
+      "slug": "Legacy_of_Greymake",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: +50 to all Attributes",
+        "Bonded:",
+        "Helmets: +1 Maximum Life per Level"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Hoghunt",
+      "slug": "Legacy_of_Hoghunt",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Two Hand Maces: +3% to Critical Hit Chance, Maim on Critical Hit",
+        "Bonded:",
+        "Two Hand Maces: 25% increased Attack Damage against Maimed Enemies"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Horns of Brynden",
+      "slug": "Legacy_of_Horns_of_Brynden",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: Every Rage also grants 1% increased Armour, Gain 1 Rage on Melee Hit",
+        "Bonded:",
+        "Helmets: +3 to Maximum Rage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Hrimnor's Hymn",
+      "slug": "Legacy_of_Hrimnors_Hymn",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Two Hand Maces: 40% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+        "Bonded:",
+        "Two Hand Maces: 15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Ironbound",
+      "slug": "Legacy_of_Ironbound",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Bows: Hits with this weapon have 1 to 3 Added Physical Damage per 1% Block Chance",
+        "Bonded:",
+        "Bows: 3% increased Block chance per 100 total Item Armour on Equipped Armour Items"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Keeper of the Arc",
+      "slug": "Legacy_of_Keeper_of_the_Arc",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: Runic Influx",
+        "Bonded:",
+        "Helmets: 25% increased Mana Regeneration Rate"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Kingsguard",
+      "slug": "Legacy_of_Kingsguard",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: Recover 5% of maximum Life for each Endurance Charge consumed",
+        "Bonded:",
+        "Body Armours: +30 to maximum Life"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Legionstride",
+      "slug": "Legacy_of_Legionstride",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Boots: +10% to Block chance",
+        "Bonded:",
+        "Boots: 10% reduced Damage taken from Projectile Hits"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Lifesprig",
+      "slug": "Legacy_of_Lifesprig",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Wands: After spending 200 mana your next Plant skill will be Overgrown",
+        "Bonded:",
+        "Wands: Leeches 1% of maximum Life when you Cast a Spell"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Mjölner",
+      "slug": "Legacy_of_Mj%C3%B6lner",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "One Hand Maces: +200 Intelligence Requirement, +3 to Level of all Lightning Skills",
+        "Bonded:",
+        "One Hand Maces: +1 to Level of all Lightning Skills"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Northpaw",
+      "slug": "Legacy_of_Northpaw",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Gloves: Base Critical Hit Chance for Attacks with Weapons is 7%",
+        "Bonded:",
+        "Gloves: 15% increased Critical Damage Bonus"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Oaksworn",
+      "slug": "Legacy_of_Oaksworn",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Shields: 50% increased Life Regeneration rate",
+        "Bonded:",
+        "Shields: 50 Life Regeneration per second"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Obern's Bastion",
+      "slug": "Legacy_of_Oberns_Bastion",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Boots: 200% increased Stun Recovery",
+        "Bonded:",
+        "Boots: 40% reduced Chill Duration on you, 40% reduced Freeze Duration on you"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Olrovasara",
+      "slug": "Legacy_of_Olrovasara",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "One Hand Maces: On Hitting an enemy, gains maximum added Lightning damage equal to the enemy's Power for 20 seconds, up to a total of 120",
+        "Bonded:",
+        "One Hand Maces: 15% increased Attack Speed"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Quill Rain",
+      "slug": "Legacy_of_Quill_Rain",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Bows: 50% increased Attack Speed, 20% less Attack Damage",
+        "Bonded:",
+        "Bows: 70% increased Arrow Speed"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Redbeak",
+      "slug": "Legacy_of_Redbeak",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "One Hand Swords: 75% increased Damage while on Low Life",
+        "Bonded:",
+        "One Hand Swords: 5% increased maximum Life"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Rondel de Ezo",
+      "slug": "Legacy_of_Rondel_de_Ezo",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Bucklers: Curse Enemies with Enfeeble on Block",
+        "Bonded:",
+        "Bucklers: 100% increased Block chance against Projectiles"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Runeseeker's Call",
+      "slug": "Legacy_of_Runeseekers_Call",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Wands: 65% increased effect of Socketed Runes",
+        "Bonded:",
+        "Wands: +100 to maximum Mana"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Serle's Grit",
+      "slug": "Legacy_of_Serles_Grit",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "One Hand Maces: Maximum Quality is 40%",
+        "Bonded:",
+        "One Hand Maces: Skills which Empower an Attack have 20% chance to not count that Attack"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Seske's Spoon",
+      "slug": "Legacy_of_Seskes_Spoon",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Daggers: Hits Daze enemies that are on full life",
+        "Bonded:",
+        "Daggers: 25% increased Critical Hit chance with Ambushing Skills"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Shiversting",
+      "slug": "Legacy_of_Shiversting",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Two Hand Swords: Cannot be Frozen",
+        "Bonded:",
+        "Two Hand Swords: Gain 20% of Damage as Extra Cold Damage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Spiteful Floret",
+      "slug": "Legacy_of_Spiteful_Floret",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Talismans: Every 5 Rage also grants 5% of Damage taken Recouped as Life",
+        "Bonded:",
+        "Talismans: +10 to Strength"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Starkonja's Head",
+      "slug": "Legacy_of_Starkonjas_Head",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: 100% increased Global Evasion Rating when on Low Life, 5% of Damage from Hits is taken from your Damageable Companion's Life before you",
+        "Bonded:",
+        "Helmets: 5% of Damage from Hits is taken from your Damageable Companion's Life before you"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Svalinn",
+      "slug": "Legacy_of_Svalinn",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Shields: Chance to Block Damage is Lucky, You take 20% of damage from Blocked Hits",
+        "Bonded:",
+        "Shields: +50 to maximum Runic Ward"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of The Blood Thorn",
+      "slug": "Legacy_of_The_Blood_Thorn",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Quarterstaves: Adds 10 to 17 Physical Damage",
+        "Bonded:",
+        "Quarterstaves: +5% to Thorns Critical Hit Chance"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of The Fallen Formation",
+      "slug": "Legacy_of_The_Fallen_Formation",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: Allies in your Presence Regenerate Life equal to 2% of your maximum Life per second, Allies in your Presence Regenerate Mana equal to 2% of your maximum Mana per second",
+        "Bonded:",
+        "Body Armours: Banner Skills have 12% increased Aura Magnitudes"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of The Knight-errant",
+      "slug": "Legacy_of_The_Knight-errant",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Boots: Iron Reflexes",
+        "Bonded:",
+        "Boots: 25% increased Elemental Ailment Threshold"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of The Sentry",
+      "slug": "Legacy_of_The_Sentry",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Quarterstaves: Adds 23 to 34 Fire damage to Attacks, 100% increased Flammability Magnitude",
+        "Bonded:",
+        "Quarterstaves: +2% to Maximum Fire Resistance"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of The Smiling Knight",
+      "slug": "Legacy_of_The_Smiling_Knight",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: 50% chance to Aggravate Bleeding on targets you Critically Hit with Attacks",
+        "Bonded:",
+        "Helmets: 15% increased Critical Hit Chance"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of The Unleashed",
+      "slug": "Legacy_of_The_Unleashed",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Body Armours: 20% of Damage taken from Hits bypasses Energy Shield if Energy Shield is below half",
+        "Bonded:",
+        "Body Armours: 20% increased Armour while Shapeshifted"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of The Vile Knight",
+      "slug": "Legacy_of_The_Vile_Knight",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%",
+        "Bonded:",
+        "Helmets: 20% increased Presence Area of Effect"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Trampletoe",
+      "slug": "Legacy_of_Trampletoe",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Boots: Deal 10% of Overkill damage to enemies within 2 metres of the enemy killed",
+        "Bonded:",
+        "Boots: 15% increased Global Physical Damage"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Trenchtimbre",
+      "slug": "Legacy_of_Trenchtimbre",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "One Hand Maces: Increases and Reductions to Minion Attack Speed also affect you",
+        "Bonded:",
+        "One Hand Maces: +1 to Level of all Minion Skills"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Twisted Empyrean",
+      "slug": "Legacy_of_Twisted_Empyrean",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Two Hand Maces: Attacks with this Weapon have Added Cold Damage equal to 6% to 10% of maximum Mana",
+        "Bonded:",
+        "Two Hand Maces: 15% of Damage is taken from Mana before Life"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Tyranny's Grip",
+      "slug": "Legacy_of_Tyrannys_Grip",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Spears: Strikes deal Splash Damage",
+        "Bonded:",
+        "Spears: Knocks Enemies Back on Hit"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Wanderlust",
+      "slug": "Legacy_of_Wanderlust",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Boots: 66% reduced Slowing Potency of Debuffs on You",
+        "Bonded:",
+        "Boots: 5% increased Movement Speed"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Wings of Caelyn",
+      "slug": "Legacy_of_Wings_of_Caelyn",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Helmets: Gain 1 Rage on Melee Hit, Every Rage also grants 1% increased Stun Threshold",
+        "Bonded:",
+        "Helmets: Every five Rage also grants you 1% increased Movement Speed"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Winter's Bite",
+      "slug": "Legacy_of_Winters_Bite",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Daggers: Treat Cold Damage as though it was Physical for determining Impale Magnitude",
+        "Bonded:",
+        "Daggers: 40% increased Freeze Buildup"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
+    },
+    {
+      "name": "Legacy of Wulfsbane",
+      "slug": "Legacy_of_Wulfsbane",
+      "stack_current": null,
+      "stack_max": null,
+      "level_req": 65,
+      "implicitMods": [
+        "Limited to: 1 Aldur's Legacy",
+        "Socket-bound",
+        "Shields: Intimidate Enemies on Block for 8 seconds",
+        "Bonded:",
+        "Shields: +25 to Strength"
+      ],
+      "imageLocal": "augments/legacy_of_bramblejack.webp"
     },
     {
       "name": "Lesser Adept Rune",
@@ -699,7 +2882,11 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "All Equipment: +6 to Dexterity"
+        "All Equipment: +6 to Dexterity",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 1 to 16 Lightning damage to Attacks",
+        "Wand or Staff: +80 to Evasion Rating",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_adept_rune.webp"
     },
@@ -710,11 +2897,28 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Leeches 2% of Physical Damage as Life",
-        "Wand or Staff: +25 to maximum Energy Shield",
-        "Armour: +20 to maximum Life"
+        "Martial Weapon: Leeches 5% of Physical Damage as Life",
+        "Wand or Staff: +30 to maximum Energy Shield",
+        "Armour: +30 to maximum Life",
+        "Bonded:",
+        "Martial Weapon: 5% increased maximum Life",
+        "Wand or Staff: 5% increased maximum Life",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_body_rune.webp"
+    },
+    {
+      "name": "Lesser Charging Rune",
+      "slug": "Lesser_Charging_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Armour: 8% increased Runic Ward Regeneration Rate",
+        "Bonded:",
+        "Armour: Regenerate 10 Runic Ward per second"
+      ],
+      "imageLocal": "augments/lesser_charging_rune.webp"
     },
     {
       "name": "Lesser Desert Rune",
@@ -724,8 +2928,12 @@
       "level_req": null,
       "implicitMods": [
         "Martial Weapon: Adds 4 to 6 Fire Damage",
-        "Wand or Staff: Gain 6% of Damage as Extra Fire Damage",
-        "Armour: +10% to Fire Resistance"
+        "Wand or Staff: Gain 12% of Damage as Extra Fire Damage",
+        "Armour: +10% to Fire Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Ignite Magnitude",
+        "Wand or Staff: 30% increased Ignite Magnitude",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_desert_rune.webp"
     },
@@ -737,8 +2945,12 @@
       "level_req": null,
       "implicitMods": [
         "Martial Weapon: Adds 3 to 5 Cold Damage",
-        "Wand or Staff: Gain 6% of Damage as Extra Cold Damage",
-        "Armour: +10% to Cold Resistance"
+        "Wand or Staff: Gain 12% of Damage as Extra Cold Damage",
+        "Armour: +10% to Cold Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Freeze Buildup",
+        "Wand or Staff: 30% increased Freeze Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_glacial_rune.webp"
     },
@@ -749,9 +2961,13 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Gain 8 Mana per enemy killed",
-        "Wand or Staff: 16% increased Mana Regeneration Rate",
-        "Armour: 12% increased Mana Regeneration Rate"
+        "Martial Weapon: Gain 10 Mana per enemy killed",
+        "Wand or Staff: 20% increased Mana Regeneration Rate",
+        "Armour: 12% increased Mana Regeneration Rate",
+        "Bonded:",
+        "Martial Weapon: 12% of Skill Mana Costs Converted to Life Costs",
+        "Wand or Staff: 16% increased Mana Cost Efficiency",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_inspiration_rune.webp"
     },
@@ -763,8 +2979,12 @@
       "level_req": null,
       "implicitMods": [
         "Martial Weapon: 14% increased Physical Damage",
-        "Wand or Staff: 20% increased Spell Damage",
-        "Armour: 14% increased Armour, Evasion and Energy Shield"
+        "Wand or Staff: 25% increased Spell Damage",
+        "Armour: 14% increased Armour, Evasion and Energy Shield",
+        "Bonded:",
+        "Martial Weapon: 20% increased effect of Fully Broken Armour",
+        "Wand or Staff: 15% increased Immobilisation Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_iron_rune.webp"
     },
@@ -775,9 +2995,13 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Leeches 1.5% of Physical Damage as Mana",
-        "Wand or Staff: +30 to maximum Mana",
-        "Armour: +15 to maximum Mana"
+        "Martial Weapon: Leeches 5% of Physical Damage as Mana",
+        "Wand or Staff: +45 to maximum Mana",
+        "Armour: +20 to maximum Mana",
+        "Bonded:",
+        "Martial Weapon: 5% increased maximum Mana",
+        "Wand or Staff: 5% increased maximum Mana",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_mind_rune.webp"
     },
@@ -788,9 +3012,13 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Gain 10 Life per enemy killed",
-        "Wand or Staff: 12% increased Energy Shield Recharge Rate",
-        "Armour: Regenerate 0.25% of maximum Life per second"
+        "Martial Weapon: Gain 15 Life per enemy killed",
+        "Wand or Staff: 6% increased Energy Shield Recharge Rate",
+        "Armour: Regenerate 0.35% of maximum Life per second",
+        "Bonded:",
+        "Martial Weapon: Regenerate 0.4% of maximum Life per second",
+        "Wand or Staff: 8% of Damage taken Recouped as Life",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_rebirth_rune.webp"
     },
@@ -801,7 +3029,11 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "All Equipment: +6 to Intelligence"
+        "All Equipment: +6 to Intelligence",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 5 to 8 Cold damage to Attacks",
+        "Wand or Staff: +50 to maximum Energy Shield",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_resolve_rune.webp"
     },
@@ -812,7 +3044,11 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "All Equipment: +6 to Strength"
+        "All Equipment: +6 to Strength",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 6 to 10 Fire damage to Attacks",
+        "Wand or Staff: +100 to Armour",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_robust_rune.webp"
     },
@@ -824,8 +3060,12 @@
       "level_req": null,
       "implicitMods": [
         "Martial Weapon: Causes 20% increased Stun Buildup",
-        "Wand or Staff: Gain additional Stun Threshold equal to 10% of maximum Energy Shield",
-        "Armour: +40 to Stun Threshold"
+        "Wand or Staff: Add 10% of maximum Energy Shield to your Stun Threshold",
+        "Armour: +50 to Stun and Ailment Threshold",
+        "Bonded:",
+        "Martial Weapon: 40% increased Damage against Immobilised Enemies",
+        "Wand or Staff: 30% increased Immobilisation Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_stone_rune.webp"
     },
@@ -837,8 +3077,12 @@
       "level_req": null,
       "implicitMods": [
         "Martial Weapon: Adds 1 to 10 Lightning Damage",
-        "Wand or Staff: Gain 6% of Damage as Extra Lightning Damage",
-        "Armour: +10% to Lightning Resistance"
+        "Wand or Staff: Gain 12% of Damage as Extra Lightning Damage",
+        "Armour: +10% to Lightning Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Magnitude of Shock you inflict",
+        "Wand or Staff: 30% increased Magnitude of Shock you inflict",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_storm_rune.webp"
     },
@@ -861,11 +3105,54 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: +50 to Accuracy Rating",
+        "Martial Weapon: +60 to Accuracy Rating",
         "Wand or Staff: 16% increased Critical Hit Chance for Spells",
-        "Armour: 8% increased Life and Mana Recovery from Flasks"
+        "Armour: 8% increased Life and Mana Recovery from Flasks",
+        "Bonded:",
+        "Martial Weapon: Attacks have +1% to Critical Hit Chance",
+        "Wand or Staff: 25% increased Critical Damage Bonus",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/lesser_vision_rune.webp"
+    },
+    {
+      "name": "Lesser Ward Rune",
+      "slug": "Lesser_Ward_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Armour: +15 to maximum Runic Ward",
+        "Bonded:",
+        "Armour: 15% increased Global Armour, Evasion and Energy Shield"
+      ],
+      "imageLocal": "augments/lesser_ward_rune.webp"
+    },
+    {
+      "name": "Masterwork Rune",
+      "slug": "Masterwork_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "All Equipment: Upgrades a socketed Rune"
+      ],
+      "imageLocal": "augments/masterwork_rune.webp"
+    },
+    {
+      "name": "Medved's Tending",
+      "slug": "Medveds_Tending",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Body Armours: Can roll Soul modifiers",
+        "Bonded:",
+        "Body Armours: 3% increased maximum Life, 3% increased maximum Mana"
+      ],
+      "imageLocal": "augments/medveds_tending.webp"
     },
     {
       "name": "Mind Rune",
@@ -874,9 +3161,13 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "Martial Weapon: Leeches 2% of Physical Damage as Mana",
-        "Wand or Staff: +40 to maximum Mana",
-        "Armour: +25 to maximum Mana"
+        "Martial Weapon: Leeches 6% of Physical Damage as Mana",
+        "Wand or Staff: +60 to maximum Mana",
+        "Armour: +30 to maximum Mana",
+        "Bonded:",
+        "Martial Weapon: 5% increased maximum Mana",
+        "Wand or Staff: 5% increased maximum Mana",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/mind_rune.webp"
     },
@@ -887,6 +3178,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Martial Weapon: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
         "Wand or Staff: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
       ],
@@ -899,8 +3191,11 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Foci: 10% increased Cooldown Recovery Rate",
-        "Sceptres: Allies in your Presence have 8% increased Cast Speed"
+        "Foci: 12% increased Cooldown Recovery Rate",
+        "Sceptres: Allies in your Presence have 10% increased Cast Speed",
+        "Bonded:",
+        "Foci: 20% increased effect of Archon Buffs on you",
+        "Sceptres: 10% increased Skill Speed while Shapeshifted"
       ],
       "imageLocal": "augments/owl_talisman.webp"
     },
@@ -911,10 +3206,284 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Shields, Bucklers: 10% increased Block chance",
-        "Sceptres: Allies in your Presence have +8% to all Elemental Resistances"
+        "Shields: 15% increased Block chance",
+        "Sceptres: Allies in your Presence have +12% to all Elemental Resistances",
+        "Bonded:",
+        "Shields: 15% chance for Damage of Enemies Hitting you to be Unlucky",
+        "Sceptres: +20% of Armour also applies to Elemental Damage while Shapeshifted"
       ],
       "imageLocal": "augments/ox_talisman.webp"
+    },
+    {
+      "name": "Panther Idol",
+      "slug": "Panther_Idol",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Body Armours: +10% of Armour also applies to Chaos Damage",
+        "Sceptres: Minions have +20% to Chaos Resistance",
+        "Bonded:",
+        "Body Armours: +8% to Chaos Resistance",
+        "Sceptres: Minions have 20% additional Physical Damage Reduction"
+      ],
+      "imageLocal": "augments/panther_idol.webp"
+    },
+    {
+      "name": "Passion of Aldur",
+      "slug": "Passion_of_Aldur",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Socket-bound",
+        "Weapon: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers",
+        "Bonded:",
+        "Weapon: 25% increased Fire Damage"
+      ],
+      "imageLocal": "augments/passion_of_aldur.webp"
+    },
+    {
+      "name": "Perfect Adept Rune",
+      "slug": "Perfect_Adept_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "All Equipment: +15 to Dexterity",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 1 to 16 Lightning damage to Attacks",
+        "Wand or Staff: +80 to Evasion Rating",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_adept_rune.webp"
+    },
+    {
+      "name": "Perfect Body Rune",
+      "slug": "Perfect_Body_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: Leeches 8% of Physical Damage as Life",
+        "Wand or Staff: +75 to maximum Energy Shield",
+        "Armour: +90 to maximum Life",
+        "Bonded:",
+        "Martial Weapon: 5% increased maximum Life",
+        "Wand or Staff: 5% increased maximum Life",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_body_rune.webp"
+    },
+    {
+      "name": "Perfect Charging Rune",
+      "slug": "Perfect_Charging_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Armour: 20% increased Runic Ward Regeneration Rate",
+        "Bonded:",
+        "Armour: Regenerate 25 Runic Ward per second"
+      ],
+      "imageLocal": "augments/perfect_charging_rune.webp"
+    },
+    {
+      "name": "Perfect Desert Rune",
+      "slug": "Perfect_Desert_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: Adds 17 to 20 Fire Damage",
+        "Wand or Staff: Gain 18% of Damage as Extra Fire Damage",
+        "Armour: +22% to Fire Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Ignite Magnitude",
+        "Wand or Staff: 30% increased Ignite Magnitude",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_desert_rune.webp"
+    },
+    {
+      "name": "Perfect Glacial Rune",
+      "slug": "Perfect_Glacial_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: Adds 16 to 20 Cold Damage",
+        "Wand or Staff: Gain 18% of Damage as Extra Cold Damage",
+        "Armour: +22% to Cold Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Freeze Buildup",
+        "Wand or Staff: 30% increased Freeze Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_glacial_rune.webp"
+    },
+    {
+      "name": "Perfect Inspiration Rune",
+      "slug": "Perfect_Inspiration_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: Gain 40 Mana per enemy killed",
+        "Wand or Staff: 35% increased Mana Regeneration Rate",
+        "Armour: 21% increased Mana Regeneration Rate",
+        "Bonded:",
+        "Martial Weapon: 12% of Skill Mana Costs Converted to Life Costs",
+        "Wand or Staff: 16% increased Mana Cost Efficiency",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_inspiration_rune.webp"
+    },
+    {
+      "name": "Perfect Iron Rune",
+      "slug": "Perfect_Iron_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: 20% increased Physical Damage",
+        "Wand or Staff: 60% increased Spell Damage",
+        "Armour: 20% increased Armour, Evasion and Energy Shield",
+        "Bonded:",
+        "Martial Weapon: 20% increased effect of Fully Broken Armour",
+        "Wand or Staff: 15% increased Immobilisation Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_iron_rune.webp"
+    },
+    {
+      "name": "Perfect Mind Rune",
+      "slug": "Perfect_Mind_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: Leeches 8% of Physical Damage as Mana",
+        "Wand or Staff: +90 to maximum Mana",
+        "Armour: +50 to maximum Mana",
+        "Bonded:",
+        "Martial Weapon: 5% increased maximum Mana",
+        "Wand or Staff: 5% increased maximum Mana",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_mind_rune.webp"
+    },
+    {
+      "name": "Perfect Rebirth Rune",
+      "slug": "Perfect_Rebirth_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: Gain 45 Life per enemy killed",
+        "Wand or Staff: 12% increased Energy Shield Recharge Rate",
+        "Armour: Regenerate 0.5% of maximum Life per second",
+        "Bonded:",
+        "Martial Weapon: Regenerate 0.4% of maximum Life per second",
+        "Wand or Staff: 8% of Damage taken Recouped as Life",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_rebirth_rune.webp"
+    },
+    {
+      "name": "Perfect Resolve Rune",
+      "slug": "Perfect_Resolve_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "All Equipment: +15 to Intelligence",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 5 to 8 Cold damage to Attacks",
+        "Wand or Staff: +50 to maximum Energy Shield",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_resolve_rune.webp"
+    },
+    {
+      "name": "Perfect Robust Rune",
+      "slug": "Perfect_Robust_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "All Equipment: +15 to Strength",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 6 to 10 Fire damage to Attacks",
+        "Wand or Staff: +100 to Armour",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_robust_rune.webp"
+    },
+    {
+      "name": "Perfect Stone Rune",
+      "slug": "Perfect_Stone_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: Causes 50% increased Stun Buildup",
+        "Wand or Staff: Add 16% of maximum Energy Shield to your Stun Threshold",
+        "Armour: +140 to Stun and Ailment Threshold",
+        "Bonded:",
+        "Martial Weapon: 40% increased Damage against Immobilised Enemies",
+        "Wand or Staff: 30% increased Immobilisation Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_stone_rune.webp"
+    },
+    {
+      "name": "Perfect Storm Rune",
+      "slug": "Perfect_Storm_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: Adds 1 to 40 Lightning Damage",
+        "Wand or Staff: Gain 18% of Damage as Extra Lightning Damage",
+        "Armour: +22% to Lightning Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Magnitude of Shock you inflict",
+        "Wand or Staff: 30% increased Magnitude of Shock you inflict",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_storm_rune.webp"
+    },
+    {
+      "name": "Perfect Vision Rune",
+      "slug": "Perfect_Vision_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Martial Weapon: +150 to Accuracy Rating",
+        "Wand or Staff: 28% increased Critical Hit Chance for Spells",
+        "Armour: 20% increased Life and Mana Recovery from Flasks",
+        "Bonded:",
+        "Martial Weapon: Attacks have +1% to Critical Hit Chance",
+        "Wand or Staff: 25% increased Critical Damage Bonus",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/perfect_vision_rune.webp"
+    },
+    {
+      "name": "Perfect Ward Rune",
+      "slug": "Perfect_Ward_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Armour: +30 to maximum Runic Ward",
+        "Bonded:",
+        "Armour: 15% increased Global Armour, Evasion and Energy Shield"
+      ],
+      "imageLocal": "augments/perfect_ward_rune.webp"
     },
     {
       "name": "Primate Idol",
@@ -923,8 +3492,11 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Helmets: Minions have 12% increased maximum Life",
-        "Sceptres: Allies in your Presence deal 30% increased Damage"
+        "Helmets: Minions have 15% increased maximum Life",
+        "Sceptres: Allies in your Presence deal 40% increased Damage",
+        "Bonded:",
+        "Helmets: Remnants can be collected from 30% further away",
+        "Sceptres: 40% increased Damage while Shapeshifted"
       ],
       "imageLocal": "augments/primate_talisman.webp"
     },
@@ -935,6 +3507,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Helmets: 8% increased Skill Effect Duration, 8% increased Cooldown Recovery Rate"
       ],
       "imageLocal": "augments/quipolatls_soul_core_of_flow.webp"
@@ -946,9 +3519,10 @@
       "stack_max": null,
       "level_req": 60,
       "implicitMods": [
-        "Helmets: A random Skill that requires Glory generates 15% of its maximum Glory when your Mark Activates",
-        "Gloves: Each Runic Inscription from your Curse Skills causes you to Regenerate Mana per second equal to 10% of that Skill's Mana Cost",
-        "Body Armours: +50% of Armour also applies to Chaos Damage while on full Energy Shield"
+        "Limited to: 1 Ancient Augment",
+        "Helmets: A random Skill that requires Glory generates 50% of its maximum Glory when your Marks Activate",
+        "Gloves: Your Energy Shield Recharge starts when your Minions are Revived by the timer",
+        "Body Armours: +75% of Armour also applies to Chaos Damage while on full Energy Shield"
       ],
       "imageLocal": "augments/quipolatls_thesis.webp"
     },
@@ -959,10 +3533,27 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Body Armours: 5% increased Rarity of Items found",
-        "Sceptres: 10% increased Spirit"
+        "Limited to: 1",
+        "Body Armours: 12% increased Rarity of Items found",
+        "Sceptres: 15% increased Spirit",
+        "Bonded:",
+        "Body Armours: 10% increased Quantity of Gold Dropped by Slain Enemies",
+        "Sceptres: Minions have 30% increased Cooldown Recovery Rate for Command Skills"
       ],
       "imageLocal": "augments/rabbit_talisman.webp"
+    },
+    {
+      "name": "Raven-Touched Shard",
+      "slug": "Raven-Touched_Shard",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 60,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Helmets: Raven-Touched"
+      ],
+      "imageLocal": "augments/raven_touched_shard.webp"
     },
     {
       "name": "Rebirth Rune",
@@ -971,9 +3562,13 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "Martial Weapon: Gain 20 Life per enemy killed",
-        "Wand or Staff: 15% increased Energy Shield Recharge Rate",
-        "Armour: Regenerate 0.3% of maximum Life per second"
+        "Martial Weapon: Gain 25 Life per enemy killed",
+        "Wand or Staff: 8% increased Energy Shield Recharge Rate",
+        "Armour: Regenerate 0.4% of maximum Life per second",
+        "Bonded:",
+        "Martial Weapon: Regenerate 0.4% of maximum Life per second",
+        "Wand or Staff: 8% of Damage taken Recouped as Life",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/rebirth_rune.webp"
     },
@@ -984,7 +3579,11 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "All Equipment: +8 to Intelligence"
+        "All Equipment: +9 to Intelligence",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 5 to 8 Cold damage to Attacks",
+        "Wand or Staff: +50 to maximum Energy Shield",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/resolve_rune.webp"
     },
@@ -995,9 +3594,211 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "All Equipment: +8 to Strength"
+        "All Equipment: +9 to Strength",
+        "Bonded:",
+        "Martial Weapon: Adds 6 to 10 Physical Damage to Attacks, Adds 6 to 10 Fire damage to Attacks",
+        "Wand or Staff: +100 to Armour",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/robust_rune.webp"
+    },
+    {
+      "name": "Rune of Accumulation",
+      "slug": "Rune_of_Accumulation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Gloves: Gain 3 Life per Enemy Hit with Attacks, Gain 1 Mana per Enemy Hit with Attacks",
+        "Crossbow, Bow or Spear: On Hitting an enemy, gains maximum added Cold damage equal to the enemy's Power for 20 seconds, up to a total of 32",
+        "Bonded:",
+        "Gloves: +30 to maximum Life, +30 to maximum Mana",
+        "Crossbow, Bow or Spear: 30% increased Freeze Buildup"
+      ],
+      "imageLocal": "augments/rune_of_accumulation.webp"
+    },
+    {
+      "name": "Rune of Confrontation",
+      "slug": "Rune_of_Confrontation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Quarterstaff or Spear: Gain 4 Rage on Melee Hit, -10 to Maximum Rage",
+        "Bonded:",
+        "Quarterstaff or Spear: 10% increased effects of Rage"
+      ],
+      "imageLocal": "augments/rune_of_confrontation.webp"
+    },
+    {
+      "name": "Rune of Consistency",
+      "slug": "Rune_of_Consistency",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Helmets: 200% increased Critical Hit Chance, You have no Critical Damage Bonus",
+        "Caster Weapon: 50% increased Spell Damage while your Companion is in your Presence",
+        "Bonded:",
+        "Helmets: Hits against you have 25% reduced Critical Damage Bonus",
+        "Caster Weapon: 8% increased Mana Recovery rate while your Companion is in your Presence"
+      ],
+      "imageLocal": "augments/rune_of_consistency.webp"
+    },
+    {
+      "name": "Rune of Culmination",
+      "slug": "Rune_of_Culmination",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Gloves: 50% chance to build an additional Combo on Hit",
+        "One Hand Mace or Quarterstaff: Rolls only the minimum or maximum Damage value for Physical Damage",
+        "Bonded:",
+        "Gloves: 5% increased Attack Speed",
+        "One Hand Mace or Quarterstaff: 20% increased Bleeding Duration"
+      ],
+      "imageLocal": "augments/rune_of_culmination.webp"
+    },
+    {
+      "name": "Rune of Foundations",
+      "slug": "Rune_of_Foundations",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Body Armours: +30 to Armour, +30 to Evasion Rating, +10 to maximum Energy Shield",
+        "Bonded:",
+        "Body Armours: +20 to maximum Life, +20 to maximum Mana"
+      ],
+      "imageLocal": "augments/rune_of_foundations.webp"
+    },
+    {
+      "name": "Rune of Liberation",
+      "slug": "Rune_of_Liberation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +1 Charm Slots",
+        "Boots: +0.3 metres to Dodge Roll distance",
+        "Bonded:",
+        "Weapon: Charms gain 0.25 charges per Second",
+        "Boots: 30% increased Armour if you haven't Dodge Rolled Recently"
+      ],
+      "imageLocal": "augments/rune_of_liberation.webp"
+    },
+    {
+      "name": "Rune of Reach",
+      "slug": "Rune_of_Reach",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Helmets: Remnants you create have 15% increased effect",
+        "Wand or Staff: Remnants you create have 25% reduced effect, Remnants can be collected from 50% further away",
+        "Bonded:",
+        "Helmets: Recover 3% of Maximum Mana when you collect a Remnant",
+        "Wand or Staff: 20% increased Exposure Effect"
+      ],
+      "imageLocal": "augments/rune_of_reach.webp"
+    },
+    {
+      "name": "Rune of Renown",
+      "slug": "Rune_of_Renown",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Gloves: 50% increased Glory generation",
+        "Caster Weapon: Archon recovery period expires 30% faster",
+        "Bonded:",
+        "Gloves: Banner Skills have 20% increased Aura Magnitudes",
+        "Caster Weapon: 30% increased Archon Buff duration"
+      ],
+      "imageLocal": "augments/rune_of_renown.webp"
+    },
+    {
+      "name": "Rune of Vital Flame",
+      "slug": "Rune_of_Vital_Flame",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "One Hand Mace, Two Hand Mace or Talisman: Adds 13 to 16 Fire Damage, 15% of Skill Mana Costs Converted to Life Costs",
+        "Bonded:",
+        "One Hand Mace, Two Hand Mace or Talisman: 30% increased Ignite Magnitude"
+      ],
+      "imageLocal": "augments/rune_of_vital_flame.webp"
+    },
+    {
+      "name": "Rune of Vitality",
+      "slug": "Rune_of_Vitality",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Weapon: +80 to maximum Life",
+        "Shields: Recover 15 Life when you Block",
+        "Bonded:",
+        "Weapon: 15% increased amount of Life Leeched",
+        "Shields: 5% increased maximum Life"
+      ],
+      "imageLocal": "augments/rune_of_vitality.webp"
+    },
+    {
+      "name": "Rune of the Blossom",
+      "slug": "Rune_of_the_Blossom",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Body Armours: +50 to Spirit, -1 to Spirit per 2 Levels",
+        "Bonded:",
+        "Body Armours: 5% increased Spirit Reservation Efficiency of Skills"
+      ],
+      "imageLocal": "augments/rune_of_the_blossom.webp"
+    },
+    {
+      "name": "Rune of the Hunt",
+      "slug": "Rune_of_the_Hunt",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Boots: 8% increased Movement Speed while Sprinting",
+        "Sceptres: Companions deal 30% increased Damage",
+        "Bonded:",
+        "Boots: 50% increased Stun Recovery",
+        "Sceptres: 8% increased Mana Recovery rate while your Companion is in your Presence"
+      ],
+      "imageLocal": "augments/rune_of_the_hunt.webp"
+    },
+    {
+      "name": "Rune of the Prism",
+      "slug": "Rune_of_the_Prism",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Body Armours: -10% to all Maximum Elemental Resistances, +20% to all Elemental Resistances",
+        "Bonded:",
+        "Body Armours: 20% of Damage is taken from Mana before Life"
+      ],
+      "imageLocal": "augments/rune_of_the_prism.webp"
     },
     {
       "name": "Saqawal's Rune of Erosion",
@@ -1006,7 +3807,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Helmets: 25% increased Exposure Effect"
+        "Limited to: 1",
+        "Helmets: 25% increased Exposure Effect",
+        "Bonded:",
+        "Helmets: 15% increased Magnitude of Non-Damaging Ailments you inflict"
       ],
       "imageLocal": "augments/saqawals_rune_of_erosion.webp"
     },
@@ -1017,7 +3821,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Helmets: 2% increased Experience gain"
+        "Limited to: 1",
+        "Helmets: 2% increased Experience gain",
+        "Bonded:",
+        "Helmets: +10% to all Elemental Resistances"
       ],
       "imageLocal": "augments/saqawals_rune_of_memory.webp"
     },
@@ -1028,10 +3835,27 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Martial Weapon: Gain 5% of Damage as Extra Damage of all Elements",
-        "Wand or Staff: Gain 5% of Damage as Extra Damage of all Elements"
+        "Wand or Staff: Gain 7% of Damage as Extra Damage of all Elements",
+        "Bonded:",
+        "Martial Weapon: 8% chance to gain an additional random Charge when you gain a Charge",
+        "Wand or Staff: 12% chance when collecting an Elemental Infusion to gain an additional Elemental Infusion of the same type"
       ],
       "imageLocal": "augments/saqawals_rune_of_the_sky.webp"
+    },
+    {
+      "name": "Serle's Triumph",
+      "slug": "Serles_Triumph",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "All Equipment: +1 Suffix Modifier allowed, local maximum mods allowed + [1]"
+      ],
+      "imageLocal": "augments/serles_triumph.webp"
     },
     {
       "name": "Snake Idol",
@@ -1040,8 +3864,11 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Gloves: 5% increased Curse Magnitudes",
-        "Sceptres: Allies in your Presence have 8% increased Attack Speed"
+        "Gloves: 8% increased Curse Magnitudes",
+        "Sceptres: Allies in your Presence have 10% increased Attack Speed",
+        "Bonded:",
+        "Gloves: Remnants you create have 15% increased effect",
+        "Sceptres: 10% increased Skill Speed while Shapeshifted"
       ],
       "imageLocal": "augments/serpent_talisman.webp"
     },
@@ -1052,8 +3879,8 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Convert 20% of Requirements to Strength",
-        "Armour: Convert 20% of Requirements to Strength"
+        "Martial Weapon: Convert 40% of Requirements to Strength",
+        "Armour: Convert 40% of Requirements to Strength"
       ],
       "imageLocal": "augments/soul_core_of_atmohua.webp"
     },
@@ -1076,8 +3903,8 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Convert 20% of Requirements to Dexterity",
-        "Armour: Convert 20% of Requirements to Dexterity"
+        "Martial Weapon: Convert 40% of Requirements to Dexterity",
+        "Armour: Convert 40% of Requirements to Dexterity"
       ],
       "imageLocal": "augments/soul_core_of_cholotl.webp"
     },
@@ -1088,8 +3915,8 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: 30% increased Elemental Damage with Attacks",
-        "Armour: +5% to all Elemental Resistances"
+        "Martial Weapon: 40% increased Elemental Damage with Attacks",
+        "Armour: +6% to all Elemental Resistances"
       ],
       "imageLocal": "augments/soul_core_of_citaqualotl.webp"
     },
@@ -1100,8 +3927,9 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Recover 2% of maximum Life on Kill",
-        "Body Armours: 3% increased maximum Life"
+        "Limited to: 1",
+        "Martial Weapon: Recover 5% of maximum Life on Kill",
+        "Body Armours: 5% increased maximum Life"
       ],
       "imageLocal": "augments/soul_core_of_jiquani.webp"
     },
@@ -1112,8 +3940,9 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: 15% chance to cause Bleeding on Hit",
-        "Helmets: 20% increased Charm Charges gained"
+        "Limited to: 1",
+        "Martial Weapon: 40% increased Magnitude of Bleeding you inflict",
+        "Helmets: 25% increased Pin Duration"
       ],
       "imageLocal": "augments/soul_core_of_opiloti.webp"
     },
@@ -1124,8 +3953,9 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: 30% increased Flammability Magnitude",
-        "Gloves: +1% to Maximum Fire Resistance"
+        "Limited to: 1",
+        "Martial Weapon: 40% increased Ignite Magnitude",
+        "Gloves: +2% to Maximum Fire Resistance"
       ],
       "imageLocal": "augments/soul_core_of_puhuarte.webp"
     },
@@ -1136,6 +3966,7 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
+        "Limited to: 1",
         "Martial Weapon: 5% increased Attack Speed",
         "Boots: 15% reduced Slowing Potency of Debuffs on You"
       ],
@@ -1148,8 +3979,8 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: 15% chance to Poison on Hit with this weapon",
-        "Armour: +11% to Chaos Resistance"
+        "Martial Weapon: 25% increased Magnitude of Poison you inflict",
+        "Armour: +13% to Chaos Resistance"
       ],
       "imageLocal": "augments/soul_core_of_tacati.webp"
     },
@@ -1160,9 +3991,10 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
+        "Limited to: 1",
         "Martial Weapon: +5% to Critical Damage Bonus",
-        "Body Armours: Hits against you have 20% reduced Critical Damage Bonus",
-        "Shields, Bucklers: Hits against you have 20% reduced Critical Damage Bonus"
+        "Body Armours: Hits against you have 50% reduced Critical Damage Bonus",
+        "Shields: Hits against you have 50% reduced Critical Damage Bonus"
       ],
       "imageLocal": "augments/soul_core_of_ticaba.webp"
     },
@@ -1173,8 +4005,9 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Attacks with this Weapon Penetrate 15% Elemental Resistances",
-        "Boots: 25% increased Elemental Ailment Threshold"
+        "Limited to: 1",
+        "Martial Weapon: Attacks with this Weapon Penetrate 25% Elemental Resistances",
+        "Boots: 25% reduced Effect of Non-Damaging Ailments on you"
       ],
       "imageLocal": "augments/soul_core_of_topotante.webp"
     },
@@ -1185,10 +4018,24 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: 30% increased Freeze Buildup",
-        "Helmets: +1% to Maximum Cold Resistance"
+        "Limited to: 1",
+        "Martial Weapon: 60% increased Freeze Buildup",
+        "Helmets: +2% to Maximum Cold Resistance"
       ],
       "imageLocal": "augments/soul_core_of_tzamoto.webp"
+    },
+    {
+      "name": "Soul Core of Vizoma",
+      "slug": "Soul_Core_of_Vizoma",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Martial Weapon: +150 to Accuracy Rating",
+        "Wand or Staff: 20% increased Critical Hit Chance for Spells"
+      ],
+      "imageLocal": "augments/soul_core_of_vizoma.webp"
     },
     {
       "name": "Soul Core of Xopec",
@@ -1197,8 +4044,9 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: 30% increased chance to Shock",
-        "Boots: +1% to Maximum Lightning Resistance"
+        "Limited to: 1",
+        "Martial Weapon: 25% increased Magnitude of Shock you inflict",
+        "Boots: +2% to Maximum Lightning Resistance"
       ],
       "imageLocal": "augments/soul_core_of_xopec.webp"
     },
@@ -1209,8 +4057,9 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Recover 2% of maximum Mana on Kill",
-        "Helmets: 3% increased maximum Mana"
+        "Limited to: 1",
+        "Martial Weapon: Recover 4% of maximum Mana on Kill",
+        "Helmets: 5% increased maximum Mana"
       ],
       "imageLocal": "augments/soul_core_of_zalatl.webp"
     },
@@ -1221,8 +4070,8 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Martial Weapon: Convert 20% of Requirements to Intelligence",
-        "Armour: Convert 20% of Requirements to Intelligence"
+        "Martial Weapon: Convert 40% of Requirements to Intelligence",
+        "Armour: Convert 40% of Requirements to Intelligence"
       ],
       "imageLocal": "augments/soul_core_of_zantipi.webp"
     },
@@ -1233,10 +4082,30 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Helmets: 50% increased Thorns Critical Hit Chance",
-        "Sceptres: Allies in your Presence deal 1 to 40 added Attack Lightning Damage"
+        "Limited to: 1",
+        "Helmets: Projectiles have 15% chance to Fork",
+        "Sceptres: Allies in your Presence deal 1 to 40 added Attack Lightning Damage",
+        "Bonded:",
+        "Helmets: Projectiles have 25% chance for an additional Projectile when Forking",
+        "Sceptres: 40% increased Attack Damage while Shapeshifted"
       ],
       "imageLocal": "augments/stag_talisman.webp"
+    },
+    {
+      "name": "Stoat Idol",
+      "slug": "Stoat_Idol",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 50,
+      "implicitMods": [
+        "Limited to: 1",
+        "Body Armours: 5% of Damage taken bypasses Energy Shield",
+        "Sceptres: Companions have 25% increased maximum Life",
+        "Bonded:",
+        "Body Armours: +12% to Lightning Resistance",
+        "Sceptres: 25% increased Damage while your Companion is in your Presence"
+      ],
+      "imageLocal": "augments/stoat_idol.webp"
     },
     {
       "name": "Stone Rune",
@@ -1245,9 +4114,13 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "Martial Weapon: Causes 25% increased Stun Buildup",
-        "Wand or Staff: Gain additional Stun Threshold equal to 12% of maximum Energy Shield",
-        "Armour: +60 to Stun Threshold"
+        "Martial Weapon: Causes 30% increased Stun Buildup",
+        "Wand or Staff: Add 12% of maximum Energy Shield to your Stun Threshold",
+        "Armour: +80 to Stun and Ailment Threshold",
+        "Bonded:",
+        "Martial Weapon: 40% increased Damage against Immobilised Enemies",
+        "Wand or Staff: 30% increased Immobilisation Buildup",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/stone_rune.webp"
     },
@@ -1259,8 +4132,12 @@
       "level_req": 15,
       "implicitMods": [
         "Martial Weapon: Adds 1 to 20 Lightning Damage",
-        "Wand or Staff: Gain 8% of Damage as Extra Lightning Damage",
-        "Armour: +12% to Lightning Resistance"
+        "Wand or Staff: Gain 14% of Damage as Extra Lightning Damage",
+        "Armour: +14% to Lightning Resistance",
+        "Bonded:",
+        "Martial Weapon: 30% increased Magnitude of Shock you inflict",
+        "Wand or Staff: 30% increased Magnitude of Shock you inflict",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/storm_rune.webp"
     },
@@ -1271,6 +4148,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Helmets: Enemies you Curse have -5% to Chaos Resistance"
       ],
       "imageLocal": "augments/tacatis_soul_core_of_affliction.webp"
@@ -1282,6 +4160,7 @@
       "stack_max": null,
       "level_req": 60,
       "implicitMods": [
+        "Limited to: 1 Ancient Augment",
         "Body Armours: Regenerate 1.5% of maximum Life per second",
         "Gloves: 25% increased Life Cost Efficiency",
         "Boots: 10% increased Movement Speed when on Low Life"
@@ -1307,7 +4186,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Wand or Staff: 25% chance for Spell Skills to fire 2 additional Projectiles"
+        "Limited to: 1",
+        "Wand or Staff: 25% chance for Spell Skills to fire 2 additional Projectiles",
+        "Bonded:",
+        "Wand or Staff: Every Rage also grants 1% increased Spell Damage"
       ],
       "imageLocal": "augments/thane_girts_rune_of_wildness.webp"
     },
@@ -1318,7 +4200,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Gloves: 30% increased Magnitude of Non-Damaging Ailments you inflict"
+        "Limited to: 1",
+        "Gloves: 30% increased Magnitude of Non-Damaging Ailments you inflict",
+        "Bonded:",
+        "Gloves: 15% increased Duration of Elemental Ailments on Enemies"
       ],
       "imageLocal": "augments/thane_grannells_rune_of_mastery.webp"
     },
@@ -1329,7 +4214,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Martial Weapon: Adds 1 to 60 Lightning Damage"
+        "Limited to: 1",
+        "Martial Weapon: Adds 1 to 60 Lightning Damage against Shocked Enemies",
+        "Bonded:",
+        "Martial Weapon: +2% to Maximum Lightning Resistance"
       ],
       "imageLocal": "augments/thane_lelds_rune_of_spring.webp"
     },
@@ -1340,7 +4228,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Martial Weapon: Adds 23 to 34 Fire Damage"
+        "Limited to: 1",
+        "Martial Weapon: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies",
+        "Bonded:",
+        "Martial Weapon: +2% to Maximum Fire Resistance"
       ],
       "imageLocal": "augments/thane_myrks_rune_of_summer.webp"
     },
@@ -1351,7 +4242,10 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Gloves: Adds 5 to 12 Physical Damage to Attacks"
+        "Limited to: 1",
+        "Gloves: Adds 5 to 12 Physical Damage to Attacks",
+        "Bonded:",
+        "Gloves: Fissure Skills have +2 to Limit"
       ],
       "imageLocal": "augments/the_greatwolfs_rune_of_claws.webp"
     },
@@ -1362,9 +4256,27 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Body Armours: 15% of Damage is taken from Mana before Life"
+        "Limited to: 1",
+        "Body Armours: 15% of Damage is taken from Mana before Life",
+        "Bonded:",
+        "Body Armours: 8% of Maximum Life Converted to Energy Shield"
       ],
       "imageLocal": "augments/the_greatwolfs_rune_of_willpower.webp"
+    },
+    {
+      "name": "Thrud's Might",
+      "slug": "Thruds_Might",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Weapon: Can roll Destruction modifiers",
+        "Bonded:",
+        "Weapon: +5% to all Elemental Resistances"
+      ],
+      "imageLocal": "augments/thruds_might.webp"
     },
     {
       "name": "Topotante's Soul Core of Dampening",
@@ -1373,6 +4285,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Gloves: +40% of Armour also applies to Fire Damage"
       ],
       "imageLocal": "augments/topotantes_soul_core_of_dampening.webp"
@@ -1384,9 +4297,25 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Helmets: +4 to Maximum Rage"
       ],
       "imageLocal": "augments/tzamotos_soul_core_of_ferocity.webp"
+    },
+    {
+      "name": "Uhtred's Sidereus",
+      "slug": "Uhtreds_Sidereus",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Boots: Can roll Chronomancy modifiers",
+        "Bonded:",
+        "Boots: 10% increased Cooldown Recovery Rate"
+      ],
+      "imageLocal": "augments/uhtreds_sidereus.webp"
     },
     {
       "name": "Ulaman's Gaze",
@@ -1395,6 +4324,7 @@
       "stack_max": null,
       "level_req": 60,
       "implicitMods": [
+        "Limited to: 1 Ancient Augment",
         "Helmets: +1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet",
         "Gloves: Critical Hit chance is Lucky against Parried enemies",
         "Body Armours: Prevent +3% of Damage from Deflected Hits"
@@ -1408,7 +4338,8 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
-        "Boots: 15% increased Curse Duration, 15% increased Poison Duration"
+        "Limited to: 1",
+        "Boots: 20% increased Curse Duration, 20% increased Poison Duration"
       ],
       "imageLocal": "augments/uromotis_soul_core_of_attenuation.webp"
     },
@@ -1419,11 +4350,275 @@
       "stack_max": 10,
       "level_req": 15,
       "implicitMods": [
-        "Martial Weapon: +80 to Accuracy Rating",
+        "Martial Weapon: +90 to Accuracy Rating",
         "Wand or Staff: 20% increased Critical Hit Chance for Spells",
-        "Armour: 10% increased Life and Mana Recovery from Flasks"
+        "Armour: 12% increased Life and Mana Recovery from Flasks",
+        "Bonded:",
+        "Martial Weapon: Attacks have +1% to Critical Hit Chance",
+        "Wand or Staff: 25% increased Critical Damage Bonus",
+        "Armour: +20 to maximum Life, +20 to maximum Mana"
       ],
       "imageLocal": "augments/vision_rune.webp"
+    },
+    {
+      "name": "Vorana's Carnage",
+      "slug": "Voranas_Carnage",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": null,
+      "implicitMods": [
+        "Limited to: 1",
+        "Socket-bound",
+        "Helmets: Can roll Berserking modifiers",
+        "Bonded:",
+        "Helmets: Gain 2 Rage on Melee Hit"
+      ],
+      "imageLocal": "augments/voranas_carnage.webp"
+    },
+    {
+      "name": "Ward Rune",
+      "slug": "Ward_Rune",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Armour: +20 to maximum Runic Ward",
+        "Bonded:",
+        "Armour: 15% increased Global Armour, Evasion and Energy Shield"
+      ],
+      "imageLocal": "augments/ward_rune.webp"
+    },
+    {
+      "name": "Warding Rune of Annihilation",
+      "slug": "Warding_Rune_of_Annihilation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Martial Weapon: Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage",
+        "Bonded:",
+        "Martial Weapon: 10% reduced Runic Ward Cost Efficiency"
+      ],
+      "imageLocal": "augments/warding_rune_of_annihilation.webp"
+    },
+    {
+      "name": "Warding Rune of Armature",
+      "slug": "Warding_Rune_of_Armature",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 45,
+      "implicitMods": [
+        "Limited to: 1",
+        "Martial Weapon: Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage",
+        "Bonded:",
+        "Martial Weapon: 5% increased Attack Speed while missing Runic Ward"
+      ],
+      "imageLocal": "augments/warding_rune_of_armature.webp"
+    },
+    {
+      "name": "Warding Rune of Bodyguards",
+      "slug": "Warding_Rune_of_Bodyguards",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 45,
+      "implicitMods": [
+        "Limited to: 1",
+        "Sceptres: Minions in your Presence have Onslaught while you are on Low Runic Ward",
+        "Bonded:",
+        "Sceptres: Damage of Enemies Hitting you is Unlucky if your Runic Ward has been damaged Recently"
+      ],
+      "imageLocal": "augments/warding_rune_of_bodyguards.webp"
+    },
+    {
+      "name": "Warding Rune of Courage",
+      "slug": "Warding_Rune_of_Courage",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Helmets: 25% increased Armour and Evasion Rating while on Low Runic Ward",
+        "Bonded:",
+        "Helmets: 20% increased Armour and Evasion Rating when on Low Life"
+      ],
+      "imageLocal": "augments/warding_rune_of_courage.webp"
+    },
+    {
+      "name": "Warding Rune of Desperation",
+      "slug": "Warding_Rune_of_Desperation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Wand or Staff: Spell damage Penetrates 25% of enemy Elemental Resistances while on Low Runic Ward",
+        "Bonded:",
+        "Wand or Staff: 12% increased Elemental Damage"
+      ],
+      "imageLocal": "augments/warding_rune_of_desperation.webp"
+    },
+    {
+      "name": "Warding Rune of Disintegration",
+      "slug": "Warding_Rune_of_Disintegration",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Martial Weapon: Attacks Break Armour equal to 15% of maximum Runic Ward",
+        "Bonded:",
+        "Martial Weapon: Break 10% increased Armour"
+      ],
+      "imageLocal": "augments/warding_rune_of_disintegration.webp"
+    },
+    {
+      "name": "Warding Rune of Equinox",
+      "slug": "Warding_Rune_of_Equinox",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 45,
+      "implicitMods": [
+        "Limited to: 1",
+        "Caster Weapon: 60% less Mana Regeneration Rate, Mana Recovery from Regeneration is also applied to Runic Ward",
+        "Bonded:",
+        "Caster Weapon: 20% increased Runic Ward Regeneration Rate if you've dealt a Critical Hit Recently"
+      ],
+      "imageLocal": "augments/warding_rune_of_equinox.webp"
+    },
+    {
+      "name": "Warding Rune of Glancing",
+      "slug": "Warding_Rune_of_Glancing",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Body Armours: +3 to Deflection Rating per 10 maximum Runic Ward",
+        "Bonded:",
+        "Body Armours: Prevent +1% of Damage from Deflected Hits"
+      ],
+      "imageLocal": "augments/warding_rune_of_glancing.webp"
+    },
+    {
+      "name": "Warding Rune of Heart",
+      "slug": "Warding_Rune_of_Heart",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Body Armours: Gain 5% of maximum Life as Extra maximum Runic Ward",
+        "Bonded:",
+        "Body Armours: 1% more Runic Ward Regeneration rate per 2% of maximum Runic Ward lost from Hits Recently, up to 100% more"
+      ],
+      "imageLocal": "augments/warding_rune_of_heart.webp"
+    },
+    {
+      "name": "Warding Rune of Hollowing",
+      "slug": "Warding_Rune_of_Hollowing",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 45,
+      "implicitMods": [
+        "Limited to: 1",
+        "Caster Weapon: Gain 15% of maximum Life as Extra maximum Runic Ward, 15% less maximum Life",
+        "Bonded:",
+        "Caster Weapon: +1% to all Maximum Elemental Resistances while on full Runic Ward"
+      ],
+      "imageLocal": "augments/warding_rune_of_hollowing.webp"
+    },
+    {
+      "name": "Warding Rune of Nourishment",
+      "slug": "Warding_Rune_of_Nourishment",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Armour: 15% Life Recovery from Flasks also applies to Runic Ward",
+        "Bonded:",
+        "Armour: 15% increased Life Recovery from Flasks"
+      ],
+      "imageLocal": "augments/warding_rune_of_nourishment.webp"
+    },
+    {
+      "name": "Warding Rune of Obsession",
+      "slug": "Warding_Rune_of_Obsession",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 45,
+      "implicitMods": [
+        "Limited to: 1",
+        "Wands: All damage taken bypasses Runic Ward, Runic Ward Regeneration Rate is doubled",
+        "Bonded:",
+        "Wands: 12% increased maximum Runic Ward"
+      ],
+      "imageLocal": "augments/warding_rune_of_obsession.webp"
+    },
+    {
+      "name": "Warding Rune of Protection",
+      "slug": "Warding_Rune_of_Protection",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Limited to: 1",
+        "Armour: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds",
+        "Bonded:",
+        "Armour: 8% increased Guard gained"
+      ],
+      "imageLocal": "augments/warding_rune_of_protection.webp"
+    },
+    {
+      "name": "Warding Rune of Reinforcement",
+      "slug": "Warding_Rune_of_Reinforcement",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 15,
+      "implicitMods": [
+        "Armour: 20% increased Runic Ward",
+        "Bonded:",
+        "Armour: Gain 2% of maximum Life as Extra maximum Runic Ward"
+      ],
+      "imageLocal": "augments/warding_rune_of_reinforcement.webp"
+    },
+    {
+      "name": "Warding Rune of Salvaging",
+      "slug": "Warding_Rune_of_Salvaging",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Sceptres: Recover 3% of maximum Runic Ward when one of your Reviving Minions is Killed",
+        "Bonded:",
+        "Sceptres: Recover 3% of maximum Life when one of your Minions is Revived"
+      ],
+      "imageLocal": "augments/warding_rune_of_salvaging.webp"
+    },
+    {
+      "name": "Warding Rune of Stability",
+      "slug": "Warding_Rune_of_Stability",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Shields: +4 to Stun Threshold per 10 maximum Runic Ward",
+        "Bonded:",
+        "Shields: 15% increased Stun buildup while Shapeshifted"
+      ],
+      "imageLocal": "augments/warding_rune_of_stability.webp"
+    },
+    {
+      "name": "Warding Rune of Symbiosis",
+      "slug": "Warding_Rune_of_Symbiosis",
+      "stack_current": 1,
+      "stack_max": 10,
+      "level_req": 30,
+      "implicitMods": [
+        "Limited to: 1",
+        "Boots: 1% increased Energy Shield Recharge Rate per 30 maximum Runic Ward",
+        "Bonded:",
+        "Boots: Regenerate 1% of maximum Energy Shield per second"
+      ],
+      "imageLocal": "augments/warding_rune_of_symbiosis.webp"
     },
     {
       "name": "Wolf Idol",
@@ -1432,8 +4627,11 @@
       "stack_max": 10,
       "level_req": null,
       "implicitMods": [
-        "Gloves: 10% increased Magnitude of Bleeding you inflict",
-        "Sceptres: Allies in your Presence have 14% increased Critical Damage Bonus"
+        "Gloves: 15% increased Magnitude of Bleeding you inflict",
+        "Sceptres: Allies in your Presence have 20% increased Critical Damage Bonus",
+        "Bonded:",
+        "Gloves: 25% reduced Magnitude of Bleeding on You",
+        "Sceptres: 25% increased Critical Hit Chance while Shapeshifted"
       ],
       "imageLocal": "augments/wolf_talisman.webp"
     },
@@ -1444,6 +4642,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Wand or Staff: Minions deal 40% increased Damage with Command Skills",
         "Sceptres: Minions deal 40% increased Damage with Command Skills"
       ],
@@ -1456,6 +4655,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Martial Weapon: 50% chance when you gain a Power Charge to gain an additional Power Charge",
         "Wand or Staff: 50% chance when you gain a Power Charge to gain an additional Power Charge"
       ],
@@ -1468,6 +4668,7 @@
       "stack_max": 10,
       "level_req": 50,
       "implicitMods": [
+        "Limited to: 1",
         "Boots: +40% of Armour also applies to Lightning Damage"
       ],
       "imageLocal": "augments/zalatls_soul_core_of_insulation.webp"

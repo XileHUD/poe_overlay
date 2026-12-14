@@ -2,634 +2,93 @@
   "slug": "Essences",
   "essences": [
     {
-      "name": "",
-      "slug": "Lesser_Essence_of_the_Body",
+      "name": "Adaptive Alloy",
+      "slug": "Adaptive_Alloy",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour or Belt: <span class=\"mod-value\">+(30—39)</span> to maximum Life",
-        "Jewellery: <span class=\"mod-value\">+(20—29)</span> to maximum Life"
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Staff: Gain (42-52)% of Damage as Extra Fire Damage while you are missing Runic Ward",
+        "Wand: Gain (21-26)% of Damage as Extra Fire Damage while you are missing Runic Ward",
+        "Sceptre: (30-50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill",
+        "Gloves: (10-15)% increased Attack Speed while missing Runic Ward"
       ],
-      "imageLocal": "essences/lesser_essence_of_the_body.webp"
+      "imageLocal": "essences/adaptive_alloy.webp"
     },
     {
-      "name": "",
-      "slug": "Lesser_Essence_of_the_Mind",
+      "name": "Celestial Alloy",
+      "slug": "Celestial_Alloy",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Belt, Boots, Gloves, Helmet or Jewellery: <span class=\"mod-value\">+(25—34)</span> to maximum Mana"
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Staff or Wand: +(142-188) to maximum Mana +1 to Level of all Spell Skills",
+        "Martial Weapon: +(327-427) to Accuracy Rating (5-8)% increased Critical Hit Chance"
       ],
-      "imageLocal": "essences/lesser_essence_of_the_mind.webp"
+      "imageLocal": "essences/celestial_alloy.webp"
     },
     {
-      "name": "",
-      "slug": "Lesser_Essence_of_Enhancement",
+      "name": "Cyclonic Alloy",
+      "slug": "Cyclonic_Alloy",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour: <span class=\"mod-value\">(27—42)</span>% increased Armour, Evasion or Energy Shield"
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Body Armour: (15-30)% reduced Slowing Potency of Debuffs on You",
+        "Boots: (15-19)% increased Skill Effect Duration",
+        "Gloves: (20-25)% increased Duration of Damaging Ailments on Enemies",
+        "Helmet: (35-42)% increased Archon Buff duration"
       ],
-      "imageLocal": "essences/lesser_essence_of_enhancement.webp"
+      "imageLocal": "essences/cyclonic_alloy.webp"
     },
     {
-      "name": "",
-      "slug": "Lesser_Essence_of_Abrasion",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(4—6)</span> to <span class=\"mod-value\">(7—11)</span> Physical Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(5—8)</span> to <span class=\"mod-value\">(10—15)</span> Physical Damage"
-      ],
-      "imageLocal": "essences/lesser_essence_of_abrasion.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Flames",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(4—6)</span> to <span class=\"mod-value\">(7—10)</span> Fire Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(6—9)</span> to <span class=\"mod-value\">(10—16)</span> Fire Damage"
-      ],
-      "imageLocal": "essences/lesser_essence_of_flames.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Ice",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(3—5)</span> to <span class=\"mod-value\">(6—9)</span> Cold Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(5—8)</span> to <span class=\"mod-value\">(9—14)</span> Cold Damage"
-      ],
-      "imageLocal": "essences/lesser_essence_of_ice.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Electricity",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">1</span> to <span class=\"mod-value\">(13—19)</span> Lightning Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(1—2)</span> to <span class=\"mod-value\">(19—27)</span> Lightning Damage"
-      ],
-      "imageLocal": "essences/lesser_essence_of_electricity.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Ruin",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(4—7)</span>% to Chaos Resistance"
-      ],
-      "imageLocal": "essences/lesser_essence_of_ruin.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Battle",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Martial Weapon: <span class=\"mod-value\">+(61—84)</span> to Accuracy Rating"
-      ],
-      "imageLocal": "essences/lesser_essence_of_battle.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Sorcery",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Focus or Wand: <span class=\"mod-value\">(35—44)</span>% increased Spell Damage",
-        "Staff: <span class=\"mod-value\">(69—88)</span>% increased Spell Damage"
-      ],
-      "imageLocal": "essences/lesser_essence_of_sorcery.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Haste",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Melee Weapon: <span class=\"mod-value\">(11—13)</span>% increased Attack Speed",
-        "Bow or Crossbow: <span class=\"mod-value\">(8—10)</span>% increased Attack Speed"
-      ],
-      "imageLocal": "essences/lesser_essence_of_haste.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_the_Infinite",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Equipment: <span class=\"mod-value\">+(9—12)</span> to Strength, Dexterity or Intelligence"
-      ],
-      "imageLocal": "essences/lesser_essence_of_the_infinite.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_the_Body",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Belt, Body Armour, Helmet or Shield: <span class=\"mod-value\">+(85—99)</span> to maximum Life",
-        "Amulet, Boots, Gloves or Ring: <span class=\"mod-value\">+(70—84)</span> to maximum Life"
-      ],
-      "imageLocal": "essences/essence_of_the_body.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_the_Mind",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Belt, Boots, Gloves or Helmet: <span class=\"mod-value\">+(65—79)</span> to maximum Mana",
-        "Jewellery: <span class=\"mod-value\">+(80—89)</span> to maximum Mana"
-      ],
-      "imageLocal": "essences/essence_of_the_mind.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_Enhancement",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour: <span class=\"mod-value\">(56—67)</span>% increased Armour, Evasion or Energy Shield"
-      ],
-      "imageLocal": "essences/essence_of_enhancement.webp"
-    },
-    {
-      "name": "",
+      "name": "Essence of Abrasion",
       "slug": "Essence_of_Abrasion",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(10—15)</span> to <span class=\"mod-value\">(18—26)</span> Physical Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(14—21)</span> to <span class=\"mod-value\">(25—37)</span> Physical Damage"
+        "One Handed Melee Weapon or Bow: Adds (10-15) to (18-26) Physical Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (13-20) to (23-34) Physical Damage"
       ],
       "imageLocal": "essences/essence_of_abrasion.webp"
     },
     {
-      "name": "",
-      "slug": "Essence_of_Flames",
+      "name": "Essence of Alacrity",
+      "slug": "Essence_of_Alacrity",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(20—24)</span> to <span class=\"mod-value\">(32—37)</span> Fire Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(30—37)</span> to <span class=\"mod-value\">(45—56)</span> Fire Damage"
+        "Focus or Wand: (16-18)% increased Cast Speed",
+        "Staff: (24-28)% increased Cast Speed"
       ],
-      "imageLocal": "essences/essence_of_flames.webp"
+      "imageLocal": "essences/essence_of_alacrity.webp"
     },
     {
-      "name": "",
-      "slug": "Essence_of_Ice",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(17—20)</span> to <span class=\"mod-value\">(26—32)</span> Cold Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(25—30)</span> to <span class=\"mod-value\">(38—46)</span> Cold Damage"
-      ],
-      "imageLocal": "essences/essence_of_ice.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_Electricity",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(1—3)</span> to <span class=\"mod-value\">(55—60)</span> Lightning Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(1—4)</span> to <span class=\"mod-value\">(80—88)</span> Lightning Damage"
-      ],
-      "imageLocal": "essences/essence_of_electricity.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_Ruin",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(8—11)</span>% to Chaos Resistance"
-      ],
-      "imageLocal": "essences/essence_of_ruin.webp"
-    },
-    {
-      "name": "",
+      "name": "Essence of Battle",
       "slug": "Essence_of_Battle",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Martial Weapon: <span class=\"mod-value\">+(124—167)</span> to Accuracy Rating"
+        "Martial Weapon: +(124-167) to Accuracy Rating"
       ],
       "imageLocal": "essences/essence_of_battle.webp"
     },
     {
-      "name": "",
-      "slug": "Essence_of_Sorcery",
+      "name": "Essence of Command",
+      "slug": "Essence_of_Command",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Focus or Wand: <span class=\"mod-value\">(55—64)</span>% increased Spell Damage",
-        "Staff: <span class=\"mod-value\">(109—128)</span>% increased Spell Damage"
+        "Sceptre: Allies in your Presence deal (55-64)% increased Damage"
       ],
-      "imageLocal": "essences/essence_of_sorcery.webp"
+      "imageLocal": "essences/essence_of_command.webp"
     },
     {
-      "name": "",
-      "slug": "Essence_of_Haste",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Melee Weapon: <span class=\"mod-value\">(17—19)</span>% increased Attack Speed",
-        "Bow or Crossbow: <span class=\"mod-value\">(11—13)</span>% increased Attack Speed"
-      ],
-      "imageLocal": "essences/essence_of_haste.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_the_Infinite",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Equipment: <span class=\"mod-value\">+(17—20)</span> to Strength, Dexterity or Intelligence"
-      ],
-      "imageLocal": "essences/essence_of_the_infinite.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_the_Body",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Belt, Body Armour, Helmet or Shield: <span class=\"mod-value\">+(100—119)</span> to maximum Life",
-        "Amulet, Boots or Gloves: <span class=\"mod-value\">+(85—99)</span> to maximum Life"
-      ],
-      "imageLocal": "essences/greater_essence_of_the_body.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_the_Mind",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Belt, Boots, Gloves or Helmet: <span class=\"mod-value\">+(80—89)</span> to maximum Mana",
-        "Jewellery: <span class=\"mod-value\">+(90—104)</span> to maximum Mana"
-      ],
-      "imageLocal": "essences/greater_essence_of_the_mind.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Enhancement",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour: <span class=\"mod-value\">(68—79)</span>% increased Armour, Evasion or Energy Shield"
-      ],
-      "imageLocal": "essences/greater_essence_of_enhancement.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Abrasion",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(16—24)</span> to <span class=\"mod-value\">(28—42)</span> Physical Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(23—35)</span> to <span class=\"mod-value\">(39—59)</span> Physical Damage"
-      ],
-      "imageLocal": "essences/greater_essence_of_abrasion.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Flames",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(35—44)</span> to <span class=\"mod-value\">(56—71)</span> Fire Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(56—70)</span> to <span class=\"mod-value\">(84—107)</span> Fire Damage"
-      ],
-      "imageLocal": "essences/greater_essence_of_flames.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Ice",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(31—38)</span> to <span class=\"mod-value\">(47—59)</span> Cold Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(46—57)</span> to <span class=\"mod-value\">(70—88)</span> Cold Damage"
-      ],
-      "imageLocal": "essences/greater_essence_of_ice.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Electricity",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Adds <span class=\"mod-value\">(1—6)</span> to <span class=\"mod-value\">(85—107)</span> Lightning Damage",
-        "Two Handed Melee Weapon or Crossbow: Adds <span class=\"mod-value\">(1—8)</span> to <span class=\"mod-value\">(128—162)</span> Lightning Damage"
-      ],
-      "imageLocal": "essences/greater_essence_of_electricity.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Ruin",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(16—19)</span>% to Chaos Resistance"
-      ],
-      "imageLocal": "essences/greater_essence_of_ruin.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Battle",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Martial Weapon, Gloves or Quiver: <span class=\"mod-value\">+(237—346)</span> to Accuracy Rating"
-      ],
-      "imageLocal": "essences/greater_essence_of_battle.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Sorcery",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Focus or Wand: <span class=\"mod-value\">(75—89)</span>% increased Spell Damage",
-        "Staff: <span class=\"mod-value\">(149—188)</span>% increased Spell Damage"
-      ],
-      "imageLocal": "essences/greater_essence_of_sorcery.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Haste",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Melee Weapon: <span class=\"mod-value\">(23—25)</span>% increased Attack Speed",
-        "Bow or Crossbow: <span class=\"mod-value\">(14—16)</span>% increased Attack Speed"
-      ],
-      "imageLocal": "essences/greater_essence_of_haste.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_the_Infinite",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Equipment: <span class=\"mod-value\">+(25—27)</span> to Strength, Dexterity or Intelligence"
-      ],
-      "imageLocal": "essences/greater_essence_of_the_infinite.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_the_Body",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Body Armour: <span class=\"mod-value\">(8—10)</span>% increased maximum Life"
-      ],
-      "imageLocal": "essences/perfect_essence_of_the_body.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_the_Mind",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Ring: <span class=\"mod-value\">(4—6)</span>% increased maximum Mana"
-      ],
-      "imageLocal": "essences/perfect_essence_of_the_mind.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Enhancement",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Amulet: <span class=\"mod-value\">(20—30)</span>% increased Global Defences"
-      ],
-      "imageLocal": "essences/perfect_essence_of_enhancement.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Abrasion",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Gain <span class=\"mod-value\">(15—20)</span>% of Damage as Extra Physical Damage",
-        "Two Handed Melee Weapon or Crossbow: Gain <span class=\"mod-value\">(25—33)</span>% of Damage as Extra Physical Damage"
-      ],
-      "imageLocal": "essences/perfect_essence_of_abrasion.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Flames",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Gain <span class=\"mod-value\">(15—20)</span>% of Damage as Extra Fire Damage",
-        "Two Handed Melee Weapon or Crossbow: Gain <span class=\"mod-value\">(25—33)</span>% of Damage as Extra Fire Damage"
-      ],
-      "imageLocal": "essences/perfect_essence_of_flames.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Ice",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Gain <span class=\"mod-value\">(15—20)</span>% of Damage as Extra Cold Damage",
-        "Two Handed Melee Weapon or Crossbow: Gain <span class=\"mod-value\">(25—33)</span>% of Damage as Extra Cold Damage"
-      ],
-      "imageLocal": "essences/perfect_essence_of_ice.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Electricity",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "One Handed Melee Weapon or Bow: Gain <span class=\"mod-value\">(15—20)</span>% of Damage as Extra Lightning Damage",
-        "Two Handed Melee Weapon or Crossbow: Gain <span class=\"mod-value\">(25—33)</span>% of Damage as Extra Lightning Damage"
-      ],
-      "imageLocal": "essences/perfect_essence_of_electricity.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Ruin",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Body Armour: <span class=\"mod-value\">(10—15)</span>% of Physical Damage from Hits taken as Chaos Damage"
-      ],
-      "imageLocal": "essences/perfect_essence_of_ruin.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Battle",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "One Handed Melee Weapon or Bow: <span class=\"mod-value\">+3</span> to Level of all Attack Skills",
-        "Two Handed Melee Weapon or Crossbow: <span class=\"mod-value\">+5</span> to Level of all Attack Skills"
-      ],
-      "imageLocal": "essences/perfect_essence_of_battle.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Sorcery",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Wand: <span class=\"mod-value\">+3</span> to Level of all Spell Skills",
-        "Staff: <span class=\"mod-value\">+5</span> to Level of all Spell Skills"
-      ],
-      "imageLocal": "essences/perfect_essence_of_sorcery.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Haste",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Martial Weapon: <span class=\"mod-value\">(20—25)</span>% chance to gain Onslaught on Killing Hits with this Weapon"
-      ],
-      "imageLocal": "essences/perfect_essence_of_haste.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_the_Infinite",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Amulet: <span class=\"mod-value\">(7—10)</span>% increased Strength, Dexterity or Intelligence"
-      ],
-      "imageLocal": "essences/perfect_essence_of_the_infinite.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Seeking",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Martial Weapon: <span class=\"mod-value\">+(1.51—2.1)</span>% to Critical Hit Chance",
-        "Focus or Wand: <span class=\"mod-value\">(34—39)</span>% increased Critical Hit Chance for Spells",
-        "Staff: <span class=\"mod-value\">(50—59)</span>% increased Critical Hit Chance for Spells"
-      ],
-      "imageLocal": "essences/lesser_essence_of_seeking.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_Seeking",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Martial Weapon: <span class=\"mod-value\">+(2.11—2.7)</span>% to Critical Hit Chance",
-        "Focus or Wand: <span class=\"mod-value\">(40—46)</span>% increased Critical Hit Chance for Spells",
-        "Staff: <span class=\"mod-value\">(60—69)</span>% increased Critical Hit Chance for Spells"
-      ],
-      "imageLocal": "essences/essence_of_seeking.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Seeking",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Martial Weapon: <span class=\"mod-value\">+(3.11—3.8)</span>% to Critical Hit Chance",
-        "Focus or Wand: <span class=\"mod-value\">(47—53)</span>% increased Critical Hit Chance for Spells",
-        "Staff: <span class=\"mod-value\">(70—79)</span>% increased Critical Hit Chance for Spells"
-      ],
-      "imageLocal": "essences/greater_essence_of_seeking.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Seeking",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Body Armour: Hits against you have <span class=\"mod-value\">(40—50)</span>% reduced Critical Damage Bonus"
-      ],
-      "imageLocal": "essences/perfect_essence_of_seeking.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_Hysteria",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Helmet: <span class=\"mod-value\">+1</span> to Level of all Minion Skills",
-        "Body Armour: <span class=\"mod-value\">(64—97)</span> to <span class=\"mod-value\">(97—145)</span> Physical Thorns damage",
-        "Gloves: <span class=\"mod-value\">(25—29)</span>% increased Critical Damage Bonus",
-        "Boots: <span class=\"mod-value\">30</span>% increased Movement Speed",
-        "Ring: <span class=\"mod-value\">(50—59)</span>% increased Mana Regeneration Rate",
-        "Amulet: <span class=\"mod-value\">(19—21)</span>% of Damage taken Recouped as Life",
-        "Belt: <span class=\"mod-value\">+(254—304)</span> to Stun Threshold",
-        "Shield: <span class=\"mod-value\">(20—24)</span>% increased Block chance",
-        "Quiver: <span class=\"mod-value\">(43—50)</span>% increased Damage with Bow Skills",
-        "Focus: <span class=\"mod-value\">(41—45)</span>% increased Energy Shield Recharge Rate"
-      ],
-      "imageLocal": "essences/essence_of_hysteria.webp"
-    },
-    {
-      "name": "",
+      "name": "Essence of Delirium",
       "slug": "Essence_of_Delirium",
       "stack_current": 1,
       "stack_max": 10,
@@ -640,18 +99,108 @@
       "imageLocal": "essences/essence_of_delirium.webp"
     },
     {
-      "name": "",
+      "name": "Essence of Electricity",
+      "slug": "Essence_of_Electricity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (1-3) to (55-60) Lightning Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (1-4) to (73-81) Lightning Damage"
+      ],
+      "imageLocal": "essences/essence_of_electricity.webp"
+    },
+    {
+      "name": "Essence of Enhancement",
+      "slug": "Essence_of_Enhancement",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour: (56-67)% increased Armour, Evasion and Energy Shield"
+      ],
+      "imageLocal": "essences/essence_of_enhancement.webp"
+    },
+    {
+      "name": "Essence of Flames",
+      "slug": "Essence_of_Flames",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (20-24) to (32-37) Fire Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (27-34) to (41-52) Fire Damage"
+      ],
+      "imageLocal": "essences/essence_of_flames.webp"
+    },
+    {
+      "name": "Essence of Grounding",
+      "slug": "Essence_of_Grounding",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(21-25)% to Lightning Resistance"
+      ],
+      "imageLocal": "essences/essence_of_grounding.webp"
+    },
+    {
+      "name": "Essence of Haste",
+      "slug": "Essence_of_Haste",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Melee Weapon: (17-19)% increased Attack Speed",
+        "Ranged Weapon: (11-13)% increased Attack Speed"
+      ],
+      "imageLocal": "essences/essence_of_haste.webp"
+    },
+    {
+      "name": "Essence of Horror",
       "slug": "Essence_of_Horror",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Gloves or Boots: <span class=\"mod-value\">60</span>% increased effect of Socketed Items"
+        "Gloves or Boots: 60% increased effect of Socketed Augment Items"
       ],
       "imageLocal": "essences/essence_of_horror.webp"
     },
     {
-      "name": "",
+      "name": "Essence of Hysteria",
+      "slug": "Essence_of_Hysteria",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Helmet: +1 to Level of all Minion Skills",
+        "Body Armour: (64-97) to (98-145) Physical Thorns damage",
+        "Gloves: (25-29)% increased Critical Damage Bonus",
+        "Boots: 30% increased Movement Speed",
+        "Ring: (50-59)% increased Mana Regeneration Rate",
+        "Amulet: (19-21)% of Damage taken Recouped as Life",
+        "Belt: +(254-304) to Stun Threshold",
+        "Shield: (20-24)% increased Block chance",
+        "Quiver: (36-40)% increased Damage with Bow Skills",
+        "Focus: (20-23)% increased Energy Shield Recharge Rate"
+      ],
+      "imageLocal": "essences/essence_of_hysteria.webp"
+    },
+    {
+      "name": "Essence of Ice",
+      "slug": "Essence_of_Ice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (17-20) to (26-32) Cold Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (23-28) to (35-43) Cold Damage"
+      ],
+      "imageLocal": "essences/essence_of_ice.webp"
+    },
+    {
+      "name": "Essence of Insanity",
       "slug": "Essence_of_Insanity",
       "stack_current": 1,
       "stack_max": 10,
@@ -662,7 +211,77 @@
       "imageLocal": "essences/essence_of_insanity.webp"
     },
     {
-      "name": "",
+      "name": "Essence of Insulation",
+      "slug": "Essence_of_Insulation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(21-25)% to Fire Resistance"
+      ],
+      "imageLocal": "essences/essence_of_insulation.webp"
+    },
+    {
+      "name": "Essence of Opulence",
+      "slug": "Essence_of_Opulence",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Boots, Gloves, Helmet or Jewellery: (11-14)% increased Rarity of Items found"
+      ],
+      "imageLocal": "essences/essence_of_opulence.webp"
+    },
+    {
+      "name": "Essence of Ruin",
+      "slug": "Essence_of_Ruin",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(8-11)% to Chaos Resistance"
+      ],
+      "imageLocal": "essences/essence_of_ruin.webp"
+    },
+    {
+      "name": "Essence of Seeking",
+      "slug": "Essence_of_Seeking",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Martial Weapon: (27-36)% increased Critical Hit Chance",
+        "Focus or Wand: (40-46)% increased Critical Hit Chance for Spells",
+        "Staff: (60-69)% increased Critical Hit Chance for Spells"
+      ],
+      "imageLocal": "essences/essence_of_seeking.webp"
+    },
+    {
+      "name": "Essence of Sorcery",
+      "slug": "Essence_of_Sorcery",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Wand: (32-36)% more Spell Damage",
+        "Focus: (16-17)% more Spell Damage",
+        "Staff: (51-57)% more Spell Damage"
+      ],
+      "imageLocal": "essences/essence_of_sorcery.webp"
+    },
+    {
+      "name": "Essence of Thawing",
+      "slug": "Essence_of_Thawing",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(21-25)% to Cold Resistance"
+      ],
+      "imageLocal": "essences/essence_of_thawing.webp"
+    },
+    {
+      "name": "Essence of the Abyss",
       "slug": "Essence_of_the_Abyss",
       "stack_current": 1,
       "stack_max": 10,
@@ -673,272 +292,844 @@
       "imageLocal": "essences/essence_of_the_abyss.webp"
     },
     {
-      "name": "",
-      "slug": "Lesser_Essence_of_Insulation",
+      "name": "Essence of the Body",
+      "slug": "Essence_of_the_Body",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(11—15)</span>% to Fire Resistance"
+        "Belt, Body Armour, Helmet or Shield: +(100-119) to maximum Life",
+        "Amulet, Boots, Gloves or Ring: +(80-99) to maximum Life"
       ],
-      "imageLocal": "essences/lesser_essence_of_insulation.webp"
+      "imageLocal": "essences/essence_of_the_body.webp"
     },
     {
-      "name": "",
-      "slug": "Essence_of_Insulation",
+      "name": "Essence of the Breach",
+      "slug": "Essence_of_the_Breach",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed Fractured Crafted modifier",
+        "Jewellery: +20% to Maximum Quality"
+      ],
+      "imageLocal": "essences/essence_of_the_breach.webp"
+    },
+    {
+      "name": "Essence of the Infinite",
+      "slug": "Essence_of_the_Infinite",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(21—25)</span>% to Fire Resistance"
+        "Equipment: +(17-20) to Strength, Dexterity or Intelligence"
       ],
-      "imageLocal": "essences/essence_of_insulation.webp"
+      "imageLocal": "essences/essence_of_the_infinite.webp"
     },
     {
-      "name": "",
-      "slug": "Greater_Essence_of_Insulation",
+      "name": "Essence of the Mind",
+      "slug": "Essence_of_the_Mind",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(31—35)</span>% to Fire Resistance"
+        "Belt, Boots, Gloves or Helmet: +(65-79) to maximum Mana",
+        "Jewellery: +(80-89) to maximum Mana"
       ],
-      "imageLocal": "essences/greater_essence_of_insulation.webp"
+      "imageLocal": "essences/essence_of_the_mind.webp"
     },
     {
-      "name": "",
-      "slug": "Perfect_Essence_of_Insulation",
+      "name": "Expansive Alloy",
+      "slug": "Expansive_Alloy",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Belt: <span class=\"mod-value\">(26—30)</span>% of Fire Damage taken Recouped as Life"
+        "Gloves: Remnants can be collected from (35-50)% further away",
+        "Body Armour: (35-50)% increased Presence Area of Effect",
+        "Helmet: (18-29)% increased Mana Cost Efficiency",
+        "Boots: Temporary Minion Skills have +(1-2) to Limit of Minions summoned"
       ],
-      "imageLocal": "essences/perfect_essence_of_insulation.webp"
+      "imageLocal": "essences/expansive_alloy.webp"
     },
     {
-      "name": "",
-      "slug": "Lesser_Essence_of_Thawing",
+      "name": "Greater Essence of Abrasion",
+      "slug": "Greater_Essence_of_Abrasion",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(11—15)</span>% to Cold Resistance"
+        "One Handed Melee Weapon or Bow: Adds (16-24) to (28-42) Physical Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (21-32) to (36-54) Physical Damage"
       ],
-      "imageLocal": "essences/lesser_essence_of_thawing.webp"
+      "imageLocal": "essences/greater_essence_of_abrasion.webp"
     },
     {
-      "name": "",
-      "slug": "Essence_of_Thawing",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(21—25)</span>% to Cold Resistance"
-      ],
-      "imageLocal": "essences/essence_of_thawing.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Thawing",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(31—35)</span>% to Cold Resistance"
-      ],
-      "imageLocal": "essences/greater_essence_of_thawing.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Thawing",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Helmet: <span class=\"mod-value\">(26—30)</span>% of Cold Damage taken Recouped as Life"
-      ],
-      "imageLocal": "essences/perfect_essence_of_thawing.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Grounding",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(11—15)</span>% to Lightning Resistance"
-      ],
-      "imageLocal": "essences/lesser_essence_of_grounding.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_Grounding",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(21—25)</span>% to Lightning Resistance"
-      ],
-      "imageLocal": "essences/essence_of_grounding.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Grounding",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Armour, Belt or Jewellery: <span class=\"mod-value\">+(31—35)</span>% to Lightning Resistance"
-      ],
-      "imageLocal": "essences/greater_essence_of_grounding.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Grounding",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Gloves: <span class=\"mod-value\">(26—30)</span>% of Lightning Damage taken Recouped as Life"
-      ],
-      "imageLocal": "essences/perfect_essence_of_grounding.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Alacrity",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Focus or Wand: <span class=\"mod-value\">(13—16)</span>% increased Cast Speed",
-        "Staff: <span class=\"mod-value\">(20—25)</span>% increased Cast Speed"
-      ],
-      "imageLocal": "essences/lesser_essence_of_alacrity.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_Alacrity",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Focus or Wand: <span class=\"mod-value\">(17—20)</span>% increased Cast Speed",
-        "Staff: <span class=\"mod-value\">(26—31)</span>% increased Cast Speed"
-      ],
-      "imageLocal": "essences/essence_of_alacrity.webp"
-    },
-    {
-      "name": "",
+      "name": "Greater Essence of Alacrity",
       "slug": "Greater_Essence_of_Alacrity",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Focus or Wand: <span class=\"mod-value\">(25—28)</span>% increased Cast Speed",
-        "Staff: <span class=\"mod-value\">(38—43)</span>% increased Cast Speed"
+        "Focus or Wand: (22-24)% increased Cast Speed",
+        "Staff: (34-37)% increased Cast Speed"
       ],
       "imageLocal": "essences/greater_essence_of_alacrity.webp"
     },
     {
-      "name": "",
-      "slug": "Perfect_Essence_of_Alacrity",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Focus or Wand: <span class=\"mod-value\">(18—20)</span>% increased Mana Cost Efficiency",
-        "Staff: <span class=\"mod-value\">(28—32)</span>% increased Mana Cost Efficiency"
-      ],
-      "imageLocal": "essences/perfect_essence_of_alacrity.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Opulence",
+      "name": "Greater Essence of Battle",
+      "slug": "Greater_Essence_of_Battle",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Boots, Gloves, Helmet or Jewellery: <span class=\"mod-value\">(6—10)</span>% increased Rarity of Items found"
+        "Martial Weapon, Gloves or Quiver: +(237-346) to Accuracy Rating"
       ],
-      "imageLocal": "essences/lesser_essence_of_opulence.webp"
+      "imageLocal": "essences/greater_essence_of_battle.webp"
     },
     {
-      "name": "",
-      "slug": "Essence_of_Opulence",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Boots, Gloves, Helmet or Jewellery: <span class=\"mod-value\">(11—14)</span>% increased Rarity of Items found"
-      ],
-      "imageLocal": "essences/essence_of_opulence.webp"
-    },
-    {
-      "name": "",
-      "slug": "Greater_Essence_of_Opulence",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Boots, Gloves, Helmet or Jewellery: <span class=\"mod-value\">(15—18)</span>% increased Rarity of Items found"
-      ],
-      "imageLocal": "essences/greater_essence_of_opulence.webp"
-    },
-    {
-      "name": "",
-      "slug": "Perfect_Essence_of_Opulence",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Gloves: <span class=\"mod-value\">(10—15)</span>% increased Quantity of Gold Dropped by Slain Enemies"
-      ],
-      "imageLocal": "essences/perfect_essence_of_opulence.webp"
-    },
-    {
-      "name": "",
-      "slug": "Lesser_Essence_of_Command",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Sceptre: Allies in your Presence deal <span class=\"mod-value\">(35—44)</span>% increased Damage"
-      ],
-      "imageLocal": "essences/lesser_essence_of_command.webp"
-    },
-    {
-      "name": "",
-      "slug": "Essence_of_Command",
-      "stack_current": 1,
-      "stack_max": 10,
-      "explicitMods": [
-        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Sceptre: Allies in your Presence deal <span class=\"mod-value\">(55—64)</span>% increased Damage"
-      ],
-      "imageLocal": "essences/essence_of_command.webp"
-    },
-    {
-      "name": "",
+      "name": "Greater Essence of Command",
       "slug": "Greater_Essence_of_Command",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
-        "Sceptre: Allies in your Presence deal <span class=\"mod-value\">(75—89)</span>% increased Damage"
+        "Sceptre: Allies in your Presence deal (75-89)% increased Damage"
       ],
       "imageLocal": "essences/greater_essence_of_command.webp"
     },
     {
-      "name": "",
+      "name": "Greater Essence of Electricity",
+      "slug": "Greater_Essence_of_Electricity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (1-6) to (85-107) Lightning Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (1-8) to (117-149) Lightning Damage"
+      ],
+      "imageLocal": "essences/greater_essence_of_electricity.webp"
+    },
+    {
+      "name": "Greater Essence of Enhancement",
+      "slug": "Greater_Essence_of_Enhancement",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour: (68-79)% increased Armour, Evasion and Energy Shield"
+      ],
+      "imageLocal": "essences/greater_essence_of_enhancement.webp"
+    },
+    {
+      "name": "Greater Essence of Flames",
+      "slug": "Greater_Essence_of_Flames",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (35-44) to (56-71) Fire Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (51-64) to (77-98) Fire Damage"
+      ],
+      "imageLocal": "essences/greater_essence_of_flames.webp"
+    },
+    {
+      "name": "Greater Essence of Grounding",
+      "slug": "Greater_Essence_of_Grounding",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(31-35)% to Lightning Resistance"
+      ],
+      "imageLocal": "essences/greater_essence_of_grounding.webp"
+    },
+    {
+      "name": "Greater Essence of Haste",
+      "slug": "Greater_Essence_of_Haste",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Melee Weapon: (23-25)% increased Attack Speed",
+        "Ranged Weapon: (14-16)% increased Attack Speed"
+      ],
+      "imageLocal": "essences/greater_essence_of_haste.webp"
+    },
+    {
+      "name": "Greater Essence of Ice",
+      "slug": "Greater_Essence_of_Ice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (31-38) to (47-59) Cold Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (42-53) to (64-81) Cold Damage"
+      ],
+      "imageLocal": "essences/greater_essence_of_ice.webp"
+    },
+    {
+      "name": "Greater Essence of Insulation",
+      "slug": "Greater_Essence_of_Insulation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(31-35)% to Fire Resistance"
+      ],
+      "imageLocal": "essences/greater_essence_of_insulation.webp"
+    },
+    {
+      "name": "Greater Essence of Opulence",
+      "slug": "Greater_Essence_of_Opulence",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Boots, Gloves, Helmet or Jewellery: (15-18)% increased Rarity of Items found"
+      ],
+      "imageLocal": "essences/greater_essence_of_opulence.webp"
+    },
+    {
+      "name": "Greater Essence of Ruin",
+      "slug": "Greater_Essence_of_Ruin",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(16-19)% to Chaos Resistance"
+      ],
+      "imageLocal": "essences/greater_essence_of_ruin.webp"
+    },
+    {
+      "name": "Greater Essence of Seeking",
+      "slug": "Greater_Essence_of_Seeking",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Martial Weapon: (37-46)% increased Critical Hit Chance",
+        "Focus or Wand: (47-53)% increased Critical Hit Chance for Spells",
+        "Staff: (70-79)% increased Critical Hit Chance for Spells"
+      ],
+      "imageLocal": "essences/greater_essence_of_seeking.webp"
+    },
+    {
+      "name": "Greater Essence of Sorcery",
+      "slug": "Greater_Essence_of_Sorcery",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Wand: (42-46)% more Spell Damage",
+        "Focus: (18-19)% more Spell Damage",
+        "Staff: (67-76)% more Spell Damage"
+      ],
+      "imageLocal": "essences/greater_essence_of_sorcery.webp"
+    },
+    {
+      "name": "Greater Essence of Thawing",
+      "slug": "Greater_Essence_of_Thawing",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(31-35)% to Cold Resistance"
+      ],
+      "imageLocal": "essences/greater_essence_of_thawing.webp"
+    },
+    {
+      "name": "Greater Essence of the Body",
+      "slug": "Greater_Essence_of_the_Body",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Belt, Body Armour, Helmet or Shield: +(120-139) to maximum Life",
+        "Amulet, Boots or Gloves: +(100-119) to maximum Life"
+      ],
+      "imageLocal": "essences/greater_essence_of_the_body.webp"
+    },
+    {
+      "name": "Greater Essence of the Infinite",
+      "slug": "Greater_Essence_of_the_Infinite",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Equipment: +(25-27) to Strength, Dexterity or Intelligence"
+      ],
+      "imageLocal": "essences/greater_essence_of_the_infinite.webp"
+    },
+    {
+      "name": "Greater Essence of the Mind",
+      "slug": "Greater_Essence_of_the_Mind",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Belt, Boots, Gloves or Helmet: +(80-89) to maximum Mana",
+        "Jewellery: +(90-104) to maximum Mana"
+      ],
+      "imageLocal": "essences/greater_essence_of_the_mind.webp"
+    },
+    {
+      "name": "Lesser Essence of Abrasion",
+      "slug": "Lesser_Essence_of_Abrasion",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (4-6) to (7-11) Physical Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (5-8) to (9-14) Physical Damage"
+      ],
+      "imageLocal": "essences/lesser_essence_of_abrasion.webp"
+    },
+    {
+      "name": "Lesser Essence of Alacrity",
+      "slug": "Lesser_Essence_of_Alacrity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Focus or Wand: (13-15)% increased Cast Speed",
+        "Staff: (19-23)% increased Cast Speed"
+      ],
+      "imageLocal": "essences/lesser_essence_of_alacrity.webp"
+    },
+    {
+      "name": "Lesser Essence of Battle",
+      "slug": "Lesser_Essence_of_Battle",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Martial Weapon: +(61-84) to Accuracy Rating"
+      ],
+      "imageLocal": "essences/lesser_essence_of_battle.webp"
+    },
+    {
+      "name": "Lesser Essence of Command",
+      "slug": "Lesser_Essence_of_Command",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Sceptre: Allies in your Presence deal (35-44)% increased Damage"
+      ],
+      "imageLocal": "essences/lesser_essence_of_command.webp"
+    },
+    {
+      "name": "Lesser Essence of Electricity",
+      "slug": "Lesser_Essence_of_Electricity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds 1 to (13-19) Lightning Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (1-2) to (17-25) Lightning Damage"
+      ],
+      "imageLocal": "essences/lesser_essence_of_electricity.webp"
+    },
+    {
+      "name": "Lesser Essence of Enhancement",
+      "slug": "Lesser_Essence_of_Enhancement",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour: (27-42)% increased Armour, Evasion and Energy Shield"
+      ],
+      "imageLocal": "essences/lesser_essence_of_enhancement.webp"
+    },
+    {
+      "name": "Lesser Essence of Flames",
+      "slug": "Lesser_Essence_of_Flames",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (4-6) to (7-10) Fire Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (5-9) to (9-15) Fire Damage"
+      ],
+      "imageLocal": "essences/lesser_essence_of_flames.webp"
+    },
+    {
+      "name": "Lesser Essence of Grounding",
+      "slug": "Lesser_Essence_of_Grounding",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(11-15)% to Lightning Resistance"
+      ],
+      "imageLocal": "essences/lesser_essence_of_grounding.webp"
+    },
+    {
+      "name": "Lesser Essence of Haste",
+      "slug": "Lesser_Essence_of_Haste",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Melee Weapon: (11-13)% increased Attack Speed",
+        "Ranged Weapon: (8-10)% increased Attack Speed"
+      ],
+      "imageLocal": "essences/lesser_essence_of_haste.webp"
+    },
+    {
+      "name": "Lesser Essence of Ice",
+      "slug": "Lesser_Essence_of_Ice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Adds (3-5) to (6-9) Cold Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Adds (5-8) to (8-13) Cold Damage"
+      ],
+      "imageLocal": "essences/lesser_essence_of_ice.webp"
+    },
+    {
+      "name": "Lesser Essence of Insulation",
+      "slug": "Lesser_Essence_of_Insulation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(11-15)% to Fire Resistance"
+      ],
+      "imageLocal": "essences/lesser_essence_of_insulation.webp"
+    },
+    {
+      "name": "Lesser Essence of Opulence",
+      "slug": "Lesser_Essence_of_Opulence",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Boots, Gloves, Helmet or Jewellery: (6-10)% increased Rarity of Items found"
+      ],
+      "imageLocal": "essences/lesser_essence_of_opulence.webp"
+    },
+    {
+      "name": "Lesser Essence of Ruin",
+      "slug": "Lesser_Essence_of_Ruin",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(4-7)% to Chaos Resistance"
+      ],
+      "imageLocal": "essences/lesser_essence_of_ruin.webp"
+    },
+    {
+      "name": "Lesser Essence of Seeking",
+      "slug": "Lesser_Essence_of_Seeking",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Martial Weapon: (17-26)% increased Critical Hit Chance",
+        "Focus or Wand: (34-39)% increased Critical Hit Chance for Spells",
+        "Staff: (50-59)% increased Critical Hit Chance for Spells"
+      ],
+      "imageLocal": "essences/lesser_essence_of_seeking.webp"
+    },
+    {
+      "name": "Lesser Essence of Sorcery",
+      "slug": "Lesser_Essence_of_Sorcery",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Wand: (24-26)% more Spell Damage",
+        "Focus: (13-15)% more Spell Damage",
+        "Staff: (38-43)% more Spell Damage"
+      ],
+      "imageLocal": "essences/lesser_essence_of_sorcery.webp"
+    },
+    {
+      "name": "Lesser Essence of Thawing",
+      "slug": "Lesser_Essence_of_Thawing",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour, Belt or Jewellery: +(11-15)% to Cold Resistance"
+      ],
+      "imageLocal": "essences/lesser_essence_of_thawing.webp"
+    },
+    {
+      "name": "Lesser Essence of the Body",
+      "slug": "Lesser_Essence_of_the_Body",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Armour or Belt: +(30-39) to maximum Life",
+        "Jewellery: +(20-29) to maximum Life"
+      ],
+      "imageLocal": "essences/lesser_essence_of_the_body.webp"
+    },
+    {
+      "name": "Lesser Essence of the Infinite",
+      "slug": "Lesser_Essence_of_the_Infinite",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Equipment: +(9-12) to Strength, Dexterity or Intelligence"
+      ],
+      "imageLocal": "essences/lesser_essence_of_the_infinite.webp"
+    },
+    {
+      "name": "Lesser Essence of the Mind",
+      "slug": "Lesser_Essence_of_the_Mind",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Upgrades a Magic item to a Rare item, adding a guaranteed modifier",
+        "Belt, Boots, Gloves, Helmet or Jewellery: +(25-34) to maximum Mana"
+      ],
+      "imageLocal": "essences/lesser_essence_of_the_mind.webp"
+    },
+    {
+      "name": "Mystic Alloy",
+      "slug": "Mystic_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Helmet: Spell Skills have (10-15)% increased Area of Effect",
+        "Gloves: (10-15)% increased Area of Effect for Attacks",
+        "Boots: +(10-15) to Spirit",
+        "Quiver: Projectile Attacks have (25-35)% chance to Chain",
+        "Caster Weapon: +1 to maximum number of Elemental Infusions"
+      ],
+      "imageLocal": "essences/mystic_alloy.webp"
+    },
+    {
+      "name": "Perfect Essence of Abrasion",
+      "slug": "Perfect_Essence_of_Abrasion",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Gain (15-20)% of Damage as Extra Physical Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Gain (25-33)% of Damage as Extra Physical Damage"
+      ],
+      "imageLocal": "essences/perfect_essence_of_abrasion.webp"
+    },
+    {
+      "name": "Perfect Essence of Alacrity",
+      "slug": "Perfect_Essence_of_Alacrity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Focus or Wand: (18-20)% increased Mana Cost Efficiency",
+        "Staff: (28-32)% increased Mana Cost Efficiency"
+      ],
+      "imageLocal": "essences/perfect_essence_of_alacrity.webp"
+    },
+    {
+      "name": "Perfect Essence of Battle",
+      "slug": "Perfect_Essence_of_Battle",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "One Handed Melee Weapon or Bow: +2 to Level of all Attack Skills",
+        "Two Handed Melee Weapon, Trap or Crossbow: +3 to Level of all Attack Skills"
+      ],
+      "imageLocal": "essences/perfect_essence_of_battle.webp"
+    },
+    {
+      "name": "Perfect Essence of Command",
       "slug": "Perfect_Essence_of_Command",
       "stack_current": 1,
       "stack_max": 10,
       "explicitMods": [
         "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
-        "Sceptre: Aura Skills have <span class=\"mod-value\">(15—20)</span>% increased Magnitudes"
+        "Sceptre: Aura Skills have (15-20)% increased Magnitudes"
       ],
       "imageLocal": "essences/perfect_essence_of_command.webp"
+    },
+    {
+      "name": "Perfect Essence of Electricity",
+      "slug": "Perfect_Essence_of_Electricity",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Gain (15-20)% of Damage as Extra Lightning Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Gain (25-33)% of Damage as Extra Lightning Damage"
+      ],
+      "imageLocal": "essences/perfect_essence_of_electricity.webp"
+    },
+    {
+      "name": "Perfect Essence of Enhancement",
+      "slug": "Perfect_Essence_of_Enhancement",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Amulet: (20-30)% increased Global Armour, Evasion and Energy Shield"
+      ],
+      "imageLocal": "essences/perfect_essence_of_enhancement.webp"
+    },
+    {
+      "name": "Perfect Essence of Flames",
+      "slug": "Perfect_Essence_of_Flames",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Gain (15-20)% of Damage as Extra Fire Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Gain (25-33)% of Damage as Extra Fire Damage"
+      ],
+      "imageLocal": "essences/perfect_essence_of_flames.webp"
+    },
+    {
+      "name": "Perfect Essence of Grounding",
+      "slug": "Perfect_Essence_of_Grounding",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Gloves: (26-30)% of Lightning Damage taken Recouped as Life"
+      ],
+      "imageLocal": "essences/perfect_essence_of_grounding.webp"
+    },
+    {
+      "name": "Perfect Essence of Haste",
+      "slug": "Perfect_Essence_of_Haste",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Martial Weapon: (20-25)% chance to gain Onslaught on Killing Hits with this Weapon"
+      ],
+      "imageLocal": "essences/perfect_essence_of_haste.webp"
+    },
+    {
+      "name": "Perfect Essence of Ice",
+      "slug": "Perfect_Essence_of_Ice",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "One Handed Melee Weapon or Bow: Gain (15-20)% of Damage as Extra Cold Damage",
+        "Two Handed Melee Weapon, Trap or Crossbow: Gain (25-33)% of Damage as Extra Cold Damage"
+      ],
+      "imageLocal": "essences/perfect_essence_of_ice.webp"
+    },
+    {
+      "name": "Perfect Essence of Insulation",
+      "slug": "Perfect_Essence_of_Insulation",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Belt: (26-30)% of Fire Damage taken Recouped as Life"
+      ],
+      "imageLocal": "essences/perfect_essence_of_insulation.webp"
+    },
+    {
+      "name": "Perfect Essence of Opulence",
+      "slug": "Perfect_Essence_of_Opulence",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Gloves: (10-15)% increased Quantity of Gold Dropped by Slain Enemies"
+      ],
+      "imageLocal": "essences/perfect_essence_of_opulence.webp"
+    },
+    {
+      "name": "Perfect Essence of Ruin",
+      "slug": "Perfect_Essence_of_Ruin",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Body Armour: (10-15)% of Physical Damage from Hits taken as Chaos Damage"
+      ],
+      "imageLocal": "essences/perfect_essence_of_ruin.webp"
+    },
+    {
+      "name": "Perfect Essence of Seeking",
+      "slug": "Perfect_Essence_of_Seeking",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Body Armour: Hits against you have (40-50)% reduced Critical Damage Bonus"
+      ],
+      "imageLocal": "essences/perfect_essence_of_seeking.webp"
+    },
+    {
+      "name": "Perfect Essence of Sorcery",
+      "slug": "Perfect_Essence_of_Sorcery",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Wand: +2 to Level of all Spell Skills",
+        "Staff: +3 to Level of all Spell Skills"
+      ],
+      "imageLocal": "essences/perfect_essence_of_sorcery.webp"
+    },
+    {
+      "name": "Perfect Essence of Thawing",
+      "slug": "Perfect_Essence_of_Thawing",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Helmet: (26-30)% of Cold Damage taken Recouped as Life"
+      ],
+      "imageLocal": "essences/perfect_essence_of_thawing.webp"
+    },
+    {
+      "name": "Perfect Essence of the Body",
+      "slug": "Perfect_Essence_of_the_Body",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Body Armour: (8-10)% increased maximum Life"
+      ],
+      "imageLocal": "essences/perfect_essence_of_the_body.webp"
+    },
+    {
+      "name": "Perfect Essence of the Infinite",
+      "slug": "Perfect_Essence_of_the_Infinite",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Amulet: (7-10)% increased Strength, Dexterity or Intelligence"
+      ],
+      "imageLocal": "essences/perfect_essence_of_the_infinite.webp"
+    },
+    {
+      "name": "Perfect Essence of the Mind",
+      "slug": "Perfect_Essence_of_the_Mind",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Ring: (4-6)% increased maximum Mana"
+      ],
+      "imageLocal": "essences/perfect_essence_of_the_mind.webp"
+    },
+    {
+      "name": "Prismatic Alloy",
+      "slug": "Prismatic_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Gloves: Damage Penetrates (9-15)% Elemental Resistances",
+        "Martial Weapon: (20-30)% increased Magnitude of Ailments you inflict",
+        "Focus, Staff or Wand: (40-50)% increased Exposure Effect",
+        "Sceptre: Minions have (40-49)% increased Magnitude of Damaging Ailments"
+      ],
+      "imageLocal": "essences/prismatic_alloy.webp"
+    },
+    {
+      "name": "Protective Alloy",
+      "slug": "Protective_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Belt: Recover (32-45) Runic Ward when a Charm is used",
+        "Weapons: +(51-74) to maximum Runic Ward",
+        "Shield: Recover (10-15) Runic Ward when you Block"
+      ],
+      "imageLocal": "essences/protective_alloy.webp"
+    },
+    {
+      "name": "Runic Alloy",
+      "slug": "Runic_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Ring: +(37-49) to maximum Runic Ward",
+        "Amulet: (6-10)% increased maximum Runic Ward",
+        "Belt: (15-20)% increased Runic Ward Regeneration Rate"
+      ],
+      "imageLocal": "essences/runic_alloy.webp"
+    },
+    {
+      "name": "Sovereign Alloy",
+      "slug": "Sovereign_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Weapons: (20-30)% increased effect of Socketed Augment Items",
+        "Armour: (24-30)% increased Runic Ward",
+        "Jewellery or Belt: (20-30)% increased Explicit Resistance Modifier magnitudes"
+      ],
+      "imageLocal": "essences/sovereign_alloy.webp"
+    },
+    {
+      "name": "Swift Alloy",
+      "slug": "Swift_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Gloves: (9-12)% increased Cast Speed",
+        "Ring: (7-9)% increased Attack Speed",
+        "Shield or Focus: (30-49)% increased Totem Placement speed"
+      ],
+      "imageLocal": "essences/swift_alloy.webp"
+    },
+    {
+      "name": "The Runebinder's Alloy",
+      "slug": "The_Runebinders_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Staff: (25-50)% chance to gain Nature's Archon when your Plants Overgrow",
+        "Wand: +1 to Limit for Elemental Skills",
+        "Sceptre: +(3-4) maximum stacks of Puppet Master",
+        "Crossbow: +2 to Ballista Totem Limit",
+        "Bow: (40-50)% increased Effect of your Mark Skills"
+      ],
+      "imageLocal": "essences/the_runebinders_alloy.webp"
+    },
+    {
+      "name": "The Runefather's Alloy",
+      "slug": "The_Runefathers_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Mace: (60-75)% chance for Skills to retain 40% of Glory on use",
+        "Quarterstaff: Tempest Bells are destroyed after an additional (4-5) Hits",
+        "Spear: +(8-10) to Weapon Range",
+        "Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes"
+      ],
+      "imageLocal": "essences/the_runefathers_alloy.webp"
+    },
+    {
+      "name": "Transcendent Alloy",
+      "slug": "Transcendent_Alloy",
+      "stack_current": 1,
+      "stack_max": 10,
+      "explicitMods": [
+        "Removes a random modifier and augments a Rare item with a new guaranteed modifier",
+        "Staff: (39-47)% increased Cast Speed Gain (11-16)% of Elemental Damage as Extra Cold Damage",
+        "Focus or Wand: (26-31)% increased Cast Speed Gain (7-11)% of Elemental Damage as Extra Cold Damage",
+        "Martial Weapon: (15-20)% increased Physical Damage +(7-10) to all Attributes"
+      ],
+      "imageLocal": "essences/transcendent_alloy.webp"
     }
   ]
 }

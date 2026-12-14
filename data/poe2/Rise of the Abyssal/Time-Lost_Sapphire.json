@@ -3,27 +3,20 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Upgrades Radius to Mediumlocal jewel effect base radius [#]Upgrades Radius to Largelocal jewel effect base radius [#]",
-    "tier": 2,
+    "text_plain": "Upgrades Radius to Medium / local jewel effect base radius [150]",
+    "tier": 1,
     "ilvl": 1,
-    "weight": 2,
-    "weight_pct": 7.692,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "JewelRadiusLargerRadius",
     "tiers": [
       {
         "tier_name": "Greater",
         "tier_level": 1,
-        "text_plain": "1 Upgrades Radius to Mediumlocal jewel effect base radius [150]",
-        "weight": 1,
-        "weight_pct": 3.846
-      },
-      {
-        "tier_name": "Grand",
-        "tier_level": 1,
-        "text_plain": "1 Upgrades Radius to Largelocal jewel effect base radius [300]",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Upgrades Radius to Medium / local jewel effect base radius [150]",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -31,11 +24,32 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—7)% increased Magnitude of Ailments you inflict",
+    "text_plain": "Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300]",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JewelRadiusLargerRadius",
+    "tiers": [
+      {
+        "tier_name": "Grand",
+        "tier_level": 1,
+        "text_plain": "1 Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300]",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Notable Passive Skills in Radius also grant (4-6)% increased Magnitude of Ailments you inflict",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "damage",
       "ailment"
@@ -45,9 +59,9 @@
       {
         "tier_name": "Acrimonious",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—7)% increased Magnitude of Ailments you inflict",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (4-6)% increased Magnitude of Ailments you inflict",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -55,20 +69,20 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect",
+    "text_plain": "Notable Passive Skills in Radius also grant (2-3)% increased Area of Effect",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "AreaOfEffect",
     "tiers": [
       {
         "tier_name": "Blasting",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (2-3)% increased Area of Effect",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -76,12 +90,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Chaos Damage",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "chaos_damage",
       "damage",
       "chaos"
     ],
@@ -90,9 +105,9 @@
       {
         "tier_name": "Chaotic",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Chaos Damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -100,12 +115,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant (1—2)% increased Cold Damage",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Cold Damage",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "elemental_damage",
       "damage",
       "elemental",
       "cold"
@@ -115,9 +131,9 @@
       {
         "tier_name": "Chilling",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (1—2)% increased Cold Damage",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Cold Damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -125,12 +141,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant Damage Penetrates (1—2)% Cold Resistance",
+    "text_plain": "Small Passive Skills in Radius also grant Damage Penetrates (1-2)% Cold Resistance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "elemental_damage",
       "damage",
       "elemental",
       "cold"
@@ -140,9 +157,9 @@
       {
         "tier_name": "Numbing",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant Damage Penetrates (1—2)% Cold Resistance",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant Damage Penetrates (1-2)% Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -150,11 +167,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant (2—3)% increased Damage if you have Consumed a Corpse Recently",
+    "text_plain": "Small Passive Skills in Radius also grant (2-3)% increased Damage if you have Consumed a Corpse Recently",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "damage"
     ],
@@ -163,9 +180,9 @@
       {
         "tier_name": "Necromantic",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (2—3)% increased Damage if you have Consumed a Corpse Recently",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-3)% increased Damage if you have Consumed a Corpse Recently",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -173,11 +190,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (5—10)% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
+    "text_plain": "Notable Passive Skills in Radius also grant (6-9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "damage",
       "critical",
@@ -188,9 +205,9 @@
       {
         "tier_name": "Rancorous",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (5—10)% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (6-9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -198,11 +215,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—6)% increased Area of Effect of Curses",
+    "text_plain": "Notable Passive Skills in Radius also grant (4-6)% increased Area of Effect of Curses",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "caster",
       "curse"
@@ -212,9 +229,9 @@
       {
         "tier_name": "Expanding",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—6)% increased Area of Effect of Curses",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (4-6)% increased Area of Effect of Curses",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -225,8 +242,8 @@
     "text_plain": "Notable Passive Skills in Radius also grant 1% increased Curse Magnitudes",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "caster",
       "curse"
@@ -237,8 +254,8 @@
         "tier_name": "Hexing",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant 1% increased Curse Magnitudes",
-        "weight": 1,
-        "weight_pct": 3.846
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -246,23 +263,51 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Damage with Daggers",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "damage",
-      "elemental"
+      "attack"
+    ],
+    "family": "SpecificWeaponDamage",
+    "tiers": [
+      {
+        "tier_name": "Lethal",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Damage with Daggers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Elemental Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_damage",
+      "damage",
+      "elemental",
+      "fire",
+      "cold",
+      "lightning"
     ],
     "family": "ElementalDamagePercent",
     "tiers": [
       {
         "tier_name": "Prismatic",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Elemental Damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -270,22 +315,23 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield",
+    "text_plain": "Small Passive Skills in Radius also grant (2-3)% increased maximum Energy Shield",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
-      "defences"
+      "defences",
+      "energy_shield"
     ],
     "family": "EnergyShieldPercent",
     "tiers": [
       {
         "tier_name": "Shimmering",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-3)% increased maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -293,22 +339,23 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (5—7)% faster start of Energy Shield Recharge",
+    "text_plain": "Notable Passive Skills in Radius also grant (5-7)% faster start of Energy Shield Recharge",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
-      "defences"
+      "defences",
+      "energy_shield"
     ],
     "family": "EnergyShieldDelay",
     "tiers": [
       {
         "tier_name": "Serene",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (5—7)% faster start of Energy Shield Recharge",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (5-7)% faster start of Energy Shield Recharge",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -316,45 +363,23 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant (2—3)% increased Energy Shield Recharge Rate",
+    "text_plain": "Notable Passive Skills in Radius also grant (16-24)% increased Energy Shield from Equipped Focus",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
-      "defences"
-    ],
-    "family": "EnergyShieldRegeneration",
-    "tiers": [
-      {
-        "tier_name": "Fevered",
-        "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (2—3)% increased Energy Shield Recharge Rate",
-        "weight": 1,
-        "weight_pct": 3.846
-      }
-    ]
-  },
-  {
-    "category": "Time-Lost_Sapphire",
-    "domain": "normal",
-    "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (15—25)% increased Energy Shield from Equipped Focus",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
-    "tags": [
-      "defences"
+      "defences",
+      "energy_shield"
     ],
     "family": "FocusEnergyShield",
     "tiers": [
       {
         "tier_name": "Focusing",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (15—25)% increased Energy Shield from Equipped Focus",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (16-24)% increased Energy Shield from Equipped Focus",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -362,20 +387,26 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—7)% increased Ignite Magnitude",
+    "text_plain": "Notable Passive Skills in Radius also grant (4-6)% increased Ignite Magnitude",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_damage",
+      "damage",
+      "elemental",
+      "fire",
+      "ailment"
+    ],
     "family": "IgniteEffect",
     "tiers": [
       {
         "tier_name": "Burning",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—7)% increased Ignite Magnitude",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (4-6)% increased Ignite Magnitude",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -383,12 +414,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant Minions deal (1—2)% increased Damage",
+    "text_plain": "Small Passive Skills in Radius also grant Minions deal (1-2)% increased Damage",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "minion_damage",
       "damage",
       "minion"
     ],
@@ -397,9 +429,9 @@
       {
         "tier_name": "Authoritative",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant Minions deal (1—2)% increased Damage",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant Minions deal (1-2)% increased Damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -407,20 +439,24 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant Offerings have (2—3)% increased Maximum Life",
+    "text_plain": "Small Passive Skills in Radius also grant Offerings have (2-3)% increased Maximum Life",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "life",
+      "minion"
+    ],
     "family": "OfferingLife",
     "tiers": [
       {
         "tier_name": "Sacrificial",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant Offerings have (2—3)% increased Maximum Life",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant Offerings have (2-3)% increased Maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -428,11 +464,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (5—7)% increased Magnitude of Shock you inflict",
+    "text_plain": "Notable Passive Skills in Radius also grant (5-7)% increased Magnitude of Shock you inflict",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "elemental",
       "lightning",
@@ -443,9 +479,9 @@
       {
         "tier_name": "Jolting",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (5—7)% increased Magnitude of Shock you inflict",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (5-7)% increased Magnitude of Shock you inflict",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -453,12 +489,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant (1—2)% increased Spell Damage",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Spell Damage",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "caster_damage",
       "damage",
       "caster"
     ],
@@ -467,9 +504,9 @@
       {
         "tier_name": "Mystic",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (1—2)% increased Spell Damage",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -477,12 +514,36 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant Triggered Spells deal (2—3)% increased Spell Damage",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Trap Damage",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "damage"
+    ],
+    "family": "TrapDamage",
+    "tiers": [
+      {
+        "tier_name": "Trapping",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Trap Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Small Passive Skills in Radius also grant Triggered Spells deal (2-3)% increased Spell Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_damage",
       "damage",
       "caster"
     ],
@@ -491,9 +552,9 @@
       {
         "tier_name": "Triggered",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant Triggered Spells deal (2—3)% increased Spell Damage",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant Triggered Spells deal (2-3)% increased Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -501,11 +562,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—5)% increased Withered Magnitude",
+    "text_plain": "Notable Passive Skills in Radius also grant (3-5)% increased Withered Magnitude",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "chaos"
     ],
@@ -514,9 +575,9 @@
       {
         "tier_name": "Withering",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—5)% increased Withered Magnitude",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (3-5)% increased Withered Magnitude",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -524,20 +585,22 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant (8—12)% increased Presence Area of Effect",
+    "text_plain": "Notable Passive Skills in Radius also grant (8-12)% increased Presence Area of Effect",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 3.846,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "aura"
+    ],
     "family": "PresenceRadius",
     "tiers": [
       {
         "tier_name": "Iconic",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (8—12)% increased Presence Area of Effect",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Notable Passive Skills in Radius also grant (8-12)% increased Presence Area of Effect",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -545,11 +608,34 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Small Passive Skills in Radius also grant #% increased Damage while ShapeshiftedSmall Passive Skills in Radius also grant #% increased Damage with Plant Skills",
-    "tier": 2,
+    "text_plain": "Small Passive Skills in Radius also grant Fragment Skills deal (2-3)% increased Damage",
+    "tier": 1,
     "ilvl": 1,
-    "weight": 2,
-    "weight_pct": 7.692,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "damage"
+    ],
+    "family": "HazardRearmChance",
+    "tiers": [
+      {
+        "tier_name": "Clustered",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant Fragment Skills deal (2-3)% increased Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Damage while Shapeshifted",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "damage"
     ],
@@ -558,16 +644,32 @@
       {
         "tier_name": "Bestial",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (1—2)% increased Damage while Shapeshifted",
-        "weight": 1,
-        "weight_pct": 3.846
-      },
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Damage while Shapeshifted",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Damage with Plant Skills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "damage"
+    ],
+    "family": "DamageForm",
+    "tiers": [
       {
         "tier_name": "Overgrown",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (1—2)% increased Damage with Plant Skills",
-        "weight": 1,
-        "weight_pct": 3.846
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Damage with Plant Skills",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -575,20 +677,20 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "(15—25)% increased Effect of Small Passive Skills in Radius",
+    "text_plain": "(16-24)% increased Effect of Small Passive Skills in Radius",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "JewelRadiusSmallNodeEffect",
     "tiers": [
       {
         "tier_name": "of Potency",
         "tier_level": 1,
-        "text_plain": "1 (15—25)% increased Effect of Small Passive Skills in Radius",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 (16-24)% increased Effect of Small Passive Skills in Radius",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -596,20 +698,20 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "(15—25)% increased Effect of Notable Passive Skills in Radius",
+    "text_plain": "(16-24)% increased Effect of Notable Passive Skills in Radius",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "JewelRadiusNotableEffect",
     "tiers": [
       {
         "tier_name": "of Supremacy",
         "tier_level": 1,
-        "text_plain": "1 (15—25)% increased Effect of Notable Passive Skills in Radius",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 (16-24)% increased Effect of Notable Passive Skills in Radius",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -617,11 +719,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—7)% increased chance to inflict Ailments",
+    "text_plain": "Notable Passive Skills in Radius also grant (4-6)% increased chance to inflict Ailments",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "ailment"
     ],
@@ -630,9 +732,9 @@
       {
         "tier_name": "of Ailing",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—7)% increased chance to inflict Ailments",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (4-6)% increased chance to inflict Ailments",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -640,12 +742,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed",
+    "text_plain": "Notable Passive Skills in Radius also grant (1-2)% increased Cast Speed",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "caster_speed",
       "caster",
       "speed"
     ],
@@ -654,9 +757,9 @@
       {
         "tier_name": "of Enchanting",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (1-2)% increased Cast Speed",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -664,11 +767,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (6—12)% increased Chill Duration on Enemies",
+    "text_plain": "Notable Passive Skills in Radius also grant (8-12)% increased Chill Duration on Enemies",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "elemental",
       "cold",
@@ -679,9 +782,9 @@
       {
         "tier_name": "of Frost",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (6—12)% increased Chill Duration on Enemies",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (8-12)% increased Chill Duration on Enemies",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -689,34 +792,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance",
+    "text_plain": "Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [
-      "critical"
-    ],
-    "family": "CriticalStrikeChanceIncrease",
-    "tiers": [
-      {
-        "tier_name": "of Annihilation",
-        "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance",
-        "weight": 1,
-        "weight_pct": 2.857
-      }
-    ]
-  },
-  {
-    "category": "Time-Lost_Sapphire",
-    "domain": "normal",
-    "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (5—10)% increased Critical Damage Bonus",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "damage",
       "critical"
@@ -726,9 +806,9 @@
       {
         "tier_name": "of Potency",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (5—10)% increased Critical Damage Bonus",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -736,37 +816,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (5—10)% increased Critical Spell Damage Bonus",
+    "text_plain": "Small Passive Skills in Radius also grant (2-4)% increased Curse Duration",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
-      "damage",
       "caster",
-      "critical"
-    ],
-    "family": "FormCritMultiplier",
-    "tiers": [
-      {
-        "tier_name": "of Unmaking",
-        "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (5—10)% increased Critical Spell Damage Bonus",
-        "weight": 1,
-        "weight_pct": 2.857
-      }
-    ]
-  },
-  {
-    "category": "Time-Lost_Sapphire",
-    "domain": "normal",
-    "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant (2—4)% increased Curse Duration",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [
       "curse"
     ],
     "family": "BaseCurseDuration",
@@ -774,9 +830,9 @@
       {
         "tier_name": "of Continuation",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (2—4)% increased Curse Duration",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-4)% increased Curse Duration",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -787,9 +843,10 @@
     "text_plain": "Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "resource",
       "life",
       "mana"
     ],
@@ -799,8 +856,8 @@
         "tier_name": "of Mind",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life",
-        "weight": 1,
-        "weight_pct": 2.857
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -808,11 +865,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—5)% increased Duration of Damaging Ailments on Enemies",
+    "text_plain": "Notable Passive Skills in Radius also grant (4-5)% increased Duration of Damaging Ailments on Enemies",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "ailment"
     ],
@@ -821,9 +878,9 @@
       {
         "tier_name": "of Suffusion",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—5)% increased Duration of Damaging Ailments on Enemies",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (4-5)% increased Duration of Damaging Ailments on Enemies",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -831,20 +888,20 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant Debuffs on you expire (3—5)% faster",
+    "text_plain": "Notable Passive Skills in Radius also grant Debuffs on you expire (3-5)% faster",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "DebuffTime",
     "tiers": [
       {
         "tier_name": "of Diminishing",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Debuffs on you expire (3—5)% faster",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant Debuffs on you expire (3-5)% faster",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -852,20 +909,20 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant Meta Skills gain (2—4)% increased Energy",
+    "text_plain": "Notable Passive Skills in Radius also grant Meta Skills gain (2-4)% increased Energy",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "Energy",
     "tiers": [
       {
         "tier_name": "of Generation",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Meta Skills gain (2—4)% increased Energy",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant Meta Skills gain (2-4)% increased Energy",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -873,12 +930,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2—3)% faster",
+    "text_plain": "Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2-3)% faster",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "damage",
       "ailment"
     ],
     "family": "FasterAilmentDamage",
@@ -886,9 +944,9 @@
       {
         "tier_name": "of Decrepifying",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2—3)% faster",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2-3)% faster",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -896,20 +954,24 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (5—10)% increased Freeze Buildup",
+    "text_plain": "Notable Passive Skills in Radius also grant (6-9)% increased Freeze Buildup",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+    ],
     "family": "FreezeDamageIncrease",
     "tiers": [
       {
         "tier_name": "of Freezing",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (5—10)% increased Freeze Buildup",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (6-9)% increased Freeze Buildup",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -917,22 +979,24 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant (2—4)% increased Freeze Threshold",
+    "text_plain": "Small Passive Skills in Radius also grant (2-4)% increased Freeze Threshold",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
-      "damage"
+      "elemental",
+      "cold",
+      "ailment"
     ],
     "family": "FreezeThreshold",
     "tiers": [
       {
         "tier_name": "of Snowbreathing",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (2—4)% increased Freeze Threshold",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-4)% increased Freeze Threshold",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -940,20 +1004,24 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant (2—3)% increased Flammability Magnitude",
+    "text_plain": "Small Passive Skills in Radius also grant (2-3)% increased Flammability Magnitude",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "fire",
+      "ailment"
+    ],
     "family": "IgniteChanceIncrease",
     "tiers": [
       {
         "tier_name": "of Ignition",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (2—3)% increased Flammability Magnitude",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-3)% increased Flammability Magnitude",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -961,20 +1029,20 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—5)% increased Skill Effect Duration",
+    "text_plain": "Notable Passive Skills in Radius also grant (3-5)% increased Skill Effect Duration",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "SkillEffectDuration",
     "tiers": [
       {
         "tier_name": "of Lengthening",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—5)% increased Skill Effect Duration",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (3-5)% increased Skill Effect Duration",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -985,9 +1053,10 @@
     "text_plain": "Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "resource",
       "life"
     ],
     "family": "MaximumLifeOnKillPercent",
@@ -996,8 +1065,8 @@
         "tier_name": "of Success",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill",
-        "weight": 1,
-        "weight_pct": 2.857
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1008,9 +1077,10 @@
     "text_plain": "Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "resource",
       "life"
     ],
     "family": "DamageTakenGainedAsLife",
@@ -1019,8 +1089,8 @@
         "tier_name": "of Infusion",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life",
-        "weight": 1,
-        "weight_pct": 2.857
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1031,9 +1101,10 @@
     "text_plain": "Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "resource",
       "mana"
     ],
     "family": "ManaGainedOnKillPercentage",
@@ -1042,8 +1113,8 @@
         "tier_name": "of Osmosis",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill",
-        "weight": 1,
-        "weight_pct": 2.857
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1051,12 +1122,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant (1—2)% increased Mana Regeneration Rate",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Mana Regeneration Rate",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "resource",
       "mana"
     ],
     "family": "ManaRegeneration",
@@ -1064,9 +1136,9 @@
       {
         "tier_name": "of Energy",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (1—2)% increased Mana Regeneration Rate",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Mana Regeneration Rate",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1074,12 +1146,14 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant Minions have (1—2)% increased Attack and Cast Speed",
+    "text_plain": "Notable Passive Skills in Radius also grant Minions have (1-2)% increased Attack and Cast Speed",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "caster_speed",
+      "minion_speed",
       "attack",
       "caster",
       "speed",
@@ -1090,9 +1164,9 @@
       {
         "tier_name": "of Orchestration",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Minions have (1—2)% increased Attack and Cast Speed",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant Minions have (1-2)% increased Attack and Cast Speed",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1100,12 +1174,14 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant Minions have +(1—2)% to Chaos Resistance",
+    "text_plain": "Small Passive Skills in Radius also grant Minions have +(1-2)% to Chaos Resistance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "chaos_resistance",
+      "minion_resistance",
       "chaos",
       "resistance",
       "minion"
@@ -1115,9 +1191,9 @@
       {
         "tier_name": "of Righteousness",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant Minions have +(1—2)% to Chaos Resistance",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant Minions have +(1-2)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1125,11 +1201,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant Minions have (5—10)% increased Critical Hit Chance",
+    "text_plain": "Notable Passive Skills in Radius also grant Minions have (6-9)% increased Critical Hit Chance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "minion",
       "critical"
@@ -1139,9 +1215,9 @@
       {
         "tier_name": "of Marshalling",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Minions have (5—10)% increased Critical Hit Chance",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant Minions have (6-9)% increased Critical Hit Chance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1149,12 +1225,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant Minions have (6—12)% increased Critical Damage Bonus",
+    "text_plain": "Notable Passive Skills in Radius also grant Minions have (8-12)% increased Critical Damage Bonus",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "minion_damage",
       "damage",
       "minion",
       "critical"
@@ -1164,9 +1241,9 @@
       {
         "tier_name": "of Gripping",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Minions have (6—12)% increased Critical Damage Bonus",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant Minions have (8-12)% increased Critical Damage Bonus",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1174,13 +1251,21 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant Minions have +(1—2)% to all Elemental Resistances",
+    "text_plain": "Small Passive Skills in Radius also grant Minions have +(1-2)% to all Elemental Resistances",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "cold_resistance",
+      "elemental_resistance",
+      "fire_resistance",
+      "lightning_resistance",
+      "minion_resistance",
       "elemental",
+      "fire",
+      "cold",
+      "lightning",
       "resistance",
       "minion"
     ],
@@ -1189,9 +1274,9 @@
       {
         "tier_name": "of Acclimatisation",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant Minions have +(1—2)% to all Elemental Resistances",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant Minions have +(1-2)% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1199,20 +1284,22 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant Offering Skills have (6—12)% increased Duration",
+    "text_plain": "Notable Passive Skills in Radius also grant Offering Skills have (8-12)% increased Duration",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "minion"
+    ],
     "family": "OfferingDuration",
     "tiers": [
       {
         "tier_name": "of Offering",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Offering Skills have (6—12)% increased Duration",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant Offering Skills have (8-12)% increased Duration",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1220,20 +1307,24 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (5—10)% increased Freeze Buildup with Quarterstaves",
+    "text_plain": "Notable Passive Skills in Radius also grant (6-9)% increased Freeze Buildup with Quarterstaves",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "cold",
+      "ailment"
+    ],
     "family": "QuarterstaffFreezeBuildup",
     "tiers": [
       {
         "tier_name": "of Glaciers",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (5—10)% increased Freeze Buildup with Quarterstaves",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (6-9)% increased Freeze Buildup with Quarterstaves",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1241,20 +1332,24 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant (2—3)% increased chance to Shock",
+    "text_plain": "Small Passive Skills in Radius also grant (2-3)% increased chance to Shock",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "lightning",
+      "ailment"
+    ],
     "family": "ShockChanceIncrease",
     "tiers": [
       {
         "tier_name": "of Shocking",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (2—3)% increased chance to Shock",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-3)% increased chance to Shock",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1262,11 +1357,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant (2—3)% increased Shock Duration",
+    "text_plain": "Small Passive Skills in Radius also grant (2-3)% increased Shock Duration",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "elemental",
       "lightning",
@@ -1277,9 +1372,9 @@
       {
         "tier_name": "of Paralyzing",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant (2—3)% increased Shock Duration",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-3)% increased Shock Duration",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1287,44 +1382,20 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance for Spells",
+    "text_plain": "Small Passive Skills in Radius also grant Add (1-2)% of maximum Energy Shield to your Stun Threshold",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [
-      "caster",
-      "critical"
-    ],
-    "family": "SpellCriticalStrikeChanceIncrease",
-    "tiers": [
-      {
-        "tier_name": "of Annihilating",
-        "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (3—7)% increased Critical Hit Chance for Spells",
-        "weight": 1,
-        "weight_pct": 2.857
-      }
-    ]
-  },
-  {
-    "category": "Time-Lost_Sapphire",
-    "domain": "normal",
-    "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant Gain additional Stun Threshold equal to (1—2)% of maximum Energy Shield",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "StunThresholdfromEnergyShield",
     "tiers": [
       {
         "tier_name": "of Barriers",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant Gain additional Stun Threshold equal to (1—2)% of maximum Energy Shield",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant Add (1-2)% of maximum Energy Shield to your Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1332,11 +1403,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Small Passive Skills in Radius also grant Gain additional Ailment Threshold equal to (1—2)% of maximum Energy Shield",
+    "text_plain": "Small Passive Skills in Radius also grant Add (1-2)% of maximum Energy Shield to your Ailment Threshold",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "ailment"
     ],
@@ -1345,9 +1416,9 @@
       {
         "tier_name": "of Inuring",
         "tier_level": 1,
-        "text_plain": "1 Small Passive Skills in Radius also grant Gain additional Ailment Threshold equal to (1—2)% of maximum Energy Shield",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Small Passive Skills in Radius also grant Add (1-2)% of maximum Energy Shield to your Ailment Threshold",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1355,22 +1426,86 @@
     "category": "Time-Lost_Sapphire",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant (1—2)% increased Skill Speed while Shapeshifted",
+    "text_plain": "Notable Passive Skills in Radius also grant (3-4)% increased Cooldown Recovery Rate for throwing Traps",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 2.857,
-    "tags": [
-      "speed"
-    ],
-    "family": "SpecificWeaponSpeed",
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "TrapCooldownRecovery",
     "tiers": [
       {
-        "tier_name": "of the Wild",
+        "tier_name": "of Scavenging",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (1—2)% increased Skill Speed while Shapeshifted",
-        "weight": 1,
-        "weight_pct": 2.857
+        "text_plain": "1 Notable Passive Skills in Radius also grant (3-4)% increased Cooldown Recovery Rate for throwing Traps",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Small Passive Skills in Radius also grant Shades have (2-3)% increased maximum Life",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "life"
+    ],
+    "family": "ShadeLife",
+    "tiers": [
+      {
+        "tier_name": "Deepening",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant Shades have (2-3)% increased maximum Life",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Small Passive Skills in Radius also grant (2-3)% increased Shade duration",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ShadeDuration",
+    "tiers": [
+      {
+        "tier_name": "of Night",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-3)% increased Shade duration",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant Hazards have (3-5)% Surpassing Chance to Rearm",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "HazardRearmChance",
+    "tiers": [
+      {
+        "tier_name": "of Rearming",
+        "tier_level": 1,
+        "text_plain": "1 Notable Passive Skills in Radius also grant Hazards have (3-5)% Surpassing Chance to Rearm",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1378,12 +1513,15 @@
     "category": "Time-Lost_Sapphire",
     "domain": "desecrated",
     "side": "prefix",
-    "text_plain": "Notable Passive Skills in Radius also grant #% of Damage is taken from Mana before LifeNotable Passive Skills in Radius also grant #% of Damage taken Recouped as LifeNotable Passive Skills in Radius also grant #% of Damage taken Recouped as ManaNotable Passive Skills in Radius also grant #% increased Global DefencesNotable Passive Skills in Radius also grant #% increased maximum LifeNotable Passive Skills in Radius also grant #% increased maximum Mana",
-    "tier": 6,
+    "text_plain": "Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life",
+    "tier": 1,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [],
+    "tags": [
+      "resource",
+      "mana"
+    ],
     "family": "AbyssRadiusJewelMod",
     "tiers": [
       {
@@ -1392,35 +1530,122 @@
         "text_plain": "1 Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "prefix",
+    "text_plain": "Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "life"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
         "tier_name": "Lightless",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "prefix",
+    "text_plain": "Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Mana",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "mana"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
         "tier_name": "Lightless",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Mana",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "prefix",
+    "text_plain": "Notable Passive Skills in Radius also grant (2-3)% increased Global Armour, Evasion and Energy Shield",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "defences",
+      "armour",
+      "evasion",
+      "energy_shield"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
         "tier_name": "Lightless",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (2—3)% increased Global Defences",
+        "text_plain": "1 Notable Passive Skills in Radius also grant (2-3)% increased Global Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "prefix",
+    "text_plain": "Notable Passive Skills in Radius also grant 1% increased maximum Life",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "life"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
         "tier_name": "Lightless",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant 1% increased maximum Life",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "prefix",
+    "text_plain": "Notable Passive Skills in Radius also grant 1% increased maximum Mana",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "mana"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
         "tier_name": "Lightless",
         "tier_level": 1,
@@ -1434,53 +1659,137 @@
     "category": "Time-Lost_Sapphire",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "Notable Passive Skills in Radius also grant Charms gain # charges per SecondNotable Passive Skills in Radius also grant Life Flasks gain # charges per SecondNotable Passive Skills in Radius also grant #% increased Mana Cost EfficiencyNotable Passive Skills in Radius also grant Mana Flasks gain # charges per SecondNotable Passive Skills in Radius also grant Hits have #% reduced Critical Hit Chance against youNotable Passive Skills in Radius also grant Regenerate #% of maximum Life per second",
-    "tier": 6,
+    "text_plain": "Notable Passive Skills in Radius also grant Charms gain 0.1 charges per Second",
+    "tier": 1,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [],
+    "tags": [
+      "charm"
+    ],
     "family": "AbyssRadiusJewelMod",
     "tiers": [
       {
-        "tier_name": "Lightless",
+        "tier_name": "of the Lightless",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant Charms gain 0.1 charges per Second",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant Life Flasks gain 0.1 charges per Second",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "flask"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
-        "tier_name": "Lightless",
+        "tier_name": "of the Lightless",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant Life Flasks gain 0.1 charges per Second",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant (2-3)% increased Mana Cost Efficiency",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "mana"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
-        "tier_name": "Lightless",
+        "tier_name": "of the Lightless",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant (2—3)% increased Mana Cost Efficiency",
+        "text_plain": "1 Notable Passive Skills in Radius also grant (2-3)% increased Mana Cost Efficiency",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant Mana Flasks gain 0.1 charges per Second",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "flask"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
-        "tier_name": "Lightless",
+        "tier_name": "of the Lightless",
         "tier_level": 1,
         "text_plain": "1 Notable Passive Skills in Radius also grant Mana Flasks gain 0.1 charges per Second",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant Hits have (3-5)% reduced Critical Hit Chance against you",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "critical"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
-        "tier_name": "Lightless",
+        "tier_name": "of the Lightless",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Hits have (3—5)% reduced Critical Hit Chance against you",
+        "text_plain": "1 Notable Passive Skills in Radius also grant Hits have (3-5)% reduced Critical Hit Chance against you",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant Regenerate (0.1-0.15)% of maximum Life per second",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "life"
+    ],
+    "family": "AbyssRadiusJewelMod",
+    "tiers": [
       {
-        "tier_name": "Lightless",
+        "tier_name": "of the Lightless",
         "tier_level": 1,
-        "text_plain": "1 Notable Passive Skills in Radius also grant Regenerate (0.03—0.07)% of maximum Life per second",
+        "text_plain": "1 Notable Passive Skills in Radius also grant Regenerate (0.1-0.15)% of maximum Life per second",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1490,11 +1799,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(4—6) to Strength",
+    "text_plain": "+(4-6) to Strength",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "attribute"
     ],
@@ -1503,9 +1812,9 @@
       {
         "tier_name": "CorruptionJewelStrength1",
         "tier_level": 1,
-        "text_plain": "1 +(4—6) to Strength",
-        "weight": 1,
-        "weight_pct": 9.091
+        "text_plain": "1 +(4-6) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1513,11 +1822,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(4—6) to Dexterity",
+    "text_plain": "+(4-6) to Dexterity",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "attribute"
     ],
@@ -1526,9 +1835,9 @@
       {
         "tier_name": "CorruptionJewelDexterity1",
         "tier_level": 1,
-        "text_plain": "1 +(4—6) to Dexterity",
-        "weight": 1,
-        "weight_pct": 9.091
+        "text_plain": "1 +(4-6) to Dexterity",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1536,11 +1845,11 @@
     "category": "Time-Lost_Sapphire",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(4—6) to Intelligence",
+    "text_plain": "+(4-6) to Intelligence",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "attribute"
     ],
@@ -1549,9 +1858,9 @@
       {
         "tier_name": "CorruptionJewelIntelligence1",
         "tier_level": 1,
-        "text_plain": "1 +(4—6) to Intelligence",
-        "weight": 1,
-        "weight_pct": 9.091
+        "text_plain": "1 +(4-6) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1559,12 +1868,14 @@
     "category": "Time-Lost_Sapphire",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(5—10)% to Fire Resistance",
+    "text_plain": "+(5-10)% to Fire Resistance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "elemental_resistance",
+      "fire_resistance",
       "elemental",
       "fire",
       "resistance"
@@ -1574,9 +1885,9 @@
       {
         "tier_name": "CorruptionJewelFireResist1",
         "tier_level": 1,
-        "text_plain": "1 +(5—10)% to Fire Resistance",
-        "weight": 1,
-        "weight_pct": 9.091
+        "text_plain": "1 +(5-10)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1584,12 +1895,14 @@
     "category": "Time-Lost_Sapphire",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(5—10)% to Cold Resistance",
+    "text_plain": "+(5-10)% to Cold Resistance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "cold_resistance",
+      "elemental_resistance",
       "elemental",
       "cold",
       "resistance"
@@ -1599,9 +1912,9 @@
       {
         "tier_name": "CorruptionJewelColdResist1",
         "tier_level": 1,
-        "text_plain": "1 +(5—10)% to Cold Resistance",
-        "weight": 1,
-        "weight_pct": 9.091
+        "text_plain": "1 +(5-10)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1609,12 +1922,14 @@
     "category": "Time-Lost_Sapphire",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(5—10)% to Lightning Resistance",
+    "text_plain": "+(5-10)% to Lightning Resistance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "elemental_resistance",
+      "lightning_resistance",
       "elemental",
       "lightning",
       "resistance"
@@ -1624,9 +1939,9 @@
       {
         "tier_name": "CorruptionJewelLightningResist1",
         "tier_level": 1,
-        "text_plain": "1 +(5—10)% to Lightning Resistance",
-        "weight": 1,
-        "weight_pct": 9.091
+        "text_plain": "1 +(5-10)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1634,12 +1949,13 @@
     "category": "Time-Lost_Sapphire",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(3—7)% to Chaos Resistance",
+    "text_plain": "+(3-7)% to Chaos Resistance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "chaos_resistance",
       "chaos",
       "resistance"
     ],
@@ -1648,9 +1964,9 @@
       {
         "tier_name": "CorruptionJewelChaosResist1",
         "tier_level": 1,
-        "text_plain": "1 +(3—7)% to Chaos Resistance",
-        "weight": 1,
-        "weight_pct": 9.091
+        "text_plain": "1 +(3-7)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1661,8 +1977,8 @@
     "text_plain": "Immune to Maim",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "ImmuneToMaim",
     "tiers": [
@@ -1670,8 +1986,8 @@
         "tier_name": "CorruptionJewelMaimImmunity1",
         "tier_level": 1,
         "text_plain": "1 Immune to Maim",
-        "weight": 1,
-        "weight_pct": 9.091
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1682,17 +1998,19 @@
     "text_plain": "You cannot be Hindered",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
-    "tags": [],
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "blue_herring"
+    ],
     "family": "YouCannotBeHindered",
     "tiers": [
       {
         "tier_name": "CorruptionJewelHinderImmunity1",
         "tier_level": 1,
         "text_plain": "1 You cannot be Hindered",
-        "weight": 1,
-        "weight_pct": 9.091
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1703,9 +2021,10 @@
     "text_plain": "Corrupted Blood cannot be inflicted on you",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "bleed",
       "physical",
       "ailment"
     ],
@@ -1715,8 +2034,8 @@
         "tier_name": "CorruptionJewelCorruptedBloodImmunity1",
         "tier_level": 1,
         "text_plain": "1 Corrupted Blood cannot be inflicted on you",
-        "weight": 1,
-        "weight_pct": 9.091
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1727,8 +2046,8 @@
     "text_plain": "Cannot be Blinded",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 9.091,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "ImmunityToBlind",
     "tiers": [
@@ -1736,8 +2055,514 @@
         "tier_name": "CorruptionJewelBlindImmunity1",
         "tier_level": 1,
         "text_plain": "1 Cannot be Blinded",
-        "weight": 1,
-        "weight_pct": 9.091
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+(10-13)% to Chaos Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "chaos_resistance",
+      "chaos",
+      "resistance"
+    ],
+    "family": "ChaosResistance",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeJewelChaosResist1",
+        "tier_level": 1,
+        "text_plain": "1 +(10-13)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+(15-20)% to Cold Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "cold_resistance",
+      "elemental_resistance",
+      "elemental",
+      "cold",
+      "resistance"
+    ],
+    "family": "ColdResistance",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeJewelColdResist1",
+        "tier_level": 1,
+        "text_plain": "1 +(15-20)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+(14-16) to Dexterity",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "attribute"
+    ],
+    "family": "Dexterity",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeJewelDexterity1",
+        "tier_level": 1,
+        "text_plain": "1 +(14-16) to Dexterity",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+(15-20)% to Fire Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_resistance",
+      "fire_resistance",
+      "elemental",
+      "fire",
+      "resistance"
+    ],
+    "family": "FireResistance",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeJewelFireResist1",
+        "tier_level": 1,
+        "text_plain": "1 +(15-20)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+(14-16) to Intelligence",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "attribute"
+    ],
+    "family": "Intelligence",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeJewelIntelligence1",
+        "tier_level": 1,
+        "text_plain": "1 +(14-16) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+(15-20)% to Lightning Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_resistance",
+      "lightning_resistance",
+      "elemental",
+      "lightning",
+      "resistance"
+    ],
+    "family": "LightningResistance",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeJewelLightningResist1",
+        "tier_level": 1,
+        "text_plain": "1 +(15-20)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+(14-16) to Strength",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "attribute"
+    ],
+    "family": "Strength",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeJewelStrength1",
+        "tier_level": 1,
+        "text_plain": "1 +(14-16) to Strength",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "prefix",
+    "text_plain": "Small Passive Skills in Radius also grant (2-3)% increased maximum Energy Shield",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "defences",
+      "energy_shield"
+    ],
+    "family": "EnergyShieldPercent",
+    "tiers": [
+      {
+        "tier_name": "Ancient Diluted Liquid Ire",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant (2-3)% increased maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "prefix",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Cold Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_damage",
+      "damage",
+      "elemental",
+      "cold"
+    ],
+    "family": "ColdDamagePercentage",
+    "tiers": [
+      {
+        "tier_name": "Ancient Diluted Liquid Guilt",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Cold Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "prefix",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Chaos Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "chaos_damage",
+      "damage",
+      "chaos"
+    ],
+    "family": "IncreasedChaosDamage",
+    "tiers": [
+      {
+        "tier_name": "Ancient Diluted Liquid Greed",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Chaos Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "prefix",
+    "text_plain": "Small Passive Skills in Radius also grant (1-2)% increased Spell Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_damage",
+      "damage",
+      "caster"
+    ],
+    "family": "WeaponCasterDamagePrefix",
+    "tiers": [
+      {
+        "tier_name": "Ancient Liquid Envy",
+        "tier_level": 1,
+        "text_plain": "1 Small Passive Skills in Radius also grant (1-2)% increased Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "prefix",
+    "text_plain": "Notable Passive Skills in Radius also grant (2-3)% increased Area of Effect",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AreaOfEffect",
+    "tiers": [
+      {
+        "tier_name": "Ancient Concentrated Liquid Suffering",
+        "tier_level": 1,
+        "text_plain": "1 Notable Passive Skills in Radius also grant (2-3)% increased Area of Effect",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "prefix",
+    "text_plain": "Increases and Reductions to / Fire and Lightning Damage in Radius are transformed to apply to Cold Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental",
+      "fire",
+      "cold",
+      "lightning"
+    ],
+    "family": "TransformIncreasedDamageInRadius",
+    "tiers": [
+      {
+        "tier_name": "Ancient Concentrated Liquid Isolation",
+        "tier_level": 1,
+        "text_plain": "1 Increases and Reductions to / Fire and Lightning Damage in Radius are transformed to apply to Cold Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "prefix",
+    "text_plain": "Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300]",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "JewelRadiusLargerRadius",
+    "tiers": [
+      {
+        "tier_name": "Ancient Potent Liquid Melancholy",
+        "tier_level": 1,
+        "text_plain": "1 Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300]",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "prefix",
+    "text_plain": "+1 Suffix Modifier allowed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MaxPrefixMaxSuffix",
+    "tiers": [
+      {
+        "tier_name": "Ancient Potent Liquid Contempt",
+        "tier_level": 1,
+        "text_plain": "1 +1 Suffix Modifier allowed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant (1-2)% increased Cast Speed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster_speed",
+      "caster",
+      "speed"
+    ],
+    "family": "IncreasedCastSpeed",
+    "tiers": [
+      {
+        "tier_name": "Ancient Liquid Paranoia",
+        "tier_level": 1,
+        "text_plain": "1 Notable Passive Skills in Radius also grant (1-2)% increased Cast Speed",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "mana"
+    ],
+    "family": "ManaGainedOnKillPercentage",
+    "tiers": [
+      {
+        "tier_name": "Ancient Liquid Disgust",
+        "tier_level": 1,
+        "text_plain": "1 Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant (3-5)% increased Skill Effect Duration",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "SkillEffectDuration",
+    "tiers": [
+      {
+        "tier_name": "Ancient Liquid Despair",
+        "tier_level": 1,
+        "text_plain": "1 Notable Passive Skills in Radius also grant (3-5)% increased Skill Effect Duration",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "damage",
+      "critical"
+    ],
+    "family": "CriticalStrikeMultiplier",
+    "tiers": [
+      {
+        "tier_name": "Ancient Concentrated Liquid Fear",
+        "tier_level": 1,
+        "text_plain": "1 Notable Passive Skills in Radius also grant (6-9)% increased Critical Damage Bonus",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "suffix",
+    "text_plain": "Notable Passive Skills in Radius also grant +(5-7)% to Cold Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "cold_resistance",
+      "elemental_resistance",
+      "elemental",
+      "cold",
+      "resistance"
+    ],
+    "family": "ColdResistance",
+    "tiers": [
+      {
+        "tier_name": "Ancient Potent Liquid Ferocity",
+        "tier_level": 1,
+        "text_plain": "1 Notable Passive Skills in Radius also grant +(5-7)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Time-Lost_Sapphire",
+    "domain": "liquid",
+    "side": "suffix",
+    "text_plain": "+1 Prefix Modifier allowed",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MaxPrefixMaxSuffix",
+    "tiers": [
+      {
+        "tier_name": "Ancient Potent Liquid Contempt",
+        "tier_level": 1,
+        "text_plain": "1 +1 Prefix Modifier allowed",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   }

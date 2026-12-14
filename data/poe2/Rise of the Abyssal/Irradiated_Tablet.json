@@ -1,9 +1,9 @@
 [
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Monsters have (7—11)% increased Effectiveness",
+    "text_plain": "Monsters have (10-15)% increased Effectiveness",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -14,17 +14,17 @@
       {
         "tier_name": "Challenger's",
         "tier_level": 1,
-        "text_plain": "1 Monsters have (7—11)% increased Effectiveness",
+        "text_plain": "1 Monsters have (10-15)% increased Effectiveness",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "(18—30)% increased Rarity of Items found in Map",
+    "text_plain": "(8-12)% increased Rarity of Items found in Map",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -35,17 +35,17 @@
       {
         "tier_name": "Collector's",
         "tier_level": 1,
-        "text_plain": "1 (18—30)% increased Rarity of Items found in Map",
+        "text_plain": "1 (8-12)% increased Rarity of Items found in Map",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "(6—10)% increased Pack Size in Map",
+    "text_plain": "(5-7)% increased Pack Size in Map",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -56,17 +56,17 @@
       {
         "tier_name": "Breeding",
         "tier_level": 1,
-        "text_plain": "1 (6—10)% increased Pack Size in Map",
+        "text_plain": "1 (5-7)% increased Pack Size in Map",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Map has (50—70)% increased Magic Monsters",
+    "text_plain": "Map has (30-40)% increased Magic Monsters",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -77,17 +77,17 @@
       {
         "tier_name": "Teeming",
         "tier_level": 1,
-        "text_plain": "1 Map has (50—70)% increased Magic Monsters",
+        "text_plain": "1 Map has (30-40)% increased Magic Monsters",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Map has (25—40)% increased number of Rare Monsters",
+    "text_plain": "Map has (25-35)% increased number of Rare Monsters",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -98,17 +98,38 @@
       {
         "tier_name": "Brimming",
         "tier_level": 1,
-        "text_plain": "1 Map has (25—40)% increased number of Rare Monsters",
+        "text_plain": "1 Map has (25-35)% increased number of Rare Monsters",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "(25—40)% increased Gold found in Map",
+    "text_plain": "Map has (15-20)% increased Monster Rarity",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MapMonsterRarityIncrease",
+    "tiers": [
+      {
+        "tier_name": "Abounding",
+        "tier_level": 1,
+        "text_plain": "1 Map has (15-20)% increased Monster Rarity",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Irradiated_Tablet",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "(25-35)% increased Gold found in Map",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -119,17 +140,17 @@
       {
         "tier_name": "Bountiful",
         "tier_level": 1,
-        "text_plain": "1 (25—40)% increased Gold found in Map",
+        "text_plain": "1 (25-35)% increased Gold found in Map",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "(10—20)% increased Experience gain in Map",
+    "text_plain": "(12-18)% increased Experience gain in Map",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -140,17 +161,17 @@
       {
         "tier_name": "Elevated",
         "tier_level": 1,
-        "text_plain": "1 (10—20)% increased Experience gain in Map",
+        "text_plain": "1 (12-18)% increased Experience gain in Map",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Map contains (2—3) additional Rare Chests",
+    "text_plain": "Map contains (2-3) additional Rare Chests",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -161,17 +182,17 @@
       {
         "tier_name": "Treasurer's",
         "tier_level": 1,
-        "text_plain": "1 Map contains (2—3) additional Rare Chests",
+        "text_plain": "1 Map contains (2-3) additional Rare Chests",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Map contains an additional Essence% increased Quantity of Waystones found in Map",
+    "text_plain": "Map contains 1 additional Essences",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -182,17 +203,17 @@
       {
         "tier_name": "Crystallised",
         "tier_level": 1,
-        "text_plain": "1 Map contains an additional Essence% increased Quantity of Waystones found in Map",
+        "text_plain": "1 Map contains 1 additional Essences",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "% increased Quantity of Waystones found in MapMap contains 1 additional Azmeri Spirit",
+    "text_plain": "Map contains 1 additional Azmeri Spirits",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -203,17 +224,17 @@
       {
         "tier_name": "Azmeri's",
         "tier_level": 1,
-        "text_plain": "1 % increased Quantity of Waystones found in MapMap contains 1 additional Azmeri Spirit",
+        "text_plain": "1 Map contains 1 additional Azmeri Spirits",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "% increased Quantity of Waystones found in MapMap is inhabited by 1 additional Rogue Exile",
+    "text_plain": "Map is inhabited by 1 additional Rogue Exiles",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -224,17 +245,17 @@
       {
         "tier_name": "Exiled",
         "tier_level": 1,
-        "text_plain": "1 % increased Quantity of Waystones found in MapMap is inhabited by 1 additional Rogue Exile",
+        "text_plain": "1 Map is inhabited by 1 additional Rogue Exiles",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Map contains an additional Summoning Circle",
+    "text_plain": "Map contains 1 additional Summoning Circles",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -245,17 +266,17 @@
       {
         "tier_name": "Summoner's",
         "tier_level": 1,
-        "text_plain": "1 Map contains an additional Summoning Circle",
+        "text_plain": "1 Map contains 1 additional Summoning Circles",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "(30—50)% increased Quantity of Waystones found in Map",
+    "text_plain": "(30-40)% increased Quantity of Waystones found in Map",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -266,39 +287,18 @@
       {
         "tier_name": "of the Cartographer",
         "tier_level": 1,
-        "text_plain": "1 (30—50)% increased Quantity of Waystones found in Map",
+        "text_plain": "1 (30-40)% increased Quantity of Waystones found in Map",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Rare Monsters in Map have a (50—80)% chance to have an additional Modifier",
+    "text_plain": "Map has (70-100)% increased chance to contain Shrines",
     "tier": 1,
-    "ilvl": 1,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [],
-    "family": "MapRareMonstersAdditionalModifier",
-    "tiers": [
-      {
-        "tier_name": "of the Nemesis",
-        "tier_level": 1,
-        "text_plain": "1 Rare Monsters in Map have a (50—80)% chance to have an additional Modifier",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Precursor_Tablet",
-    "domain": "normal",
-    "side": "suffix",
-    "text_plain": "Map has #% increased chance to contain Shrines% reduced Pack Size in MapMap contains an additional Shrine% increased Quantity of Waystones found in Map",
-    "tier": 2,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -308,25 +308,39 @@
       {
         "tier_name": "of Shrines",
         "tier_level": 1,
-        "text_plain": "1 Map has (70—100)% increased chance to contain Shrines",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "of the Devoted",
-        "tier_level": 1,
-        "text_plain": "1 % reduced Pack Size in MapMap contains an additional Shrine% increased Quantity of Waystones found in Map",
+        "text_plain": "1 Map has (70-100)% increased chance to contain Shrines",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Map has #% increased chance to contain Strongboxes% reduced Pack Size in MapMap contains an additional Strongbox% increased Quantity of Waystones found in Map",
-    "tier": 2,
+    "text_plain": "Map contains 1 additional Shrines",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MapAdditionalShrine",
+    "tiers": [
+      {
+        "tier_name": "of the Devoted",
+        "tier_level": 1,
+        "text_plain": "1 Map contains 1 additional Shrines",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Irradiated_Tablet",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Map has (70-100)% increased chance to contain Strongboxes",
+    "tier": 1,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -336,24 +350,38 @@
       {
         "tier_name": "of Strongboxes",
         "tier_level": 1,
-        "text_plain": "1 Map has (70—100)% increased chance to contain Strongboxes",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "of the Antiquarian",
-        "tier_level": 1,
-        "text_plain": "1 % reduced Pack Size in MapMap contains an additional Strongbox% increased Quantity of Waystones found in Map",
+        "text_plain": "1 Map has (70-100)% increased chance to contain Strongboxes",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Map has (70—100)% increased chance to contain Essences",
+    "text_plain": "Map contains 1 additional Strongboxes",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MapAdditionalStrongbox",
+    "tiers": [
+      {
+        "tier_name": "of the Antiquarian",
+        "tier_level": 1,
+        "text_plain": "1 Map contains 1 additional Strongboxes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Irradiated_Tablet",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Map has (70-100)% increased chance to contain Essences",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -364,17 +392,17 @@
       {
         "tier_name": "of the Essence",
         "tier_level": 1,
-        "text_plain": "1 Map has (70—100)% increased chance to contain Essences",
+        "text_plain": "1 Map has (70-100)% increased chance to contain Essences",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Map has (70—100)% increased chance to contain Azmeri Spirits",
+    "text_plain": "Map has (70-100)% increased chance to contain Azmeri Spirits",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -385,17 +413,17 @@
       {
         "tier_name": "of Spirits",
         "tier_level": 1,
-        "text_plain": "1 Map has (70—100)% increased chance to contain Azmeri Spirits",
+        "text_plain": "1 Map has (70-100)% increased chance to contain Azmeri Spirits",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Map has (35—50)% increased chance to contain Rogue Exiles",
+    "text_plain": "Map has (70-100)% increased chance to contain Rogue Exiles",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -406,17 +434,17 @@
       {
         "tier_name": "of the Exile",
         "tier_level": 1,
-        "text_plain": "1 Map has (35—50)% increased chance to contain Rogue Exiles",
+        "text_plain": "1 Map has (70-100)% increased chance to contain Rogue Exiles",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Map has (35—50)% increased chance to contain a Summoning Circle",
+    "text_plain": "Map has (70-100)% increased chance to contain a Summoning Circle",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -427,17 +455,17 @@
       {
         "tier_name": "of the Summoning",
         "tier_level": 1,
-        "text_plain": "1 Map has (35—50)% increased chance to contain a Summoning Circle",
+        "text_plain": "1 Map has (70-100)% increased chance to contain a Summoning Circle",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Map has (1—2) additional random Modifier",
+    "text_plain": "Map has 1 additional random Modifiers",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -448,17 +476,17 @@
       {
         "tier_name": "of Undertaking",
         "tier_level": 1,
-        "text_plain": "1 Map has (1—2) additional random Modifier",
+        "text_plain": "1 Map has 1 additional random Modifiers",
         "weight": 0,
         "weight_pct": 0
       }
     ]
   },
   {
-    "category": "Precursor_Tablet",
+    "category": "Irradiated_Tablet",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Unique Monsters have 1 additional Rare Modifier",
+    "text_plain": "Unique Monsters have 1 additional Rare Modifiers",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -469,7 +497,7 @@
       {
         "tier_name": "of Contest",
         "tier_level": 1,
-        "text_plain": "1 Unique Monsters have 1 additional Rare Modifier",
+        "text_plain": "1 Unique Monsters have 1 additional Rare Modifiers",
         "weight": 0,
         "weight_pct": 0
       }
