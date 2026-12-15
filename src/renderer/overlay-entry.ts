@@ -79,77 +79,46 @@ function enableNumberScrollWheel(): void {
         return step.length - dot - 1;
     };
 
-    const attachWheel = (input: HTMLInputElement): void => {
-        if ((input as any)._wheelAttached) return;
-        (input as any)._wheelAttached = true;
+    // A single listener also covers number inputs created by new panels.
+    document.addEventListener('wheel', (event: WheelEvent) => {
+        const input = event.target;
+        if (!(input instanceof HTMLInputElement) || input.type !== 'number') return;
+        if (event.ctrlKey) return; // allow browser zoom gesture
+        event.preventDefault();
 
-        input.addEventListener('wheel', (event: WheelEvent) => {
-            if (event.ctrlKey) return; // allow browser zoom gesture
-            event.preventDefault();
+        const stepAttr = input.step;
+        const stepVal = stepAttr && stepAttr !== 'any' ? Number(stepAttr) : 1;
+        const step = Number.isFinite(stepVal) && stepVal !== 0 ? stepVal : 1;
+        const direction = event.deltaY < 0 ? 1 : -1;
 
-            const stepAttr = input.step;
-            const stepVal = stepAttr && stepAttr !== 'any' ? Number(stepAttr) : 1;
-            const step = Number.isFinite(stepVal) && stepVal !== 0 ? stepVal : 1;
-            const direction = event.deltaY < 0 ? 1 : -1;
+        const currentValue = Number(input.value || 0) || 0;
+        let nextValue = currentValue + step * direction;
 
-            const currentValue = Number(input.value || 0) || 0;
-            let nextValue = currentValue + step * direction;
-
-            if (input.min !== '') {
-                const minVal = Number(input.min);
-                if (Number.isFinite(minVal)) {
-                    nextValue = Math.max(nextValue, minVal);
-                }
+        if (input.min !== '') {
+            const minVal = Number(input.min);
+            if (Number.isFinite(minVal)) {
+                nextValue = Math.max(nextValue, minVal);
             }
-            if (input.max !== '') {
-                const maxVal = Number(input.max);
-                if (Number.isFinite(maxVal)) {
-                    nextValue = Math.min(nextValue, maxVal);
-                }
-            }
-
-            const precision = precisionFromStep(stepAttr || '');
-            if (precision > 0) {
-                const multiplier = Math.pow(10, precision);
-                nextValue = Math.round(nextValue * multiplier) / multiplier;
-            } else {
-                nextValue = Math.round(nextValue);
-            }
-
-            input.value = String(nextValue);
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            input.dispatchEvent(new Event('change', { bubbles: true }));
-        }, { passive: false });
-    };
-
-    const scanInputs = (root: ParentNode = document): void => {
-        root.querySelectorAll<HTMLInputElement>('input[type="number"]').forEach(attachWheel);
-    };
-
-    scanInputs();
-
-    if (typeof MutationObserver === 'undefined') return;
-    if (!(window as any)._numberWheelObserver) {
-        try {
-            const observer = new MutationObserver((mutations) => {
-                mutations.forEach((mutation) => {
-                    mutation.addedNodes.forEach((node) => {
-                        if (node instanceof HTMLInputElement) {
-                            if (node.type === 'number') attachWheel(node);
-                        } else if (node instanceof HTMLElement) {
-                            scanInputs(node);
-                        }
-                    });
-                });
-            });
-            if (document.body) {
-                observer.observe(document.body, { childList: true, subtree: true });
-                (window as any)._numberWheelObserver = observer;
-            }
-        } catch {
-            // noop - observer not critical
         }
-    }
+        if (input.max !== '') {
+            const maxVal = Number(input.max);
+            if (Number.isFinite(maxVal)) {
+                nextValue = Math.min(nextValue, maxVal);
+            }
+        }
+
+        const precision = precisionFromStep(stepAttr || '');
+        if (precision > 0) {
+            const multiplier = Math.pow(10, precision);
+            nextValue = Math.round(nextValue * multiplier) / multiplier;
+        } else {
+            nextValue = Math.round(nextValue);
+        }
+
+        input.value = String(nextValue);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+    }, { passive: false });
 }
 
 // Global ESC key handler to close overlay (unless pinned)

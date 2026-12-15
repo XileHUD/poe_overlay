@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell, session } from 'electron';
+import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell, net, protocol } from 'electron';
 import * as os from 'os';
 // Optional updater (will be active in packaged builds)
 let autoUpdater: any = null;
@@ -8,7 +8,6 @@ import * as path from 'path';
 import * as fs from 'fs';
 import * as https from 'https';
 import { isDeepStrictEqual } from 'util';
-import { pathToFileURL } from 'url';
 // Heavy modules will be lazy-imported after splash is visible
 import type { ClipboardMonitor } from './clipboard-monitor';
 import type { ItemParser } from './item-parser';
@@ -22,7 +21,7 @@ import { createTray } from './ui/trayService.js';
 import { initializeUiohookTrigger, registerGlobalMouseDown, shutdownUiohookTrigger, triggerCopyShortcut } from './hotkeys/uiohook-trigger.js';
 // NodeNext sometimes fails transiently on newly added files with explicit .js; use extensionless for TS while runtime still resolves .js after build
 import { FloatingButton } from './ui/floatingButton';
-import { LevelingWindow } from './ui/levelingWindow';
+import type { LevelingWindow } from './ui/levelingWindow';
 import { HotkeyConfigurator } from './ui/hotkeyConfigurator';
 import { SettingsService, type UserSettings } from './services/settingsService.js';
 import { FeatureService } from './services/featureService.js';
@@ -40,7 +39,7 @@ import { registerDataIpc } from './ipc/dataHandlers.js';
 import { registerHistoryPopoutIpc } from './ipc/historyPopoutHandlers.js';
 import { PoeSessionHelper } from './network/poeSession.js';
 import { ImageCacheService } from './services/imageCache.js';
-import { resolveLocalImage, resolveByNameOrSlug, getImageIndexMeta } from './services/imageResolver.js';
+import { createBundledImageResolver, resolveLocalImage, resolveByNameOrSlug, getImageIndexMeta } from './services/imageResolver.js';
 import { rateLimiter } from './services/rateLimiter.js';
 import { isOverlayVersion, type OverlayVersion } from '../types/overlayVersion.js';
 
@@ -275,6 +274,9 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private armedCaptureUntil: number = 0; // time window (ms epoch) during which clipboard events are accepted
     private dataDirCache: string | null = null;
     private imageCache = new ImageCacheService();
+    private readonly bundledImageUrl = createBundledImageResolver(
+        () => this.getDataDir(), () => this.overlayVersion
+    );
     private poeSession = new PoeSessionHelper(
         () => this.poeAccountName,
         (n) => { this.poeAccountName = n; },
@@ -289,7 +291,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private historyPopoutWindow: BrowserWindow | null = null;
     private lastProcessedItemText: string = ''; // track last processed item to avoid duplicate handling
     private lastOverlaySnapshot: OverlaySnapshot | null = null;
-    private lastHistoryFetchAt: number = 0; // global merchant history fetch timestamp (ms)
     private merchantHistoryLeague: string = ''; // Will be set during initialization based on version
     private merchantHistoryLeagueSource: 'auto' | 'manual' = 'auto';
     private pendingDefaultView = false; // request renderer to show last/default view when no item provided
@@ -336,59 +337,16 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
 
     constructor() {
         app.whenReady().then(async () => {
-            // Register local-image:// protocol handler for bundled images
-            const { protocol } = await import('electron');
-            const resPath = (process as any).resourcesPath || path.join(__dirname, '..', '..');
-            const resolveRoots = () => {
-                const roots: string[] = [];
-                const seen = new Set<string>();
-                const pushRoot = (candidate: string | null | undefined) => {
-                    if (!candidate) return;
-                    const resolved = path.resolve(candidate);
-                    if (seen.has(resolved)) return;
-                    seen.add(resolved);
-                    roots.push(resolved);
-                };
-
-                pushRoot(path.join(resPath, 'bundled-images'));
-                pushRoot(app.getAppPath ? path.join(app.getAppPath(), 'bundled-images') : undefined);
-                pushRoot(path.join(__dirname, '../../bundled-images'));
-                pushRoot(path.join(__dirname, '../../../bundled-images'));
-                pushRoot(path.join(process.cwd(), 'bundled-images'));
-                pushRoot(path.join(process.cwd(), '..', 'bundled-images'));
-                pushRoot(path.join(process.cwd(), '../..', 'bundled-images'));
-
-                const dataDir = typeof this.getDataDir === 'function' ? this.getDataDir() : null;
-                pushRoot(dataDir);
-                pushRoot(dataDir ? path.join(dataDir, 'images') : undefined);
-                if (dataDir) {
-                    pushRoot(path.join(path.dirname(dataDir), 'images'));
-                }
-
-                const collectorTmp = path.join(process.cwd(), 'tmp', 'collector-images', this.overlayVersion === 'poe1' ? 'poe1' : 'poe2');
-                pushRoot(collectorTmp);
-
-                return roots;
-            };
-            
             protocol.handle('local-image', async (request) => {
                 try {
-                    const rel = request.url.replace('local-image:///', '').replace(/^\/+/, '');
-                    const roots = resolveRoots();
-                    for (const root of roots) {
-                        const filePath = path.join(root, rel);
-                        if (fs.existsSync(filePath)) {
-                            const { net } = await import('electron');
-                            return net.fetch(pathToFileURL(filePath).toString());
-                        }
-                    }
-                    throw new Error('not_found');
+                    const url = this.bundledImageUrl(decodeURIComponent(new URL(request.url).pathname));
+                    if (url) return await net.fetch(url);
                 } catch (error) {
-                    console.error('[local-image protocol] Failed to load:', request.url, error);
-                    return new Response('Not found', { status: 404 });
+                    console.warn('[local-image] Could not load image', error);
                 }
+                return new Response('Not found', { status: 404 });
             });
-            
+
             // Set app user model ID for Windows tray balloons
             try {
                 if (process.platform === 'win32') {
@@ -1004,7 +962,8 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 // PoE2: require presence of core modifier files to differentiate from leveling payloads
                 try {
                     const files = fs.readdirSync(normalized);
-                    const jsonFiles = files.filter(f => f.toLowerCase().endsWith('.json'));
+                    const jsonFiles = files.map(file => file.replace(/\.br$/, ''))
+                        .filter(file => file.toLowerCase().endsWith('.json'));
                     if (jsonFiles.length === 0) {
                         return { valid: false, reason: 'poe2_missing_json_files' };
                     }
@@ -1146,7 +1105,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         
         if (version === 'poe2') {
             // PoE2 modifiers and items are in the same directory
-            return this.resolveInitialDataPath();
+            return this.getDataDir();
         }
         
         // PoE1: modifiers are in PoE1Modifiers, items/gems are in PoE1Modules
@@ -1182,7 +1141,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         } catch {}
         
         // Fallback to same as items dir
-        return this.resolveInitialDataPath();
+        return this.getDataDir();
     }
 
     /**
@@ -1194,6 +1153,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 throw new Error('Cannot create leveling window: settingsService is not initialized');
             }
             console.log(`[Main] Creating LevelingWindow instance on-demand for ${this.overlayVersion.toUpperCase()}...`);
+            const { LevelingWindow } = require('./ui/levelingWindow') as typeof import('./ui/levelingWindow');
             this.levelingWindow = new LevelingWindow({
                 settingsService: this.settingsService,
                 overlayVersion: this.overlayVersion
@@ -1895,57 +1855,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 } catch (e:any) { return { local: null, error: e?.message||'resolve_failed' }; }
             });
             
-            // NEW: Get bundled image path from imageLocal field (no URL resolution needed)
-            ipcMain.handle('get-bundled-image-path', (_e, localPath: string) => {
-                try {
-                    if (!localPath) return null;
-                    const normalizedLocal = localPath.replace(/^\/+/, '');
-                    const roots: string[] = [];
-                    const seen = new Set<string>();
-
-                    const pushRoot = (candidate: string | null | undefined) => {
-                        if (!candidate) return;
-                        const resolved = path.resolve(candidate);
-                        if (seen.has(resolved)) return;
-                        seen.add(resolved);
-                        roots.push(resolved);
-                    };
-
-                    // Production paths (packaged app)
-                    pushRoot((process as any).resourcesPath ? path.join((process as any).resourcesPath, 'bundled-images') : undefined);
-                    pushRoot(app.getAppPath ? path.join(app.getAppPath(), 'bundled-images') : undefined);
-                    
-                    // Development paths (npm start from packages/overlay)
-                    pushRoot(path.join(__dirname, '../../bundled-images'));
-                    pushRoot(path.join(__dirname, '../../../bundled-images'));
-                    pushRoot(path.join(process.cwd(), 'bundled-images'));
-                    pushRoot(path.join(process.cwd(), '..', 'bundled-images'));
-                    pushRoot(path.join(process.cwd(), '../..', 'bundled-images'));
-
-                    // Data directory images (PoE1 modules, custom data dir overrides, etc.)
-                    const dataDir = typeof this.getDataDir === 'function' ? this.getDataDir() : null;
-                    pushRoot(dataDir);
-                    pushRoot(dataDir ? path.join(dataDir, 'images') : undefined);
-                    if (dataDir) {
-                        pushRoot(path.join(path.dirname(dataDir), 'images'));
-                    }
-
-                    // Temporary collector image staging (during development or manual scrape)
-                    const collectorTmp = path.join(process.cwd(), 'tmp', 'collector-images', this.overlayVersion === 'poe1' ? 'poe1' : 'poe2');
-                    pushRoot(collectorTmp);
-
-                    for (const root of roots) {
-                        const fullPath = path.resolve(root, normalizedLocal);
-                        if (fs.existsSync(fullPath)) {
-                            return pathToFileURL(fullPath).toString();
-                        }
-                    }
-                    return null;
-                } catch (e) {
-                    console.error('[getBundledImagePath] Error:', e);
-                    return null;
-                }
-            });
+            ipcMain.handle('get-bundled-image-path', (_event, localPath: string) => this.bundledImageUrl(localPath));
         } catch (e) {
             console.warn('Image diagnostics setup failed', e);
         }
@@ -3256,13 +3166,14 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
         });
 
         // Register bulk data handlers
-        registerDataIpc({
+        const catalogs = registerDataIpc({
             modifierDatabase: this.modifierDatabase,
             getDataDir: () => this.getDataDir(),
             getUserConfigDir: () => this.getUserConfigDir(),
             getOverlayVersion: () => this.overlayVersion,
             validateDataDir: (dirPath) => this.validateDataDirCandidate(dirPath, this.overlayVersion)
         });
+        if (this.overlayVersion === 'poe1') this.itemParser.setPoe1CurrencyLookup(catalogs.hasPoe1Currency);
 
         // Feature configuration IPC handlers
         ipcMain.handle('get-enabled-features', () => {
@@ -3531,87 +3442,21 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             this.saveWindowBounds();
         });
 
-        // PoE login and session
+        // The public trade page can redirect even when Merchant History works.
+        // Check only local availability here. The history response confirms access.
         ipcMain.handle('poe-get-session', async () => {
-            // Fast cookie check first
-            const hasCookie = await this.hasPoeSession();
-            if (!hasCookie) {
-                return { loggedIn: false, cookiePresent: false, accountName: null };
-            }
-            
-            // If we have a cookie AND we've successfully fetched history in the last 30 minutes,
-            // trust that the session is valid (avoid fragile trade page checks)
-            const recentSuccessThreshold = 30 * 60 * 1000; // 30 minutes
-            const hasRecentSuccess = this.lastHistoryFetchAt > 0 && 
-                                    (Date.now() - this.lastHistoryFetchAt) < recentSuccessThreshold;
-            
-            if (hasRecentSuccess) {
-                return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            }
-            
-            // For stale/new sessions, verify by checking if we can access the trade page.
-            // We intentionally probe the /trade frontend (instead of the history API)
-            // so this check never consumes merchant-history rate limit budget.
-            try {
-                const cookies = await session.defaultSession.cookies.get({ domain: 'pathofexile.com' });
-                const cookieStr = cookies.map((c: any) => `${c.name}=${c.value}`).join('; ');
-                const probePaths = ['/trade', '/trade2'];
-                for (const path of probePaths) {
-                    const response = await fetch(`https://www.pathofexile.com${path}`, {
-                        method: 'GET',
-                        headers: {
-                            ...(cookieStr ? { 'Cookie': cookieStr } : {}),
-                            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-                        },
-                        redirect: 'manual' // Don't follow redirects
-                    });
-                
-                    // If we get 200, we're logged in. If 302/redirect, we need to login
-                    if (response.status === 200) {
-                        return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-                    }
-
-                    if (response.status === 302 || response.status === 401) {
-                        break; // Definitive redirect to login – no need to probe other paths
-                    }
-                }
-
-                return { loggedIn: false, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            } catch (e) {
-                console.warn('[Session] Failed to verify login status:', e);
-                // If verification fails but we have a cookie, optimistically assume logged in
-                // (The actual history fetch will fail gracefully if session is truly invalid)
-                return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            }
+            const cookiePresent = await this.hasPoeSession();
+            return { loggedIn: cookiePresent, cookiePresent, accountName: cookiePresent ? this.poeAccountName : null };
         });
 
-        ipcMain.handle('poe-login', async () => {
-            // If we have a CONFIRMED recent session, treat click as "manage / logout" action -> still open window.
-            // If only a cookie is present but unconfirmed, we also open the login window to finish auth.
-            const r = await this.openPoeLoginWindow();
-            // If login was successful, set a timestamp so poe-get-session immediately recognizes it
-            if (r.loggedIn) {
-                this.lastHistoryFetchAt = Date.now() - 60000; // Set to 1min ago so session is confirmed
-            }
-            return r;
-        });
+        ipcMain.handle('poe-login', () => this.openPoeLoginWindow());
 
         ipcMain.handle('poe-fetch-history', async (_e, league: string) => {
             // Rate limiter handles ALL timing - no manual interval checks
             const targetLeague = (typeof league === 'string' && league.trim()) ? league.trim() : this.merchantHistoryLeague;
             const { ok, status, data, headers, error, rateLimited, retryAfter, leagueEnded } = await this.fetchPoeHistory(targetLeague);
             
-            // Only update lastFetchAt on successful requests
-            if (ok) {
-                this.lastHistoryFetchAt = Date.now();
-            }
-            
-            // Reset session state on 401 (expired/invalid session)
-            if (status === 401) {
-                this.lastHistoryFetchAt = 0;
-                this.poeAccountName = null;
-                console.log('[Main] Session expired (401) - reset session state');
-            }
+            if (status === 401) this.poeAccountName = null;
 
             if (targetLeague && targetLeague !== this.merchantHistoryLeague) {
                 this.merchantHistoryLeague = targetLeague;
@@ -3627,7 +3472,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                 retryAfter,
                 leagueEnded,
                 accountName: this.poeAccountName, 
-                lastFetchAt: this.lastHistoryFetchAt,
+                lastFetchAt: ok ? Date.now() : 0,
                 league: targetLeague
             };
         });

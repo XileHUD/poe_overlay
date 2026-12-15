@@ -8,7 +8,7 @@ export function bindImageFallback(root: ParentNode, selector: string, placeholde
     if ((img as any)._fallbackBound) return;
     (img as any)._fallbackBound = true;
     
-    img.loading = 'eager';
+    img.loading = 'lazy';
     img.decoding = 'async';
     
     const original = img.getAttribute('data-orig-src') || img.src;
@@ -41,17 +41,22 @@ export function bindImageFallback(root: ParentNode, selector: string, placeholde
     img.style.opacity = '0';
     img.style.transition = 'opacity 0.15s ease';
     
-    // Try local bundled path first for relative paths
-    try {
-      if (original && !/^https?:/i.test(original) && !/^file:/i.test(original) && !/^data:/i.test(original)) {
-        const ipcUrl = await (window as any).electronAPI?.getBundledImagePath?.(original);
-        if (ipcUrl) {
-          img.src = ipcUrl;
+    // Let Chromium request just the images near the visible area. A path
+    // lookup over IPC for every row would still run for offscreen images.
+    if (original && !/^[a-z][\w+.-]*:/i.test(original)) {
+      try {
+        const url = (window as any).bundledImages?.toFileUrl(original)
+          ?? await (window as any).electronAPI?.getBundledImagePath?.(original);
+        if (url) {
+          img.src = url;
           return;
         }
+      } catch {
+        onError();
+        return;
       }
-    } catch {}
-    
+    }
+
     // Legacy: Try to resolve remote URLs via cache
     try {
       if (original && /^https?:/i.test(original)) {
@@ -66,6 +71,9 @@ export function bindImageFallback(root: ParentNode, selector: string, placeholde
     // Fallback: try original path directly
     if (original && original !== img.src) {
       img.src = original;
+    } else if (img.complete) {
+      if (img.naturalWidth) onLoad();
+      else onError();
     }
   });
 }

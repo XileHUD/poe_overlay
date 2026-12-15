@@ -146,9 +146,9 @@
         </div>
         <div id="ilvlControls" style="display:flex; align-items:center; gap:4px; flex:0 0 auto; white-space:nowrap;">
             <label style="font-size:11px; color:var(--text-secondary);">iLvl</label>
-            <input id="ilvl-min" type="number" min="0" placeholder="min" style="width:50px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
+            <input id="ilvl-min" type="number" min="0" placeholder="Min" style="width:50px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
             <span style="color:var(--text-secondary); font-size:11px;">-</span>
-            <input id="ilvl-max" type="number" min="0" placeholder="max" style="width:50px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
+            <input id="ilvl-max" type="number" min="0" placeholder="Max" style="width:50px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
         </div>
         <div id="domainFilters" class="cp-filters" style="display:flex; align-items:center; gap:4px; flex:0 0 auto; white-space:nowrap;">
             <span class="cp-filters-label" style="font-size:11px; color:var(--text-secondary);">Show:</span>
@@ -2974,148 +2974,75 @@
                 try {
                     if (!window.electronAPI) return;
 
-                    const STATE = {
-                        scale: 1,
-                        scaledAttr: 'data-font-scaled'
-                    };
+                    let fonts = new WeakMap();
+                    let scale = 1;
 
-                    function isTextual(el){
-                        const tag = el.tagName;
-                        if (!tag) return false;
-                        return !(
-                            tag === 'IMG' || tag === 'SVG' || tag === 'CANVAS' ||
-                            tag === 'VIDEO' || tag === 'AUDIO' ||
-                            tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
-                        );
-                    }
-
-                    function hasScaledAncestor(el){
-                        try {
-                            let p = el.parentElement;
-                            while (p && p !== document.body){
-                                if (p.getAttribute && p.getAttribute(STATE.attr)) return true;
-                                p = p.parentElement;
-                            }
-                        } catch {}
-                        return false;
-                    }
-
-                    // Find nearest ancestor that we previously marked with a stored base font
-                    function nearestScaledAncestor(el){
-                        try {
-                            let p = el.parentElement;
-                            while (p && p !== document.body){
-                                if (p.getAttribute && p.getAttribute(STATE.attr)) return p;
-                                p = p.parentElement;
-                            }
-                        } catch {}
-                        return null;
-                    }
-
-                    function scaleElement(el, scale){
-                        if (!isTextual(el)) return;
-                        try {
-                            let base = el.getAttribute(STATE.attr);
-                            if (!base){
-                                const cs = getComputedStyle(el);
-                                let px = parseFloat(cs.fontSize) || 12;
-                                // If an ancestor was already scaled and this element doesn't have its own inline font-size
-                                // then its computed font-size already includes the ancestor scale. Normalize it out so we don't square the scale.
-                                const hasInline = !!(el && el.style && el.style.fontSize);
-                                if (!hasInline) {
-                                    const anc = nearestScaledAncestor(el);
-                                    if (anc) {
-                                        const ancPx = parseFloat(getComputedStyle(anc).fontSize) || 0;
-                                        const elPxNow = px;
-                                        // Only normalize if element appears to inherit ancestor size (computed sizes are effectively equal)
-                                        if (Math.abs(elPxNow - ancPx) < 0.5) {
-                                            px = elPxNow / (STATE.scale || 1);
-                                        }
-                                    }
+                    // Read the original sizes in a batch before writing any styles.
+                    // A descendant may already inherit a scaled font from an older panel.
+                    function applyScale(roots) {
+                        const pending = new Map();
+                        function measure(el) {
+                            if (!(el instanceof HTMLElement) || pending.has(el)) return;
+                            if (/^(IMG|CANVAS|VIDEO|AUDIO|INPUT|TEXTAREA|SELECT|SCRIPT|STYLE)$/.test(el.tagName)) return;
+                            let font = fonts.get(el);
+                            if (!font) {
+                                const style = getComputedStyle(el);
+                                const measured = parseFloat(style.fontSize) || 12;
+                                let px = measured;
+                                if (!el.style.fontSize) {
+                                    const parent = fonts.get(el.parentElement);
+                                    if (parent && Math.abs(px - (parent.applied ?? parent.measured)) < 0.5) px = parent.base;
                                 }
-                                // Detect headline-like text (names/titles): heavy weight and larger base size
-                                const fwRaw = (cs.fontWeight || '').toString();
-                                const fw = /bold/i.test(fwRaw) ? 700 : (parseInt(fwRaw, 10) || 400);
-                                const isHeadline = (fw >= 600 && px >= 13) || px >= 14;
-                                el.setAttribute(STATE.attr, String(px));
-                                if (isHeadline) el.setAttribute('data-font-headline', '1');
-                                base = String(px);
+                                const headline = px >= 14 || (px >= 13 && parseInt(style.fontWeight, 10) >= 600);
+                                font = { base: px, headline, measured, inline: el.style.fontSize };
+                                fonts.set(el, font);
                             }
-                            const basePx = parseFloat(base) || 12;
-                            // Apply sublinear scaling to headline-like text to avoid oversized names
-                            const isHeadline = el.getAttribute('data-font-headline') === '1';
-                            const effScale = isHeadline ? (1 + (scale - 1) * 0.6) : scale;
-                            let newPx = Math.round(basePx * effScale);
-                            if (!isFinite(newPx) || newPx < 8) newPx = 8;
-                            // Optional soft cap to avoid runaway titles
-                            if (isHeadline && newPx > 22) newPx = 22;
-                            el.style.fontSize = newPx + 'px';
-                            // Mark as scaled so we can safely reset only our own inline sizes later
-                            el.setAttribute(STATE.scaledAttr, '1');
-                        } catch {}
-                    }
-
-                    function applyScale(root, scale){
-                        if (!root) root = document.body;
-                        // Do not scale the root container to avoid inheritance compounding
-                        // All descendants
-                        const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
-                        let node;
-                        while ((node = walker.nextNode())){
-                            scaleElement(node, scale);
+                            const factor = font.headline ? 1 + (scale - 1) * 0.6 : scale;
+                            const value = Math.max(8, Math.round(font.base * factor));
+                            pending.set(el, font.headline ? Math.min(22, value) : value);
+                        }
+                        for (const root of roots) {
+                            if (!root.isConnected || pending.has(root)) continue;
+                            if (root !== document.body) measure(root);
+                            const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+                            while (walker.nextNode()) measure(walker.currentNode);
+                        }
+                        for (const [el, px] of pending) {
+                            const font = fonts.get(el);
+                            if (font.applied !== px) el.style.fontSize = px + 'px';
+                            font.applied = px;
                         }
                     }
 
-                    // One-time purge of previously inlined font sizes to establish a clean baseline
-                    function purgeFontState(){
-                        try {
-                            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
-                            let node;
-                            while ((node = walker.nextNode())){
-                                if (node.nodeType === 1){
-                                    // Only reset sizes that we previously applied; preserve original inline font-sizes
-                                    if (node.getAttribute && node.getAttribute(STATE.scaledAttr) === '1'){
-                                        if (node.style && node.style.fontSize) node.style.fontSize = '';
-                                    }
-                                    if (node.removeAttribute){
-                                        node.removeAttribute(STATE.attr);
-                                        node.removeAttribute(STATE.scaledAttr);
-                                    }
-                                }
+                    const observer = new MutationObserver(records => {
+                        const roots = new Set();
+                        for (const record of records) {
+                            for (const node of record.addedNodes) {
+                                if (node instanceof HTMLElement && node.isConnected) roots.add(node);
                             }
-                        } catch {}
+                        }
+                        if (roots.size) applyScale(roots);
+                    });
+                    // At the default zoom the stylesheet already has the right sizes.
+                    // Leave new items alone and restore original inline sizes on reset.
+                    function setFontScale(percent) {
+                        const next = Math.max(0.8, Math.min(1.5, (Number(percent) || 100) / 100));
+                        if (next === scale) return;
+                        scale = next;
+                        if (scale === 1) {
+                            observer.disconnect();
+                            for (const el of document.body.querySelectorAll('*')) {
+                                const font = fonts.get(el);
+                                if (font) el.style.fontSize = font.inline;
+                            }
+                            fonts = new WeakMap();
+                            return;
+                        }
+                        applyScale([document.body]);
+                        observer.observe(document.body, { childList: true, subtree: true });
                     }
 
-                    // Observe dynamic content and scale newcomers using stored base
-                    let observer;
-                    function ensureObserver(){
-                        try {
-                            if (observer) return;
-                            observer = new MutationObserver((mutations)=>{
-                                for (const m of mutations){
-                                    m.addedNodes && m.addedNodes.forEach(n=>{
-                                        if (n.nodeType === 1){
-                                            applyScale(n, STATE.scale);
-                                        }
-                                    });
-                                }
-                            });
-                            observer.observe(document.body, { childList: true, subtree: true });
-                        } catch {}
-                    }
-
-                    function setFontScale(percent){
-                        const scale = Math.max(0.8, Math.min(1.5, (Number(percent)||100) / 100));
-                        STATE.scale = scale;
-                        applyScale(document.body, scale);
-                        ensureObserver();
-                        console.log('[FontSize] Applied scale:', percent + '% =>', scale);
-                    }
-
-                    // Initial load: purge inline sizes once, then set scale
-                    purgeFontState();
-                    const size = await window.electronAPI.getFontSize();
-                    setFontScale(size);
+                    setFontScale(await window.electronAPI.getFontSize());
 
                     // Live changes from Settings window
                     window.electronAPI.onFontSizeChanged((size) => setFontScale(size));
@@ -4821,7 +4748,7 @@ window.openModifiersCategory = openModifiersCategory;
             requestAnimationFrame(()=>{ if(img.src && !/data:image\/svg/i.test(img.src)){ img.style.opacity='1'; img.style.filter='none'; } });
         };
         try {
-            if(/^file:|^data:/.test(orig)) { return finish(orig); }
+            if (/^(file|data|local-image|https?):/i.test(orig)) return finish(orig);
             if((window).bundledImages && (window).bundledImages.toFileUrl){ finish((window).bundledImages.toFileUrl(orig)); return; }
             if((window).electronAPI && (window).electronAPI.getBundledImagePath){
                 (window).electronAPI.getBundledImagePath(orig).then(u=>{ if(!img.dataset._genericResolved && u) finish(u); });
@@ -4831,10 +4758,15 @@ window.openModifiersCategory = openModifiersCategory;
             finish(orig);
         } catch {}
     }
-    function scan(){ document.querySelectorAll('img[data-orig-src]').forEach(i=>{ if(!i.getAttribute('src')) resolveImg(i); }); }
-    setTimeout(scan, 5);
-    new MutationObserver(()=>scan()).observe(document.documentElement,{childList:true,subtree:true});
-    document.addEventListener('DOMContentLoaded', scan);
+    function scan(node) {
+        if (!(node instanceof Element)) return;
+        if (node.matches('img[data-orig-src]')) resolveImg(node);
+        else if (node.childElementCount) node.querySelectorAll('img[data-orig-src]').forEach(resolveImg);
+    }
+    scan(document.documentElement);
+    new MutationObserver(records => {
+        for (const record of records) record.addedNodes.forEach(scan);
+    }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
 // Bottom resize handle wiring (vertical resize)
