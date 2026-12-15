@@ -1,0 +1,174 @@
+{
+  "name": "Pyre Support",
+  "slug": "Pyre_Support",
+  "metadata": {
+    "Tags": "Exceptional, Support, Melee, Attack, Fire, AoE, Trigger",
+    "Level": "(1-3)",
+    "Icon": "B",
+    "Cost & Reservation Multiplier": "130%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemPyre"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Str": "114",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "220",
+      "Call the Pyre - Ashen pillars": "3",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Str": "117",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "230.5",
+      "Call the Pyre - Ashen pillars": "3",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Str": "120",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "241.1",
+      "Call the Pyre - Ashen pillars": "4",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Str": "123",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "251.6",
+      "Call the Pyre - Ashen pillars": "4",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Str": "126",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "262.1",
+      "Call the Pyre - Ashen pillars": "4",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Str": "129",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "272.6",
+      "Call the Pyre - Ashen pillars": "5",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Str": "132",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "283.2",
+      "Call the Pyre - Ashen pillars": "5",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Str": "135",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "293.7",
+      "Call the Pyre - Ashen pillars": "5",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Str": "138",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "304.2",
+      "Call the Pyre - Ashen pillars": "5",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Str": "141",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "314.7",
+      "Call the Pyre - Ashen pillars": "6",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Str": "142",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "325.3",
+      "Call the Pyre - Ashen pillars": "6",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Str": "144",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "335.8",
+      "Call the Pyre - Ashen pillars": "6",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Str": "145",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "346.3",
+      "Call the Pyre - Ashen pillars": "6",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Str": "147",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "356.8",
+      "Call the Pyre - Ashen pillars": "7",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Str": "148",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Call the Pyre - Base Damage (%)": "367.4",
+      "Call the Pyre - Ashen pillars": "7",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports melee attack skills. Cannot support triggered attacks, attacks used by things other than you, or skills which create minions.",
+  "stats": [
+    "Supported Skills have 50% chance to Trigger Call the Pyre on Melee Hit against Ignited Enemies",
+    "Call the Pyre - Cooldown 1.00 sec",
+    "Call the Pyre - Attack Damage (220-241)% of base",
+    "Call the Pyre - Effectiveness of Added Damage (220-241)%",
+    "Call the Pyre - 100% of Physical Damage Converted to Fire Damage",
+    "Call the Pyre - Base radius is 1.2 metres",
+    "Call the Pyre - Cover Enemies in Ash on Hit",
+    "Call the Pyre - Creates (3-4) Ashen Pillars"
+  ],
+  "gemDescription": "Supports melee attack skills. Cannot support triggered attacks, attacks used by things other than you, or skills which create minions.",
+  "explicitMods": [],
+  "modDescriptions": [
+    "Call the Pyre - Calls forth pillars of ashen flame. These pillars deal Fire damage in an area, and cover Enemies they hit in Ash. Requires a Melee Weapon or Unarmed."
+  ],
+  "qualityMods": [
+    {
+      "text": "Call the Pyre - Creates +(0-1) Ashen Pillars",
+      "values": []
+    }
+  ]
+}

@@ -3822,8 +3822,8 @@
     "category": "Quivers",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -3833,7 +3833,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -4647,8 +4661,8 @@
     "category": "Quivers",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -4658,7 +4672,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5864,6 +5892,27 @@
         "tier_name": "Essence of Delirium",
         "tier_level": 63,
         "text_plain": "63 25% increased Effect of your Marks",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Quivers",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "Projectiles can Chain from any number of additional targets in Close Range",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "CloseRangeChain",
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 Projectiles can Chain from any number of additional targets in Close Range",
         "weight": 0,
         "weight_pct": 0
       }

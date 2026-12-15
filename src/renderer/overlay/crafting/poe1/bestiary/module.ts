@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../../shared/catalogError";
 import { applyFilterChipChrome, type ChipChrome } from '../../../utils';
 import { bindImageFallback } from '../../utils/imageFallback';
 import { TRANSPARENT_PLACEHOLDER } from '../../utils/imagePlaceholder';
@@ -111,17 +112,18 @@ export async function show(): Promise<void> {
   const panel = ensurePanel();
   (window as any).__lastPanel = 'poe1_bestiary';
   panel.style.display = '';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Bestiary...</div>`;
+  panel.innerHTML = `<div class='no-mods'>Loading Bestiary...</div>`;
   setTimeout(() => { panel.scrollTop = 0; }, 10);
   try {
     const data = await (window as any).electronAPI?.getPoe1Bestiary?.();
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Bestiary (${data?.error || 'unknown'})<br><span style='color:var(--text-muted); font-size:11px;'>Run: npm --workspace packages/collector run poe1:bestiary</span></div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Bestiary. ${catalogHelp(data?.error)}</div>`;
       return;
     }
     render(Array.isArray(data.recipes) ? data.recipes : []);
   } catch (error) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Bestiary: ${error}</div>`;
+    console.error('[PoE1 Bestiary] Load error:', error);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Bestiary. ${catalogHelp()}</div>`;
   }
 }
 
@@ -131,6 +133,7 @@ export function render(list: BestiaryRecipe[]): void {
   state.filtered = [...state.cache];
   state.selectedTags.clear();
   state.tagCounts = {};
+  state.tagsExpanded = false;
 
   const tagUniverse = new Set<string>();
   state.cache.forEach((recipe) => {
@@ -221,8 +224,8 @@ export function render(list: BestiaryRecipe[]): void {
   }
 
   function matchesSearch(recipe: BestiaryRecipe, query: string): boolean {
-    if (!query) return true;
-    const f = query.toLowerCase();
+    const f = query.trim().toLowerCase();
+    if (!f) return true;
     if ((recipe.title || '').toLowerCase().includes(f)) return true;
     if ((recipe.result || '').toLowerCase().includes(f)) return true;
     if ((recipe.category || '').toLowerCase().includes(f)) return true;
@@ -256,7 +259,7 @@ export function render(list: BestiaryRecipe[]): void {
         const count = beast.count && beast.count > 1 ? `<span style='color:var(--accent-gold); font-weight:600; margin-left:4px;'>×${beast.count}</span>` : '';
         const src = beast.imageLocal ? `poe1/${beast.imageLocal}` : '';
         const icon = src ? `<img class='bestiary-beast-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${src}' decoding='async' style='width:48px; height:48px; object-fit:contain;'>` : '';
-        return `<div style='display:flex; align-items:center; gap:8px; padding:4px 6px; background:var(--bg-secondary); border-radius:4px; border:1px solid var(--border-color);'>${icon}<div style='font-size:11px; color:var(--text-primary); font-weight:600;'>${name}${count}${beast.slug ? `<div style='font-size:10px; color:var(--text-muted); font-weight:400;'>${beast.slug.replace(/_/g, ' ')}</div>` : ''}</div></div>`;
+        return `<div style='display:flex; align-items:center; gap:8px; padding:4px 6px; background:var(--bg-secondary); border-radius:4px; border:1px solid var(--border-color);'>${icon}<div style='font-size:11px; color:var(--text-primary); font-weight:600;'>${name}${count}</div></div>`;
       }).filter(Boolean).join('<div style="height:4px;"></div>');
 
       const requirementsHtml = (recipe.genericSlots || []).map((slot) => {
@@ -275,7 +278,7 @@ export function render(list: BestiaryRecipe[]): void {
           ${notesHtml ? `<div style='margin-top:4px; display:flex; flex-direction:column; gap:2px;'>${notesHtml}</div>` : ''}
         </div>
         <div style='display:flex; flex-direction:column; gap:6px;'>${beastsHtml || `<div style='color:var(--text-muted); font-size:11px;'>No beasts listed.</div>`}</div>
-        <div style='display:flex; flex-direction:column; gap:6px;'>${requirementsHtml || `<div style='color:var(--text-muted); font-size:11px;'>No generic slots.</div>`}</div>`;
+        <div style='display:flex; flex-direction:column; gap:6px;'>${requirementsHtml || `<div style='color:var(--text-muted); font-size:11px;'>No additional beasts required.</div>`}</div>`;
 
       listWrap.appendChild(row);
     });
@@ -309,11 +312,12 @@ export async function reload(): Promise<void> {
   try {
     const data = await (window as any).electronAPI?.getPoe1Bestiary?.();
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload PoE1 Bestiary (${data?.error || 'unknown'})</div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Bestiary. ${catalogHelp(data?.error)}</div>`;
       return;
     }
     render(Array.isArray(data.recipes) ? data.recipes : []);
   } catch (error) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed: ${error}</div>`;
+    console.error('[PoE1 Bestiary] Reload error:', error);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Bestiary. ${catalogHelp()}</div>`;
   }
 }

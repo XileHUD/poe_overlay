@@ -5,281 +5,346 @@
     "Tags": "Attack, Projectile, Chaos, Duration, Vaal",
     "Level": "(1-20)",
     "Souls Per Use": "30",
-    "Can Store": "1 Use(s)",
+    "Can Store": "1 use",
     "Soul Gain Prevention": "8 sec",
     "Attack Damage": "(150-200)% of base",
     "Effectiveness of Added Damage": "(150-200)%",
     "Requires Level": "12",
-    "Info 9": "Corrupted",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted",
+    "Requires": "Claw, Dagger, Rune Dagger",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "12",
-    "Vaal Venom Gyre can drop from the Vaal Vessels found in Vaal side areas , or by corrupting Venom GyreVenom GyreAttack, Projectile, Chaos, DurationLevel": "(1-20)Cost: (5-8) ManaAttack Speed: 120% of baseAttack Damage: (150-200)% of baseEffectiveness of Added Damage: (150-200)%Requires Level 12Fires a returning projectile that can be caught. Caught projectiles spiral outwards when you use Whirling Blades and do not return. Requires a Dagger or Claw.Base duration is 12.00 seconds60% of Physical Damage Converted to Chaos DamageProjectiles Return to you40% chance to Poison on HitReturning Projectiles deal 75% less Damage with Hits and AilmentsReturning Projectiles Pierce all TargetsMaximum 30 caught Projectiles40% chance to keep each caught Projectile fired with Whirling Blades Additional Effects From 1-20% Quality: Maximum +(0.5-10) caught ProjectilesPlace into an item socket of the right colour to gain this skill. Right click to remove from a socket. .",
-    "Info 14": "Attack , Projectile , Chaos , Duration",
-    "Cost": "(5-8) Mana",
-    "Attack Speed": "120% of base",
-    "Info 17": "Fires a returning projectile that can be caught. Caught projectiles spiral outwards when you use Whirling Blades and do not return. Requires a Dagger or Claw.",
-    "Info 18": "Base duration is 12.00 seconds",
-    "Info 19": "60% of Physical Damage Converted to Chaos Damage",
-    "Info 20": "Projectiles Return to you",
-    "Info 21": "40% chance to Poison on Hit",
-    "Info 22": "Returning Projectiles deal 75% less Damage with Hits and Ailments",
-    "Info 23": "Returning Projectiles Pierce all Targets",
-    "Info 24": "Maximum 30 caught Projectiles",
-    "Info 25": "40% chance to keep each caught Projectile fired with Whirling Blades",
-    "Additional Effects From 1-20% Quality": "Maximum +(0.5-10) caught Projectiles",
-    "Info 27": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
     "Item class": "Skill Gem",
+    "Acquisition": "Vaal gem. Obtainable from Vaal Vessels in Vaal side areas.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemVaalVenomGyre"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "12",
-      "Base Damage": "150%, 150%",
-      "Experience": ""
+      "Dex": "21",
+      "Int": "14",
+      "Base Damage (%)": "150",
+      "Experience": "15249"
     },
     {
       "Level": "2",
       "Requires Level": "15",
-      "Base Damage": "152.6%, 152.6%",
-      "Experience": ""
+      "Dex": "25",
+      "Int": "17",
+      "Base Damage (%)": "152.6",
+      "Experience": "41517"
     },
     {
       "Level": "3",
       "Requires Level": "19",
-      "Base Damage": "155.3%, 155.3%",
-      "Experience": ""
+      "Dex": "30",
+      "Int": "21",
+      "Base Damage (%)": "155.3",
+      "Experience": "81983"
     },
     {
       "Level": "4",
       "Requires Level": "23",
-      "Base Damage": "157.9%, 157.9%",
-      "Experience": ""
+      "Dex": "35",
+      "Int": "24",
+      "Base Damage (%)": "157.9",
+      "Experience": "147968"
     },
     {
       "Level": "5",
       "Requires Level": "27",
-      "Base Damage": "160.5%, 160.5%",
-      "Experience": ""
+      "Dex": "41",
+      "Int": "28",
+      "Base Damage (%)": "160.5",
+      "Experience": "250557"
     },
     {
       "Level": "6",
       "Requires Level": "31",
-      "Base Damage": "163.2%, 163.2%",
-      "Experience": ""
+      "Dex": "46",
+      "Int": "32",
+      "Base Damage (%)": "163.2",
+      "Experience": "405086"
     },
     {
       "Level": "7",
       "Requires Level": "35",
-      "Base Damage": "165.8%, 165.8%",
-      "Experience": ""
+      "Dex": "51",
+      "Int": "36",
+      "Base Damage (%)": "165.8",
+      "Experience": "447718"
     },
     {
       "Level": "8",
       "Requires Level": "38",
-      "Base Damage": "168.4%, 168.4%",
-      "Experience": ""
+      "Dex": "55",
+      "Int": "38",
+      "Base Damage (%)": "168.4",
+      "Experience": "615318"
     },
     {
       "Level": "9",
       "Requires Level": "41",
-      "Base Damage": "171.1%, 171.1%",
-      "Experience": ""
+      "Dex": "59",
+      "Int": "41",
+      "Base Damage (%)": "171.1",
+      "Experience": "834639"
     },
     {
       "Level": "10",
       "Requires Level": "44",
-      "Base Damage": "173.7%, 173.7%",
-      "Experience": ""
+      "Dex": "63",
+      "Int": "44",
+      "Base Damage (%)": "173.7",
+      "Experience": "1570760"
     },
     {
       "Level": "11",
       "Requires Level": "47",
-      "Base Damage": "176.3%, 176.3%",
-      "Experience": ""
+      "Dex": "67",
+      "Int": "47",
+      "Base Damage (%)": "176.3",
+      "Experience": "1633987"
     },
     {
       "Level": "12",
       "Requires Level": "50",
-      "Base Damage": "178.9%, 178.9%",
-      "Experience": ""
+      "Dex": "71",
+      "Int": "49",
+      "Base Damage (%)": "178.9",
+      "Experience": "2151030"
     },
     {
       "Level": "13",
       "Requires Level": "53",
-      "Base Damage": "181.6%, 181.6%",
-      "Experience": ""
+      "Dex": "75",
+      "Int": "52",
+      "Base Damage (%)": "181.6",
+      "Experience": "2812189"
     },
     {
       "Level": "14",
       "Requires Level": "56",
-      "Base Damage": "184.2%, 184.2%",
-      "Experience": ""
+      "Dex": "79",
+      "Int": "55",
+      "Base Damage (%)": "184.2",
+      "Experience": "5099360"
     },
     {
       "Level": "15",
       "Requires Level": "59",
-      "Base Damage": "186.8%, 186.8%",
-      "Experience": ""
+      "Dex": "83",
+      "Int": "58",
+      "Base Damage (%)": "186.8",
+      "Experience": "9400731"
     },
     {
       "Level": "16",
       "Requires Level": "62",
-      "Base Damage": "189.5%, 189.5%",
-      "Experience": ""
+      "Dex": "87",
+      "Int": "60",
+      "Base Damage (%)": "189.5",
+      "Experience": "15273366"
     },
     {
       "Level": "17",
       "Requires Level": "64",
-      "Base Damage": "192.1%, 192.1%",
-      "Experience": ""
+      "Dex": "90",
+      "Int": "62",
+      "Base Damage (%)": "192.1",
+      "Experience": "26286582"
     },
     {
       "Level": "18",
       "Requires Level": "66",
-      "Base Damage": "194.7%, 194.7%",
-      "Experience": ""
+      "Dex": "92",
+      "Int": "64",
+      "Base Damage (%)": "194.7",
+      "Experience": "62890590"
     },
     {
       "Level": "19",
       "Requires Level": "68",
-      "Base Damage": "197.4%, 197.4%",
-      "Experience": ""
+      "Dex": "95",
+      "Int": "66",
+      "Base Damage (%)": "197.4",
+      "Experience": "212046017"
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Base Damage": "200%, 200%",
+      "Dex": "98",
+      "Int": "68",
+      "Base Damage (%)": "200",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Base Damage": "202.6%, 202.6%",
+      "Dex": "100",
+      "Int": "70",
+      "Base Damage (%)": "202.6",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Base Damage": "205.3%, 205.3%",
+      "Dex": "103",
+      "Int": "72",
+      "Base Damage (%)": "205.3",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Base Damage": "207.9%, 207.9%",
+      "Dex": "106",
+      "Int": "73",
+      "Base Damage (%)": "207.9",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Base Damage": "210.5%, 210.5%",
+      "Dex": "108",
+      "Int": "75",
+      "Base Damage (%)": "210.5",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Base Damage": "213.2%, 213.2%",
+      "Dex": "111",
+      "Int": "77",
+      "Base Damage (%)": "213.2",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Base Damage": "215.8%, 215.8%",
+      "Dex": "113",
+      "Int": "79",
+      "Base Damage (%)": "215.8",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Base Damage": "218.4%, 218.4%",
+      "Dex": "116",
+      "Int": "81",
+      "Base Damage (%)": "218.4",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Base Damage": "221.1%, 221.1%",
+      "Dex": "119",
+      "Int": "83",
+      "Base Damage (%)": "221.1",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Base Damage": "223.7%, 223.7%",
+      "Dex": "121",
+      "Int": "85",
+      "Base Damage (%)": "223.7",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Base Damage": "226.3%, 226.3%",
+      "Dex": "124",
+      "Int": "86",
+      "Base Damage (%)": "226.3",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Base Damage": "227.6%, 227.6%",
+      "Dex": "125",
+      "Int": "87",
+      "Base Damage (%)": "227.6",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Base Damage": "228.9%, 228.9%",
+      "Dex": "127",
+      "Int": "88",
+      "Base Damage (%)": "228.9",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Base Damage": "230.3%, 230.3%",
+      "Dex": "128",
+      "Int": "89",
+      "Base Damage (%)": "230.3",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Base Damage": "231.6%, 231.6%",
+      "Dex": "129",
+      "Int": "90",
+      "Base Damage (%)": "231.6",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Base Damage": "232.9%, 232.9%",
+      "Dex": "131",
+      "Int": "91",
+      "Base Damage (%)": "232.9",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Base Damage": "234.2%, 234.2%",
+      "Dex": "132",
+      "Int": "92",
+      "Base Damage (%)": "234.2",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Base Damage": "235.5%, 235.5%",
+      "Dex": "133",
+      "Int": "93",
+      "Base Damage (%)": "235.5",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Base Damage": "236.8%, 236.8%",
+      "Dex": "135",
+      "Int": "94",
+      "Base Damage (%)": "236.8",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Base Damage": "238.2%, 238.2%",
+      "Dex": "136",
+      "Int": "95",
+      "Base Damage (%)": "238.2",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Base Damage": "239.5%, 239.5%",
+      "Dex": "137",
+      "Int": "96",
+      "Base Damage (%)": "239.5",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Creates already-caught projectiles without firing them first, both immediately and over a secondary duration. Caught projectiles spiral outwards when you use Whirling Blades and do not return. Requires a Dagger or Claw.",
   "stats": [
     "Base duration is 12.00 seconds",
     "Base secondary duration is 6.00 seconds",
-    "Modifiers to Skill Effect Duration also apply to this Skill's Soul Gain Prevention",
     "60% of Physical Damage Converted to Chaos Damage",
+    "Modifiers to Skill Effect Duration also apply to this Skill's Soul Gain Prevention",
     "40% chance to Poison on Hit",
     "Maximum 50 caught Projectiles",
     "Creates up to 50 caught Projectiles immediately",
@@ -291,7 +356,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "(1-20)% increased Poison Duration",
+      "text": "(0-20)% increased Poison Duration",
       "values": []
     }
   ]

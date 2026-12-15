@@ -1,371 +1,344 @@
 {
   "name": "Tender Embrace",
   "slug": "Tender_Embrace",
-  "metadata": {},
+  "metadata": {
+    "Tags": "Graft, Duration, Spell, Legacy",
+    "Level": "(1-40)",
+    "Cooldown Time": "4.00 sec",
+    "Requires Level": "1",
+    "Usage": "Granted by a Graft. The skill level is determined by the Graft.",
+    "Acquisition": "Legacy Graft skill. Grafts can no longer be grown on the Genesis Tree.",
+    "Item class": "Graft Skill",
+    "Metadata ID": "Metadata/Items/Chayula/UulNetolGraftGem4"
+  },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "1",
       "Str": "0",
       "Dex": "0",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "10",
-      "Experience": "2"
+      "More Life recovery rate (%)": "10",
+      "Experience": ""
     },
     {
       "Level": "2",
       "Requires Level": "2",
       "Str": "0",
       "Dex": "0",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "11",
-      "Experience": "1"
+      "More Life recovery rate (%)": "11",
+      "Experience": ""
     },
     {
       "Level": "3",
       "Requires Level": "4",
       "Str": "0",
       "Dex": "0",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "11",
-      "Experience": "1"
+      "More Life recovery rate (%)": "11",
+      "Experience": ""
     },
     {
       "Level": "4",
       "Requires Level": "7",
       "Str": "14",
       "Dex": "0",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "12",
-      "Experience": "1"
+      "More Life recovery rate (%)": "12",
+      "Experience": ""
     },
     {
       "Level": "5",
       "Requires Level": "11",
       "Str": "19",
-      "Dex": "14",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "12",
-      "Experience": "1"
+      "Dex": "0",
+      "More Life recovery rate (%)": "12",
+      "Experience": ""
     },
     {
       "Level": "6",
       "Requires Level": "16",
       "Str": "26",
       "Dex": "18",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "13",
-      "Experience": "1"
+      "More Life recovery rate (%)": "13",
+      "Experience": ""
     },
     {
       "Level": "7",
       "Requires Level": "20",
       "Str": "31",
       "Dex": "22",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "14",
-      "Experience": "1"
+      "More Life recovery rate (%)": "14",
+      "Experience": ""
     },
     {
       "Level": "8",
       "Requires Level": "24",
       "Str": "37",
       "Dex": "25",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "14",
-      "Experience": "1"
+      "More Life recovery rate (%)": "14",
+      "Experience": ""
     },
     {
       "Level": "9",
       "Requires Level": "28",
       "Str": "42",
       "Dex": "29",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "15",
-      "Experience": "1"
+      "More Life recovery rate (%)": "15",
+      "Experience": ""
     },
     {
       "Level": "10",
       "Requires Level": "32",
       "Str": "47",
       "Dex": "33",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "15",
-      "Experience": "1"
+      "More Life recovery rate (%)": "15",
+      "Experience": ""
     },
     {
       "Level": "11",
       "Requires Level": "36",
-      "Str": "53",
-      "Dex": "37",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "16",
-      "Experience": "1"
+      "Str": "52",
+      "Dex": "36",
+      "More Life recovery rate (%)": "16",
+      "Experience": ""
     },
     {
       "Level": "12",
       "Requires Level": "40",
       "Str": "58",
       "Dex": "40",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "17",
-      "Experience": "1"
+      "More Life recovery rate (%)": "17",
+      "Experience": ""
     },
     {
       "Level": "13",
       "Requires Level": "44",
       "Str": "63",
       "Dex": "44",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "17",
-      "Experience": "1"
+      "More Life recovery rate (%)": "17",
+      "Experience": ""
     },
     {
       "Level": "14",
       "Requires Level": "48",
-      "Str": "69",
+      "Str": "68",
       "Dex": "48",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "18",
-      "Experience": "1"
+      "More Life recovery rate (%)": "18",
+      "Experience": ""
     },
     {
       "Level": "15",
       "Requires Level": "52",
       "Str": "74",
       "Dex": "51",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "18",
-      "Experience": "1"
+      "More Life recovery rate (%)": "18",
+      "Experience": ""
     },
     {
       "Level": "16",
       "Requires Level": "56",
       "Str": "79",
       "Dex": "55",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "19",
-      "Experience": "1"
+      "More Life recovery rate (%)": "19",
+      "Experience": ""
     },
     {
       "Level": "17",
       "Requires Level": "60",
       "Str": "84",
       "Dex": "59",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "20",
-      "Experience": "1"
+      "More Life recovery rate (%)": "20",
+      "Experience": ""
     },
     {
       "Level": "18",
       "Requires Level": "64",
       "Str": "90",
       "Dex": "62",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "20",
-      "Experience": "1"
+      "More Life recovery rate (%)": "20",
+      "Experience": ""
     },
     {
       "Level": "19",
       "Requires Level": "67",
       "Str": "94",
       "Dex": "65",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "21",
-      "Experience": "1"
+      "More Life recovery rate (%)": "21",
+      "Experience": ""
     },
     {
       "Level": "20",
       "Requires Level": "70",
       "Str": "98",
       "Dex": "68",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "21",
-      "Experience": "1"
+      "More Life recovery rate (%)": "21",
+      "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "22",
-      "Experience": "1"
+      "Str": "100",
+      "Dex": "70",
+      "More Life recovery rate (%)": "22",
+      "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "23",
-      "Experience": "1"
+      "Str": "103",
+      "Dex": "72",
+      "More Life recovery rate (%)": "23",
+      "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "23",
-      "Experience": "1"
+      "Str": "106",
+      "Dex": "73",
+      "More Life recovery rate (%)": "23",
+      "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "24",
-      "Experience": "1"
+      "Str": "108",
+      "Dex": "75",
+      "More Life recovery rate (%)": "24",
+      "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "24",
-      "Experience": "1"
+      "Str": "111",
+      "Dex": "77",
+      "More Life recovery rate (%)": "24",
+      "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "25",
-      "Experience": "1"
+      "Str": "113",
+      "Dex": "79",
+      "More Life recovery rate (%)": "25",
+      "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "26",
-      "Experience": "1"
+      "Str": "116",
+      "Dex": "81",
+      "More Life recovery rate (%)": "26",
+      "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "26",
-      "Experience": "1"
+      "Str": "119",
+      "Dex": "83",
+      "More Life recovery rate (%)": "26",
+      "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "27",
-      "Experience": "1"
+      "Str": "121",
+      "Dex": "85",
+      "More Life recovery rate (%)": "27",
+      "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "27",
-      "Experience": "1"
+      "Str": "124",
+      "Dex": "86",
+      "More Life recovery rate (%)": "27",
+      "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "28",
-      "Experience": "1"
+      "Str": "125",
+      "Dex": "87",
+      "More Life recovery rate (%)": "28",
+      "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "29",
-      "Experience": "1"
+      "Str": "127",
+      "Dex": "88",
+      "More Life recovery rate (%)": "29",
+      "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "29",
-      "Experience": "1"
+      "Str": "128",
+      "Dex": "89",
+      "More Life recovery rate (%)": "29",
+      "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "30",
-      "Experience": "1"
+      "Str": "129",
+      "Dex": "90",
+      "More Life recovery rate (%)": "30",
+      "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "30",
-      "Experience": "1"
+      "Str": "131",
+      "Dex": "91",
+      "More Life recovery rate (%)": "30",
+      "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "31",
-      "Experience": "1"
+      "Str": "132",
+      "Dex": "92",
+      "More Life recovery rate (%)": "31",
+      "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "32",
-      "Experience": "1"
+      "Str": "133",
+      "Dex": "93",
+      "More Life recovery rate (%)": "32",
+      "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "32",
-      "Experience": "1"
+      "Str": "135",
+      "Dex": "94",
+      "More Life recovery rate (%)": "32",
+      "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "33",
-      "Experience": "1"
+      "Str": "136",
+      "Dex": "95",
+      "More Life recovery rate (%)": "33",
+      "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Str": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Buff grants 10% more Life Recovery Rate": "33",
+      "Str": "137",
+      "Dex": "96",
+      "More Life recovery rate (%)": "33",
       "Experience": ""
     }
   ],
-  "description": "",
-  "stats": [],
+  "description": "While you are on Low Life, this Graft will periodically apply a buff to you which grants life recovery rate, as well as an Endurance Charge.",
+  "stats": [
+    "Base duration is 1.00 second",
+    "Buff grants (10-33)% more Life Recovery Rate",
+    "Buff grants 1 Endurance Charge when gained"
+  ],
   "gemDescription": "While you are on Low Life, this Graft will periodically apply a buff to you which grants life recovery rate, as well as an Endurance Charge.",
   "explicitMods": [],
   "modDescriptions": [],

@@ -1,0 +1,152 @@
+{
+  "name": "Communion Support",
+  "slug": "Communion_Support",
+  "metadata": {
+    "Tags": "Exceptional, Spell, Minion, Physical, Support",
+    "Level": "(1-3)",
+    "Icon": "^",
+    "Cost & Reservation Multiplier": "150%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemMinionPact"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Int": "114",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "17, 25",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Int": "117",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "18, 28",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Int": "120",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "20, 30",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Int": "123",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "22, 33",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Int": "126",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "24, 36",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Int": "129",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "26, 39",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Int": "132",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "28, 42",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Int": "135",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "30, 46",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Int": "138",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "33, 50",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Int": "141",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "36, 54",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Int": "142",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "37, 56",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Int": "144",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "39, 58",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Int": "145",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "41, 61",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Int": "147",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "42, 63",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Int": "148",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Added Physical Damage per minion": "44, 66",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports spell skills that hit enemies. Cannot modify the skills of minions.",
+  "stats": [
+    "Supported Spells deal (17-20) to (25-30) added Physical Damage for each permanent Minion"
+  ],
+  "gemDescription": "Supports spell skills that hit enemies. Cannot modify the skills of minions.",
+  "explicitMods": [],
+  "modDescriptions": [
+    "This replaces Minion Pact Support as of 3.29."
+  ],
+  "qualityMods": [
+    {
+      "text": "Supported Skills deal (0-10)% increased Spell Damage",
+      "values": []
+    }
+  ]
+}

@@ -6,379 +6,380 @@
     "Level": "(1-20)",
     "Cost": "(8-23) Mana",
     "Cast Time": "0.70 sec",
-    "Critical Strike Chance": "6.00%",
+    "Critical Strike Chance": "7.50%",
     "Effectiveness of Added Damage": "130%",
     "Requires Level": "12",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted; This item is a transfigured gem . It can be obtained through the use of the Divine Font in the Lord's Labyrinth .",
-    "Drop level": "12",
-    "Item class": "Skill Gem"
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Item class": "Skill Gem",
+    "Acquisition": "Transfigured gem from the Divine Font in the Labyrinth.",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemIceNova"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "12",
+      "Int": "33",
       "Mana": "8",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "14, 20",
-      "Base radius is 1.8 metres": "1.8",
-      "Experience": ""
+      "Cold hit": "14, 20",
+      "Base radius (m)": "1.8",
+      "Experience": "15249"
     },
     {
       "Level": "2",
       "Requires Level": "15",
+      "Int": "39",
       "Mana": "9",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "18, 26",
-      "Base radius is 1.8 metres": "1.8",
-      "Experience": ""
+      "Cold hit": "18, 26",
+      "Base radius (m)": "1.8",
+      "Experience": "41517"
     },
     {
       "Level": "3",
       "Requires Level": "19",
+      "Int": "48",
       "Mana": "10",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "24, 36",
-      "Base radius is 1.8 metres": "1.8",
-      "Experience": ""
+      "Cold hit": "24, 36",
+      "Base radius (m)": "1.8",
+      "Experience": "81983"
     },
     {
       "Level": "4",
       "Requires Level": "23",
+      "Int": "56",
       "Mana": "11",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "33, 49",
-      "Base radius is 1.8 metres": "1.8",
-      "Experience": ""
+      "Cold hit": "33, 49",
+      "Base radius (m)": "1.8",
+      "Experience": "147968"
     },
     {
       "Level": "5",
       "Requires Level": "27",
+      "Int": "64",
       "Mana": "12",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "43, 65",
-      "Base radius is 1.8 metres": "1.9",
-      "Experience": ""
+      "Cold hit": "43, 65",
+      "Base radius (m)": "1.9",
+      "Experience": "250557"
     },
     {
       "Level": "6",
       "Requires Level": "31",
+      "Int": "73",
       "Mana": "13",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "57, 86",
-      "Base radius is 1.8 metres": "1.9",
-      "Experience": ""
+      "Cold hit": "57, 86",
+      "Base radius (m)": "1.9",
+      "Experience": "405086"
     },
     {
       "Level": "7",
       "Requires Level": "35",
+      "Int": "81",
       "Mana": "14",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "74, 112",
-      "Base radius is 1.8 metres": "1.9",
-      "Experience": ""
+      "Cold hit": "74, 112",
+      "Base radius (m)": "1.9",
+      "Experience": "447718"
     },
     {
       "Level": "8",
       "Requires Level": "38",
+      "Int": "88",
       "Mana": "15",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "90, 135",
-      "Base radius is 1.8 metres": "1.9",
-      "Experience": ""
+      "Cold hit": "90, 135",
+      "Base radius (m)": "1.9",
+      "Experience": "615318"
     },
     {
       "Level": "9",
       "Requires Level": "41",
+      "Int": "94",
       "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "109, 163",
-      "Base radius is 1.8 metres": "2",
-      "Experience": ""
+      "Cold hit": "109, 163",
+      "Base radius (m)": "2",
+      "Experience": "834639"
     },
     {
       "Level": "10",
       "Requires Level": "44",
+      "Int": "100",
       "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "131, 197",
-      "Base radius is 1.8 metres": "2",
-      "Experience": ""
+      "Cold hit": "131, 197",
+      "Base radius (m)": "2",
+      "Experience": "1570760"
     },
     {
       "Level": "11",
       "Requires Level": "47",
+      "Int": "106",
       "Mana": "17",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "157, 236",
-      "Base radius is 1.8 metres": "2",
-      "Experience": ""
+      "Cold hit": "157, 236",
+      "Base radius (m)": "2",
+      "Experience": "1633987"
     },
     {
       "Level": "12",
       "Requires Level": "50",
+      "Int": "113",
       "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "188, 282",
-      "Base radius is 1.8 metres": "2",
-      "Experience": ""
+      "Cold hit": "188, 282",
+      "Base radius (m)": "2",
+      "Experience": "2151030"
     },
     {
       "Level": "13",
       "Requires Level": "53",
+      "Int": "119",
       "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "225, 337",
-      "Base radius is 1.8 metres": "2.1",
-      "Experience": ""
+      "Cold hit": "225, 337",
+      "Base radius (m)": "2.1",
+      "Experience": "2812189"
     },
     {
       "Level": "14",
       "Requires Level": "56",
+      "Int": "125",
       "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "268, 401",
-      "Base radius is 1.8 metres": "2.1",
-      "Experience": ""
+      "Cold hit": "268, 401",
+      "Base radius (m)": "2.1",
+      "Experience": "5099360"
     },
     {
       "Level": "15",
       "Requires Level": "59",
+      "Int": "132",
       "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "318, 477",
-      "Base radius is 1.8 metres": "2.1",
-      "Experience": ""
+      "Cold hit": "318, 477",
+      "Base radius (m)": "2.1",
+      "Experience": "9400731"
     },
     {
       "Level": "16",
       "Requires Level": "62",
+      "Int": "138",
       "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "377, 566",
-      "Base radius is 1.8 metres": "2.1",
-      "Experience": ""
+      "Cold hit": "377, 566",
+      "Base radius (m)": "2.1",
+      "Experience": "15273366"
     },
     {
       "Level": "17",
       "Requires Level": "64",
+      "Int": "142",
       "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "422, 633",
-      "Base radius is 1.8 metres": "2.2",
-      "Experience": ""
+      "Cold hit": "422, 633",
+      "Base radius (m)": "2.2",
+      "Experience": "26286582"
     },
     {
       "Level": "18",
       "Requires Level": "66",
+      "Int": "146",
       "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "472, 709",
-      "Base radius is 1.8 metres": "2.2",
-      "Experience": ""
+      "Cold hit": "472, 709",
+      "Base radius (m)": "2.2",
+      "Experience": "62890590"
     },
     {
       "Level": "19",
       "Requires Level": "68",
+      "Int": "151",
       "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "528, 792",
-      "Base radius is 1.8 metres": "2.2",
-      "Experience": ""
+      "Cold hit": "528, 792",
+      "Base radius (m)": "2.2",
+      "Experience": "212046017"
     },
     {
       "Level": "20",
       "Requires Level": "70",
+      "Int": "155",
       "Mana": "23",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "590, 885",
-      "Base radius is 1.8 metres": "2.2",
+      "Cold hit": "590, 885",
+      "Base radius (m)": "2.2",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
+      "Int": "159",
       "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "659, 988",
-      "Base radius is 1.8 metres": "2.3",
+      "Cold hit": "659, 988",
+      "Base radius (m)": "2.3",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
+      "Int": "163",
       "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "735, 1102",
-      "Base radius is 1.8 metres": "2.3",
+      "Cold hit": "735, 1102",
+      "Base radius (m)": "2.3",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
+      "Int": "167",
       "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "819, 1229",
-      "Base radius is 1.8 metres": "2.3",
+      "Cold hit": "819, 1229",
+      "Base radius (m)": "2.3",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
+      "Int": "172",
       "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "913, 1370",
-      "Base radius is 1.8 metres": "2.3",
+      "Cold hit": "913, 1370",
+      "Base radius (m)": "2.3",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
+      "Int": "176",
       "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "1017, 1526",
-      "Base radius is 1.8 metres": "2.4",
+      "Cold hit": "1017, 1526",
+      "Base radius (m)": "2.4",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
+      "Int": "180",
       "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "1133, 1699",
-      "Base radius is 1.8 metres": "2.4",
+      "Cold hit": "1133, 1699",
+      "Base radius (m)": "2.4",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
+      "Int": "184",
       "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "1260, 1890",
-      "Base radius is 1.8 metres": "2.4",
+      "Cold hit": "1260, 1890",
+      "Base radius (m)": "2.4",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
+      "Int": "188",
       "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "1402, 2103",
-      "Base radius is 1.8 metres": "2.4",
+      "Cold hit": "1402, 2103",
+      "Base radius (m)": "2.4",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
+      "Int": "193",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "1559, 2338",
-      "Base radius is 1.8 metres": "2.5",
+      "Cold hit": "1559, 2338",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
+      "Int": "197",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "1732, 2598",
-      "Base radius is 1.8 metres": "2.5",
+      "Cold hit": "1732, 2598",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
+      "Int": "199",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "1826, 2739",
-      "Base radius is 1.8 metres": "2.5",
+      "Cold hit": "1826, 2739",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
+      "Int": "201",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "1924, 2887",
-      "Base radius is 1.8 metres": "2.5",
+      "Cold hit": "1924, 2887",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
+      "Int": "203",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "2028, 3042",
-      "Base radius is 1.8 metres": "2.5",
+      "Cold hit": "2028, 3042",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
+      "Int": "205",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "2137, 3206",
-      "Base radius is 1.8 metres": "2.5",
+      "Cold hit": "2137, 3206",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
+      "Int": "207",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "2252, 3378",
-      "Base radius is 1.8 metres": "2.6",
+      "Cold hit": "2252, 3378",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
+      "Int": "209",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "2372, 3559",
-      "Base radius is 1.8 metres": "2.6",
+      "Cold hit": "2372, 3559",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
+      "Int": "211",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "2499, 3749",
-      "Base radius is 1.8 metres": "2.6",
+      "Cold hit": "2499, 3749",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
+      "Int": "214",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "2633, 3949",
-      "Base radius is 1.8 metres": "2.6",
+      "Cold hit": "2633, 3949",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
+      "Int": "216",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "2773, 4159",
-      "Base radius is 1.8 metres": "2.6",
+      "Cold hit": "2773, 4159",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
+      "Int": "218",
       "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 14 to 20 Cold Damage": "2920, 4381",
-      "Base radius is 1.8 metres": "2.6",
+      "Cold hit": "2920, 4381",
+      "Base radius (m)": "2.6",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "A circle of ice expands from the caster. If the caster targets near their Frostbolt projectiles, it will expand from a number of those projectiles instead. If this skill would repeat when cast this way, it will instead expand again from the same projectiles after a short delay.",
   "stats": [
     "Deals (14-590) to (20-885) Cold Damage",
+    "25% chance to Freeze enemies",
     "Base radius is (1.8-2.2) metres",
     "Deals 50% more Damage with Hits and Ailments when cast on Frostbolt",
     "Can expand from up to 2 Frostbolt Projectiles"
@@ -388,7 +389,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "Base radius is (0.015-0.3) metres",
+      "text": "+(0-0.3) metres to base radius",
       "values": []
     }
   ]

@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../../shared/catalogError";
 // PoE1 Embers module
 import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
 import { bindImageFallback } from "../../utils/imageFallback";
@@ -60,17 +61,18 @@ export async function show(): Promise<void> {
   setCraftingTabActive();
   const panel = ensurePanel();
   panel.style.display='';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Embers...</div>`;
+  panel.innerHTML = `<div class='no-mods'>Loading Allflame Embers...</div>`;
   setTimeout(()=>{ panel.scrollTop=0; }, 10);
   try {
     const data = await (window as any).electronAPI.getPoe1Embers();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Embers (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Allflame Embers. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Embers: ${e}</div>`;
+    console.error('[PoE1 Embers] Load error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Allflame Embers. ${catalogHelp()}</div>`;
   }
 }
 
@@ -88,28 +90,28 @@ export function render(list: EmberItem[]): void {
     const add = (label: string) => tags.add(label);
     
     // League mechanic types
-    if (/breach/.test(blob)) add('Breach');
-    if (/legion/.test(blob)) add('Legion');
-    if (/harbinger/.test(blob)) add('Harbinger');
-    if (/abyss/.test(blob)) add('Abyss');
-    if (/beyond/.test(blob)) add('Beyond');
-    if (/ambush/.test(blob)) add('Ambush');
-    if (/anarchy/.test(blob)) add('Anarchy');
-    if (/torment/.test(blob)) add('Torment');
-    if (/domination/.test(blob)) add('Domination');
-    if (/bloodlines/.test(blob)) add('Bloodlines');
-    if (/nemesis/.test(blob)) add('Nemesis');
-    if (/rogue exile/.test(blob)) add('Rogue Exiles');
-    if (/invasion/.test(blob)) add('Invasion');
-    if (/rampage/.test(blob)) add('Rampage');
-    if (/tempest/.test(blob)) add('Tempest');
-    if (/warbands/.test(blob)) add('Warbands');
+    if (/\b(?:breach(?:lords?)?|xoph|tul|esh|uul[-']netol|chayula)\b/.test(blob)) add('Breach');
+    if (/\blegion\b/.test(blob)) add('Legion');
+    if (/\bharbinger\b/.test(blob)) add('Harbinger');
+    if (/\babyss(?:al)?\b/.test(blob)) add('Abyss');
+    if (/\b(?:beyond|beidat|ghorr|k'tash|tainted currency)\b/.test(blob)) add('Beyond');
+    if (/\bambush\b/.test(blob)) add('Ambush');
+    if (/\banarchy\b/.test(blob)) add('Anarchy');
+    if (/\btorment\b/.test(blob)) add('Torment');
+    if (/\bdomination\b/.test(blob)) add('Domination');
+    if (/\bbloodlines?\b/.test(blob)) add('Bloodlines');
+    if (/\bnemesis\b/.test(blob)) add('Nemesis');
+    if (/\brogue exiles?\b/.test(blob)) add('Rogue Exiles');
+    if (/\binvasion\b/.test(blob)) add('Invasion');
+    if (/\brampage\b/.test(blob)) add('Rampage');
+    if (/\btempest\b/.test(blob)) add('Tempest');
+    if (/\bwarbands?\b/.test(blob)) add('Warbands');
     
     // Effects
-    if (/quantity|quant/.test(blob)) add('Quantity');
-    if (/rarity/.test(blob)) add('Rarity');
-    if (/pack size/.test(blob)) add('Pack Size');
-    if (/magic|rare/.test(blob)) add('Monster Mods');
+    if (/\b(?:quantity|quant)\b/.test(blob)) add('Quantity');
+    if (/\brarity\b/.test(blob)) add('Rarity');
+    if (/\bpack size\b/.test(blob)) add('Pack Size');
+    if (/\b(?:magic|rare)\b/.test(blob)) add('Monster Mods');
     
     return Array.from(tags);
   };
@@ -126,7 +128,7 @@ export function render(list: EmberItem[]): void {
 
   panel.innerHTML = `
     <div style='display:flex; gap:6px; align-items:center; margin-bottom:6px;'>
-      <input id='emberSearch' type='text' placeholder='Search allflames...' style='flex:1; padding:4px 8px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:12px;'>
+      <input id='emberSearch' type='text' placeholder='Search Allflame Embers...' style='flex:1; padding:4px 8px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:12px;'>
       <button id='emberClear' class='pin-btn' style='padding:4px 8px;'>Clear</button>
     </div>
     <div style='background:var(--bg-secondary); padding:8px; border-radius:6px; margin-bottom:8px;'>
@@ -229,7 +231,7 @@ export function render(list: EmberItem[]): void {
   function apply(filter='') {
     if (!wrap) return;
     wrap.innerHTML='';
-    const search = filter.toLowerCase();
+    const search = filter.trim().toLowerCase();
     state.filtered = state.cache.filter(ember => {
       const name = (ember.name||'').toLowerCase();
       const modMatch = (ember.mods||[]).some(m => m.toLowerCase().includes(search));
@@ -290,16 +292,17 @@ export async function reload(): Promise<void> {
   panel.querySelector('.no-mods')?.remove();
   const loader = document.createElement('div'); 
   loader.className='no-mods'; 
-  loader.textContent='Reloading PoE1 Embers...'; 
+  loader.textContent='Reloading PoE1 Allflame Embers...';
   panel.appendChild(loader);
   try {
     const data = await (window as any).electronAPI.getPoe1Embers();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload PoE1 Embers (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Allflame Embers. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed: ${e}</div>`;
+    console.error('[PoE1 Embers] Reload error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Allflame Embers. ${catalogHelp()}</div>`;
   }
 }

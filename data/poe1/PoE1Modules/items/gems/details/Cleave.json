@@ -8,8 +8,9 @@
     "Attack Speed": "80% of base",
     "Attack Damage": "(179-511)% of base",
     "Effectiveness of Added Damage": "(179-511)%",
-    "AoE Radius": "20",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
+    "Requires Level": "1",
+    "Requires": "One Hand Sword, Thrusting One Hand Sword, One Hand Axe, Two Hand Sword, Two Hand Axe",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "5",
     "Item class": "Skill Gem",
     "Metadata ID": "Metadata/Items/Gems/SkillGemCleave"
@@ -21,8 +22,8 @@
       "Str": "0",
       "Dex": "0",
       "Mana": "7",
-      "Base Damage": "179.4%, 179.4%",
-      "# metres to radius": "0",
+      "Base Damage (%)": "179.4",
+      "Radius bonus (m)": "0",
       "Experience": "70"
     },
     {
@@ -31,8 +32,8 @@
       "Str": "0",
       "Dex": "0",
       "Mana": "7",
-      "Base Damage": "188.7%, 188.7%",
-      "# metres to radius": "0.1",
+      "Base Damage (%)": "188.7",
+      "Radius bonus (m)": "0.1",
       "Experience": "308"
     },
     {
@@ -41,9 +42,9 @@
       "Str": "0",
       "Dex": "0",
       "Mana": "7",
-      "Base Damage": "198.9%, 198.9%",
-      "# metres to radius": "0.1",
-      "Experience": "1,554"
+      "Base Damage (%)": "198.9",
+      "Radius bonus (m)": "0.1",
+      "Experience": "1554"
     },
     {
       "Level": "4",
@@ -51,19 +52,19 @@
       "Str": "14",
       "Dex": "0",
       "Mana": "7",
-      "Base Damage": "210%, 210%",
-      "# metres to radius": "0.2",
-      "Experience": "6,667"
+      "Base Damage (%)": "210",
+      "Radius bonus (m)": "0.2",
+      "Experience": "6667"
     },
     {
       "Level": "5",
       "Requires Level": "11",
       "Str": "19",
-      "Dex": "14",
+      "Dex": "0",
       "Mana": "8",
-      "Base Damage": "222.1%, 222.1%",
-      "# metres to radius": "0.2",
-      "Experience": "26,047"
+      "Base Damage (%)": "222.1",
+      "Radius bonus (m)": "0.2",
+      "Experience": "26047"
     },
     {
       "Level": "6",
@@ -71,9 +72,9 @@
       "Str": "26",
       "Dex": "18",
       "Mana": "8",
-      "Base Damage": "235.4%, 235.4%",
-      "# metres to radius": "0.3",
-      "Experience": "49,725"
+      "Base Damage (%)": "235.4",
+      "Radius bonus (m)": "0.3",
+      "Experience": "49725"
     },
     {
       "Level": "7",
@@ -81,9 +82,9 @@
       "Str": "31",
       "Dex": "22",
       "Mana": "9",
-      "Base Damage": "248.9%, 248.9%",
-      "# metres to radius": "0.3",
-      "Experience": "95,714"
+      "Base Damage (%)": "248.9",
+      "Radius bonus (m)": "0.3",
+      "Experience": "95714"
     },
     {
       "Level": "8",
@@ -91,9 +92,9 @@
       "Str": "37",
       "Dex": "25",
       "Mana": "9",
-      "Base Damage": "263.1%, 263.1%",
-      "# metres to radius": "0.4",
-      "Experience": "169,595"
+      "Base Damage (%)": "263.1",
+      "Radius bonus (m)": "0.4",
+      "Experience": "169595"
     },
     {
       "Level": "9",
@@ -101,9 +102,9 @@
       "Str": "42",
       "Dex": "29",
       "Mana": "9",
-      "Base Damage": "278.3%, 278.3%",
-      "# metres to radius": "0.4",
-      "Experience": "283,759"
+      "Base Damage (%)": "278.3",
+      "Radius bonus (m)": "0.4",
+      "Experience": "283759"
     },
     {
       "Level": "10",
@@ -111,19 +112,19 @@
       "Str": "47",
       "Dex": "33",
       "Mana": "9",
-      "Base Damage": "294.3%, 294.3%",
-      "# metres to radius": "0.5",
-      "Experience": "453,996"
+      "Base Damage (%)": "294.3",
+      "Radius bonus (m)": "0.5",
+      "Experience": "453996"
     },
     {
       "Level": "11",
       "Requires Level": "36",
-      "Str": "53",
-      "Dex": "37",
+      "Str": "52",
+      "Dex": "36",
       "Mana": "10",
-      "Base Damage": "311.1%, 311.1%",
-      "# metres to radius": "0.5",
-      "Experience": "703,128"
+      "Base Damage (%)": "311.1",
+      "Radius bonus (m)": "0.5",
+      "Experience": "703128"
     },
     {
       "Level": "12",
@@ -131,9 +132,9 @@
       "Str": "58",
       "Dex": "40",
       "Mana": "10",
-      "Base Damage": "328.9%, 328.9%",
-      "# metres to radius": "0.6",
-      "Experience": "1,061,223"
+      "Base Damage (%)": "328.9",
+      "Radius bonus (m)": "0.6",
+      "Experience": "1061223"
     },
     {
       "Level": "13",
@@ -141,19 +142,19 @@
       "Str": "63",
       "Dex": "44",
       "Mana": "10",
-      "Base Damage": "347.8%, 347.8%",
-      "# metres to radius": "0.6",
-      "Experience": "2,065,870"
+      "Base Damage (%)": "347.8",
+      "Radius bonus (m)": "0.6",
+      "Experience": "2065870"
     },
     {
       "Level": "14",
       "Requires Level": "48",
-      "Str": "69",
+      "Str": "68",
       "Dex": "48",
       "Mana": "11",
-      "Base Damage": "367.7%, 367.7%",
-      "# metres to radius": "0.7",
-      "Experience": "2,507,110"
+      "Base Damage (%)": "367.7",
+      "Radius bonus (m)": "0.7",
+      "Experience": "2507110"
     },
     {
       "Level": "15",
@@ -161,9 +162,9 @@
       "Str": "74",
       "Dex": "51",
       "Mana": "11",
-      "Base Damage": "388.7%, 388.7%",
-      "# metres to radius": "0.7",
-      "Experience": "5,798,936"
+      "Base Damage (%)": "388.7",
+      "Radius bonus (m)": "0.7",
+      "Experience": "5798936"
     },
     {
       "Level": "16",
@@ -171,9 +172,9 @@
       "Str": "79",
       "Dex": "55",
       "Mana": "11",
-      "Base Damage": "411%, 411%",
-      "# metres to radius": "0.8",
-      "Experience": "15,083,919"
+      "Base Damage (%)": "411",
+      "Radius bonus (m)": "0.8",
+      "Experience": "15083919"
     },
     {
       "Level": "17",
@@ -181,9 +182,9 @@
       "Str": "84",
       "Dex": "59",
       "Mana": "12",
-      "Base Damage": "434.3%, 434.3%",
-      "# metres to radius": "0.8",
-      "Experience": "27,792,735"
+      "Base Damage (%)": "434.3",
+      "Radius bonus (m)": "0.8",
+      "Experience": "27792735"
     },
     {
       "Level": "18",
@@ -191,9 +192,9 @@
       "Str": "90",
       "Dex": "62",
       "Mana": "12",
-      "Base Damage": "459.1%, 459.1%",
-      "# metres to radius": "0.9",
-      "Experience": "43,869,739"
+      "Base Damage (%)": "459.1",
+      "Radius bonus (m)": "0.9",
+      "Experience": "43869739"
     },
     {
       "Level": "19",
@@ -201,9 +202,9 @@
       "Str": "94",
       "Dex": "65",
       "Mana": "12",
-      "Base Damage": "484.4%, 484.4%",
-      "# metres to radius": "0.9",
-      "Experience": "242,081,556"
+      "Base Damage (%)": "484.4",
+      "Radius bonus (m)": "0.9",
+      "Experience": "242081556"
     },
     {
       "Level": "20",
@@ -211,222 +212,222 @@
       "Str": "98",
       "Dex": "68",
       "Mana": "13",
-      "Base Damage": "511.2%, 511.2%",
-      "# metres to radius": "1",
+      "Base Damage (%)": "511.2",
+      "Radius bonus (m)": "1",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Str": "",
-      "Dex": "",
+      "Str": "100",
+      "Dex": "70",
       "Mana": "13",
-      "Base Damage": "538.5%, 538.5%",
-      "# metres to radius": "1",
+      "Base Damage (%)": "538.5",
+      "Radius bonus (m)": "1",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Str": "",
-      "Dex": "",
+      "Str": "103",
+      "Dex": "72",
       "Mana": "13",
-      "Base Damage": "567.3%, 567.3%",
-      "# metres to radius": "1.1",
+      "Base Damage (%)": "567.3",
+      "Radius bonus (m)": "1.1",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Str": "",
-      "Dex": "",
+      "Str": "106",
+      "Dex": "73",
       "Mana": "13",
-      "Base Damage": "597.6%, 597.6%",
-      "# metres to radius": "1.1",
+      "Base Damage (%)": "597.6",
+      "Radius bonus (m)": "1.1",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Str": "",
-      "Dex": "",
+      "Str": "108",
+      "Dex": "75",
       "Mana": "13",
-      "Base Damage": "629.5%, 629.5%",
-      "# metres to radius": "1.2",
+      "Base Damage (%)": "629.5",
+      "Radius bonus (m)": "1.2",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Str": "",
-      "Dex": "",
+      "Str": "111",
+      "Dex": "77",
       "Mana": "13",
-      "Base Damage": "663.2%, 663.2%",
-      "# metres to radius": "1.2",
+      "Base Damage (%)": "663.2",
+      "Radius bonus (m)": "1.2",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Str": "",
-      "Dex": "",
+      "Str": "113",
+      "Dex": "79",
       "Mana": "14",
-      "Base Damage": "698.5%, 698.5%",
-      "# metres to radius": "1.3",
+      "Base Damage (%)": "698.5",
+      "Radius bonus (m)": "1.3",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Str": "",
-      "Dex": "",
+      "Str": "116",
+      "Dex": "81",
       "Mana": "14",
-      "Base Damage": "735.8%, 735.8%",
-      "# metres to radius": "1.3",
+      "Base Damage (%)": "735.8",
+      "Radius bonus (m)": "1.3",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Str": "",
-      "Dex": "",
+      "Str": "119",
+      "Dex": "83",
       "Mana": "14",
-      "Base Damage": "775.1%, 775.1%",
-      "# metres to radius": "1.4",
+      "Base Damage (%)": "775.1",
+      "Radius bonus (m)": "1.4",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Str": "",
-      "Dex": "",
+      "Str": "121",
+      "Dex": "85",
       "Mana": "14",
-      "Base Damage": "816.5%, 816.5%",
-      "# metres to radius": "1.4",
+      "Base Damage (%)": "816.5",
+      "Radius bonus (m)": "1.4",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Str": "",
-      "Dex": "",
+      "Str": "124",
+      "Dex": "86",
       "Mana": "14",
-      "Base Damage": "860%, 860%",
-      "# metres to radius": "1.5",
+      "Base Damage (%)": "860",
+      "Radius bonus (m)": "1.5",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Str": "",
-      "Dex": "",
+      "Str": "125",
+      "Dex": "87",
       "Mana": "14",
-      "Base Damage": "927%, 927%",
-      "# metres to radius": "1.5",
+      "Base Damage (%)": "927",
+      "Radius bonus (m)": "1.5",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Str": "",
-      "Dex": "",
+      "Str": "127",
+      "Dex": "88",
       "Mana": "14",
-      "Base Damage": "951.7%, 951.7%",
-      "# metres to radius": "1.5",
+      "Base Damage (%)": "951.7",
+      "Radius bonus (m)": "1.5",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Str": "",
-      "Dex": "",
+      "Str": "128",
+      "Dex": "89",
       "Mana": "14",
-      "Base Damage": "977.1%, 977.1%",
-      "# metres to radius": "1.6",
+      "Base Damage (%)": "977.1",
+      "Radius bonus (m)": "1.6",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Str": "",
-      "Dex": "",
+      "Str": "129",
+      "Dex": "90",
       "Mana": "15",
-      "Base Damage": "1003%, 1003%",
-      "# metres to radius": "1.6",
+      "Base Damage (%)": "1003",
+      "Radius bonus (m)": "1.6",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Str": "",
-      "Dex": "",
+      "Str": "131",
+      "Dex": "91",
       "Mana": "15",
-      "Base Damage": "1029.7%, 1029.7%",
-      "# metres to radius": "1.6",
+      "Base Damage (%)": "1029.7",
+      "Radius bonus (m)": "1.6",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Str": "",
-      "Dex": "",
+      "Str": "132",
+      "Dex": "92",
       "Mana": "15",
-      "Base Damage": "1057.2%, 1057.2%",
-      "# metres to radius": "1.7",
+      "Base Damage (%)": "1057.2",
+      "Radius bonus (m)": "1.7",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Str": "",
-      "Dex": "",
+      "Str": "133",
+      "Dex": "93",
       "Mana": "15",
-      "Base Damage": "1085.4%, 1085.4%",
-      "# metres to radius": "1.7",
+      "Base Damage (%)": "1085.4",
+      "Radius bonus (m)": "1.7",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Str": "",
-      "Dex": "",
+      "Str": "135",
+      "Dex": "94",
       "Mana": "15",
-      "Base Damage": "1114.2%, 1114.2%",
-      "# metres to radius": "1.7",
+      "Base Damage (%)": "1114.2",
+      "Radius bonus (m)": "1.7",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Str": "",
-      "Dex": "",
+      "Str": "136",
+      "Dex": "95",
       "Mana": "15",
-      "Base Damage": "1143.9%, 1143.9%",
-      "# metres to radius": "1.8",
+      "Base Damage (%)": "1143.9",
+      "Radius bonus (m)": "1.8",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Str": "",
-      "Dex": "",
+      "Str": "137",
+      "Dex": "96",
       "Mana": "15",
-      "Base Damage": "1174.3%, 1174.3%",
-      "# metres to radius": "1.8",
+      "Base Damage (%)": "1174.3",
+      "Radius bonus (m)": "1.8",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "The character swings their weapon (or both weapons if dual wielding) in an arc, damaging monsters in an area in front of them. Only works with Axes and Swords.",
   "stats": [
     "When Dual Wielding, Deals 60% Damage from each Weapon combined",
-    "+(0-1) metre to radius"
+    "+(0-1) metres to radius"
   ],
   "gemDescription": "The character swings their weapon (or both weapons if dual wielding) in an arc, damaging monsters in an area in front of them. Only works with Axes and Swords.",
   "explicitMods": [],
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "+0.1 metres to radius per Nearby Enemy, up to a maximum of +1 metre",
+      "text": "+(0-0.1) metres to radius",
       "values": []
     }
   ]

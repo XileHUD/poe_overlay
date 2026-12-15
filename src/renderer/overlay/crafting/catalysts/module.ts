@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../shared/catalogError";
 // Catalysts module: encapsulates Catalysts crafting UI
 import { applyFilterChipChrome, type ChipChrome } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
@@ -78,53 +79,61 @@ export async function show(): Promise<void> {
   try {
     const data = await (window as any).electronAPI.getCatalysts();
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Catalysts (${data?.error||'unknown'})<br><span style='color:var(--text-muted); font-size:11px;'>Run collector scraper</span></div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Catalysts. ${catalogHelp()}</div>`;
       return;
     }
     render(data.catalysts || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Catalysts</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Catalysts. ${catalogHelp()}</div>`;
   }
 }
 
 export function render(list: Catalyst[]): void {
   const panel = ensurePanel();
   state.cache = [...(list || [])];
+  if (!state.selectedTags) state.selectedTags = new Set<string>();
+  state.selectedTags.clear();
   let tagsExpanded = false; // Track Show More/Less state
   // Curated tags for catalysts based on typical catalyst effects
   const curated = [
     'Damage','Ailments','Attributes','Life','Mana','Energy Shield','Armour','Evasion','Resistances',
-    'Fire','Cold','Lightning','Chaos','Spell','Attack','Minion','Projectile','Area','Critical','Speed','Curse','DoT','Socket'
+    'Fire','Cold','Lightning','Chaos','Physical','Spell','Attack','Minion','Projectile','Area','Critical','Speed','Curse','DoT','Socket'
   ];
-  const lowerInc = (k: string) => { (state.tagCounts as any)[k] = ((state.tagCounts as any)[k] || 0) + 1; };
-  state.tagCounts = Object.fromEntries(curated.map(t => [t, 0]));
-  const addTagsFor = (e: Catalyst) => {
-    const blob = `${e.name||''} ${(e.explicitMods||[]).join(' ')}`.toLowerCase();
-    if (/strength|dexterity|intelligence|attribute/.test(blob)) lowerInc('Attributes');
-    if (/life/.test(blob)) lowerInc('Life');
-    if (/mana/.test(blob)) lowerInc('Mana');
-    if (/energy\s*shield|\bes\b/.test(blob)) lowerInc('Energy Shield');
-    if (/armour|armor/.test(blob)) lowerInc('Armour');
-    if (/evasion/.test(blob)) lowerInc('Evasion');
-    if (/resist/.test(blob)) lowerInc('Resistances');
-    if (/fire/.test(blob)) lowerInc('Fire');
-    if (/cold|freeze|chill/.test(blob)) lowerInc('Cold');
-    if (/lightning|shock|electrocute/.test(blob)) lowerInc('Lightning');
-    if (/chaos|poison/.test(blob)) lowerInc('Chaos');
-    if (/spell/.test(blob)) lowerInc('Spell');
-    if (/attack|weapon/.test(blob)) lowerInc('Attack');
-    if (/minion/.test(blob)) lowerInc('Minion');
-    if (/projectile/.test(blob)) lowerInc('Projectile');
-    if (/area/.test(blob)) lowerInc('Area');
-    if (/critical|crit/.test(blob)) lowerInc('Critical');
-    if (/speed|attack speed|cast speed|movement/.test(blob)) lowerInc('Speed');
-    if (/curse/.test(blob)) lowerInc('Curse');
-    if (/damage over time|degeneration|bleed|ignite/.test(blob)) lowerInc('DoT');
-    if (/socketed|socket/.test(blob)) lowerInc('Socket');
-    if (/damage|increased|more/.test(blob)) lowerInc('Damage');
-    if (/ailment|impale|bleed|ignite|poison|shock|chill|freeze|electrocute/.test(blob)) lowerInc('Ailments');
+  const deriveTags = (e: Catalyst): string[] => {
+    const blob = (e.explicitMods || []).join(' ').toLowerCase();
+    const tags = new Set<string>();
+    if (/\b(?:strength|dexterity|intelligence|attributes?)\b/.test(blob)) tags.add('Attributes');
+    if (/\blife\b/.test(blob)) tags.add('Life');
+    if (/\bmana\b/.test(blob)) tags.add('Mana');
+    if (/\benergy\s*shield\b|\bes\b/.test(blob)) tags.add('Energy Shield');
+    if (/\b(?:armour|armor)\b/.test(blob)) tags.add('Armour');
+    if (/\bevasion\b/.test(blob)) tags.add('Evasion');
+    if (/\bresist(?:ance|ances|s|ed|ing)?\b/.test(blob)) tags.add('Resistances');
+    if (/\bfire\b/.test(blob)) tags.add('Fire');
+    if (/\b(?:cold|freez(?:e|es|ing)|frozen|chill(?:ed|ing|s)?)\b/.test(blob)) tags.add('Cold');
+    if (/\b(?:lightning|shock(?:ed|ing|s)?|electrocut(?:e|ed|es|ing))\b/.test(blob)) tags.add('Lightning');
+    if (/\b(?:chaos|poison(?:ed|ing|s)?)\b/.test(blob)) tags.add('Chaos');
+    if (/\bphysical\b/.test(blob)) tags.add('Physical');
+    if (/\b(?:spells?|caster)\b/.test(blob)) tags.add('Spell');
+    if (/\battacks?\b/.test(blob)) tags.add('Attack');
+    if (/\bminions?\b/.test(blob)) tags.add('Minion');
+    if (/\bprojectiles?\b/.test(blob)) tags.add('Projectile');
+    if (/\barea\b/.test(blob)) tags.add('Area');
+    if (/\bcritical(?:ly)?\b|\bcrit\b/.test(blob)) tags.add('Critical');
+    if (/\b(?:speed|movement)\b/.test(blob)) tags.add('Speed');
+    if (/\bcurses?\b/.test(blob)) tags.add('Curse');
+    if (/\b(?:damage over time|degeneration|bleed(?:ing|s)?|ignit(?:e|ed|es|ing))\b/.test(blob)) tags.add('DoT');
+    if (/\bsocket(?:ed|s)?\b/.test(blob)) tags.add('Socket');
+    if (/\bdamage\b/.test(blob)) tags.add('Damage');
+    if (/\b(?:ailments?|impale|bleed(?:ing|s)?|ignit(?:e|ed|es|ing)|poison(?:ed|ing|s)?|shock(?:ed|ing|s)?|chill(?:ed|ing|s)?|freez(?:e|es|ing)|frozen|electrocut(?:e|ed|es|ing))\b/.test(blob)) tags.add('Ailments');
+    return [...tags];
   };
-  state.cache.forEach(addTagsFor);
+  state.tagCounts = Object.fromEntries(curated.map(t => [t, 0]));
+  state.cache.forEach((e) => {
+    const tags = deriveTags(e);
+    (e as any).__tags = tags;
+    tags.forEach((t) => { (state.tagCounts as any)[t] = ((state.tagCounts as any)[t] || 0) + 1; });
+  });
 
   panel.innerHTML = `
     <div style='display:flex; gap:6px; align-items:center; margin-bottom:6px;'>
@@ -145,6 +154,7 @@ export function render(list: Catalyst[]): void {
     if (t==='cold' || t==='mana') return [66,165,245];
     if (t==='lightning') return [255,213,79];
     if (t==='chaos' || t==='minion') return [156,39,176];
+    if (t==='physical') return [158,158,158];
     if (t==='energy shield' || t==='es') return [38,198,218];
     if (t==='defences' || t==='armour' || t==='armor') return [109,76,65];
     if (t==='evasion') return [46,125,50];
@@ -206,7 +216,7 @@ export function render(list: Catalyst[]): void {
       const reset=document.createElement('div');
       reset.textContent='Reset';
       applyFilterChipChrome(reset, { border: '1px solid var(--accent-red)', background: 'var(--accent-red)', color: '#fff' }, { fontWeight: '600' });
-      reset.addEventListener('click', ()=>{ (state.selectedTags as Set<string>).clear(); apply(''); renderTagFilters(); });
+      reset.addEventListener('click', ()=>{ (state.selectedTags as Set<string>).clear(); apply(state.input?.value || ''); renderTagFilters(); });
       tagWrap.appendChild(reset);
     }
   }
@@ -226,10 +236,8 @@ export function render(list: Catalyst[]): void {
     const hasTags = (state.selectedTags as Set<string>).size > 0;
     const matchesTags = (e: Catalyst) => {
       if (!hasTags) return true;
-      const blob = `${e.name||''} ${(e.explicitMods||[]).join(' ')}`.toLowerCase();
-      return [...(state.selectedTags as Set<string>)].every(t => blob.includes(t) || (
-        t==='energy shield' && /energy\s*shield|\bes\b/.test(blob)
-      ) || (t==='dot' && /damage over time|degeneration|bleed|ignite/.test(blob)) || (t==='socket' && /socketed|socket/.test(blob)));
+      const tags = ((e as any).__tags || []).map((t: string) => t.toLowerCase());
+      return [...(state.selectedTags as Set<string>)].every(t => tags.includes(t));
     };
     state.filtered = state.cache.filter((e) =>
       (!f || (e.name && e.name.toLowerCase().includes(f)) || (e.slug||'').toLowerCase().includes(f) || (e.explicitMods||[]).some((m)=>m.toLowerCase().includes(f))) && matchesTags(e)
@@ -248,11 +256,12 @@ export function render(list: Catalyst[]): void {
       const modsHtml = (e.explicitMods && e.explicitMods.length) ? `<div style='font-size:11px;'>${e.explicitMods.map((m)=>highlight(m.replace(/<a[^>]*>(.*?)<\/a>/g,'$1'))).join('<br>')}</div>` : '';
   const orig = e.imageLocal || e.image || '';
   const imgHtml = e.imageLocal || e.image ? `<img class='catalyst-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${orig}' alt='' decoding='async' style='width:28px; height:28px; object-fit:contain;'>` : `<img src='${placeholder}' style='width:28px; height:28px; opacity:.4;'>`;
+      const stackInfo = (e.stack_current != null || e.stack_max != null) ? `<div style='font-size:11px; color:var(--text-muted);'>Stack: ${e.stack_current ?? '?'} / ${e.stack_max ?? '?'}</div>` : '';
       card.innerHTML = `<div style='display:flex; align-items:center; gap:6px;'>
           ${imgHtml}
           <div style='font-weight:600; line-height:1.2;'>${e.name}</div>
         </div>
-        <div style='font-size:11px; color:var(--text-muted);'>Stack: ${e.stack_current ?? '?'} / ${e.stack_max ?? '?'}</div>
+        ${stackInfo}
         ${modsHtml}`;
       listEl.appendChild(card);
     });
@@ -262,7 +271,13 @@ export function render(list: Catalyst[]): void {
 
   state.input?.addEventListener('input', () => apply(state.input?.value || ''));
   const clearBtn = panel.querySelector('#catalystClear');
-  clearBtn?.addEventListener('click', () => { if (state.input) { state.input.value = ''; apply(''); state.input.focus(); } });
+  clearBtn?.addEventListener('click', () => {
+    if (state.input) state.input.value = '';
+    (state.selectedTags as Set<string>).clear();
+    apply('');
+    renderTagFilters();
+    state.input?.focus();
+  });
   renderTagFilters();
   apply('');
 }
@@ -275,7 +290,7 @@ export async function reload(): Promise<void> {
     bindImageFallback(panel, 'img.catalyst-img', `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="4" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="8" font-family="sans-serif">?</text></svg>`, 0.55);
   try {
     const data = await (window as any).electronAPI.getCatalysts();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Catalysts (${data?.error||'unknown'})</div>`; return; }
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Catalysts. ${catalogHelp(data?.error)}</div>`; return; }
     render(data.catalysts || []);
-  } catch { panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed</div>`; }
+  } catch { panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed. ${catalogHelp()}</div>`; }
 }

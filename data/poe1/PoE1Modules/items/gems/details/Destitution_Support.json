@@ -1,0 +1,30 @@
+{
+  "name": "Destitution Support",
+  "slug": "Destitution_Support",
+  "metadata": {
+    "Tags": "Support, Imbued",
+    "Level": "1",
+    "Icon": "!",
+    "Cost & Reservation Multiplier": "100%",
+    "Requires Level": "1",
+    "Usage": "A Soul Core can imbue a skill gem with this effect. It cannot be socketed separately.",
+    "Item class": "Imbued Support",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemDestitution"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "1",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Experience": ""
+    }
+  ],
+  "description": "Imbued effect. -50% to Rarity of Items Dropped by Enemies Slain from Supported Skills. Supports any skill that can kill enemies.",
+  "stats": [
+    "-50% to Rarity of Items Dropped by Enemies Slain from Supported Skills"
+  ],
+  "gemDescription": "Imbued effect. -50% to Rarity of Items Dropped by Enemies Slain from Supported Skills. Supports any skill that can kill enemies.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": []
+}

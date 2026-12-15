@@ -1,0 +1,162 @@
+{
+  "name": "Voidstorm Support",
+  "slug": "Voidstorm_Support",
+  "metadata": {
+    "Tags": "Exceptional, Support, Attack, AoE, Duration, Bow",
+    "Level": "(1-3)",
+    "Icon": "V",
+    "Cost & Reservation Multiplier": "140%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemVoidstorm"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Dex": "114",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "140",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Dex": "117",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "144.2",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Dex": "120",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "148.4",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Dex": "123",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "152.6",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Dex": "126",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "156.8",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Dex": "129",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "161.1",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Dex": "132",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "165.3",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Dex": "135",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "169.5",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Dex": "138",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "173.7",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Dex": "141",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "177.9",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Dex": "142",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "182.1",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Dex": "144",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "186.3",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Dex": "145",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "190.5",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Dex": "147",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "194.7",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Dex": "148",
+      "Cost & Reservation Multiplier (%)": "140",
+      "Voidstorm - Base Damage (%)": "198.9",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports ranged attack skills that fire projectiles upwards. Cannot support triggered attacks, attacks used by things other than you, or skills which create minions.",
+  "stats": [
+    "Supported Skills Trigger Voidstorm when impacting the ground",
+    "Voidstorms cannot be Triggered within 3 metres of you",
+    "Voidstorm - Cooldown 0.50 sec",
+    "Voidstorm - Attack Damage (140-148)% of base",
+    "Voidstorm - Effectiveness of Added Damage (140-148)%",
+    "Voidstorm - Base duration is 10.00 seconds",
+    "Voidstorm - Base radius is 1.8 metres",
+    "Voidstorm - Maximum 3 Storms",
+    "Voidstorm - Storms gain one stage per 0.2 seconds, up to a maximum of 10",
+    "Voidstorm - Storms have 15% more Area of Effect per stage",
+    "Voidstorm - Explosion deals 40% more Damage with Hits and Ailments per Stage"
+  ],
+  "gemDescription": "Supports ranged attack skills that fire projectiles upwards. Cannot support triggered attacks, attacks used by things other than you, or skills which create minions.",
+  "explicitMods": [],
+  "modDescriptions": [
+    "Voidstorm - Creates a voidstorm that blinds enemies within it. Entering the storm will cause it to explode, dealing attack damage in an area."
+  ],
+  "qualityMods": [
+    {
+      "text": "Supported Skills deal (0-10)% increased Area Damage",
+      "values": []
+    }
+  ]
+}

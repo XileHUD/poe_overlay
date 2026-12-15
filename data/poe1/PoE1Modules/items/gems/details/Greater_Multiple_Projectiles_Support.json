@@ -341,7 +341,9 @@
   ],
   "gemDescription": "Supports projectile skills.",
   "explicitMods": [],
-  "modDescriptions": [],
+  "modDescriptions": [
+    "If this support and Multiple Projectiles Support both support the same skill, only the Greater version applies."
+  ],
   "qualityMods": [
     {
       "text": "Supported Skills deal (0.5-10)% increased Projectile Damage",

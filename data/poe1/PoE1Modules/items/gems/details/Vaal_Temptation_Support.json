@@ -1,0 +1,165 @@
+{
+  "name": "Vaal Temptation Support",
+  "slug": "Vaal_Temptation_Support",
+  "metadata": {
+    "Tags": "Exceptional, Support, Vaal",
+    "Level": "(1-3)",
+    "Icon": "}",
+    "Cost & Reservation Multiplier": "100%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemVaalTemptation"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Str": "72",
+      "Int": "50",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1500",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Str": "74",
+      "Int": "51",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1400",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Str": "75",
+      "Int": "52",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1300",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Str": "77",
+      "Int": "54",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1200",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Str": "79",
+      "Int": "55",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1175",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Str": "81",
+      "Int": "56",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1150",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Str": "83",
+      "Int": "58",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1125",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Str": "85",
+      "Int": "59",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1100",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Str": "87",
+      "Int": "60",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1075",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Str": "89",
+      "Int": "62",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1050",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Str": "90",
+      "Int": "62",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1025",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Str": "91",
+      "Int": "63",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "1000",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Str": "91",
+      "Int": "64",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "975",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Str": "92",
+      "Int": "64",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "950",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Str": "93",
+      "Int": "65",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Physical DPS taken": "925",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports Vaal skills.",
+  "stats": [
+    "Using Supported Vaal Skills inflicts Vaal Temptation on you dealing (1500-1300) Physical Damage per Second, instead of applying Soul Gain Prevention"
+  ],
+  "gemDescription": "Supports Vaal skills.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": [
+    {
+      "text": "Supported Skills deal (0-10)% increased Damage",
+      "values": []
+    }
+  ]
+}

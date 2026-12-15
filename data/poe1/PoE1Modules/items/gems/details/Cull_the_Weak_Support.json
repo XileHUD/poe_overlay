@@ -1,0 +1,150 @@
+{
+  "name": "Cull the Weak Support",
+  "slug": "Cull_the_Weak_Support",
+  "metadata": {
+    "Tags": "Exceptional, Support",
+    "Level": "(1-3)",
+    "Icon": "X",
+    "Cost & Reservation Multiplier": "120%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemCullTheWeak"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Dex": "114",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "30",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Dex": "117",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "32",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Dex": "120",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "34",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Dex": "123",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "36",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Dex": "126",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "37",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Dex": "129",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "38",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Dex": "132",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "39",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Dex": "135",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "40",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Dex": "138",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "41",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Dex": "141",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "42",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Dex": "142",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "43",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Dex": "144",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "44",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Dex": "145",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "45",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Dex": "147",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "46",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Dex": "148",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Life threshold (%)": "47",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports any skill that hits enemies. If normal or magic enemies are left below a percentage of maximum life after being hit by these skills, they will be killed.",
+  "stats": [
+    "Kill Normal and Magic Rarity Enemies that have (30-34)% Life or lower when Hit by Supported Skills"
+  ],
+  "gemDescription": "Supports any skill that hits enemies. If normal or magic enemies are left below a percentage of maximum life after being hit by these skills, they will be killed.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": [
+    {
+      "text": "Recover +(0-2)% of Life when Supported Skills Cull an Enemy",
+      "values": []
+    }
+  ]
+}

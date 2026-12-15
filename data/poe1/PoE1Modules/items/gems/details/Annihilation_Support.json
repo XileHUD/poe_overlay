@@ -1,0 +1,165 @@
+{
+  "name": "Annihilation Support",
+  "slug": "Annihilation_Support",
+  "metadata": {
+    "Tags": "Exceptional, AoE, Support",
+    "Level": "(1-3)",
+    "Icon": "O",
+    "Cost & Reservation Multiplier": "120%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemAnnihilation"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Str": "72",
+      "Int": "50",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "25",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Str": "74",
+      "Int": "51",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "30",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Str": "75",
+      "Int": "52",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "35",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Str": "77",
+      "Int": "54",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "40",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Str": "79",
+      "Int": "55",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "42",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Str": "81",
+      "Int": "56",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "45",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Str": "83",
+      "Int": "58",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "47",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Str": "85",
+      "Int": "59",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "50",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Str": "87",
+      "Int": "60",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "52",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Str": "89",
+      "Int": "62",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "55",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Str": "90",
+      "Int": "62",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "57",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Str": "91",
+      "Int": "63",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "60",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Str": "91",
+      "Int": "64",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "62",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Str": "92",
+      "Int": "64",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "65",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Str": "93",
+      "Int": "65",
+      "Cost & Reservation Multiplier (%)": "120",
+      "Explosion chance (%)": "67",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports any skill that hits enemies.",
+  "stats": [
+    "Killing Blows with Supported Skills cause Enemies to have a (25-35)% chance to Explode, dealing a tenth of their maximum Life as Damage of a Random Element"
+  ],
+  "gemDescription": "Supports any skill that hits enemies.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": [
+    {
+      "text": "Killing Blows with Supported Skills cause Enemies to have a (0-5)% chance to Explode, dealing a tenth of their maximum Life as Damage of a Random Element",
+      "values": []
+    }
+  ]
+}

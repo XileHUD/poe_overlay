@@ -5,313 +5,395 @@
     "Tags": "Attack, Minion, Duration, Melee, Strike",
     "Level": "(1-20)",
     "Cost": "(7-10) Mana",
-    "Attack Damage": "(249-458)% of base",
-    "Effectiveness of Added Damage": "(249-458)%",
+    "Attack Damage": "(250-459)% of base",
+    "Effectiveness of Added Damage": "(250-459)%",
     "Requires Level": "28",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted; This item is a transfigured gem . It can be obtained through the use of the Divine Font in the Lord's Labyrinth .",
-    "Drop level": "28",
-    "Item class": "Skill Gem"
+    "Requires": "One Hand Sword, Thrusting One Hand Sword, Two Hand Sword, One Hand Axe, Two Hand Axe, One Hand Mace, Sceptre, Two Hand Mace, Staff, Dagger, Claw, Unarmed, Warstaff, Rune Dagger",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Item class": "Skill Gem",
+    "Acquisition": "Transfigured gem from the Divine Font in the Labyrinth.",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemDominatingBlow"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "28",
+      "Str": "42",
+      "Int": "29",
       "Mana": "7",
-      "Base Damage": "249.8%, 249.8%",
-      "Experience": ""
+      "Base Damage (%)": "249.8",
+      "Experience": "199345"
     },
     {
       "Level": "2",
       "Requires Level": "31",
+      "Str": "46",
+      "Int": "32",
       "Mana": "8",
-      "Base Damage": "258.3%, 258.3%",
-      "Experience": ""
+      "Base Damage (%)": "258.3",
+      "Experience": "285815"
     },
     {
       "Level": "3",
       "Requires Level": "34",
+      "Str": "50",
+      "Int": "35",
       "Mana": "8",
-      "Base Damage": "267.1%, 267.1%",
-      "Experience": ""
+      "Base Damage (%)": "267.1",
+      "Experience": "401344"
     },
     {
       "Level": "4",
       "Requires Level": "37",
+      "Str": "54",
+      "Int": "37",
       "Mana": "8",
-      "Base Damage": "276.1%, 276.1%",
-      "Experience": ""
+      "Base Damage (%)": "276.1",
+      "Experience": "554379"
     },
     {
       "Level": "5",
       "Requires Level": "40",
+      "Str": "58",
+      "Int": "40",
       "Mana": "8",
-      "Base Damage": "285.5%, 285.5%",
-      "Experience": ""
+      "Base Damage (%)": "285.5",
+      "Experience": "477437"
     },
     {
       "Level": "6",
       "Requires Level": "42",
+      "Str": "60",
+      "Int": "42",
       "Mana": "8",
-      "Base Damage": "294.7%, 294.7%",
-      "Experience": ""
+      "Base Damage (%)": "294.7",
+      "Experience": "583786"
     },
     {
       "Level": "7",
       "Requires Level": "44",
+      "Str": "63",
+      "Int": "44",
       "Mana": "8",
-      "Base Damage": "304.2%, 304.2%",
-      "Experience": ""
+      "Base Damage (%)": "304.2",
+      "Experience": "710359"
     },
     {
       "Level": "8",
       "Requires Level": "46",
+      "Str": "66",
+      "Int": "46",
       "Mana": "8",
-      "Base Damage": "314%, 314%",
-      "Experience": ""
+      "Base Damage (%)": "314",
+      "Experience": "1355511"
     },
     {
       "Level": "9",
       "Requires Level": "48",
+      "Str": "68",
+      "Int": "48",
       "Mana": "9",
-      "Base Damage": "324.1%, 324.1%",
-      "Experience": ""
+      "Base Damage (%)": "324.1",
+      "Experience": "1138877"
     },
     {
       "Level": "10",
       "Requires Level": "50",
+      "Str": "71",
+      "Int": "49",
       "Mana": "9",
-      "Base Damage": "334.5%, 334.5%",
-      "Experience": ""
+      "Base Damage (%)": "334.5",
+      "Experience": "1368233"
     },
     {
       "Level": "11",
       "Requires Level": "52",
+      "Str": "74",
+      "Int": "51",
       "Mana": "9",
-      "Base Damage": "345.3%, 345.3%",
-      "Experience": ""
+      "Base Damage (%)": "345.3",
+      "Experience": "1638338"
     },
     {
       "Level": "12",
       "Requires Level": "54",
+      "Str": "76",
+      "Int": "53",
       "Mana": "9",
-      "Base Damage": "356.3%, 356.3%",
-      "Experience": ""
+      "Base Damage (%)": "356.3",
+      "Experience": "1956648"
     },
     {
       "Level": "13",
       "Requires Level": "56",
+      "Str": "79",
+      "Int": "55",
       "Mana": "9",
-      "Base Damage": "367.8%, 367.8%",
-      "Experience": ""
+      "Base Damage (%)": "367.8",
+      "Experience": "3655184"
     },
     {
       "Level": "14",
       "Requires Level": "58",
+      "Str": "82",
+      "Int": "57",
       "Mana": "9",
-      "Base Damage": "379.6%, 379.6%",
-      "Experience": ""
+      "Base Damage (%)": "379.6",
+      "Experience": "3017327"
     },
     {
       "Level": "15",
       "Requires Level": "60",
+      "Str": "84",
+      "Int": "59",
       "Mana": "9",
-      "Base Damage": "391.8%, 391.8%",
-      "Experience": ""
+      "Base Damage (%)": "391.8",
+      "Experience": "7759995"
     },
     {
       "Level": "16",
       "Requires Level": "62",
+      "Str": "87",
+      "Int": "60",
       "Mana": "10",
-      "Base Damage": "404.4%, 404.4%",
-      "Experience": ""
+      "Base Damage (%)": "404.4",
+      "Experience": "15138193"
     },
     {
       "Level": "17",
       "Requires Level": "64",
+      "Str": "90",
+      "Int": "62",
       "Mana": "10",
-      "Base Damage": "417.4%, 417.4%",
-      "Experience": ""
+      "Base Damage (%)": "417.4",
+      "Experience": "26083825"
     },
     {
       "Level": "18",
       "Requires Level": "66",
+      "Str": "92",
+      "Int": "64",
       "Mana": "10",
-      "Base Damage": "430.7%, 430.7%",
-      "Experience": ""
+      "Base Damage (%)": "430.7",
+      "Experience": "62620247"
     },
     {
       "Level": "19",
       "Requires Level": "68",
+      "Str": "95",
+      "Int": "66",
       "Mana": "10",
-      "Base Damage": "444.5%, 444.5%",
-      "Experience": ""
+      "Base Damage (%)": "444.5",
+      "Experience": "211708088"
     },
     {
       "Level": "20",
       "Requires Level": "70",
+      "Str": "98",
+      "Int": "68",
       "Mana": "10",
-      "Base Damage": "458.7%, 458.7%",
+      "Base Damage (%)": "458.7",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
+      "Str": "100",
+      "Int": "70",
       "Mana": "10",
-      "Base Damage": "473.5%, 473.5%",
+      "Base Damage (%)": "473.5",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
+      "Str": "103",
+      "Int": "72",
       "Mana": "10",
-      "Base Damage": "488.6%, 488.6%",
+      "Base Damage (%)": "488.6",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
+      "Str": "106",
+      "Int": "73",
       "Mana": "10",
-      "Base Damage": "504.2%, 504.2%",
+      "Base Damage (%)": "504.2",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
+      "Str": "108",
+      "Int": "75",
       "Mana": "11",
-      "Base Damage": "520.4%, 520.4%",
+      "Base Damage (%)": "520.4",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
+      "Str": "111",
+      "Int": "77",
       "Mana": "11",
-      "Base Damage": "537%, 537%",
+      "Base Damage (%)": "537",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
+      "Str": "113",
+      "Int": "79",
       "Mana": "11",
-      "Base Damage": "554.2%, 554.2%",
+      "Base Damage (%)": "554.2",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
+      "Str": "116",
+      "Int": "81",
       "Mana": "11",
-      "Base Damage": "571.9%, 571.9%",
+      "Base Damage (%)": "571.9",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
+      "Str": "119",
+      "Int": "83",
       "Mana": "11",
-      "Base Damage": "590.2%, 590.2%",
+      "Base Damage (%)": "590.2",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
+      "Str": "121",
+      "Int": "85",
       "Mana": "11",
-      "Base Damage": "609%, 609%",
+      "Base Damage (%)": "609",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
+      "Str": "124",
+      "Int": "86",
       "Mana": "11",
-      "Base Damage": "628.4%, 628.4%",
+      "Base Damage (%)": "628.4",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
+      "Str": "125",
+      "Int": "87",
       "Mana": "11",
-      "Base Damage": "656.7%, 656.7%",
+      "Base Damage (%)": "656.7",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
+      "Str": "127",
+      "Int": "88",
       "Mana": "11",
-      "Base Damage": "667.2%, 667.2%",
+      "Base Damage (%)": "667.2",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
+      "Str": "128",
+      "Int": "89",
       "Mana": "12",
-      "Base Damage": "677.9%, 677.9%",
+      "Base Damage (%)": "677.9",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
+      "Str": "129",
+      "Int": "90",
       "Mana": "12",
-      "Base Damage": "688.7%, 688.7%",
+      "Base Damage (%)": "688.7",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
+      "Str": "131",
+      "Int": "91",
       "Mana": "12",
-      "Base Damage": "699.6%, 699.6%",
+      "Base Damage (%)": "699.6",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
+      "Str": "132",
+      "Int": "92",
       "Mana": "12",
-      "Base Damage": "710.7%, 710.7%",
+      "Base Damage (%)": "710.7",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
+      "Str": "133",
+      "Int": "93",
       "Mana": "12",
-      "Base Damage": "722.1%, 722.1%",
+      "Base Damage (%)": "722.1",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
+      "Str": "135",
+      "Int": "94",
       "Mana": "12",
-      "Base Damage": "733.6%, 733.6%",
+      "Base Damage (%)": "733.6",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
+      "Str": "136",
+      "Int": "95",
       "Mana": "12",
-      "Base Damage": "745.3%, 745.3%",
+      "Base Damage (%)": "745.3",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
+      "Str": "137",
+      "Int": "96",
       "Mana": "12",
-      "Base Damage": "757.1%, 757.1%",
+      "Base Damage (%)": "757.1",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Attacks enemies with a melee strike, applying a debuff for a short duration. If a non-unique enemy dies while affected by the debuff, the enemy's corpse will be consumed and a Sentinel of Dominance with the same rarity, prefix and suffix modifiers will be summoned for a longer secondary duration.",
   "stats": [
-    "Base duration is 1.00 seconds",
-    "Base secondary duration is 20.00 seconds",
-    "Increases and Reductions to Minion Damage also apply",
-    "to this Skill's Damage at 250% of their value",
+    "Base duration is 3.00 seconds",
+    "Base secondary duration is 30.00 seconds",
+    "Increases and Reductions to Minion Damage also apply to this Skill's Damage at 250% of their value",
     "Maximum 3 Summoned Magic Sentinels of Dominance",
     "Maximum 6 Summoned Normal Sentinels of Dominance",
     "Maximum 1 Summoned Rare Sentinel of Dominance",
-    "25% Chance to Summon a Normal Sentinel of Dominance on Hitting a Unique Monster"
+    "25% chance to Summon a Normal Sentinel of Dominance on hitting a Rare or Unique Monster"
   ],
   "gemDescription": "Attacks enemies with a melee strike, applying a debuff for a short duration. If a non-unique enemy dies while affected by the debuff, the enemy's corpse will be consumed and a Sentinel of Dominance with the same rarity, prefix and suffix modifiers will be summoned for a longer secondary duration.",
   "explicitMods": [],
-  "modDescriptions": [],
+  "modDescriptions": [
+    "The Holy Slam used by these minions gained 32% more area of effect in 3.28."
+  ],
   "qualityMods": [
     {
-      "text": "Increases and Reductions to Minion Damage also applyto this Skill's Damage at (2.5-50)% of their value",
+      "text": "Increases and Reductions to Minion Damage also apply to this Skill's Damage at +(0-50)% of their value",
       "values": []
     }
   ]

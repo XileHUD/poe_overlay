@@ -6,382 +6,381 @@
     "Level": "(1-20)",
     "Cost": "(8-23) Mana",
     "Cast Time": "0.70 sec",
-    "Critical Strike Chance": "5.00%",
+    "Critical Strike Chance": "7.50%",
     "Effectiveness of Added Damage": "330%",
     "Requires Level": "12",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted; This item is a transfigured gem . It can be obtained through the use of the Divine Font in the Lord's Labyrinth .",
-    "Drop level": "12",
-    "Item class": "Skill Gem"
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Item class": "Skill Gem",
+    "Acquisition": "Transfigured gem from the Divine Font in the Labyrinth.",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemIceSpear"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "12",
+      "Int": "33",
       "Mana": "8",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "57, 86",
-      "Projectiles Split towards 2 targets": "2",
-      "Experience": ""
+      "Cold hit": "57, 86",
+      "Split targets": "4",
+      "Experience": "15249"
     },
     {
       "Level": "2",
       "Requires Level": "15",
+      "Int": "39",
       "Mana": "9",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "72, 108",
-      "Projectiles Split towards 2 targets": "2",
-      "Experience": ""
+      "Cold hit": "72, 108",
+      "Split targets": "4",
+      "Experience": "41517"
     },
     {
       "Level": "3",
       "Requires Level": "19",
+      "Int": "48",
       "Mana": "10",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "96, 143",
-      "Projectiles Split towards 2 targets": "2",
-      "Experience": ""
+      "Cold hit": "96, 143",
+      "Split targets": "4",
+      "Experience": "81983"
     },
     {
       "Level": "4",
       "Requires Level": "23",
+      "Int": "56",
       "Mana": "11",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "124, 187",
-      "Projectiles Split towards 2 targets": "2",
-      "Experience": ""
+      "Cold hit": "124, 187",
+      "Split targets": "4",
+      "Experience": "147968"
     },
     {
       "Level": "5",
       "Requires Level": "27",
+      "Int": "64",
       "Mana": "12",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "160, 240",
-      "Projectiles Split towards 2 targets": "2",
-      "Experience": ""
+      "Cold hit": "160, 240",
+      "Split targets": "5",
+      "Experience": "250557"
     },
     {
       "Level": "6",
       "Requires Level": "31",
+      "Int": "73",
       "Mana": "13",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "202, 304",
-      "Projectiles Split towards 2 targets": "2",
-      "Experience": ""
+      "Cold hit": "202, 304",
+      "Split targets": "5",
+      "Experience": "405086"
     },
     {
       "Level": "7",
       "Requires Level": "35",
+      "Int": "81",
       "Mana": "14",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "254, 381",
-      "Projectiles Split towards 2 targets": "3",
-      "Experience": ""
+      "Cold hit": "254, 381",
+      "Split targets": "5",
+      "Experience": "447718"
     },
     {
       "Level": "8",
       "Requires Level": "38",
+      "Int": "88",
       "Mana": "15",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "300, 450",
-      "Projectiles Split towards 2 targets": "3",
-      "Experience": ""
+      "Cold hit": "300, 450",
+      "Split targets": "5",
+      "Experience": "615318"
     },
     {
       "Level": "9",
       "Requires Level": "41",
+      "Int": "94",
       "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "353, 529",
-      "Projectiles Split towards 2 targets": "3",
-      "Experience": ""
+      "Cold hit": "353, 529",
+      "Split targets": "5",
+      "Experience": "834639"
     },
     {
       "Level": "10",
       "Requires Level": "44",
+      "Int": "100",
       "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "413, 619",
-      "Projectiles Split towards 2 targets": "3",
-      "Experience": ""
+      "Cold hit": "413, 619",
+      "Split targets": "5",
+      "Experience": "1570760"
     },
     {
       "Level": "11",
       "Requires Level": "47",
+      "Int": "106",
       "Mana": "17",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "482, 723",
-      "Projectiles Split towards 2 targets": "3",
-      "Experience": ""
+      "Cold hit": "482, 723",
+      "Split targets": "6",
+      "Experience": "1633987"
     },
     {
       "Level": "12",
       "Requires Level": "50",
+      "Int": "113",
       "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "561, 842",
-      "Projectiles Split towards 2 targets": "3",
-      "Experience": ""
+      "Cold hit": "561, 842",
+      "Split targets": "6",
+      "Experience": "2151030"
     },
     {
       "Level": "13",
       "Requires Level": "53",
+      "Int": "119",
       "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "652, 978",
-      "Projectiles Split towards 2 targets": "3",
-      "Experience": ""
+      "Cold hit": "652, 978",
+      "Split targets": "6",
+      "Experience": "2812189"
     },
     {
       "Level": "14",
       "Requires Level": "56",
+      "Int": "125",
       "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "755, 1133",
-      "Projectiles Split towards 2 targets": "3",
-      "Experience": ""
+      "Cold hit": "755, 1133",
+      "Split targets": "6",
+      "Experience": "5099360"
     },
     {
       "Level": "15",
       "Requires Level": "59",
+      "Int": "132",
       "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "873, 1310",
-      "Projectiles Split towards 2 targets": "4",
-      "Experience": ""
+      "Cold hit": "873, 1310",
+      "Split targets": "6",
+      "Experience": "9400731"
     },
     {
       "Level": "16",
       "Requires Level": "62",
+      "Int": "138",
       "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "1008, 1512",
-      "Projectiles Split towards 2 targets": "4",
-      "Experience": ""
+      "Cold hit": "1008, 1512",
+      "Split targets": "6",
+      "Experience": "15273366"
     },
     {
       "Level": "17",
       "Requires Level": "64",
+      "Int": "142",
       "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "1108, 1662",
-      "Projectiles Split towards 2 targets": "4",
-      "Experience": ""
+      "Cold hit": "1108, 1662",
+      "Split targets": "7",
+      "Experience": "26286582"
     },
     {
       "Level": "18",
       "Requires Level": "66",
+      "Int": "146",
       "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "1217, 1825",
-      "Projectiles Split towards 2 targets": "4",
-      "Experience": ""
+      "Cold hit": "1217, 1825",
+      "Split targets": "7",
+      "Experience": "62890590"
     },
     {
       "Level": "19",
       "Requires Level": "68",
+      "Int": "151",
       "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "1335, 2003",
-      "Projectiles Split towards 2 targets": "4",
-      "Experience": ""
+      "Cold hit": "1335, 2003",
+      "Split targets": "7",
+      "Experience": "212046017"
     },
     {
       "Level": "20",
       "Requires Level": "70",
+      "Int": "155",
       "Mana": "23",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "1465, 2197",
-      "Projectiles Split towards 2 targets": "5",
+      "Cold hit": "1465, 2197",
+      "Split targets": "7",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
+      "Int": "159",
       "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "1606, 2408",
-      "Projectiles Split towards 2 targets": "5",
+      "Cold hit": "1606, 2408",
+      "Split targets": "8",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
+      "Int": "163",
       "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "1759, 2638",
-      "Projectiles Split towards 2 targets": "5",
+      "Cold hit": "1759, 2638",
+      "Split targets": "8",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
+      "Int": "167",
       "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "1926, 2889",
-      "Projectiles Split towards 2 targets": "5",
+      "Cold hit": "1926, 2889",
+      "Split targets": "8",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
+      "Int": "172",
       "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "2107, 3161",
-      "Projectiles Split towards 2 targets": "5",
+      "Cold hit": "2107, 3161",
+      "Split targets": "8",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
+      "Int": "176",
       "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "2305, 3458",
-      "Projectiles Split towards 2 targets": "5",
+      "Cold hit": "2305, 3458",
+      "Split targets": "8",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
+      "Int": "180",
       "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "2520, 3780",
-      "Projectiles Split towards 2 targets": "5",
+      "Cold hit": "2520, 3780",
+      "Split targets": "8",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
+      "Int": "184",
       "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "2753, 4130",
-      "Projectiles Split towards 2 targets": "5",
+      "Cold hit": "2753, 4130",
+      "Split targets": "8",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
+      "Int": "188",
       "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "3007, 4511",
-      "Projectiles Split towards 2 targets": "6",
+      "Cold hit": "3007, 4511",
+      "Split targets": "8",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
+      "Int": "193",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "3283, 4924",
-      "Projectiles Split towards 2 targets": "6",
+      "Cold hit": "3283, 4924",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
+      "Int": "197",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "3582, 5373",
-      "Projectiles Split towards 2 targets": "6",
+      "Cold hit": "3582, 5373",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
+      "Int": "199",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "3742, 5612",
-      "Projectiles Split towards 2 targets": "6",
+      "Cold hit": "3742, 5612",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
+      "Int": "201",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "3908, 5861",
-      "Projectiles Split towards 2 targets": "6",
+      "Cold hit": "3908, 5861",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
+      "Int": "203",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "4080, 6121",
-      "Projectiles Split towards 2 targets": "6",
+      "Cold hit": "4080, 6121",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
+      "Int": "205",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "4261, 6391",
-      "Projectiles Split towards 2 targets": "7",
+      "Cold hit": "4261, 6391",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
+      "Int": "207",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "4448, 6673",
-      "Projectiles Split towards 2 targets": "7",
+      "Cold hit": "4448, 6673",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
+      "Int": "209",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "4644, 6966",
-      "Projectiles Split towards 2 targets": "7",
+      "Cold hit": "4644, 6966",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
+      "Int": "211",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "4848, 7272",
-      "Projectiles Split towards 2 targets": "7",
+      "Cold hit": "4848, 7272",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
+      "Int": "214",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "5060, 7590",
-      "Projectiles Split towards 2 targets": "7",
+      "Cold hit": "5060, 7590",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
+      "Int": "216",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "5281, 7922",
-      "Projectiles Split towards 2 targets": "7",
+      "Cold hit": "5281, 7922",
+      "Split targets": "9",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
+      "Int": "218",
       "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 57 to 86 Cold Damage": "5511, 8267",
-      "Projectiles Split towards 2 targets": "8",
+      "Cold hit": "5511, 8267",
+      "Split targets": "9",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Launches a shard of ice that splits on hitting terrain or enemies. After splitting, the projectiles are in second form, which moves much faster and pierces through enemies.",
   "stats": [
     "Deals (57-1465) to (86-2197) Cold Damage",
-    "Modifiers to number of Projectiles instead apply to",
-    "the number of targets Projectile Splits towards",
-    "Projectiles Split towards (2-5) targets",
+    "Modifiers to number of Projectiles instead apply to the number of targets Projectile Splits towards",
+    "Projectiles Split towards (4-7) targets",
     "Second form has 300% more Projectile Speed",
     "Projectiles can Split from hitting terrain"
   ],
@@ -390,7 +389,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "Projectiles Split towards (0.1-2) targets",
+      "text": "Projectiles Split towards +(0-2) targets",
       "values": []
     }
   ]

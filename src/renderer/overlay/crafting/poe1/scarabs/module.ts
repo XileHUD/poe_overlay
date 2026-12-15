@@ -1,8 +1,8 @@
-// PoE1 Scarabs module: displays scarabs for Path of Exile 1
+import { catalogHelp } from "../../../shared/catalogError";
+// PoE1 Threads and legacy Scarabs share a catalog and feature setting.
 import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
 import { bindImageFallback } from "../../utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../../utils/imagePlaceholder";
-import { resolveLocalImage } from "../../utils/localImage";
 
 export type ScarabItem = {
   slug?: string;
@@ -15,10 +15,12 @@ export type ScarabItem = {
   mods?: string[];
 };
 
+type TaggedItem = ScarabItem & { tags: string[] };
+
 type State = {
   panelEl: HTMLElement | null;
-  cache: ScarabItem[];
-  filtered: ScarabItem[];
+  cache: TaggedItem[];
+  filtered: TaggedItem[];
   input: HTMLInputElement | null;
   selectedTags: Set<string>;
   tagCounts: Record<string, number>;
@@ -60,82 +62,88 @@ function setCraftingTabActive(): void {
   document.body.classList.add("crafting-mode");
 }
 
-export async function show(): Promise<void> {
+export async function show(initialSearch = ''): Promise<void> {
   setCraftingTabActive();
   const panel = ensurePanel();
   panel.style.display='';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Scarabs...</div>`;
+  panel.innerHTML = `<div class='no-mods'>Loading Threads and Scarabs...</div>`;
   setTimeout(()=>{ panel.scrollTop=0; }, 10);
   try {
     const data = await (window as any).electronAPI.getPoe1Scarabs();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Scarabs (${data?.error||'unknown'})<br><span style='color:var(--text-muted); font-size:11px;'>Run: npx tsx packages/collector/src/cli.ts scrape:poe1:scarabs</span></div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Threads and Scarabs. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
-    render(data.items || []);
+    render(data.items || [], initialSearch);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Scarabs: ${e}</div>`;
+    console.error('[PoE1 Scarabs] Load error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Threads and Scarabs. ${catalogHelp()}</div>`;
   }
 }
 
-export function render(list: ScarabItem[]): void {
+export function render(list: ScarabItem[], initialSearch = ''): void {
   const panel = ensurePanel();
-  state.cache = [...(list||[])];
+  const isThread = (s: ScarabItem) => / Thread$/i.test(s.name || '');
+  state.selectedTags.clear();
   
-  // Derive tags from scarab names and descriptions
+  const typeTags = ['Threads', 'Legacy Scarabs'];
   function deriveTags(s: ScarabItem): string[] {
     const name = (s.name||'').toLowerCase();
     const desc = (s.description||'').toLowerCase();
-    const tags = new Set<string>();
+    const text = `${name} ${desc}`;
+    const tags = new Set([isThread(s) ? 'Threads' : 'Legacy Scarabs']);
     
     // League mechanics
-    if(/breach/i.test(name)) tags.add('Breach');
-    if(/abyss/i.test(name)) tags.add('Abyss');
-    if(/ambush|strongbox/i.test(name+desc)) tags.add('Strongboxes');
-    if(/bestiary|einhar/i.test(name+desc)) tags.add('Bestiary');
-    if(/beyond/i.test(name)) tags.add('Beyond');
-    if(/betrayal|jun|syndicate/i.test(name+desc)) tags.add('Betrayal');
-    if(/blight/i.test(name)) tags.add('Blight');
-    if(/delirium/i.test(name)) tags.add('Delirium');
-    if(/delve|sulphite|niko/i.test(name+desc)) tags.add('Delve');
-    if(/domination|shrine/i.test(name+desc)) tags.add('Domination');
-    if(/essence/i.test(name)) tags.add('Essence');
-    if(/expedition/i.test(name)) tags.add('Expedition');
-    if(/harbinger/i.test(name)) tags.add('Harbinger');
-    if(/harvest/i.test(name)) tags.add('Harvest');
-    if(/heist/i.test(name)) tags.add('Heist');
-    if(/incursion|alva/i.test(name+desc)) tags.add('Incursion');
-    if(/legion/i.test(name)) tags.add('Legion');
-    if(/metamorph/i.test(name)) tags.add('Metamorph');
-    if(/ritual/i.test(name)) tags.add('Ritual');
-    if(/rogue|exile/i.test(name)) tags.add('Rogue Exiles');
-    if(/torment/i.test(name)) tags.add('Torment');
-    if(/ultimatum/i.test(name)) tags.add('Ultimatum');
-    if(/anarchy|exarch|eater/i.test(name)) tags.add('Eldritch');
-    if(/map|cartography/i.test(name)) tags.add('Maps');
-    if(/scarab/i.test(name) && !/breach|abyss|ambush/i.test(name)) tags.add('Other');
+    if(/\bbreach\b/i.test(name)) tags.add('Breach');
+    if(/\babyss\b/i.test(name)) tags.add('Abyss');
+    if(/\b(?:ambush|strongbox(?:es)?)\b/i.test(text)) tags.add('Strongboxes');
+    if(/\b(?:bestiary|einhar)\b/i.test(text)) tags.add('Bestiary');
+    if(/\bbeyond\b/i.test(name)) tags.add('Beyond');
+    if(/\b(?:betrayal|jun|syndicate)\b/i.test(text)) tags.add('Betrayal');
+    if(/\bblight\b/i.test(name)) tags.add('Blight');
+    if(/\bdelirium\b/i.test(name)) tags.add('Delirium');
+    if(/\b(?:delve|sulphite|niko)\b/i.test(text)) tags.add('Delve');
+    if(/\b(?:domination|shrines?)\b/i.test(text)) tags.add('Domination');
+    if(/\bessence\b/i.test(name)) tags.add('Essence');
+    if(/\bexpedition\b/i.test(name)) tags.add('Expedition');
+    if(/\bharbinger\b/i.test(name)) tags.add('Harbinger');
+    if(/\bharvest\b/i.test(name)) tags.add('Harvest');
+    if(/\bheist\b/i.test(name)) tags.add('Heist');
+    if(/\b(?:incursion|alva)\b/i.test(text)) tags.add('Incursion');
+    if(/\blegion\b/i.test(name)) tags.add('Legion');
+    if(/\bmetamorph\b/i.test(name)) tags.add('Metamorph');
+    if(/\britual\b/i.test(name)) tags.add('Ritual');
+    if(/\b(?:anarchy|rogue exiles?)\b/i.test(text)) tags.add('Rogue Exiles');
+    if(/\btorment\b/i.test(name)) tags.add('Torment');
+    if(/\bultimatum\b/i.test(name)) tags.add('Ultimatum');
+    if(/\b(?:exarch|eater|eldritch)\b/i.test(name)) tags.add('Eldritch');
+    if(/\b(?:maps?|cartography)\b/i.test(name)) tags.add('Maps');
+    if(/\bscarab\b/i.test(name) && tags.size === 1) tags.add('Other');
     
     // Rarity/tier
-    if(/lesser/i.test(name)) tags.add('Lesser');
-    if(/greater/i.test(name)) tags.add('Greater');
-    if(/gilded/i.test(name)) tags.add('Gilded');
-    if(/winged/i.test(name)) tags.add('Winged');
+    if(/\blesser\b/i.test(name)) tags.add('Lesser');
+    if(/\bgreater\b/i.test(name)) tags.add('Greater');
+    if(/\bgilded\b/i.test(name)) tags.add('Gilded');
+    if(/\bwinged\b/i.test(name)) tags.add('Winged');
     
     return [...tags];
   }
 
-  const tagUniverse = new Set<string>();
+  state.cache = (list || [])
+    .map(item => ({ ...item, tags: deriveTags(item) }))
+    .sort((a, b) => Number(isThread(b)) - Number(isThread(a)));
   state.tagCounts = {};
-  state.cache.forEach(s => {
-    const t = deriveTags(s);
-    (s as any)._tags = t;
-    t.forEach(tag => { tagUniverse.add(tag); state.tagCounts[tag] = (state.tagCounts[tag]||0)+1; });
-  });
-  const allTags = [...tagUniverse].sort((a,b)=>a.localeCompare(b));
+  for (const item of state.cache) {
+    for (const tag of item.tags) state.tagCounts[tag] = (state.tagCounts[tag] || 0) + 1;
+  }
+  const allTags = [
+    ...typeTags.filter(tag => state.tagCounts[tag]),
+    ...Object.keys(state.tagCounts).filter(tag => !typeTags.includes(tag)).sort((a,b)=>a.localeCompare(b))
+  ];
 
   panel.innerHTML = `
     <div style='display:flex; gap:6px; align-items:center; margin-bottom:6px;'>
-      <input id='scarabSearch' type='text' placeholder='Search scarabs...' style='flex:1; padding:4px 8px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:12px;'>
+      <input id='scarabSearch' type='text' placeholder='Search Threads and Scarabs...' style='flex:1; padding:4px 8px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:12px;'>
       <button id='scarabClear' class='pin-btn' style='padding:4px 8px;'>Clear</button>
     </div>
     <div style='background:var(--bg-secondary); padding:8px; border-radius:6px; margin-bottom:8px;'>
@@ -156,6 +164,7 @@ export function render(list: ScarabItem[]): void {
 
   function tagRGB(tag: string){
     const t = tag.toLowerCase();
+    if(t==='threads') return [58,153,186];
     if(t==='breach') return [138,43,226];
     if(t==='abyss') return [0,255,127];
     if(t==='strongboxes' || t==='ambush') return [255,215,0];
@@ -205,7 +214,11 @@ export function render(list: ScarabItem[]): void {
       applyFilterChipChrome(el, chipChrome(tag, active), { padding: '3px 10px', fontWeight: active ? '600' : '500' }); 
       el.style.margin = '0 4px 4px 0';
       el.addEventListener('click',()=>{ 
-        active?state.selectedTags.delete(tag):state.selectedTags.add(tag); 
+        if (active) state.selectedTags.delete(tag);
+        else {
+          if (typeTags.includes(tag)) typeTags.forEach(type => state.selectedTags.delete(type));
+          state.selectedTags.add(tag);
+        }
         apply(state.input?.value||''); 
         renderTagFilters(); 
       }); 
@@ -228,15 +241,18 @@ export function render(list: ScarabItem[]): void {
   function apply(filter='') {
     if (!wrap) return;
     wrap.innerHTML='';
-    const f = filter.toLowerCase();
-    const matchTags = (s: ScarabItem) => {
-      if(!state.selectedTags.size) return true;
-      const tags = (s as any)._tags as string[] || [];
-      return [...state.selectedTags].every(t=>tags.includes(t));
-    };
-    state.filtered = state.cache.filter(s => 
-      (!f || (s.name||'').toLowerCase().includes(f) || (s.description||'').toLowerCase().includes(f)) && matchTags(s)
+    const f = filter.trim().toLowerCase().replace(/\b(thread|scarab)s\b/g, '$1');
+    const selected = [...state.selectedTags];
+    state.filtered = state.cache.filter(s =>
+      selected.every(tag => s.tags.includes(tag)) &&
+      (!f || s.name?.toLowerCase().includes(f) || s.description?.toLowerCase().includes(f) ||
+        s.tags.some(tag => tag.toLowerCase().includes(f)))
     );
+    if (!state.filtered.length) {
+      wrap.innerHTML = f.startsWith('frayed')
+        ? "<div class='no-mods'>Look for Frayed Thread under Crafting &gt; Currency.</div>"
+        : "<div class='no-mods'>No matching Threads or Scarabs.</div>";
+    }
     
     state.filtered.forEach(s => {
       const descHtml = highlight(s.description || '');
@@ -260,7 +276,7 @@ export function render(list: ScarabItem[]): void {
           <div style='font-weight:600;'>${s.name}</div>
         </div>
         <div style='font-size:11px; color:var(--text-muted);'>
-          Stack: ${s.stack_size || '?'} ${limitInfo}${(s as any)._tags.length?` • ${(s as any)._tags.join(', ')}`:''}</div>
+          Stack: ${s.stack_size || '?'} ${limitInfo} • ${s.tags.join(', ')}</div>
         <div style='font-size:11px;'>${descHtml}</div>`;
       wrap.appendChild(card);
     });
@@ -272,13 +288,16 @@ export function render(list: ScarabItem[]): void {
   panel.querySelector('#scarabClear')?.addEventListener('click', ()=>{ 
     if (state.input) { 
       state.input.value=''; 
+      state.selectedTags.clear();
       apply(''); 
+      renderTagFilters();
       state.input.focus(); 
     }
   });
   
   renderTagFilters();
-  apply('');
+  if (state.input) state.input.value = initialSearch;
+  apply(initialSearch);
 }
 
 export async function reload(): Promise<void> {
@@ -286,16 +305,17 @@ export async function reload(): Promise<void> {
   panel.querySelector('.no-mods')?.remove();
   const loader = document.createElement('div'); 
   loader.className='no-mods'; 
-  loader.textContent='Reloading PoE1 Scarabs...'; 
+  loader.textContent='Reloading Threads and Scarabs...';
   panel.appendChild(loader);
   try {
     const data = await (window as any).electronAPI.getPoe1Scarabs();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload PoE1 Scarabs (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload Threads and Scarabs. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed: ${e}</div>`;
+    console.error('[PoE1 Scarabs] Reload error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Threads and Scarabs. ${catalogHelp()}</div>`;
   }
 }

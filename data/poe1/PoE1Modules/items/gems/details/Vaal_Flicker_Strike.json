@@ -5,273 +5,302 @@
     "Tags": "Attack, Melee, Strike, Movement, Vaal, Duration",
     "Level": "(1-20)",
     "Souls Per Use": "30",
-    "Can Store": "1 Use(s)",
+    "Can Store": "1 use",
     "Soul Gain Prevention": "6 sec",
-    "Attack Speed": "120% of base",
-    "Attack Damage": "(177-408)% of base",
-    "Effectiveness of Added Damage": "(177-408)%",
+    "Attack Speed": "300% of base",
+    "Attack Damage": "(174-363)% of base",
+    "Effectiveness of Added Damage": "(174-363)%",
     "Requires Level": "10",
-    "Info 10": "Corrupted",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted",
+    "Requires": "Claw, Dagger, One Hand Sword, Thrusting One Hand Sword, One Hand Axe, One Hand Mace, Sceptre, Staff, Two Hand Sword, Two Hand Axe, Two Hand Mace, Warstaff, Rune Dagger",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "10",
-    "Vaal Flicker Strike can drop from the Vaal Vessels found in Vaal side areas , or by corrupting Flicker StrikeFlicker StrikeAttack, Melee, Strike, Movement, DurationLevel": "(1-20)Cost: (5-8) ManaCooldown Time: 2.00 secCan Store 1 Use(s)Attack Speed: 120% of baseAttack Damage: (177-408)% of baseEffectiveness of Added Damage: (177-408)%Requires Level 10Teleports the character to a nearby monster and attacks with a melee weapon. If no specific monster is targeted, one is picked at random. Grants a buff that increases movement speed for a duration. The cooldown can be bypassed by expending a Frenzy Charge.Base duration is 3.00 seconds10% increased Attack Speed per Frenzy Charge15% chance to gain a Frenzy Charge on HitBuff grants 20% increased Movement Speed Additional Effects From 1-20% Quality: (0.5-10)% chance to gain a Frenzy Charge on HitPlace into an item socket of the right colour to gain this skill. Right click to remove from a socket. .",
-    "Info 15": "Attack , Melee , Strike , Movement , Duration",
-    "Cost": "(5-8) Mana",
-    "Cooldown Time": "2.00 sec",
-    "Info 18": "Teleports the character to a nearby monster and attacks with a melee weapon. If no specific monster is targeted, one is picked at random. Grants a buff that increases movement speed for a duration. The cooldown can be bypassed by expending a Frenzy Charge.",
-    "Info 19": "Base duration is 3.00 seconds",
-    "Info 20": "10% increased Attack Speed per Frenzy Charge",
-    "Info 21": "15% chance to gain a Frenzy Charge on Hit",
-    "Info 22": "Buff grants 20% increased Movement Speed",
-    "Additional Effects From 1-20% Quality": "(0.5-10)% chance to gain a Frenzy Charge on Hit",
-    "Info 24": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
     "Item class": "Skill Gem",
+    "Acquisition": "Vaal gem. Obtainable from Vaal Vessels in Vaal side areas.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemVaalFlickerStrike"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "10",
-      "Base Damage": "177.3%, 177.3%",
-      "Experience": ""
+      "Dex": "29",
+      "Base Damage (%)": "174.4",
+      "Experience": "9569"
     },
     {
       "Level": "2",
       "Requires Level": "13",
-      "Base Damage": "185.3%, 185.3%",
-      "Experience": ""
+      "Dex": "35",
+      "Base Damage (%)": "181.3",
+      "Experience": "28189"
     },
     {
       "Level": "3",
       "Requires Level": "17",
-      "Base Damage": "194%, 194%",
-      "Experience": ""
+      "Dex": "43",
+      "Base Damage (%)": "188.4",
+      "Experience": "59146"
     },
     {
       "Level": "4",
       "Requires Level": "21",
-      "Base Damage": "203%, 203%",
-      "Experience": ""
+      "Dex": "52",
+      "Base Damage (%)": "195.8",
+      "Experience": "111192"
     },
     {
       "Level": "5",
       "Requires Level": "25",
-      "Base Damage": "212.5%, 212.5%",
-      "Experience": ""
+      "Dex": "60",
+      "Base Damage (%)": "203.5",
+      "Experience": "193800"
     },
     {
       "Level": "6",
       "Requires Level": "29",
-      "Base Damage": "222.4%, 222.4%",
-      "Experience": ""
+      "Dex": "69",
+      "Base Damage (%)": "211.4",
+      "Experience": "320280"
     },
     {
       "Level": "7",
       "Requires Level": "33",
-      "Base Damage": "232.7%, 232.7%",
-      "Experience": ""
+      "Dex": "77",
+      "Base Damage (%)": "219.7",
+      "Experience": "359090"
     },
     {
       "Level": "8",
       "Requires Level": "36",
-      "Base Damage": "243.2%, 243.2%",
-      "Experience": ""
+      "Dex": "83",
+      "Base Damage (%)": "228.4",
+      "Experience": "498508"
     },
     {
       "Level": "9",
       "Requires Level": "39",
-      "Base Damage": "254%, 254%",
-      "Experience": ""
+      "Dex": "90",
+      "Base Damage (%)": "237.3",
+      "Experience": "682057"
     },
     {
       "Level": "10",
       "Requires Level": "42",
-      "Base Damage": "265.4%, 265.4%",
-      "Experience": ""
+      "Dex": "96",
+      "Base Damage (%)": "246.7",
+      "Experience": "921777"
     },
     {
       "Level": "11",
       "Requires Level": "45",
-      "Base Damage": "277.3%, 277.3%",
-      "Experience": ""
+      "Dex": "102",
+      "Base Damage (%)": "256.4",
+      "Experience": "1727879"
     },
     {
       "Level": "12",
       "Requires Level": "48",
-      "Base Damage": "289.6%, 289.6%",
-      "Experience": ""
+      "Dex": "109",
+      "Base Damage (%)": "266.4",
+      "Experience": "1791769"
     },
     {
       "Level": "13",
       "Requires Level": "51",
-      "Base Damage": "302.5%, 302.5%",
-      "Experience": ""
+      "Dex": "115",
+      "Base Damage (%)": "276.9",
+      "Experience": "2353679"
     },
     {
       "Level": "14",
       "Requires Level": "54",
-      "Base Damage": "316%, 316%",
-      "Experience": ""
+      "Dex": "121",
+      "Base Damage (%)": "287.8",
+      "Experience": "3070912"
     },
     {
       "Level": "15",
       "Requires Level": "57",
-      "Base Damage": "330.1%, 330.1%",
-      "Experience": ""
+      "Dex": "127",
+      "Base Damage (%)": "299.1",
+      "Experience": "9095466"
     },
     {
       "Level": "16",
       "Requires Level": "60",
-      "Base Damage": "344.7%, 344.7%",
-      "Experience": ""
+      "Dex": "134",
+      "Base Damage (%)": "310.8",
+      "Experience": "16039890"
     },
     {
       "Level": "17",
       "Requires Level": "63",
-      "Base Damage": "360%, 360%",
-      "Experience": ""
+      "Dex": "140",
+      "Base Damage (%)": "323",
+      "Experience": "29817117"
     },
     {
       "Level": "18",
       "Requires Level": "66",
-      "Base Damage": "376.1%, 376.1%",
-      "Experience": ""
+      "Dex": "146",
+      "Base Damage (%)": "335.7",
+      "Experience": "62895056"
     },
     {
       "Level": "19",
       "Requires Level": "68",
-      "Base Damage": "392.1%, 392.1%",
-      "Experience": ""
+      "Dex": "151",
+      "Base Damage (%)": "348.9",
+      "Experience": "212051599"
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Base Damage": "408.9%, 408.9%",
+      "Dex": "155",
+      "Base Damage (%)": "362.6",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Base Damage": "426.3%, 426.3%",
+      "Dex": "159",
+      "Base Damage (%)": "376.8",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Base Damage": "444.5%, 444.5%",
+      "Dex": "163",
+      "Base Damage (%)": "391.6",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Base Damage": "463.5%, 463.5%",
+      "Dex": "167",
+      "Base Damage (%)": "407",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Base Damage": "483.3%, 483.3%",
+      "Dex": "172",
+      "Base Damage (%)": "423",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Base Damage": "503.8%, 503.8%",
+      "Dex": "176",
+      "Base Damage (%)": "439.6",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Base Damage": "525.3%, 525.3%",
+      "Dex": "180",
+      "Base Damage (%)": "456.8",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Base Damage": "547.7%, 547.7%",
+      "Dex": "184",
+      "Base Damage (%)": "474.8",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Base Damage": "571%, 571%",
+      "Dex": "188",
+      "Base Damage (%)": "493.4",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Base Damage": "595.3%, 595.3%",
+      "Dex": "193",
+      "Base Damage (%)": "512.8",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Base Damage": "620.6%, 620.6%",
+      "Dex": "197",
+      "Base Damage (%)": "532.9",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Base Damage": "658.7%, 658.7%",
+      "Dex": "199",
+      "Base Damage (%)": "564.7",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Base Damage": "672.7%, 672.7%",
+      "Dex": "201",
+      "Base Damage (%)": "575.8",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Base Damage": "687%, 687%",
+      "Dex": "203",
+      "Base Damage (%)": "587.1",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Base Damage": "701.7%, 701.7%",
+      "Dex": "205",
+      "Base Damage (%)": "598.7",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Base Damage": "716.5%, 716.5%",
+      "Dex": "207",
+      "Base Damage (%)": "610.4",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Base Damage": "731.8%, 731.8%",
+      "Dex": "209",
+      "Base Damage (%)": "622.4",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Base Damage": "747.3%, 747.3%",
+      "Dex": "211",
+      "Base Damage (%)": "634.6",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Base Damage": "763.2%, 763.2%",
+      "Dex": "214",
+      "Base Damage (%)": "647.1",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Base Damage": "779.4%, 779.4%",
+      "Dex": "216",
+      "Base Damage (%)": "659.8",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Base Damage": "796%, 796%",
+      "Dex": "218",
+      "Base Damage (%)": "672.8",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Repeatedly teleports to enemies and hits them, inflicting a wound but dealing no damage. After the repeating finishes, each enemy is hit by the total damage of their wounds, which are removed.",
   "stats": [
     "This Attack Repeats 25 additional times",
     "10% increased Attack Speed per Frenzy Charge",
@@ -283,7 +312,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "(0.5-10)% chance to gain a Frenzy Charge on Hit",
+      "text": "(0-10)% chance to gain a Frenzy Charge on Hit",
       "values": []
     }
   ]

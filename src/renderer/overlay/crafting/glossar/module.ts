@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../shared/catalogError";
 // Glossar (Keywords) panel module
 import { applyFilterChipChrome, type ChipChrome } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
@@ -49,10 +50,10 @@ export async function show(): Promise<void> {
   setTimeout(()=>{ panel.scrollTop=0; }, 10);
   try {
     const data = await (window as any).electronAPI.getKeywords();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Keywords (${data?.error||'unknown'})</div>`; return; }
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Glossary. ${catalogHelp(data?.error)}</div>`; return; }
     render((data.entries||data.keywords||data.items||[]) as GlossEntry[]);
   } catch {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Glossar</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Glossary. ${catalogHelp()}</div>`;
   }
 }
 
@@ -154,10 +155,16 @@ export function render(entries: GlossEntry[]): void {
   const stripAnchors=(html: string)=> (html||'').replace(/<a[^>]*>([\s\S]*?)<\/a>/gi,'$1');
   function matchesTags(e: GlossEntry){ if(!selected.size) return true; const tags=e.__tags||[]; return [...selected].every(t=> tags.includes(t)); }
 
+  const isDntEntry = (entry: GlossEntry): boolean =>
+    entry.name === 'MonsterMinionsTakeLifeInsteadMinions1' ||
+    /^\s*\[DNT(?:-UNUSED)?\]/i.test(entry.name || '') ||
+    /^\s*\[DNT(?:-UNUSED)?\]/i.test(entry.description_plain || '') ||
+    /^\s*\[DNT(?:-UNUSED)?\]/i.test(entry.description_html || '');
+
   function build(filter=''){
     listEl.innerHTML='';
     const f=(filter||'').toLowerCase().trim();
-    const filtered = list.filter(k=>{ const name=(k.name||'').toLowerCase(); const plain=(k.description_plain||'').toLowerCase(); const matches = !f || name.includes(f) || plain.includes(f); return matches && matchesTags(k); });
+    const filtered = list.filter(k=>{ if (isDntEntry(k)) return false; const name=(k.name||'').toLowerCase(); const plain=(k.description_plain||'').toLowerCase(); const matches = !f || name.includes(f) || plain.includes(f); return matches && matchesTags(k); });
     filtered.forEach(k=>{
       const card=document.createElement('div');
       card.style.background='var(--bg-card)'; card.style.border='1px solid var(--border-color)'; card.style.borderRadius='6px'; card.style.padding='8px'; card.style.display='flex'; card.style.flexDirection='column'; card.style.gap='6px';

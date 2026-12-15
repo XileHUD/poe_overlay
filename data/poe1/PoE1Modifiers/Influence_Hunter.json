@@ -119,7 +119,7 @@
     "category": "Bone_Ring",
     "domain": "hunter",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Physical DamageYou and your Minions take #% reduced Reflected Elemental Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Physical DamageYou and your Minions prevent #% of Reflected Elemental Damage",
     "tier": 4,
     "ilvl": 75,
     "weight": 2000,
@@ -131,28 +131,28 @@
       {
         "tier_name": "Hunter's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take (31–45)% reduced Reflected Physical Damage",
+        "text_plain": "68 You and your Minions prevent +(40–55)% of Reflected Physical Damage",
         "weight": 500,
         "weight_pct": 10.989
       },
       {
         "tier_name": "Hunter's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take (46–55)% reduced Reflected Physical Damage",
+        "text_plain": "75 You and your Minions prevent +(56–75)% of Reflected Physical Damage",
         "weight": 500,
         "weight_pct": 10.989
       },
       {
         "tier_name": "Hunter's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take (31–45)% reduced Reflected Elemental Damage",
+        "text_plain": "68 You and your Minions prevent +(40–55)% of Reflected Elemental Damage",
         "weight": 500,
         "weight_pct": 10.989
       },
       {
         "tier_name": "Hunter's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take (46–55)% reduced Reflected Elemental Damage",
+        "text_plain": "75 You and your Minions prevent +(56–75)% of Reflected Elemental Damage",
         "weight": 500,
         "weight_pct": 10.989
       }
@@ -285,6 +285,7 @@
     "sourceCategories": [
       "Belts",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2395,6 +2396,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2432,6 +2434,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2468,6 +2471,7 @@
     "sourceCategories": [
       "Bone_Spirit_Shield",
       "One_Hand_Axes",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3427,7 +3431,7 @@
     "category": "Helmets_dex",
     "domain": "hunter",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Chaos Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Chaos Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -3441,14 +3445,14 @@
       {
         "tier_name": "of the Hunt",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Chaos Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Chaos Resistance",
         "weight": 250,
         "weight_pct": 9.091
       },
       {
         "tier_name": "of the Elevated Hunt",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Chaos Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Chaos Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -3484,6 +3488,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",

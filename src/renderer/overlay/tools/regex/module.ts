@@ -228,23 +228,23 @@ function render(): void {
             <div class='poe2-filter-section'>
               <div class='poe2-section-title'>Waystone Filters</div>
               <div class='poe2-filter-grid'>
-                <label class='poe2-filter-label'>Delir %</label>
-                <input id='delirPct' type='number' min='0' value='${state.deliriousPct??''}' placeholder='N' class='poe2-filter-input' style='width:100px;'>
+                <label class='poe2-filter-label'>Delirious %</label>
+                <input id='delirPct' type='number' min='0' value='${state.deliriousPct??''}' placeholder='—' class='poe2-filter-input' style='width:100px;'>
               </div>
             </div>
 
             <div class='poe2-filter-section'>
               <div class='poe2-section-title'>Base Stats</div>
               <div class='poe2-filter-grid'>
-                <label class='poe2-filter-label'>Rarity %</label>
+                <label class='poe2-filter-label'>Item Rarity %</label>
                 <input id='baseRarity' type='number' min='0' value='${state.baseRarityPct??''}' placeholder='—' class='poe2-filter-input'>
-                <label class='poe2-filter-label'>Pack %</label>
+                <label class='poe2-filter-label'>Pack Size %</label>
                 <input id='basePack' type='number' min='0' value='${state.basePackSizePct??''}' placeholder='—' class='poe2-filter-input'>
-                <label class='poe2-filter-label'>Magic %</label>
+                <label class='poe2-filter-label'>Magic Monsters %</label>
                 <input id='baseMagic' type='number' min='0' value='${state.baseMagicPct??''}' placeholder='—' class='poe2-filter-input'>
-                <label class='poe2-filter-label'>Rare %</label>
+                <label class='poe2-filter-label'>Rare Monsters %</label>
                 <input id='baseRare' type='number' min='0' value='${state.baseRarePct??''}' placeholder='—' class='poe2-filter-input'>
-                <label class='poe2-filter-label'>Waystone %</label>
+                <label class='poe2-filter-label'>Waystone Drop %</label>
                 <input id='waystonePct' type='number' min='0' value='${state.waystoneChance??''}' placeholder='—' class='poe2-filter-input'>
 
                 <label class='poe2-filter-label'>Corruption</label>
@@ -563,7 +563,7 @@ function escapeBaseFragment(s: string): string {
 
 export async function show(): Promise<void> {
   const panel = ensurePanel();
-  panel.innerHTML = '<div style="padding:20px; text-align:center; font-size:12px;">Loading Regex Tool...</div>';
+  panel.innerHTML = '<div style="padding:20px; text-align:center; font-size:12px;">Loading Regex Builder...</div>';
   render();
 }
 

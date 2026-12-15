@@ -5,80 +5,70 @@
     "Tags": "Spell, Movement, Travel, Blink",
     "Level": "1",
     "Cooldown Time": "10.00 sec",
-    "Can Store": "1 Use(s)",
     "Cast Time": "0.15 sec",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop disabled; Guaranteed drop from Hillock in Ruthless mode ; it is drop-disabled in normal game mode.",
+    "Requires Level": "1",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "1",
     "Item class": "Skill Gem",
+    "Acquisition": "Drops from Hillock in Ruthless mode only.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemQuickstep"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "2",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "3",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "4",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "5",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "6",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "7",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "8",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "9",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "10",
       "Requires Level": "1",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Performs a series of quick teleports towards a targeted location, stopping if you would overlap with monsters or terrain. If using the \"Attack in Place\" option, the direction is reversed. Shares a cooldown with other Blink skills. Cannot be supported.",
   "stats": [
+    "200% increased Cooldown Recovery Rate if used while no Enemies are in your Presence",
     "200% increased Cooldown Recovery Rate if used while a Unique Enemy is in your Presence",
-    "Quality has no effect",
     "This Spell's Cast Speed cannot be modified"
   ],
   "gemDescription": "Performs a series of quick teleports towards a targeted location, stopping if you would overlap with monsters or terrain. If using the \"Attack in Place\" option, the direction is reversed. Shares a cooldown with other Blink skills. Cannot be supported.",

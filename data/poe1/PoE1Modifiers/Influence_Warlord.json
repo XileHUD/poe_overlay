@@ -276,6 +276,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -340,7 +341,7 @@
     "category": "Body_Armours_dex",
     "domain": "warlord",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Physical Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Physical Damage",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -352,14 +353,14 @@
       {
         "tier_name": "Warlord's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "75 You and your Minions prevent +100% of Reflected Physical Damage",
         "weight": 500,
         "weight_pct": 28.571
       },
       {
         "tier_name": "Elevated Warlord's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Physical Damage takenYou and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Physical Damage(3–5)% reduced Physical Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -561,35 +562,35 @@
       {
         "tier_name": "Warlord's",
         "tier_level": 68,
-        "text_plain": "68 Adds (6–8) to (12–14) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "68 Adds (9–12) to (18–21) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 500,
         "weight_pct": 5.747
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 71,
-        "text_plain": "71 Adds (10–13) to (19–22) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "71 Adds (15–20) to (29–33) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 500,
         "weight_pct": 5.747
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 74,
-        "text_plain": "74 Adds (13–18) to (27–31) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "74 Adds (20–27) to (41–47) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 500,
         "weight_pct": 5.747
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 77,
-        "text_plain": "77 Adds (17–22) to (33–39) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "77 Adds (26–33) to (50–59) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 400,
         "weight_pct": 4.598
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 80,
-        "text_plain": "80 Adds (21–28) to (42–49) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "80 Adds (32–42) to (63–74) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 300,
         "weight_pct": 3.448
       }
@@ -2978,6 +2979,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3016,6 +3018,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3054,6 +3057,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3089,6 +3093,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3124,6 +3129,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3628,7 +3634,7 @@
     "category": "Helmets_dex",
     "domain": "warlord",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Fire Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Fire Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -3643,14 +3649,14 @@
       {
         "tier_name": "of the Conquest",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Fire Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Fire Resistance",
         "weight": 250,
         "weight_pct": 5.263
       },
       {
         "tier_name": "of the Elevated Conquest",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Fire Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Fire Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -3724,6 +3730,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",

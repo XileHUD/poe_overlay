@@ -1,20 +1,11 @@
+import { catalogHelp } from "../../shared/catalogError";
 import { poe2ModifierCategory } from '../../../../shared/poe2Categories';
 // Bases panel module: encapsulates Bases UI logic with filters and sorting
-import { applyFilterChipChrome, type ChipChrome } from "../../utils";
+import { applyFilterChipChrome, escapeHtml, type ChipChrome } from "../../utils";
+import { ensurePanel } from "../../items/shared/itemUtils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
 import { bindImageFallback } from "../utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../utils/imagePlaceholder";
-import { escapeHtml } from "../../utils";
-
-// Helper to get image path - returns the path that will be resolved by auto-resolver
-function getImagePath(item: any): string {
-  // Use new imageLocal field (clean local paths)
-  if (item.imageLocal) {
-    return item.imageLocal; // Auto-resolver will convert to file:// URL
-  }
-  // Fallback to legacy image URL
-  return item.image || '';
-}
 
 export type BaseItem = {
   name: string;
@@ -30,12 +21,172 @@ export type BaseItem = {
   __sortVal?: number;
 };
 
+function propertyValue({ name, value }: { name: string; value: string }): string {
+  if (name === 'Base Movement Speed' && /^-?0\.\d+$/.test(value)) {
+    return `${Math.round(Number(value) * 1000) / 10}%`;
+  }
+  return String(value);
+}
+
 export type BaseGroups = Record<string, BaseItem[]>; // category -> items
 
-const state = {
-  panelEl: null as HTMLElement | null,
-  groups: {} as BaseGroups,
+let pendingFrame: number | undefined;
+
+function cancelBatch(): void {
+  if (pendingFrame !== undefined) cancelAnimationFrame(pendingFrame);
+  pendingFrame = undefined;
+}
+
+const propMatchers = {
+  Armour: (p) => /Armour|Armor/i.test(p.name),
+  Evasion: (p) => /Evasion/i.test(p.name),
+  ES: (p) => /Energy Shield/i.test(p.name),
+  'Runic Ward': (p) => /Runic Ward/i.test(p.name),
+  AttackSpeed: (p) => /Attacks per Second|Attack Speed/i.test(p.name),
+  Crit: (p) => /Critical/i.test(p.name),
+  Physical: (p) => /Physical Damage/i.test(p.name),
+  Fire: (p) => /Fire Damage/i.test(p.name),
+  Cold: (p) => /Cold Damage/i.test(p.name),
+  Lightning: (p) => /Lightning Damage/i.test(p.name),
+  Chaos: (p) => /Chaos Damage/i.test(p.name),
+  Life: (p) => /\bLife\b/i.test(p.name) || (/Recovers/i.test(p.name) && /\bLife\b/i.test(p.value || '')),
+  Mana: (p) => /\bMana\b/i.test(p.name) || (/Recovers/i.test(p.name) && /\bMana\b/i.test(p.value || '')),
+  Block: (p) => /Block Chance|to Block/i.test(p.name),
+  Move: (p) => /Movement Speed/i.test(p.name),
+  Elemental: (p) => /Fire Damage|Cold Damage|Lightning Damage/i.test(p.name)
+} satisfies Record<string, (p: { name: string; value?: string }) => boolean>;
+
+const CATEGORY_CLASS_TAGS: Record<string, readonly string[]> = {
+  WANDS: ['Wand', 'Caster'],
+  WAND: ['Wand', 'Caster'],
+  STAVES: ['Staff', 'Caster'],
+  STAFF: ['Staff', 'Caster'],
+  WARSTAVES: ['Staff', 'Caster'],
+  WARSTAFF: ['Staff', 'Caster'],
+  QUARTERSTAVES: ['Quarterstaff'],
+  QUARTERSTAFF: ['Quarterstaff'],
+  CLAWS: ['Claw'],
+  CLAW: ['Claw'],
+  DAGGERS: ['Dagger'],
+  DAGGER: ['Dagger'],
+  RUNE_DAGGERS: ['Dagger'],
+  RUNE_DAGGER: ['Dagger'],
+  SCEPTRES: ['Sceptre', 'Caster'],
+  SCEPTRE: ['Sceptre', 'Caster'],
+  SCEPTERS: ['Sceptre', 'Caster'],
+  SCEPTER: ['Sceptre', 'Caster'],
+  ONE_HAND_MACES: ['Mace'],
+  ONE_HAND_MACE: ['Mace'],
+  TWO_HAND_MACES: ['Mace'],
+  TWO_HAND_MACE: ['Mace'],
+  MACES: ['Mace'],
+  MACE: ['Mace'],
+  ONE_HAND_AXES: ['Axe'],
+  ONE_HAND_AXE: ['Axe'],
+  TWO_HAND_AXES: ['Axe'],
+  TWO_HAND_AXE: ['Axe'],
+  AXES: ['Axe'],
+  AXE: ['Axe'],
+  ONE_HAND_SWORDS: ['Sword'],
+  ONE_HAND_SWORD: ['Sword'],
+  TWO_HAND_SWORDS: ['Sword'],
+  TWO_HAND_SWORD: ['Sword'],
+  THRUSTING_ONE_HAND_SWORDS: ['Sword'],
+  THRUSTING_ONE_HAND_SWORD: ['Sword'],
+  SWORDS: ['Sword'],
+  SWORD: ['Sword'],
+  SPEARS: ['Spear'],
+  SPEAR: ['Spear'],
+  FLAILS: ['Flail'],
+  FLAIL: ['Flail'],
+  TALISMANS: ['Talisman'],
+  TALISMAN: ['Talisman'],
+  TRAPS: ['Trap'],
+  TRAP: ['Trap'],
+  BOWS: ['Bow', 'Ranged'],
+  BOW: ['Bow', 'Ranged'],
+  CROSSBOWS: ['Crossbow', 'Ranged'],
+  CROSSBOW: ['Crossbow', 'Ranged'],
+  QUIVERS: ['Quiver'],
+  QUIVER: ['Quiver'],
+  TOWER_SHIELDS: ['Shield'],
+  TOWER_SHIELD: ['Shield'],
+  CREST_SHIELDS: ['Shield'],
+  CREST_SHIELD: ['Shield'],
+  TARGES: ['Shield'],
+  TARGE: ['Shield'],
+  BUCKLERS: ['Shield'],
+  BUCKLER: ['Shield'],
+  SHIELDS: ['Shield'],
+  SHIELD: ['Shield'],
+  FOCI: ['Focus', 'Caster'],
+  FOCUS: ['Focus', 'Caster'],
+  GLOVES: ['Gloves'],
+  GLOVE: ['Gloves'],
+  BOOTS: ['Boots'],
+  BOOT: ['Boots'],
+  HELMETS: ['Helmet'],
+  HELMET: ['Helmet'],
+  BODY_ARMOURS: ['Body'],
+  BODY_ARMOUR: ['Body'],
+  BODY_ARMORS: ['Body'],
+  BODY_ARMOR: ['Body'],
 };
+
+function formatTagLabel(tag: string): string {
+  return tag === 'AttackSpeed' ? 'Attack Speed' : tag;
+}
+
+function formatImplicitMod(raw: string): string {
+  let text = String(raw || '').trim();
+  if (!text) return '';
+  if (/^local jewel effect base radius\s*\[1000\]$/i.test(text)) return 'Radius: Small';
+  text = text.replace(/\s+local level requirement override\s*\[\d+\]\s*$/i, '');
+  text = text.replace(/\s+parry cant dash\s*\[\d+\]\s*$/i, '; Parry cannot Dash');
+  return text.trim();
+}
+
+function getValidProperties(base: BaseItem): { name: string; value: string }[] {
+  if (!Array.isArray(base?.properties)) return [];
+  return base.properties.filter((p): p is { name: string; value: string } => Boolean(p && typeof p.name === 'string'));
+}
+
+function getFormattedImplicits(base: BaseItem): string[] {
+  if (!Array.isArray(base?.implicitMods)) return [];
+  return base.implicitMods.map(formatImplicitMod).filter(Boolean);
+}
+
+function getGrantNames(base: BaseItem): string[] {
+  if (!Array.isArray(base?.grants)) return [];
+  return base.grants.map((g) => String(g?.name || '').trim()).filter(Boolean);
+}
+
+function hasDefenseStat(base: BaseItem, defense: 'Armour' | 'Evasion' | 'ES'): boolean {
+  const props = getValidProperties(base);
+  const imps = getFormattedImplicits(base);
+  if (defense === 'Armour') {
+    return props.some((p) => /Armour|Armor/i.test(p.name))
+      || imps.some((m) => /(?:to|increased|more|extra|additional)\s+(?:maximum\s+)?Armou?r\b/i.test(m));
+  }
+  if (defense === 'Evasion') {
+    return props.some((p) => /Evasion/i.test(p.name))
+      || imps.some((m) => /(?:to|increased|more|extra|additional)\s+(?:maximum\s+)?Evasion(?:\s+Rating)?\b/i.test(m));
+  }
+  return props.some((p) => /Energy Shield/i.test(p.name))
+    || imps.some((m) => /(?:to|increased|more|extra|additional)\s+(?:maximum\s+)?Energy\s+Shield\b/i.test(m));
+}
+
+function isDefensiveDamageImplicit(mod: string): boolean {
+  return /\bDamage\s+(?:is\s+)?taken\b|\btake\s+(?:\w+\s+)?damage\b|\bHits against you\b|\bapplies to Elemental Damage\b|\bPrevent\b.*\bDamage\b/i.test(mod);
+}
+
+function extractNumericValue(val: string): number {
+  const nums = (String(val || '').match(/(?<![\d.])-\d+(?:\.\d+)?|\d+(?:\.\d+)?/g) || [])
+    .map(Number)
+    .filter((n) => !Number.isNaN(n));
+  if (!nums.length) return NaN;
+  return Math.max(...nums);
+}
 
 const CATEGORY_SYNONYMS: Record<string, string[]> = {
   Bucklers: ["Shields"],
@@ -119,18 +270,46 @@ function buildModifierSlugCandidates(base: BaseItem, parentKey: string): string[
   return result;
 }
 
-function ensurePanel(): HTMLElement {
-  if (state.panelEl && document.body.contains(state.panelEl)) return state.panelEl;
-  const existing = document.getElementById('craftingPanel') as HTMLElement | null;
-  if (existing) { state.panelEl = existing; return existing; }
-  const el = document.createElement('div');
-  el.id = 'craftingPanel';
-  el.className = 'content';
-  el.style.padding = '8px';
-  const footer = document.getElementById('footer');
-  if (footer && footer.parentNode) footer.parentNode.insertBefore(el, footer);
-  state.panelEl = el;
-  return el;
+function openModifiers(button: HTMLElement): void {
+  const raw = button.dataset.modCandidates;
+  let slugs: string[] = [];
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) slugs = parsed.map(String).filter(Boolean);
+    } catch {
+      slugs = raw.split('|').map(entry => entry.trim()).filter(Boolean);
+    }
+  }
+  if (!slugs.length && button.dataset.modCat) slugs = [button.dataset.modCat];
+  if (!slugs.length) return;
+  try {
+    if ((window as any).openModifiersCategory) {
+      (window as any).openModifiersCategory(slugs, { bypassDebounce: true });
+      return;
+    }
+  } catch (err) {
+    console.warn('[Bases] Failed to open modifiers category via helper:', slugs, err);
+  }
+  try {
+    const select = document.getElementById('categorySelect') as HTMLSelectElement | null;
+    if (select) {
+      const options = Array.from(select.options);
+      let resolved = slugs[0];
+      for (const candidate of slugs) {
+        const match = options.find(opt => opt.value.toUpperCase() === candidate.toUpperCase());
+        if (match) {
+          resolved = match.value;
+          break;
+        }
+      }
+      select.value = resolved;
+    }
+    (window as any).setView?.('modifiers');
+    (window as any).switchCategory?.();
+  } catch (err) {
+    console.warn('[Bases] Fallback category switch failed:', err);
+  }
 }
 
 export async function show(): Promise<void> {
@@ -153,14 +332,33 @@ export async function show(): Promise<void> {
   const panel = ensurePanel();
   panel.style.display='';
   panel.innerHTML='';
-  panel.insertAdjacentHTML('beforeend','<div class="no-mods">Loading...</div>');
-  setTimeout(()=>{ panel.scrollTop=0; },10);
-  try{
+  panel.scrollTop=0;
+  return loadBases(panel, false);
+}
+
+export async function reload(): Promise<void> {
+  const panel = ensurePanel();
+  panel.querySelector('.no-mods')?.remove();
+  return loadBases(panel, true);
+}
+
+async function loadBases(panel: HTMLElement, reloading: boolean): Promise<void> {
+  cancelBatch();
+  const loader = document.createElement('div');
+  loader.className = 'no-mods';
+  loader.textContent = reloading ? 'Reloading...' : 'Loading...';
+  panel.appendChild(loader);
+  // The shell reuses this panel. A newer load or another view replaces our loader.
+  const current = () => loader.isConnected && loader.parentElement === panel && panel.style.display !== 'none';
+  let rendering = false;
+  try {
     const data = await (window as any).electronAPI.getBases();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Bases (${data?.error||'unknown'})</div>`; return; }
+    if (!current()) return;
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Bases. ${catalogHelp(data?.error)}</div>`; return; }
+    rendering = true;
     render(data.bases||{});
   } catch {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Bases</div>`;
+    if (rendering || current()) panel.innerHTML = `<div style='color:var(--accent-red);'>${reloading ? 'Reload failed' : 'Failed to load Bases'}. ${catalogHelp()}</div>`;
   }
 }
 
@@ -190,77 +388,84 @@ function chipChrome(tag: string, active: boolean): ChipChrome {
 
 export function render(groups: BaseGroups): void {
   const panel=ensurePanel();
-  state.groups = groups || {};
-  const rawCategoryKeys = Object.keys(state.groups).sort((a,b)=>a.localeCompare(b));
+  const safeGroups = groups || {};
+  const rawCategoryKeys = Object.keys(safeGroups).sort((a,b)=>a.localeCompare(b));
   const categoryKeys = ['All', ...rawCategoryKeys];
-  if(!categoryKeys.length){ panel.innerHTML='<div class="no-mods">No bases found</div>'; return; }
 
-  rawCategoryKeys.forEach((key) => {
-    const entries = ((state.groups as any)[key] || []) as BaseItem[];
-    entries.forEach((base) => {
-      if (!base.category) {
-        base.category = key;
-      }
-    });
-  });
-
-  // Derive tags per base and collect universe + counts
-  const tagUniverse = new Set<string>();
-  const deriveTags = (base: BaseItem)=>{
-    const tags = new Set<string>();
-    const textParts = [base.name, ...(base.implicitMods||[]), ...(base.properties||[]).map(p=>p.name+':'+p.value), ...(base.grants||[]).map(g=>'Grants '+g.name)].join(' ');
-    const add = (t?: string)=>{ if(t) tags.add(t); };
-    if(/Armour/i.test(textParts)) add('Armour');
-    if(/Runic Ward/i.test(textParts)) add('Runic Ward');
-    if(/Evasion/i.test(textParts)) add('Evasion');
-    if(/Energy Shield|Energy\s*Shield/i.test(textParts)) add('ES');
-    if(/Block/i.test(textParts)) add('Block');
-    if(/Life/i.test(textParts)) add('Life');
-    if(/Mana/i.test(textParts)) add('Mana');
-    if(/Attack Speed|Attacks per Second|attack speed/i.test(textParts)) add('AttackSpeed');
-    if(/Critical Strike|Critical Hit|Crit/i.test(textParts)) add('Crit');
-    if(/Spell/i.test(textParts)) add('Spell');
-    if(/Attack/i.test(textParts)) add('Attack');
-    if(/Damage/i.test(textParts)) add('Damage');
-    if(/Physical/i.test(textParts)) add('Physical');
-    if(/Fire/i.test(textParts)) add('Fire');
-    if(/Cold/i.test(textParts)) add('Cold');
-    if(/Lightning/i.test(textParts)) add('Lightning');
-    if(tags.has('Fire')||tags.has('Cold')||tags.has('Lightning')) add('Elemental');
-    if(/Chaos/i.test(textParts)) add('Chaos');
-    if(/Strength/i.test(textParts)) add('Strength');
-    if(/Dexterity/i.test(textParts)) add('Dexterity');
-    if(/Intelligence/i.test(textParts)) add('Intelligence');
-    if((base.grants||[]).length) add('Skill');
-    if(/Movement Speed/i.test(textParts)) add('Move');
-    if(/Resistance|Resist/i.test(textParts)) add('Resist');
-    if(/Wand/i.test(base.name)) add('Caster');
-    if(/Staff|Quarterstaff/i.test(base.name)) add('Staff');
-    if(/Claw/i.test(base.name)) add('Claw');
-    if(/Dagger/i.test(base.name)) add('Dagger');
-    if(/Sceptre/i.test(base.name)) add('Sceptre');
-    if(/Mace/i.test(base.name)) add('Mace');
-    if(/Axe/i.test(base.name)) add('Axe');
-    if(/Sword/i.test(base.name)) add('Sword');
-    if(/Bow|Crossbow/i.test(base.name)) add('Ranged');
-    if(/Shield|Buckler|Focus|Foci/i.test(base.name)) add('Shield');
-    if(/Gloves/i.test(base.name)) add('Gloves');
-    if(/Boots/i.test(base.name)) add('Boots');
-    if(/Helmet|Helm/i.test(base.name)) add('Helmet');
-    if(/Body Armour|Armour|Plate|Vest/i.test(base.name)) add('Body');
-    base.__tags = [...tags];
-    base.__tags.forEach(t=>tagUniverse.add(t));
-  };
-  categoryKeys.forEach(k => ((state.groups as any)[k]||[]).forEach((b: BaseItem)=>deriveTags(b)));
-  const allTags=[...tagUniverse].sort();
+  const allBases: BaseItem[] = [];
   const tagCounts: Record<string, number> = {};
-  categoryKeys.forEach(k => ((state.groups as any)[k]||[]).forEach((b: BaseItem)=>{ (b.__tags||[]).forEach(t=>{ tagCounts[t] = (tagCounts[t]||0)+1; }); }));
+  const deriveTags = (base: BaseItem, groupKey: string)=>{
+    const tags = new Set<string>();
+    const add = (t?: string)=>{ const clean = (t || '').trim(); if(clean) tags.add(clean); };
+    const props = getValidProperties(base);
+    const imps = getFormattedImplicits(base);
+    const grants = getGrantNames(base);
+    const singleGrant = grants.length === 1 ? grants[0] : '';
+
+    if(hasDefenseStat(base, 'Armour')) add('Armour');
+    if(props.some(p=>/Runic Ward/i.test(p.name)) || imps.some(m=>/\bRunic Ward\b/i.test(m))) add('Runic Ward');
+    if(hasDefenseStat(base, 'Evasion')) add('Evasion');
+    if(hasDefenseStat(base, 'ES')) add('ES');
+    if(props.some(p=>/Block Chance|to Block/i.test(p.name)) || imps.some(m=>/\bBlock\b/i.test(m))) add('Block');
+    if(props.some(p=>/\bLife\b/i.test(p.name) || (/Recovers/i.test(p.name) && /\bLife\b/i.test(String(p.value || ''))))
+      || imps.some(m=>/\bLife\b/i.test(m) && !/\btheir Life\b/i.test(m))) add('Life');
+    if(props.some(p=>/\bMana\b/i.test(p.name) || (/Recovers/i.test(p.name) && /\bMana\b/i.test(String(p.value || ''))))
+      || imps.some(m=>/\bMana\b/i.test(m))
+      || (singleGrant && /\bMana\b/i.test(singleGrant))) add('Mana');
+    if(props.some(p=>/Attacks per Second|Attack Speed/i.test(p.name)) || imps.some(m=>/\bAttack Speed\b/i.test(m))) add('AttackSpeed');
+    if(props.some(p=>/Critical/i.test(p.name)) || imps.some(m=>/\bCritical\b/i.test(m))) add('Crit');
+    if(imps.some(m=>/\bSpells?\b|\bCast Speed\b/i.test(m)) || (singleGrant && /\bSpell/i.test(singleGrant))) add('Spell');
+    if(props.some(p=>/Attacks per Second|Attack Speed/i.test(p.name)) || imps.some(m=>/\bAttacks?\b/i.test(m) && !/^Cannot use .*Attacks\b/i.test(m))) add('Attack');
+    if(props.some(p=>/\bDamage\b/i.test(p.name)) || imps.some(m=>/\bDamage\b/i.test(m) && !isDefensiveDamageImplicit(m))) add('Damage');
+    if(props.some(p=>/Physical Damage/i.test(p.name)) || imps.some(m=>/\bPhysical\b/i.test(m))) add('Physical');
+    if(props.some(p=>/Fire Damage/i.test(p.name))
+      || imps.some(m=>/\bFire\s+(?:Damage|Resistance|Resistances|Skills?|Penetration|Exposure|Ailment|Spells?|Attacks?)\b|\bFire\s+and\s+(?:Cold|Lightning)\b/i.test(m))
+      || (singleGrant && /\bFire\b|\bFirebolt\b/i.test(singleGrant))) add('Fire');
+    if(props.some(p=>/Cold Damage/i.test(p.name))
+      || imps.some(m=>/\bCold\b/i.test(m))
+      || (singleGrant && /\bCold\b|\bPurity of Ice\b/i.test(singleGrant))) add('Cold');
+    if(props.some(p=>/Lightning Damage/i.test(p.name))
+      || imps.some(m=>/\bLightning\b/i.test(m))
+      || (singleGrant && /\bLightning\b/i.test(singleGrant))) add('Lightning');
+    if(tags.has('Fire') || tags.has('Cold') || tags.has('Lightning')
+      || props.some(p=>/\bElemental\b/i.test(p.name))
+      || imps.some(m=>/\bElemental\b/i.test(m))) add('Elemental');
+    if(props.some(p=>/Chaos Damage/i.test(p.name))
+      || imps.some(m=>/\bChaos\b/i.test(m))
+      || (singleGrant && /\bChaos\b/i.test(singleGrant))) add('Chaos');
+    if(imps.some(m=>(/\bStrength\b/i.test(m) && !/\bRequirement\b/i.test(m)) || /\ball Attributes\b/i.test(m))) add('Strength');
+    if(imps.some(m=>(/\bDexterity\b/i.test(m) && !/\bRequirement\b/i.test(m)) || /\ball Attributes\b/i.test(m))) add('Dexterity');
+    if(imps.some(m=>(/\bIntelligence\b/i.test(m) && !/\bRequirement\b/i.test(m)) || /\ball Attributes\b/i.test(m))) add('Intelligence');
+    if(grants.length) add('Skill');
+    if(props.some(p=>/Movement Speed/i.test(p.name) && extractNumericValue(p.value) > 0) || imps.some(m=>/\bMovement Speed\b/i.test(m))) add('Move');
+    if(props.some(p=>/\bResist(?:ance|ances)?\b/i.test(p.name)) || imps.some(m=>/\bResist(?:ance|ances)?\b/i.test(m))) add('Resist');
+
+    const categorySlug = normalizeCategorySlug((base.category || '').trim() || groupKey);
+    const classTags = CATEGORY_CLASS_TAGS[categorySlug];
+    if (classTags) {
+      for (const classTag of classTags) add(classTag);
+    }
+
+    base.__tags = [...tags];
+    for (const tag of tags) tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+  };
+  for (const key of rawCategoryKeys) {
+    const items = safeGroups[key];
+    if (!Array.isArray(items)) continue;
+    for (const base of items) {
+      if (!base) continue;
+      base.category = (base.category || '').trim() || key;
+      deriveTags(base, key);
+      allBases.push(base);
+    }
+  }
+  const allTags = Object.keys(tagCounts).sort();
 
   const selectedTags=new Set<string>();
   let tagsExpanded = false; // Track Show More/Less state
   // Multi-select defense filters (user can now pick any combination of Armour / Evasion / ES)
   const defenseQuick = new Set<'Armour'|'Evasion'|'ES'>();
-  let sortTag: 'Armour'|'Evasion'|'ES'|'AttackSpeed'|'Crit'|'Physical'|'Fire'|'Cold'|'Lightning'|'Chaos'|'Life'|'Mana'|'Block'|'Move'|'Elemental'|'Level'|null = null;
+  let sortTag: keyof typeof propMatchers | 'Level' | null = null;
   let sortDir: 'asc'|'desc' = 'desc';
   let levelSortCycle: 0|1|2 = 0; // 0=none, 1=asc, 2=desc
 
@@ -268,7 +473,7 @@ export function render(groups: BaseGroups): void {
     <div class='page-inner'>
       <div style='display:flex; gap:6px; align-items:center; margin-bottom:8px;'>
           <select id='baseCategorySelect' style='padding:4px 6px; background:var(--bg-tertiary); border:1px solid var(--border-color); color:var(--text-primary); border-radius:4px; font-size:12px;'>
-            ${categoryKeys.map(c=>`<option value='${c}'>${c.replace(/_/g,' ')}</option>`).join('')}
+            ${categoryKeys.map(c=>`<option value='${escapeHtml(c)}'>${escapeHtml(c.replace(/_/g,' '))}</option>`).join('')}
           </select>
           <input id='baseSearch' type='text' placeholder='Search bases...' style='flex:1; padding:4px 8px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:12px;'>
           <button id='baseClear' class='pin-btn' style='padding:4px 8px;'>Clear</button>
@@ -299,7 +504,8 @@ export function render(groups: BaseGroups): void {
       const btn=document.createElement('div');
       const active=selectedTags.has(tag);
       const count = tagCounts[tag]||0;
-      btn.textContent = count ? `${tag} (${count})` : tag;
+      const label = formatTagLabel(tag);
+      btn.textContent = count ? `${label} (${count})` : label;
       applyFilterChipChrome(btn, chipChrome(tag, active), { padding: '3px 10px', fontWeight: active ? '600' : '500' });
       btn.style.margin = '0 4px 4px 0';
       btn.addEventListener('click',()=>{ active?selectedTags.delete(tag):selectedTags.add(tag); build(); renderTagFilters(); });
@@ -328,19 +534,12 @@ export function render(groups: BaseGroups): void {
     // Reset button
   if(selectedTags.size){ const reset=document.createElement('div'); reset.textContent='Reset'; applyFilterChipChrome(reset, { border: '1px solid var(--accent-red)', background: 'var(--accent-red)', color: '#fff' }, { padding: '3px 10px', fontWeight: '600' }); reset.style.margin = '0 4px 4px 0'; reset.addEventListener('click',()=>{ selectedTags.clear(); build(); renderTagFilters(); }); tagWrap.appendChild(reset); }
   }
-  function baseMatchesTags(b: BaseItem){ if(!selectedTags.size) return true; if(!b.__tags) return false; return [...selectedTags].every(t=> (b.__tags as string[]).includes(t)); }
+  function baseMatchesTags(b: BaseItem){ if(!selectedTags.size) return true; if(!Array.isArray(b.__tags) || !b.__tags.length) return false; return [...selectedTags].every(t=> (b.__tags as string[]).includes(t)); }
   function matchesDefenseQuick(b: BaseItem){
     if(!defenseQuick.size) return true;
-    const props=b.properties||[];
-    // Determine presence flags
-    const hasArmour = props.some(p=>/Armour|Armor/i.test(p.name));
-    const hasEvasion = props.some(p=>/Evasion/i.test(p.name));
-    const hasES = props.some(p=>/Energy Shield/i.test(p.name));
     // All selected defenses must be present (intersection semantics)
     for(const sel of defenseQuick){
-      if(sel==='Armour' && !hasArmour) return false;
-      if(sel==='Evasion' && !hasEvasion) return false;
-      if(sel==='ES' && !hasES) return false;
+      if(!hasDefenseStat(b, sel)) return false;
     }
     return true;
   }
@@ -348,60 +547,45 @@ export function render(groups: BaseGroups): void {
   function highlight(s: string){ return s.replace(/(\d+%?)/g,'<span class="mod-value">$1</span>'); }
 
   function build(): void {
+    if (!listEl.isConnected) return;
+    cancelBatch();
     const cat=selectEl.value;
     const f=(searchEl.value||'').toLowerCase().trim(); listEl.innerHTML='';
-    let basesArr: BaseItem[] = cat==='All' ? rawCategoryKeys.flatMap(k=> (state.groups as any)[k]||[]) : ((state.groups as any)[cat]||[]);
-    let arr=basesArr.filter(b=>(!f || b.name.toLowerCase().includes(f)
-      || b.category?.replace(/_/g,' ').toLowerCase().includes(f)
-      || b.properties?.some(p => p.name.toLowerCase().includes(f))
-      || (b.implicitMods||[]).some(m=>m.toLowerCase().includes(f)) || (b.grants||[]).some(g=>g.name.toLowerCase().includes(f))) && baseMatchesTags(b) && matchesDefenseQuick(b));
+    const basesArr = cat === 'All' ? allBases : (Array.isArray(safeGroups[cat]) ? safeGroups[cat] : []);
+    const arr=basesArr.filter(b=>(!f || (b.name||'').toLowerCase().includes(f)
+      || (b.category||'').replace(/_/g,' ').toLowerCase().includes(f)
+      || getValidProperties(b).some(p => p.name.toLowerCase().includes(f))
+      || (Array.isArray(b.implicitMods) && b.implicitMods.some(m=>String(m||'').toLowerCase().includes(f) || formatImplicitMod(m).toLowerCase().includes(f)))
+      || getGrantNames(b).some(g=>g.toLowerCase().includes(f))) && baseMatchesTags(b) && matchesDefenseQuick(b));
     if(sortTag==='Level'){
       // Level sort based on requiredLevel
       arr.forEach(b=>{ (b as any).__sortVal = b.requiredLevel ?? -Infinity; });
-      arr.sort((a,b)=>{ const av=(a as any).__sortVal, bv=(b as any).__sortVal; if(av===bv) return a.name.localeCompare(b.name); return sortDir==='desc'? (bv-av):(av-bv); });
+      arr.sort((a,b)=>{ const av=(a as any).__sortVal, bv=(b as any).__sortVal; if(av===bv) return (a.name||'').localeCompare(b.name||''); return sortDir==='desc'? (bv-av):(av-bv); });
     } else if(sortTag){
-      const propMatchers: Record<string, (p: {name:string; value:string})=>boolean> = {
-        Armour:(p)=>/Armour|Armor/i.test(p.name),
-        Evasion:(p)=>/Evasion/i.test(p.name),
-        ES:(p)=>/Energy Shield/i.test(p.name),
-        AttackSpeed:(p)=>/Attacks per Second|Attack Speed/i.test(p.name),
-        Crit:(p)=>/Critical/i.test(p.name),
-        Physical:(p)=>/Physical Damage/i.test(p.name),
-        Fire:(p)=>/Fire Damage/i.test(p.name),
-        Cold:(p)=>/Cold Damage/i.test(p.name),
-        Lightning:(p)=>/Lightning Damage/i.test(p.name),
-        Chaos:(p)=>/Chaos Damage/i.test(p.name),
-        Life:(p)=>/Life/i.test(p.name),
-        Mana:(p)=>/Mana/i.test(p.name),
-        Block:(p)=>/Block Chance|to Block/i.test(p.name),
-        Move:(p)=>/Movement Speed/i.test(p.name),
-        Elemental:(p)=>/Fire Damage|Cold Damage|Lightning Damage/i.test(p.name)
-      };
-      const extractNum = (val: string)=>{ const nums=(val.match(/\d+(?:\.\d+)?/g)||[]).map(Number); if(!nums.length) return NaN as number; return Math.max(...nums); };
-      arr.forEach(b=>{ let val=-Infinity; if(sortTag==='Elemental'){ let sum=0; let found=false; (b.properties||[]).forEach(p=>{ if(/Fire Damage|Cold Damage|Lightning Damage/i.test(p.name)){ const n=extractNum(p.value); if(!isNaN(n)){ sum+=n; found=true; }}}); if(found) val=sum; }
-        else { (b.properties||[]).forEach((p)=>{ if(propMatchers[sortTag as string]?.(p)){ const n=extractNum(p.value); if(!isNaN(n) && n>val) val=n; }});} (b as any).__sortVal=val; });
-      arr.sort((a,b)=>{ const av=(a as any).__sortVal, bv=(b as any).__sortVal; if(av===bv) return a.name.localeCompare(b.name); return sortDir==='desc'? (bv-av):(av-bv); });
+      const matches = propMatchers[sortTag];
+      arr.forEach(b=>{ let val=-Infinity; const props = getValidProperties(b); if(sortTag==='Elemental'){ let sum=0; let found=false; props.forEach(p=>{ if(matches(p)){ const n=extractNumericValue(p.value); if(!isNaN(n)){ sum+=n; found=true; }}}); if(found) val=sum; }
+        else { props.forEach((p)=>{ if(matches(p)){ const n=extractNumericValue(p.value); if(!isNaN(n) && n>val) val=n; }});} (b as any).__sortVal=val; });
+      arr.sort((a,b)=>{ const av=(a as any).__sortVal, bv=(b as any).__sortVal; if(av===bv) return (a.name||'').localeCompare(b.name||''); return sortDir==='desc'? (bv-av):(av-bv); });
     } else if(defenseQuick.size>1){
       // Composite defense sort: sum of selected defense values
-      const extractNum = (val: string)=>{ const nums=(val.match(/\d+(?:\.\d+)?/g)||[]).map(Number); if(!nums.length) return NaN as number; return Math.max(...nums); };
       arr.forEach(b=>{
-        const props=b.properties||[];
+        const props=getValidProperties(b);
         let total=0; let missing=false;
         const need=[...defenseQuick];
         need.forEach(sel=>{
           let best=-Infinity;
             props.forEach(p=>{
-              if(sel==='Armour' && /Armour|Armor/i.test(p.name)) { const n=extractNum(p.value); if(!isNaN(n) && n>best) best=n; }
-              if(sel==='Evasion' && /Evasion/i.test(p.name)) { const n=extractNum(p.value); if(!isNaN(n) && n>best) best=n; }
-              if(sel==='ES' && /Energy Shield/i.test(p.name)) { const n=extractNum(p.value); if(!isNaN(n) && n>best) best=n; }
+              if(sel==='Armour' && /Armour|Armor/i.test(p.name)) { const n=extractNumericValue(p.value); if(!isNaN(n) && n>best) best=n; }
+              if(sel==='Evasion' && /Evasion/i.test(p.name)) { const n=extractNumericValue(p.value); if(!isNaN(n) && n>best) best=n; }
+              if(sel==='ES' && /Energy Shield/i.test(p.name)) { const n=extractNumericValue(p.value); if(!isNaN(n) && n>best) best=n; }
             });
           if(best===-Infinity) missing=true; else total+=best;
         });
         (b as any).__sortVal = missing? -Infinity : total;
       });
-      arr.sort((a,b)=>{ const av=(a as any).__sortVal, bv=(b as any).__sortVal; if(av===bv) return a.name.localeCompare(b.name); return bv-av; });
+      arr.sort((a,b)=>{ const av=(a as any).__sortVal, bv=(b as any).__sortVal; if(av===bv) return (a.name||'').localeCompare(b.name||''); return bv-av; });
     }
-    arr.forEach(b=>{
+    function makeCard(b: BaseItem) {
       const card=document.createElement('div');
       card.style.width='100%';
       card.style.background='var(--bg-card)';
@@ -412,23 +596,26 @@ export function render(groups: BaseGroups): void {
       card.style.gap='12px';
       card.style.alignItems='flex-start';
       // Use imageLocal if available, fallback to image (legacy)
-      const imgSrc = getImagePath(b);
-      const imgBlock = imgSrc ? `<div style='flex:0 0 110px; display:flex; align-items:flex-start; justify-content:center;'><img class='base-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${imgSrc}' alt='' style='width:110px; height:110px; object-fit:contain; image-rendering:crisp-edges;'></div>` : `<div style='flex:0 0 110px;'></div>`;
-      const implicitHtml = (b.implicitMods||[]).length ? `<div style=\"font-size:11px; margin-bottom:4px;\">${(b.implicitMods||[]).map(m=>highlight(m)).join('<br>')}</div>` : '<div style=\"font-size:10px; color:var(--text-muted); margin-bottom:4px;\">No implicit</div>';
-      const grantHtml = (b.grants||[]).length ? `<div style='font-size:10px; color:var(--accent-blue); margin-bottom:4px;'>${(b.grants||[]).map(g=>`Grants Skill: ${g.name}${g.level?` (Level ${g.level})`:''}`).join('<br>')}</div>` : '';
-      const propHtml = (b.properties||[]).length ? `<div style=\"font-size:10px; display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px;\">${(b.properties||[]).map(p=>`<span style='background:var(--bg-tertiary); padding:2px 4px; border-radius:3px;'>${p.name}: ${p.value}</span>`).join('')}</div>` : '';
+      const imgSrc = b.imageLocal || b.image;
+      const imgBlock = imgSrc ? `<div style='flex:0 0 110px; display:flex; align-items:flex-start; justify-content:center;'><img class='base-img' src="${TRANSPARENT_PLACEHOLDER}" data-orig-src='${escapeHtml(imgSrc)}' alt='' style='width:110px; height:110px; object-fit:contain; image-rendering:crisp-edges;'></div>` : `<div style='flex:0 0 110px;'></div>`;
+      const cleanedImplicits = getFormattedImplicits(b);
+      const implicitHtml = cleanedImplicits.length ? `<div style=\"font-size:11px; margin-bottom:4px;\">${cleanedImplicits.map(m=>highlight(m)).join('<br>')}</div>` : '<div style=\"font-size:10px; color:var(--text-muted); margin-bottom:4px;\">No implicit</div>';
+      const validGrants = (Array.isArray(b.grants) ? b.grants : []).filter((g): g is { name: string; level?: number } => Boolean(g && typeof g.name === 'string' && g.name.trim()));
+      const grantHtml = validGrants.length ? `<div style='font-size:10px; color:var(--accent-blue); margin-bottom:4px;'>${validGrants.map(g=>`Grants Skill: ${escapeHtml(g.name)}${g.level?` (Level ${g.level})`:''}`).join('<br>')}</div>` : '';
+      const validProps = getValidProperties(b);
+      const propHtml = validProps.length ? `<div style=\"font-size:10px; display:flex; flex-wrap:wrap; gap:4px; margin-bottom:4px;\">${validProps.map(p=>`<span style='background:var(--bg-tertiary); padding:2px 4px; border-radius:3px;'>${escapeHtml(p.name)}: ${escapeHtml(propertyValue(p))}</span>`).join('')}</div>` : '';
       const tagsLine = (b.__tags&&b.__tags.length) ? `<div style='display:flex; flex-wrap:wrap; gap:4px; margin-top:2px;'>${(b.__tags||[]).map(t=>{
         const highlightTag = (sortTag===t) || (defenseQuick.size>1 && defenseQuick.has(t as any) && ['Armour','Evasion','ES'].includes(t));
-        return `<span style=\"background:${highlightTag?'var(--accent-blue)':'var(--bg-tertiary)'}; padding:2px 6px; border-radius:4px; font-size:10px; cursor:pointer;\" data-sort-tag='${t}'>${t}</span>`;
+        return `<span style=\"background:${highlightTag?'var(--accent-blue)':'var(--bg-tertiary)'}; padding:2px 6px; border-radius:4px; font-size:10px; cursor:pointer;\" data-sort-tag='${escapeHtml(t)}'>${escapeHtml(formatTagLabel(t))}</span>`;
       }).join('')}</div>` : '';
-  const slugCandidates = buildModifierSlugCandidates(b, cat);
+      const slugCandidates = buildModifierSlugCandidates(b, cat);
       const primarySlug = slugCandidates.length ? slugCandidates[0] : '';
       const sortBadge = (sortTag && sortTag!=='Level' && (b as any).__sortVal!==-Infinity)?` <span style='font-size:11px; color:var(--accent-blue);'>(${(b as any).__sortVal})</span>`:'';
       const requiredLvl = b.requiredLevel ? ` <span class='req-level-clickable' data-req-level='${b.requiredLevel}' style='font-size:11px; color:var(--text-secondary); cursor:pointer; text-decoration:${sortTag==='Level'?'underline':'none'};' title='Click to sort by level'>(Requires ${escapeHtml(b.requirements || `Level ${b.requiredLevel}`)})</span>` : '';
       const safeName = escapeHtml(b.name || '');
       const safeSlug = escapeHtml(primarySlug);
       const modButton = primarySlug
-        ? `<button class='base-modifiers-btn' data-mod-cat='${safeSlug}' title='Open modifiers for ${safeName}' aria-label='Open modifiers for ${safeName}' style='border:1px solid var(--border-color); background:var(--bg-tertiary); color:var(--text-secondary); width:26px; height:26px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; cursor:pointer; transition:background 0.15s ease;'>✦</button>`
+        ? `<button class='base-modifiers-btn' data-mod-cat='${safeSlug}' data-mod-candidates='${escapeHtml(JSON.stringify(slugCandidates))}' title='Open modifiers for ${safeName}' aria-label='Open modifiers for ${safeName}' style='border:1px solid var(--border-color); background:var(--bg-tertiary); color:var(--text-secondary); width:26px; height:26px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; cursor:pointer; transition:background 0.15s ease;'>✦</button>`
         : '';
       const headerLine = `<div style='display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;'>
         <div style='font-weight:600; font-size:15px;'>${safeName}${requiredLvl}${sortBadge}</div>
@@ -439,105 +626,59 @@ export function render(groups: BaseGroups): void {
         ${implicitHtml}${grantHtml}${propHtml}${tagsLine}
       </div>`;
       card.innerHTML = imgBlock + right;
-      listEl.appendChild(card);
+      return card;
+    }
 
-      if (primarySlug) {
-        const btn = card.querySelector<HTMLButtonElement>('button.base-modifiers-btn');
-        if (btn) {
-          if (slugCandidates.length) {
-            try {
-              btn.dataset.modCandidates = JSON.stringify(slugCandidates);
-            } catch {
-              btn.dataset.modCandidates = slugCandidates.join('|');
-            }
-            btn.setAttribute('data-mod-cat', slugCandidates[0]);
-          }
-          btn.addEventListener('click', (ev) => {
-            ev.preventDefault();
-            ev.stopPropagation();
-            const currentTarget = ev.currentTarget as HTMLElement;
-            let slugs: string[] = [];
-            const rawCandidates = currentTarget?.dataset?.modCandidates || '';
-            if (rawCandidates) {
-              try {
-                const parsed = JSON.parse(rawCandidates);
-                if (Array.isArray(parsed)) {
-                  slugs = parsed.map((entry) => String(entry)).filter(Boolean);
-                }
-              } catch {
-                slugs = rawCandidates.split('|').map((entry) => entry.trim()).filter(Boolean);
-              }
-            }
-            if (!slugs.length) {
-              const fallback = currentTarget.getAttribute('data-mod-cat');
-              if (fallback) slugs = [fallback];
-            }
-            if (!slugs.length) return;
-            try {
-              (window as any).openModifiersCategory?.(slugs, { bypassDebounce: true });
-            } catch (err) {
-              console.warn('[Bases] Failed to open modifiers category via helper:', slugs, err);
-              try {
-                const select = document.getElementById('categorySelect') as HTMLSelectElement | null;
-                if (select) {
-                  const optionList = Array.from(select.options || []);
-                  let resolved = '';
-                  for (const candidate of slugs) {
-                    const match = optionList.find(opt => (opt.value || '').toUpperCase() === candidate.toUpperCase());
-                    if (match) {
-                      resolved = match.value;
-                      break;
-                    }
-                  }
-                  if (!resolved) {
-                    // Final attempt: try first candidate verbatim
-                    resolved = slugs[0];
-                  }
-                  select.value = resolved;
-                }
-                (window as any).setView?.('modifiers');
-                (window as any).switchCategory?.();
-              } catch (fallbackErr) {
-                console.warn('[Bases] Fallback category switch failed:', fallbackErr);
-              }
-            }
-          });
-        }
-      }
-    });
-
-    // Standardized fallback & local path resolution
-    bindImageFallback(listEl, 'img.base-img', `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="12" font-family="sans-serif">?</text></svg>`, 0.5);
-
-    listEl.querySelectorAll('[data-sort-tag]').forEach(el=>{
-      el.addEventListener('click',(e)=>{
-        e.stopPropagation();
-        const t=(e.currentTarget as HTMLElement).getAttribute('data-sort-tag');
-        const sortable=['Armour','Evasion','ES','AttackSpeed','Crit','Physical','Fire','Cold','Lightning','Chaos','Elemental','Life','Mana','Block','Move'];
-        if(!t || !sortable.includes(t)) return;
-        if(sortTag===t as any){ sortTag=null; } else { sortTag=t as any; sortDir='desc'; }
-        levelSortCycle = 0; // reset level sort when using other sorts
-        build();
-        panel.scrollTo({ top:0, behavior:'smooth' });
+    // Keep the first results synchronous. Cap node count too, since the overlay
+    // measures the new elements for text scaling after each batch is attached.
+    let index = 0;
+    function appendBatch() {
+      const batch = document.createDocumentFragment();
+      const end = Math.min(arr.length, index + (index === 0 ? 16 : 32));
+      const deadline = performance.now() + 4;
+      do {
+        batch.appendChild(makeCard(arr[index++]));
+      } while (index < end && performance.now() < deadline);
+      bindImageFallback(batch, 'img.base-img', `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="12" font-family="sans-serif">?</text></svg>`, 0.5);
+      listEl.appendChild(batch);
+      if (index >= arr.length) return;
+      const frame = requestAnimationFrame(() => {
+        if (pendingFrame !== frame) return;
+        pendingFrame = undefined;
+        if (listEl.isConnected && panel.contains(listEl) && panel.style.display !== 'none') appendBatch();
       });
-    });
-
-    // Level requirement click handler (tri-state: none -> asc -> desc -> none)
-    listEl.querySelectorAll('.req-level-clickable').forEach(el=>{
-      el.addEventListener('click',(e)=>{
-        e.stopPropagation();
-        levelSortCycle = (levelSortCycle + 1) % 3 as 0|1|2;
-        if(levelSortCycle === 0) {
-          sortTag = null; // no sort
-        } else {
-          sortTag = 'Level';
-          sortDir = levelSortCycle === 1 ? 'asc' : 'desc';
-        }
-        build();
-        panel.scrollTo({ top:0, behavior:'smooth' });
-      });
-    });
+      pendingFrame = frame;
+    }
+    if (arr.length) appendBatch();
   }
+
+  function cycleLevelSort() {
+    levelSortCycle = (levelSortCycle + 1) % 3 as 0|1|2;
+    sortTag = levelSortCycle ? 'Level' : null;
+    sortDir = levelSortCycle === 1 ? 'asc' : 'desc';
+  }
+
+  listEl.addEventListener('click', (event) => {
+    const target = (event.target as Element).closest<HTMLElement>('button.base-modifiers-btn, .req-level-clickable, [data-sort-tag]');
+    if (!target || !listEl.contains(target)) return;
+    event.stopPropagation();
+    if (target.classList.contains('base-modifiers-btn')) {
+      event.preventDefault();
+      openModifiers(target);
+      return;
+    }
+    if (target.classList.contains('req-level-clickable')) {
+      cycleLevelSort();
+    } else {
+      const tag = target.dataset.sortTag;
+      if (!tag || !Object.hasOwn(propMatchers, tag)) return;
+      sortTag = sortTag === tag ? null : tag as keyof typeof propMatchers;
+      sortDir = 'desc';
+      levelSortCycle = 0;
+    }
+    build();
+    panel.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   function renderDefenseQuick(){
     if(!quickWrap) return; quickWrap.innerHTML='';
@@ -560,14 +701,7 @@ export function render(groups: BaseGroups): void {
       btn.style.color= active ? '#fff':'var(--text-primary)';
       btn.addEventListener('click',()=>{
         if(d.k==='Level') {
-          // Tri-state level sort
-          levelSortCycle = (levelSortCycle + 1) % 3 as 0|1|2;
-          if(levelSortCycle === 0) {
-            sortTag = null;
-          } else {
-            sortTag = 'Level';
-            sortDir = levelSortCycle === 1 ? 'asc' : 'desc';
-          }
+          cycleLevelSort();
         } else {
           if(active){ defenseQuick.delete(d.k as any); }
           else { defenseQuick.add(d.k as any); }
@@ -621,17 +755,4 @@ export function render(groups: BaseGroups): void {
   renderTagFilters();
   renderDefenseQuick();
   build();
-}
-
-export async function reload(): Promise<void> {
-  const panel = ensurePanel();
-  panel.querySelector('.no-mods')?.remove();
-  const loader = document.createElement('div'); loader.className='no-mods'; loader.textContent='Reloading...'; panel.appendChild(loader);
-  try {
-    const data = await (window as any).electronAPI.getBases();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Bases (${data?.error||'unknown'})</div>`; return; }
-    render(data.bases || {});
-  } catch {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed</div>`;
-  }
 }

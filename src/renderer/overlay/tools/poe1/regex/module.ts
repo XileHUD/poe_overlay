@@ -77,10 +77,10 @@ const CATEGORY_LABELS = new Map();
 const AVAILABLE_CATEGORIES: ReadonlyArray<{ key: string; label: string }> = [];
 
 const UTILITY_DEFINITIONS: readonly UtilityDefinition[] = [
-  { key: 'quantity', label: 'Quantity of at least', token: 'm q', wrapQuantity: true },
+  { key: 'quantity', label: 'Item Quantity of at least', token: 'm q', wrapQuantity: true },
   { key: 'packSize', label: 'Pack Size of at least', token: 'iz', wrapQuantity: true },
-  { key: 'maps', label: 'More maps of at least', token: 'ps:', wrapQuantity: true },
-  { key: 'rarity', label: 'Item rarity of at least', token: 'm r.*y', wrapQuantity: true }
+  { key: 'maps', label: 'More Maps of at least', token: 'ps:', wrapQuantity: true },
+  { key: 'rarity', label: 'Item Rarity of at least', token: 'm r.*y', wrapQuantity: true }
 ];
 
 const state: UiState = {
@@ -374,14 +374,16 @@ function createModRow(mod: RegexMod): HTMLElement {
   const status = state.include.has(mod.id) ? 'include' : state.exclude.has(mod.id) ? 'exclude' : 'neutral';
   row.dataset.state = status;
 
-  // Split mod text by pipe to separate main text from bonuses
+  // Split mod text by pipe to separate multi-line mod text from map reward bonuses
   const parts = mod.display.split('|');
-  const mainText = parts.slice(0, -1).join('|') || parts[0];
-  const bonuses = parts.length > 1 && parts[parts.length - 1].includes('+') ? parts[parts.length - 1] : '';
+  const lastPart = parts.length > 1 ? parts[parts.length - 1].trim() : '';
+  const hasBonuses = /^\+\d+%\s+(Pack|Rarity|Quant|Currency|Maps|Scarabs)\b/.test(lastPart);
+  const mainParts = hasBonuses ? parts.slice(0, -1) : parts;
+  const bonuses = hasBonuses ? lastPart : '';
 
   const title = document.createElement('div');
   title.className = 'poe1-regex-label';
-  title.textContent = bonuses ? mainText : mod.display;
+  title.textContent = mainParts.join(' • ');
   row.appendChild(title);
 
   const meta = document.createElement('div');
@@ -462,12 +464,12 @@ function renderQualityControls(panel: HTMLElement): void {
   container.innerHTML = '';
   
   const qualityDefs = [
-    { key: 'regular', label: 'Quality of' },
-    { key: 'packSize', label: 'Quality (pack size)' },
-    { key: 'rarity', label: 'Quality (rarity)' },
-    { key: 'currency', label: 'Quality (currency)' },
-    { key: 'divination', label: 'Quality (divination)' },
-    { key: 'scarab', label: 'Quality (scarab)' }
+    { key: 'regular', label: 'Quality of at least' },
+    { key: 'packSize', label: 'Quality (Pack Size)' },
+    { key: 'rarity', label: 'Quality (Rarity)' },
+    { key: 'currency', label: 'Quality (Currency)' },
+    { key: 'divination', label: 'Quality (Divination)' },
+    { key: 'scarab', label: 'Quality (Scarab)' }
   ] as const;
 
   qualityDefs.forEach(def => {

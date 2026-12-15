@@ -3828,7 +3828,7 @@
     "category": "Body_Armours_dex",
     "domain": "eldritch_eater",
     "side": "none",
-    "text_plain": "#% reduced Reflected Damage takenWhile a Unique Enemy is in your Presence, #% reduced Reflected Damage takenWhile a Pinnacle Atlas Boss is in your Presence, #% reduced Reflected Damage takenMinions take #% reduced Reflected DamageWhile a Unique Enemy is in your Presence, Minions take #% reduced Reflected DamageWhile a Pinnacle Atlas Boss is in your Presence, Minions take #% reduced Reflected Damage",
+    "text_plain": "Prevent #% of Reflected DamageWhile a Unique Enemy is in your Presence, Prevent #% of Reflected DamageWhile a Pinnacle Atlas Boss is in your Presence, Prevent #% of Reflected DamageMinions prevent #% of Reflected Damage they would takeWhile a Unique Enemy is in your Presence, Minions prevent #% of Reflected Damage they would takeWhile a Pinnacle Atlas Boss is in your Presence, Minions prevent #% of Reflected Damage they would take",
     "tier": 30,
     "ilvl": 75,
     "weight": 13020,
@@ -3838,210 +3838,210 @@
       {
         "tier_name": "Lesser Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 45% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +45% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Greater Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 50% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +50% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 55% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +55% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 60% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +60% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 65% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +65% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 70% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +70% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Greater Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 65% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +65% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 70% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +70% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 75% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +75% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 80% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +80% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 85% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +85% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, 85% reduced Reflected Damage taken",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Prevent +85% of Reflected Damage",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, 90% reduced Reflected Damage taken",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Prevent +90% of Reflected Damage",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, 95% reduced Reflected Damage taken",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Prevent +95% of Reflected Damage",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, 100% reduced Reflected Damage taken",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Prevent +100% of Reflected Damage",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Lesser Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 Minions take 45% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +45% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Greater Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 Minions take 50% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +50% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 Minions take 55% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +55% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 Minions take 60% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +60% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 Minions take 65% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +65% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 Minions take 70% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +70% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Greater Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 65% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +65% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 70% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +70% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 75% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +75% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 80% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +80% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 85% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +85% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions take 85% reduced Reflected Damage",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions prevent +85% of Reflected Damage they would take",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions take 90% reduced Reflected Damage",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions prevent +90% of Reflected Damage they would take",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions take 95% reduced Reflected Damage",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions prevent +95% of Reflected Damage they would take",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions take 100% reduced Reflected Damage",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions prevent +100% of Reflected Damage they would take",
         "weight": 140,
         "weight_pct": 0.088
       }
@@ -22599,115 +22599,117 @@
     "category": "Helmets_dex",
     "domain": "eldritch_searing",
     "side": "none",
-    "text_plain": "#% reduced Mana Cost of AttacksWhile a Unique Enemy is in your Presence, #% reduced Mana Cost of AttacksWhile a Pinnacle Atlas Boss is in your Presence, #% reduced Mana Cost of Attacks",
+    "text_plain": "#% increased Mana Cost EfficiencyWhile a Unique Enemy is in your Presence, #% increased Mana Cost EfficiencyWhile a Pinnacle Atlas Boss is in your Presence, #% increased Mana Cost Efficiency",
     "tier": 15,
     "ilvl": 75,
     "weight": 6510,
     "weight_pct": 4.142,
-    "tags": [],
+    "tags": [
+      "mana"
+    ],
     "tiers": [
       {
         "tier_name": "Lesser Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 (19–20)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (25–26)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Greater Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 (21–22)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (27–28)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Grand Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 (23–24)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (29–30)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Exceptional Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 (25–26)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (31–32)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 (27–28)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (33–34)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 (29–30)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (35–36)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Greater Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (27–28)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (37–38)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Grand Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (29–30)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (39–40)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Exceptional Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (31–32)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (41–42)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (33–34)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (43–44)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (35–36)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (45–46)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Grand Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (35–36)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (48–49)% increased Mana Cost Efficiency",
         "weight": 140,
         "weight_pct": 0.089
       },
       {
         "tier_name": "Exceptional Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (37–38)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (50–51)% increased Mana Cost Efficiency",
         "weight": 140,
         "weight_pct": 0.089
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (39–40)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (52–53)% increased Mana Cost Efficiency",
         "weight": 140,
         "weight_pct": 0.089
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (41–42)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (54–55)% increased Mana Cost Efficiency",
         "weight": 140,
         "weight_pct": 0.089
       }

@@ -1,0 +1,395 @@
+{
+  "name": "Arcane Link",
+  "slug": "Arcane_Link",
+  "metadata": {
+    "Tags": "Spell, Duration, Link, Lightning, Arcane",
+    "Level": "(1-20)",
+    "Cost": "(30-65.33) Mana per second",
+    "Cast Time": "0.50 sec",
+    "Requires Level": "34",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Drop level": "34",
+    "Item class": "Skill Gem",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemArcaneLink"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "34",
+      "Int": "79",
+      "Mana per second": "30",
+      "Base duration (s)": "8",
+      "Added Lightning Damage": "39, 59",
+      "Experience": "252595"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "36",
+      "Int": "83",
+      "Mana per second": "32",
+      "Base duration (s)": "8.1",
+      "Added Lightning Damage": "44, 66",
+      "Experience": "314394"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "38",
+      "Int": "88",
+      "Mana per second": "34.33",
+      "Base duration (s)": "8.2",
+      "Added Lightning Damage": "49, 73",
+      "Experience": "388734"
+    },
+    {
+      "Level": "4",
+      "Requires Level": "40",
+      "Int": "92",
+      "Mana per second": "36",
+      "Base duration (s)": "8.3",
+      "Added Lightning Damage": "54, 81",
+      "Experience": "477437"
+    },
+    {
+      "Level": "5",
+      "Requires Level": "42",
+      "Int": "96",
+      "Mana per second": "38",
+      "Base duration (s)": "8.4",
+      "Added Lightning Damage": "60, 90",
+      "Experience": "583786"
+    },
+    {
+      "Level": "6",
+      "Requires Level": "44",
+      "Int": "100",
+      "Mana per second": "40",
+      "Base duration (s)": "8.5",
+      "Added Lightning Damage": "66, 99",
+      "Experience": "710359"
+    },
+    {
+      "Level": "7",
+      "Requires Level": "46",
+      "Int": "104",
+      "Mana per second": "41.67",
+      "Base duration (s)": "8.6",
+      "Added Lightning Damage": "73, 109",
+      "Experience": "1355511"
+    },
+    {
+      "Level": "8",
+      "Requires Level": "48",
+      "Int": "109",
+      "Mana per second": "43.67",
+      "Base duration (s)": "8.7",
+      "Added Lightning Damage": "81, 121",
+      "Experience": "1138877"
+    },
+    {
+      "Level": "9",
+      "Requires Level": "50",
+      "Int": "113",
+      "Mana per second": "46",
+      "Base duration (s)": "8.8",
+      "Added Lightning Damage": "89, 133",
+      "Experience": "1368233"
+    },
+    {
+      "Level": "10",
+      "Requires Level": "52",
+      "Int": "117",
+      "Mana per second": "48",
+      "Base duration (s)": "8.9",
+      "Added Lightning Damage": "98, 146",
+      "Experience": "1638338"
+    },
+    {
+      "Level": "11",
+      "Requires Level": "54",
+      "Int": "121",
+      "Mana per second": "49.67",
+      "Base duration (s)": "9",
+      "Added Lightning Damage": "107, 161",
+      "Experience": "1956648"
+    },
+    {
+      "Level": "12",
+      "Requires Level": "56",
+      "Int": "125",
+      "Mana per second": "51.67",
+      "Base duration (s)": "9.1",
+      "Added Lightning Damage": "118, 177",
+      "Experience": "3655184"
+    },
+    {
+      "Level": "13",
+      "Requires Level": "58",
+      "Int": "130",
+      "Mana per second": "53.67",
+      "Base duration (s)": "9.2",
+      "Added Lightning Damage": "129, 194",
+      "Experience": "3017327"
+    },
+    {
+      "Level": "14",
+      "Requires Level": "60",
+      "Int": "134",
+      "Mana per second": "56",
+      "Base duration (s)": "9.3",
+      "Added Lightning Damage": "142, 213",
+      "Experience": "3576232"
+    },
+    {
+      "Level": "15",
+      "Requires Level": "62",
+      "Int": "138",
+      "Mana per second": "57.67",
+      "Base duration (s)": "9.4",
+      "Added Lightning Damage": "155, 233",
+      "Experience": "9164731"
+    },
+    {
+      "Level": "16",
+      "Requires Level": "64",
+      "Int": "142",
+      "Mana per second": "59.67",
+      "Base duration (s)": "9.5",
+      "Added Lightning Damage": "170, 255",
+      "Experience": "17861428"
+    },
+    {
+      "Level": "17",
+      "Requires Level": "66",
+      "Int": "146",
+      "Mana per second": "61.67",
+      "Base duration (s)": "9.6",
+      "Added Lightning Damage": "186, 279",
+      "Experience": "46032386"
+    },
+    {
+      "Level": "18",
+      "Requires Level": "68",
+      "Int": "151",
+      "Mana per second": "63.33",
+      "Base duration (s)": "9.7",
+      "Added Lightning Damage": "203, 305",
+      "Experience": "87248039"
+    },
+    {
+      "Level": "19",
+      "Requires Level": "69",
+      "Int": "153",
+      "Mana per second": "64.67",
+      "Base duration (s)": "9.8",
+      "Added Lightning Damage": "213, 319",
+      "Experience": "157972052"
+    },
+    {
+      "Level": "20",
+      "Requires Level": "70",
+      "Int": "155",
+      "Mana per second": "65.33",
+      "Base duration (s)": "9.9",
+      "Added Lightning Damage": "222, 333",
+      "Experience": ""
+    },
+    {
+      "Level": "21",
+      "Requires Level": "72",
+      "Int": "159",
+      "Mana per second": "67.67",
+      "Base duration (s)": "10",
+      "Added Lightning Damage": "243, 364",
+      "Experience": ""
+    },
+    {
+      "Level": "22",
+      "Requires Level": "74",
+      "Int": "163",
+      "Mana per second": "69.67",
+      "Base duration (s)": "10.1",
+      "Added Lightning Damage": "265, 397",
+      "Experience": ""
+    },
+    {
+      "Level": "23",
+      "Requires Level": "76",
+      "Int": "167",
+      "Mana per second": "71.33",
+      "Base duration (s)": "10.2",
+      "Added Lightning Damage": "289, 433",
+      "Experience": ""
+    },
+    {
+      "Level": "24",
+      "Requires Level": "78",
+      "Int": "172",
+      "Mana per second": "73.33",
+      "Base duration (s)": "10.3",
+      "Added Lightning Damage": "315, 472",
+      "Experience": ""
+    },
+    {
+      "Level": "25",
+      "Requires Level": "80",
+      "Int": "176",
+      "Mana per second": "75.33",
+      "Base duration (s)": "10.4",
+      "Added Lightning Damage": "343, 514",
+      "Experience": ""
+    },
+    {
+      "Level": "26",
+      "Requires Level": "82",
+      "Int": "180",
+      "Mana per second": "77.67",
+      "Base duration (s)": "10.5",
+      "Added Lightning Damage": "373, 560",
+      "Experience": ""
+    },
+    {
+      "Level": "27",
+      "Requires Level": "84",
+      "Int": "184",
+      "Mana per second": "79.33",
+      "Base duration (s)": "10.6",
+      "Added Lightning Damage": "406, 609",
+      "Experience": ""
+    },
+    {
+      "Level": "28",
+      "Requires Level": "86",
+      "Int": "188",
+      "Mana per second": "81.33",
+      "Base duration (s)": "10.7",
+      "Added Lightning Damage": "442, 663",
+      "Experience": ""
+    },
+    {
+      "Level": "29",
+      "Requires Level": "88",
+      "Int": "193",
+      "Mana per second": "83.33",
+      "Base duration (s)": "10.8",
+      "Added Lightning Damage": "480, 720",
+      "Experience": ""
+    },
+    {
+      "Level": "30",
+      "Requires Level": "90",
+      "Int": "197",
+      "Mana per second": "85",
+      "Base duration (s)": "10.9",
+      "Added Lightning Damage": "522, 783",
+      "Experience": ""
+    },
+    {
+      "Level": "31",
+      "Requires Level": "91",
+      "Int": "199",
+      "Mana per second": "86.33",
+      "Base duration (s)": "11",
+      "Added Lightning Damage": "544, 816",
+      "Experience": ""
+    },
+    {
+      "Level": "32",
+      "Requires Level": "92",
+      "Int": "201",
+      "Mana per second": "87",
+      "Base duration (s)": "11.05",
+      "Added Lightning Damage": "567, 851",
+      "Experience": ""
+    },
+    {
+      "Level": "33",
+      "Requires Level": "93",
+      "Int": "203",
+      "Mana per second": "88.33",
+      "Base duration (s)": "11.1",
+      "Added Lightning Damage": "591, 886",
+      "Experience": ""
+    },
+    {
+      "Level": "34",
+      "Requires Level": "94",
+      "Int": "205",
+      "Mana per second": "89.33",
+      "Base duration (s)": "11.15",
+      "Added Lightning Damage": "616, 924",
+      "Experience": ""
+    },
+    {
+      "Level": "35",
+      "Requires Level": "95",
+      "Int": "207",
+      "Mana per second": "90",
+      "Base duration (s)": "11.2",
+      "Added Lightning Damage": "642, 962",
+      "Experience": ""
+    },
+    {
+      "Level": "36",
+      "Requires Level": "96",
+      "Int": "209",
+      "Mana per second": "91.33",
+      "Base duration (s)": "11.25",
+      "Added Lightning Damage": "668, 1003",
+      "Experience": ""
+    },
+    {
+      "Level": "37",
+      "Requires Level": "97",
+      "Int": "211",
+      "Mana per second": "92",
+      "Base duration (s)": "11.3",
+      "Added Lightning Damage": "696, 1045",
+      "Experience": ""
+    },
+    {
+      "Level": "38",
+      "Requires Level": "98",
+      "Int": "214",
+      "Mana per second": "93",
+      "Base duration (s)": "11.35",
+      "Added Lightning Damage": "725, 1088",
+      "Experience": ""
+    },
+    {
+      "Level": "39",
+      "Requires Level": "99",
+      "Int": "216",
+      "Mana per second": "94.33",
+      "Base duration (s)": "11.4",
+      "Added Lightning Damage": "756, 1133",
+      "Experience": ""
+    },
+    {
+      "Level": "40",
+      "Requires Level": "100",
+      "Int": "218",
+      "Mana per second": "95",
+      "Base duration (s)": "11.45",
+      "Added Lightning Damage": "787, 1180",
+      "Experience": ""
+    }
+  ],
+  "description": "Targets an allied player to apply a buff which links you to them for a duration. While linked, they deal additional lightning damage based on your mana. If the target dies while linked, you will also die. This skill cannot be triggered, or used by Totems, Traps, or Mines.",
+  "stats": [
+    "Base duration is (8.00-9.90) seconds",
+    "Linked target gains Added Lightning Damage equal to 3% of your Maximum Mana",
+    "Linked target gains (39-222) to (59-333) Added Lightning Damage",
+    "Link breaks if target leaves range or line of sight for 4 seconds",
+    "Maximum 1 Link from any source per target",
+    "You die if Linked target dies"
+  ],
+  "gemDescription": "Targets an allied player to apply a buff which links you to them for a duration. While linked, they deal additional lightning damage based on your mana. If the target dies while linked, you will also die. This skill cannot be triggered, or used by Totems, Traps, or Mines.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": [
+    {
+      "text": "+(0-1.5) seconds to base duration",
+      "values": []
+    }
+  ]
+}

@@ -10,9 +10,9 @@
           "criticalStrikeChance": 7.3,
           "attacksPerSecond": 1.6,
           "weaponRange": 1.1,
-          "levelReq": 3,
           "dexReq": 11,
-          "intReq": 11
+          "intReq": 11,
+          "dropLevel": 3
         },
         "implicitMods": [
           "Grants 3 Life per Enemy Hit"
@@ -151,7 +151,8 @@
           "intReq": 67
         },
         "implicitMods": [
-          "Grants 15 Life per Enemy HitGrants 6 Mana per Enemy Hit"
+          "Grants 15 Life per Enemy Hit",
+          "Grants 6 Mana per Enemy Hit"
         ],
         "imageLocal": "claws/double_claw.webp"
       },
@@ -287,7 +288,8 @@
           "intReq": 103
         },
         "implicitMods": [
-          "Grants 28 Life per Enemy HitGrants 10 Mana per Enemy Hit"
+          "Grants 28 Life per Enemy Hit",
+          "Grants 10 Mana per Enemy Hit"
         ],
         "imageLocal": "claws/twin_claw.webp"
       },
@@ -423,7 +425,8 @@
           "intReq": 121
         },
         "implicitMods": [
-          "Grants 38 Life per Enemy HitGrants 14 Mana per Enemy Hit"
+          "Grants 38 Life per Enemy Hit",
+          "Grants 14 Mana per Enemy Hit"
         ],
         "imageLocal": "claws/gemini_claw.webp"
       },
@@ -492,7 +495,7 @@
           "intReq": 6
         },
         "implicitMods": [
-          "30% increased Global Critical Strike Chance"
+          "(40–45)% increased Global Critical Strike Chance"
         ],
         "imageLocal": "daggers/glass_shank.webp"
       },
@@ -509,7 +512,7 @@
           "intReq": 11
         },
         "implicitMods": [
-          "30% increased Global Critical Strike Chance"
+          "(40–45)% increased Global Critical Strike Chance"
         ],
         "imageLocal": "daggers/skinning_knife.webp"
       },
@@ -526,7 +529,7 @@
           "intReq": 30
         },
         "implicitMods": [
-          "30% increased Global Critical Strike Chance"
+          "(40–45)% increased Global Critical Strike Chance"
         ],
         "imageLocal": "daggers/stiletto.webp"
       },
@@ -560,7 +563,7 @@
           "intReq": 44
         },
         "implicitMods": [
-          "30% increased Global Critical Strike Chance"
+          "(40–45)% increased Global Critical Strike Chance"
         ],
         "imageLocal": "daggers/flaying_knife.webp"
       },
@@ -577,7 +580,7 @@
           "intReq": 72
         },
         "implicitMods": [
-          "30% increased Global Critical Strike Chance"
+          "(40–45)% increased Global Critical Strike Chance"
         ],
         "imageLocal": "daggers/poignard.webp"
       },
@@ -611,7 +614,7 @@
           "intReq": 78
         },
         "implicitMods": [
-          "30% increased Global Critical Strike Chance"
+          "(40–45)% increased Global Critical Strike Chance"
         ],
         "imageLocal": "daggers/gutting_knife.webp"
       },
@@ -628,7 +631,7 @@
           "intReq": 113
         },
         "implicitMods": [
-          "30% increased Global Critical Strike Chance"
+          "(40–45)% increased Global Critical Strike Chance"
         ],
         "imageLocal": "daggers/ambusher.webp"
       },
@@ -712,6 +715,316 @@
           "intReq": 6
         },
         "imageLocal": "daggers/ethereal_blade.webp"
+      }
+    ],
+    "Rune_Daggers": [
+      {
+        "name": "Carving Knife",
+        "properties": {
+          "physicalDamageMin": 3,
+          "physicalDamageMax": 26,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.45,
+          "weaponRange": 1,
+          "levelReq": 10,
+          "dexReq": 18,
+          "intReq": 26
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/carving_knife.webp"
+      },
+      {
+        "name": "Boot Knife",
+        "properties": {
+          "physicalDamageMin": 8,
+          "physicalDamageMax": 34,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.45,
+          "weaponRange": 1,
+          "levelReq": 20,
+          "dexReq": 31,
+          "intReq": 45
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/boot_knife.webp"
+      },
+      {
+        "name": "Copper Kris",
+        "properties": {
+          "physicalDamageMin": 10,
+          "physicalDamageMax": 41,
+          "criticalStrikeChance": 9,
+          "attacksPerSecond": 1.3,
+          "weaponRange": 1,
+          "levelReq": 24,
+          "dexReq": 28,
+          "intReq": 60
+        },
+        "implicitMods": [
+          "(60–65)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/copper_kris.webp"
+      },
+      {
+        "name": "Skean",
+        "properties": {
+          "physicalDamageMin": 11,
+          "physicalDamageMax": 43,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.45,
+          "weaponRange": 1,
+          "levelReq": 28,
+          "dexReq": 42,
+          "intReq": 60
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/skean.webp"
+      },
+      {
+        "name": "Imp Dagger",
+        "properties": {
+          "physicalDamageMin": 15,
+          "physicalDamageMax": 59,
+          "criticalStrikeChance": 9,
+          "attacksPerSecond": 1.2,
+          "weaponRange": 1,
+          "levelReq": 32,
+          "dexReq": 36,
+          "intReq": 78
+        },
+        "implicitMods": [
+          "(50–55)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/imp_dagger.webp"
+      },
+      {
+        "name": "Butcher Knife",
+        "properties": {
+          "physicalDamageMin": 7,
+          "physicalDamageMax": 62,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.4,
+          "weaponRange": 1,
+          "levelReq": 38,
+          "dexReq": 55,
+          "intReq": 79
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/butcher_knife.webp"
+      },
+      {
+        "name": "Boot Blade",
+        "properties": {
+          "physicalDamageMin": 15,
+          "physicalDamageMax": 59,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.4,
+          "weaponRange": 1,
+          "levelReq": 44,
+          "dexReq": 63,
+          "intReq": 90
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/boot_blade.webp"
+      },
+      {
+        "name": "Golden Kris",
+        "properties": {
+          "physicalDamageMin": 19,
+          "physicalDamageMax": 75,
+          "criticalStrikeChance": 9,
+          "attacksPerSecond": 1.2,
+          "weaponRange": 1,
+          "levelReq": 47,
+          "dexReq": 51,
+          "intReq": 110
+        },
+        "implicitMods": [
+          "(60–65)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/golden_kris.webp"
+      },
+      {
+        "name": "Royal Skean",
+        "properties": {
+          "physicalDamageMin": 16,
+          "physicalDamageMax": 64,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.45,
+          "weaponRange": 1,
+          "levelReq": 50,
+          "dexReq": 71,
+          "intReq": 102
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/royal_skean.webp"
+      },
+      {
+        "name": "Fiend Dagger",
+        "properties": {
+          "physicalDamageMin": 22,
+          "physicalDamageMax": 87,
+          "criticalStrikeChance": 9,
+          "attacksPerSecond": 1.2,
+          "weaponRange": 1,
+          "levelReq": 53,
+          "dexReq": 58,
+          "intReq": 123
+        },
+        "implicitMods": [
+          "(50–55)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/fiend_dagger.webp"
+      },
+      {
+        "name": "Slaughter Knife",
+        "properties": {
+          "physicalDamageMin": 10,
+          "physicalDamageMax": 86,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.4,
+          "weaponRange": 1,
+          "levelReq": 58,
+          "dexReq": 81,
+          "intReq": 117
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/slaughter_knife.webp"
+      },
+      {
+        "name": "Ezomyte Dagger",
+        "properties": {
+          "physicalDamageMin": 20,
+          "physicalDamageMax": 79,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.4,
+          "weaponRange": 1,
+          "levelReq": 62,
+          "dexReq": 95,
+          "intReq": 131
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/ezomyte_dagger.webp"
+      },
+      {
+        "name": "Platinum Kris",
+        "properties": {
+          "physicalDamageMin": 24,
+          "physicalDamageMax": 95,
+          "criticalStrikeChance": 9,
+          "attacksPerSecond": 1.2,
+          "weaponRange": 1,
+          "levelReq": 64,
+          "dexReq": 76,
+          "intReq": 149
+        },
+        "implicitMods": [
+          "(60–65)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/platinum_kris.webp"
+      },
+      {
+        "name": "Imperial Skean",
+        "properties": {
+          "physicalDamageMin": 18,
+          "physicalDamageMax": 73,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.5,
+          "weaponRange": 1,
+          "levelReq": 66,
+          "dexReq": 95,
+          "intReq": 131
+        },
+        "implicitMods": [
+          "(40–45)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/imperial_skean.webp"
+      },
+      {
+        "name": "Demon Dagger",
+        "properties": {
+          "physicalDamageMin": 24,
+          "physicalDamageMax": 97,
+          "criticalStrikeChance": 9,
+          "attacksPerSecond": 1.2,
+          "weaponRange": 1,
+          "levelReq": 68,
+          "dexReq": 76,
+          "intReq": 149
+        },
+        "implicitMods": [
+          "(50–55)% increased Global Critical Strike Chance"
+        ],
+        "imageLocal": "daggers/demon_dagger.webp"
+      },
+      {
+        "name": "Flickerflame Blade",
+        "properties": {
+          "physicalDamageMin": 12,
+          "physicalDamageMax": 47,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.45,
+          "weaponRange": 1,
+          "levelReq": 30,
+          "dexReq": 54,
+          "intReq": 54
+        },
+        "implicitMods": [
+          "Trigger Level 10 Flame Dash when you use a Socketed Skill"
+        ],
+        "imageLocal": "daggers/flickerflame_blade.webp"
+      },
+      {
+        "name": "Flashfire Blade",
+        "properties": {
+          "physicalDamageMin": 18,
+          "physicalDamageMax": 73,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.45,
+          "weaponRange": 1,
+          "levelReq": 50,
+          "dexReq": 86,
+          "intReq": 86
+        },
+        "implicitMods": [
+          "Trigger Level 20 Flame Dash when you use a Socketed Skill",
+          "20% increased Cooldown Recovery Rate of Travel Skills"
+        ],
+        "imageLocal": "daggers/flashfire_blade.webp"
+      },
+      {
+        "name": "Infernal Blade",
+        "properties": {
+          "physicalDamageMin": 21,
+          "physicalDamageMax": 85,
+          "criticalStrikeChance": 8.5,
+          "attacksPerSecond": 1.45,
+          "weaponRange": 1,
+          "levelReq": 70,
+          "dexReq": 121,
+          "intReq": 121
+        },
+        "implicitMods": [
+          "Trigger Level 30 Flame Dash when you use a Socketed Skill",
+          "40% increased Cooldown Recovery Rate of Travel Skills"
+        ],
+        "imageLocal": "daggers/infernal_blade.webp"
       }
     ],
     "Wands": [
@@ -920,7 +1233,7 @@
           "intReq": 179
         },
         "implicitMods": [
-          "Adds (18–36) to (53–59) Fire Damage to Spells and Attacks"
+          "(30–34)% increased Spell Damage"
         ],
         "imageLocal": "wands/demons_horn.webp"
       },
@@ -950,7 +1263,7 @@
           "intReq": 212
         },
         "implicitMods": [
-          "Adds (14–29) to (42–47) Cold Damage to Spells and Attacks"
+          "(31–35)% increased Spell Damage"
         ],
         "imageLocal": "wands/opal_wand.webp"
       },
@@ -965,7 +1278,7 @@
           "intReq": 212
         },
         "implicitMods": [
-          "Adds (3–5) to (70–82) Lightning Damage to Spells and Attacks"
+          "(35–39)% increased Spell Damage"
         ],
         "imageLocal": "wands/tornado_wand.webp"
       },
@@ -1102,6 +1415,7 @@
         "implicitMods": [
           "Minions deal (12–16)% increased Damage"
         ],
+        "modifierSlug": "Convoking_Wand",
         "imageLocal": "wands/calling_wand.webp"
       },
       {
@@ -1117,6 +1431,7 @@
         "implicitMods": [
           "Minions deal (20–24)% increased Damage"
         ],
+        "modifierSlug": "Convoking_Wand",
         "imageLocal": "wands/convening_wand.webp"
       },
       {
@@ -1132,6 +1447,7 @@
         "implicitMods": [
           "Minions deal (26–30)% increased Damage"
         ],
+        "modifierSlug": "Convoking_Wand",
         "imageLocal": "wands/convoking_wand.webp"
       },
       {
@@ -1158,9 +1474,9 @@
           "criticalStrikeChance": 5,
           "attacksPerSecond": 1.45,
           "weaponRange": 1.1,
-          "levelReq": 2,
           "strReq": 9,
-          "dexReq": 9
+          "dexReq": 9,
+          "dropLevel": 2
         },
         "implicitMods": [
           "40% increased Global Accuracy Rating"
@@ -1659,6 +1975,20 @@
         "imageLocal": "one_hand_swords/anarchic_spiritblade.webp"
       },
       {
+        "name": "Ghostflame Blade",
+        "properties": {
+          "physicalDamageMin": 21,
+          "physicalDamageMax": 82,
+          "criticalStrikeChance": 6.5,
+          "attacksPerSecond": 1.55,
+          "weaponRange": 1.1,
+          "levelReq": 68,
+          "strReq": 113,
+          "dexReq": 113
+        },
+        "imageLocal": "one_hand_swords/ghostflame_blade.webp"
+      },
+      {
         "name": "Energy Blade",
         "properties": {
           "criticalStrikeChance": 7,
@@ -1666,7 +1996,8 @@
           "weaponRange": 1.1
         },
         "implicitMods": [
-          "Adds  to  Lightning Damage"
+          "Minimum Lightning Damage is 2% of Energy Shield plus (2–12) at gem levels 1–20",
+          "Maximum Lightning Damage is 40% of Energy Shield plus (40–235) at gem levels 1–20"
         ],
         "imageLocal": "one_hand_swords/energy_blade.webp"
       }
@@ -1680,8 +2011,8 @@
           "criticalStrikeChance": 5.5,
           "attacksPerSecond": 1.55,
           "weaponRange": 1.4,
-          "levelReq": 3,
-          "dexReq": 20
+          "dexReq": 20,
+          "dropLevel": 3
         },
         "implicitMods": [
           "+25% to Global Critical Strike Multiplier"
@@ -2082,9 +2413,9 @@
           "criticalStrikeChance": 5,
           "attacksPerSecond": 1.5,
           "weaponRange": 1.1,
-          "levelReq": 2,
           "strReq": 12,
-          "dexReq": 6
+          "dexReq": 6,
+          "dropLevel": 2
         },
         "imageLocal": "one_hand_axes/rusted_hatchet.webp"
       },
@@ -2897,7 +3228,7 @@
           "strReq": 101
         },
         "implicitMods": [
-          "Trigger Level 10 Fiery Impact on Melee Hit with this Weaponlocal use skill on melee hit % [100]"
+          "Trigger Level 10 Fiery Impact on Melee Hit with this Weapon"
         ],
         "imageLocal": "one_hand_maces/flare_mace.webp"
       },
@@ -2913,7 +3244,7 @@
           "strReq": 161
         },
         "implicitMods": [
-          "Trigger Level 15 Fiery Impact on Melee Hit with this Weaponlocal use skill on melee hit % [100]"
+          "Trigger Level 15 Fiery Impact on Melee Hit with this Weapon"
         ],
         "imageLocal": "one_hand_maces/crack_mace.webp"
       },
@@ -2929,7 +3260,7 @@
           "strReq": 218
         },
         "implicitMods": [
-          "Trigger Level 20 Fiery Impact on Melee Hit with this Weaponlocal use skill on melee hit % [100]"
+          "Trigger Level 20 Fiery Impact on Melee Hit with this Weapon"
         ],
         "imageLocal": "one_hand_maces/boom_mace.webp"
       }
@@ -3347,12 +3678,12 @@
           "criticalStrikeChance": 7.5,
           "attacksPerSecond": 1.3,
           "weaponRange": 1.3,
-          "levelReq": 4,
           "strReq": 12,
-          "intReq": 12
+          "intReq": 12,
+          "dropLevel": 4
         },
         "implicitMods": [
-          "+20% Chance to Block Spell Damage while wielding a Staff"
+          "+20% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/gnarled_branch.webp"
       },
@@ -3369,7 +3700,7 @@
           "intReq": 20
         },
         "implicitMods": [
-          "+20% Chance to Block Spell Damage while wielding a Staff"
+          "+20% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/primitive_staff.webp"
       },
@@ -3386,7 +3717,7 @@
           "intReq": 35
         },
         "implicitMods": [
-          "+20% Chance to Block Spell Damage while wielding a Staff"
+          "+20% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/long_staff.webp"
       },
@@ -3403,7 +3734,7 @@
           "intReq": 51
         },
         "implicitMods": [
-          "+20% Chance to Block Spell Damage while wielding a Staff"
+          "+20% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/royal_staff.webp"
       },
@@ -3437,7 +3768,7 @@
           "intReq": 65
         },
         "implicitMods": [
-          "+22% Chance to Block Spell Damage while wielding a Staff"
+          "+22% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/woodful_staff.webp"
       },
@@ -3454,7 +3785,7 @@
           "intReq": 78
         },
         "implicitMods": [
-          "+22% Chance to Block Spell Damage while wielding a Staff"
+          "+22% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/quarterstaff.webp"
       },
@@ -3471,7 +3802,7 @@
           "intReq": 89
         },
         "implicitMods": [
-          "+22% Chance to Block Spell Damage while wielding a Staff"
+          "+22% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/highborn_staff.webp"
       },
@@ -3505,7 +3836,7 @@
           "intReq": 99
         },
         "implicitMods": [
-          "+25% Chance to Block Spell Damage while wielding a Staff"
+          "+25% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/primordial_staff.webp"
       },
@@ -3522,7 +3853,7 @@
           "intReq": 113
         },
         "implicitMods": [
-          "+25% Chance to Block Spell Damage while wielding a Staff"
+          "+25% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/lathi.webp"
       },
@@ -3539,7 +3870,7 @@
           "intReq": 113
         },
         "implicitMods": [
-          "+25% Chance to Block Spell Damage while wielding a Staff"
+          "+25% Chance to Block Spell Damage"
         ],
         "imageLocal": "staves/imperial_staff.webp"
       },
@@ -3573,7 +3904,8 @@
           "intReq": 54
         },
         "implicitMods": [
-          "Spend Energy Shield before Mana for Costs of Socketed Skills+(66–80) to maximum Energy Shield"
+          "Spend Energy Shield before Mana for Costs of Socketed Skills",
+          "+(66–80) to maximum Energy Shield"
         ],
         "imageLocal": "staves/transformer_staff.webp"
       },
@@ -3590,7 +3922,8 @@
           "intReq": 86
         },
         "implicitMods": [
-          "Spend Energy Shield before Mana for Costs of Socketed Skills+(100–120) to maximum Energy Shield"
+          "Spend Energy Shield before Mana for Costs of Socketed Skills",
+          "+(100–120) to maximum Energy Shield"
         ],
         "imageLocal": "staves/reciprocation_staff.webp"
       },
@@ -3607,7 +3940,8 @@
           "intReq": 117
         },
         "implicitMods": [
-          "Spend Energy Shield before Mana for Costs of Socketed Skills+(140–165) to maximum Energy Shield"
+          "Spend Energy Shield before Mana for Costs of Socketed Skills",
+          "+(140–165) to maximum Energy Shield"
         ],
         "imageLocal": "staves/battery_staff.webp"
       }
@@ -3621,9 +3955,9 @@
           "criticalStrikeChance": 5,
           "attacksPerSecond": 1.45,
           "weaponRange": 1.3,
-          "levelReq": 3,
           "strReq": 11,
-          "dexReq": 11
+          "dexReq": 11,
+          "dropLevel": 3
         },
         "implicitMods": [
           "40% increased Global Accuracy Rating"
@@ -4046,7 +4380,9 @@
           "weaponRange": 1.3
         },
         "implicitMods": [
-          "Adds  to  Lightning Damage"
+          "Minimum Lightning Damage is 2% of Energy Shield plus (2–12) at gem levels 1–20",
+          "Maximum Lightning Damage is 40% of Energy Shield plus (40–235) at gem levels 1–20",
+          "70% more Lightning Damage"
         ],
         "imageLocal": "two_hand_swords/energy_blade.webp"
       }
@@ -4060,9 +4396,9 @@
           "criticalStrikeChance": 5,
           "attacksPerSecond": 1.3,
           "weaponRange": 1.3,
-          "levelReq": 4,
           "strReq": 17,
-          "dexReq": 8
+          "dexReq": 8,
+          "dropLevel": 4
         },
         "imageLocal": "two_hand_axes/stone_axe.webp"
       },
@@ -4436,8 +4772,8 @@
           "criticalStrikeChance": 5,
           "attacksPerSecond": 1.3,
           "weaponRange": 1.3,
-          "levelReq": 3,
-          "strReq": 20
+          "strReq": 20,
+          "dropLevel": 3
         },
         "implicitMods": [
           "30% increased Stun Duration on Enemies"
@@ -5320,7 +5656,7 @@
           "intReq": 27
         },
         "implicitMods": [
-          "+20% Chance to Block Attack Damage while wielding a Staff"
+          "+20% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/iron_staff.webp"
       },
@@ -5337,7 +5673,7 @@
           "intReq": 43
         },
         "implicitMods": [
-          "+20% Chance to Block Attack Damage while wielding a Staff"
+          "+20% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/coiled_staff.webp"
       },
@@ -5354,7 +5690,7 @@
           "intReq": 59
         },
         "implicitMods": [
-          "+20% Chance to Block Attack Damage while wielding a Staff"
+          "+20% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/vile_staff.webp"
       },
@@ -5371,7 +5707,7 @@
           "intReq": 72
         },
         "implicitMods": [
-          "+22% Chance to Block Attack Damage while wielding a Staff"
+          "+22% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/military_staff.webp"
       },
@@ -5388,7 +5724,7 @@
           "intReq": 85
         },
         "implicitMods": [
-          "+22% Chance to Block Attack Damage while wielding a Staff"
+          "+22% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/serpentine_staff.webp"
       },
@@ -5405,7 +5741,7 @@
           "intReq": 94
         },
         "implicitMods": [
-          "+22% Chance to Block Attack Damage while wielding a Staff"
+          "+22% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/foul_staff.webp"
       },
@@ -5422,7 +5758,7 @@
           "intReq": 113
         },
         "implicitMods": [
-          "+25% Chance to Block Attack Damage while wielding a Staff"
+          "+25% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/ezomyte_staff.webp"
       },
@@ -5439,7 +5775,7 @@
           "intReq": 113
         },
         "implicitMods": [
-          "+25% Chance to Block Attack Damage while wielding a Staff"
+          "+25% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/maelstr_m_staff.webp"
       },
@@ -5456,7 +5792,7 @@
           "intReq": 113
         },
         "implicitMods": [
-          "+25% Chance to Block Attack Damage while wielding a Staff"
+          "+25% Chance to Block Attack Damage"
         ],
         "imageLocal": "warstaves/judgement_staff.webp"
       },
@@ -5525,15 +5861,6 @@
           "dexReq": 8
         },
         "imageLocal": "fishing_rods/fishing_rod.webp"
-      },
-      {
-        "name": "Rot Head Talisman",
-        "properties": {},
-        "implicitMods": [
-          "(30–40)% increased Fish Bite Sensitivity",
-          "local stat monsters pick up item [1]"
-        ],
-        "imageLocal": "fishing_rods/rot_head_talisman.webp"
       }
     ],
     "Gloves": [
@@ -5667,7 +5994,8 @@
           "strReq": 18
         },
         "implicitMods": [
-          "+(3–4)% Chance to Block Attack DamageYou take 10% of Damage from Blocked Hits"
+          "+(3–4)% Chance to Block Attack Damage",
+          "You take 10% of Damage from Blocked Hits"
         ],
         "imageLocal": "gloves/preserving_gauntlets.webp"
       },
@@ -5681,7 +6009,8 @@
           "strReq": 59
         },
         "implicitMods": [
-          "+(4–5)% Chance to Block Attack DamageYou take 10% of Damage from Blocked Hits"
+          "+(4–5)% Chance to Block Attack Damage",
+          "You take 10% of Damage from Blocked Hits"
         ],
         "imageLocal": "gloves/guarding_gauntlets.webp"
       },
@@ -5695,7 +6024,8 @@
           "strReq": 101
         },
         "implicitMods": [
-          "+(5–6)% Chance to Block Attack DamageYou take 10% of Damage from Blocked Hits"
+          "+(5–6)% Chance to Block Attack Damage",
+          "You take 10% of Damage from Blocked Hits"
         ],
         "imageLocal": "gloves/thwarting_gauntlets.webp"
       },
@@ -5705,8 +6035,8 @@
           "evasionMin": 13,
           "evasionMax": 18,
           "evasion": 16,
-          "levelReq": 3,
-          "dexReq": 9
+          "dexReq": 9,
+          "dropLevel": 3
         },
         "imageLocal": "gloves/rawhide_gloves.webp"
       },
@@ -5830,7 +6160,8 @@
           "dexReq": 18
         },
         "implicitMods": [
-          "30% reduced Cooldown Recovery Rate for throwing TrapsTrap Skills have (10–15)% increased Skill Effect Duration"
+          "30% reduced Cooldown Recovery Rate for throwing Traps",
+          "Trap Skills have (10–15)% increased Skill Effect Duration"
         ],
         "imageLocal": "gloves/tinker_gloves.webp"
       },
@@ -5844,7 +6175,8 @@
           "dexReq": 59
         },
         "implicitMods": [
-          "30% reduced Cooldown Recovery Rate for throwing TrapsTrap Skills have (15–20)% increased Skill Effect Duration"
+          "30% reduced Cooldown Recovery Rate for throwing Traps",
+          "Trap Skills have (15–20)% increased Skill Effect Duration"
         ],
         "imageLocal": "gloves/apprentice_gloves.webp"
       },
@@ -5858,7 +6190,8 @@
           "dexReq": 101
         },
         "implicitMods": [
-          "30% reduced Cooldown Recovery Rate for throwing TrapsTrap Skills have (20–25)% increased Skill Effect Duration"
+          "30% reduced Cooldown Recovery Rate for throwing Traps",
+          "Trap Skills have (20–25)% increased Skill Effect Duration"
         ],
         "imageLocal": "gloves/trapsetter_gloves.webp"
       },
@@ -5868,8 +6201,8 @@
           "energyShieldMin": 5,
           "energyShieldMax": 7,
           "energyShield": 6,
-          "levelReq": 3,
-          "intReq": 9
+          "intReq": 9,
+          "dropLevel": 3
         },
         "imageLocal": "gloves/wool_gloves.webp"
       },
@@ -5993,7 +6326,8 @@
           "intReq": 18
         },
         "implicitMods": [
-          "30% reduced maximum Mana(25–30)% chance when you pay a Skill's Cost to gain that much Mana"
+          "30% reduced maximum Mana",
+          "(25–30)% chance when you pay a Skill's Cost to gain that much Mana"
         ],
         "imageLocal": "gloves/leyline_gloves.webp"
       },
@@ -6007,7 +6341,8 @@
           "intReq": 59
         },
         "implicitMods": [
-          "30% reduced maximum Mana(25–30)% chance when you pay a Skill's Cost to gain that much Mana"
+          "30% reduced maximum Mana",
+          "(25–30)% chance when you pay a Skill's Cost to gain that much Mana"
         ],
         "imageLocal": "gloves/aetherwind_gloves.webp"
       },
@@ -6021,7 +6356,8 @@
           "intReq": 101
         },
         "implicitMods": [
-          "30% reduced maximum Mana(25–30)% chance when you pay a Skill's Cost to gain that much Mana"
+          "30% reduced maximum Mana",
+          "(25–30)% chance when you pay a Skill's Cost to gain that much Mana"
         ],
         "imageLocal": "gloves/nexus_gloves.webp"
       },
@@ -6034,9 +6370,9 @@
           "evasionMin": 9,
           "evasionMax": 12,
           "evasion": 11,
-          "levelReq": 4,
           "strReq": 5,
-          "dexReq": 5
+          "dexReq": 5,
+          "dropLevel": 4
         },
         "imageLocal": "gloves/fishscale_gauntlets.webp"
       },
@@ -6495,7 +6831,7 @@
           "strReq": 95
         },
         "implicitMods": [
-          "(16–20)% increased Melee Damage"
+          "(24–30)% increased Melee Damage"
         ],
         "imageLocal": "gloves/spiked_gloves.webp"
       },
@@ -6509,7 +6845,7 @@
           "dexReq": 95
         },
         "implicitMods": [
-          "(14–18)% increased Projectile Attack Damage"
+          "(22–28)% increased Projectile Attack Damage"
         ],
         "imageLocal": "gloves/gripped_gloves.webp"
       },
@@ -6523,7 +6859,7 @@
           "intReq": 95
         },
         "implicitMods": [
-          "(12–16)% increased Spell Damage"
+          "(20–26)% increased Spell Damage"
         ],
         "imageLocal": "gloves/fingerless_silk_gloves.webp"
       },
@@ -6541,38 +6877,50 @@
           "intReq": 59
         },
         "implicitMods": [
-          "(14–18)% increased Damage over Time"
+          "+(14–18)% to Damage over Time Multiplier"
         ],
         "imageLocal": "gloves/apothecarys_gloves.webp"
       },
       {
         "name": "Runic Gloves",
         "properties": {
+          "wardMin": 24,
+          "wardMax": 28,
+          "ward": 26,
           "levelReq": 24,
           "strReq": 16,
           "dexReq": 16,
           "intReq": 16
         },
+        "modifierSlug": "Runic_Gauntlets",
         "imageLocal": "gloves/runic_gloves.webp"
       },
       {
         "name": "Runic Gages",
         "properties": {
+          "wardMin": 62,
+          "wardMax": 71,
+          "ward": 67,
           "levelReq": 48,
           "strReq": 31,
           "dexReq": 31,
           "intReq": 31
         },
+        "modifierSlug": "Runic_Gauntlets",
         "imageLocal": "gloves/runic_gages.webp"
       },
       {
         "name": "Runic Gauntlets",
         "properties": {
+          "wardMin": 102,
+          "wardMax": 117,
+          "ward": 110,
           "levelReq": 69,
           "strReq": 38,
           "dexReq": 38,
           "intReq": 38
         },
+        "modifierSlug": "Runic_Gauntlets",
         "imageLocal": "gloves/runic_gauntlets.webp"
       }
     ],
@@ -6707,7 +7055,8 @@
           "strReq": 39
         },
         "implicitMods": [
-          "30% increased Stun and Block Recovery20% reduced Stun Threshold"
+          "30% increased Stun and Block Recovery",
+          "20% reduced Stun Threshold"
         ],
         "imageLocal": "boots/basemetal_treads.webp"
       },
@@ -6721,7 +7070,8 @@
           "strReq": 89
         },
         "implicitMods": [
-          "40% increased Stun and Block Recovery20% reduced Stun Threshold"
+          "40% increased Stun and Block Recovery",
+          "20% reduced Stun Threshold"
         ],
         "imageLocal": "boots/darksteel_treads.webp"
       },
@@ -6735,7 +7085,8 @@
           "strReq": 124
         },
         "implicitMods": [
-          "50% increased Stun and Block Recovery20% reduced Stun Threshold"
+          "50% increased Stun and Block Recovery",
+          "20% reduced Stun Threshold"
         ],
         "imageLocal": "boots/brimstone_treads.webp"
       },
@@ -6753,8 +7104,8 @@
           "evasionMin": 13,
           "evasionMax": 18,
           "evasion": 16,
-          "levelReq": 3,
-          "dexReq": 11
+          "dexReq": 11,
+          "dropLevel": 3
         },
         "imageLocal": "boots/rawhide_boots.webp"
       },
@@ -6878,7 +7229,8 @@
           "dexReq": 39
         },
         "implicitMods": [
-          "1 to (5–6) Added Attack Lightning Damage per 200 Accuracy Rating25% less Accuracy Rating"
+          "1 to (5–6) Added Attack Lightning Damage per 200 Accuracy Rating",
+          "25% less Accuracy Rating"
         ],
         "imageLocal": "boots/cloudwhisper_boots.webp"
       },
@@ -6892,7 +7244,8 @@
           "dexReq": 89
         },
         "implicitMods": [
-          "1 to (5–6) Added Attack Lightning Damage per 200 Accuracy Rating25% less Accuracy Rating"
+          "1 to (5–6) Added Attack Lightning Damage per 200 Accuracy Rating",
+          "25% less Accuracy Rating"
         ],
         "imageLocal": "boots/windbreak_boots.webp"
       },
@@ -6906,7 +7259,8 @@
           "dexReq": 124
         },
         "implicitMods": [
-          "1 to (5–6) Added Attack Lightning Damage per 200 Accuracy Rating25% less Accuracy Rating"
+          "1 to (5–6) Added Attack Lightning Damage per 200 Accuracy Rating",
+          "25% less Accuracy Rating"
         ],
         "imageLocal": "boots/stormrider_boots.webp"
       },
@@ -6916,8 +7270,8 @@
           "energyShieldMin": 5,
           "energyShieldMax": 7,
           "energyShield": 6,
-          "levelReq": 3,
-          "intReq": 11
+          "intReq": 11,
+          "dropLevel": 3
         },
         "imageLocal": "boots/wool_shoes.webp"
       },
@@ -7041,7 +7395,8 @@
           "intReq": 39
         },
         "implicitMods": [
-          "10% reduced Movement Speed(45–50)% increased Cooldown Recovery Rate of Movement Skills"
+          "10% reduced Movement Speed",
+          "(45–50)% increased Cooldown Recovery Rate of Movement Skills"
         ],
         "imageLocal": "boots/duskwalk_slippers.webp"
       },
@@ -7055,7 +7410,8 @@
           "intReq": 89
         },
         "implicitMods": [
-          "10% reduced Movement Speed(45–50)% increased Cooldown Recovery Rate of Movement Skills"
+          "10% reduced Movement Speed",
+          "(45–50)% increased Cooldown Recovery Rate of Movement Skills"
         ],
         "imageLocal": "boots/nightwind_slippers.webp"
       },
@@ -7069,7 +7425,8 @@
           "intReq": 124
         },
         "implicitMods": [
-          "10% reduced Movement Speed(45–50)% increased Cooldown Recovery Rate of Movement Skills"
+          "10% reduced Movement Speed",
+          "(45–50)% increased Cooldown Recovery Rate of Movement Skills"
         ],
         "imageLocal": "boots/dreamquest_slippers.webp"
       },
@@ -7570,7 +7927,7 @@
           "intReq": 62
         },
         "implicitMods": [
-          "+(8–12)% to Cold and Lightning Resistances"
+          "+(16–20)% to Cold and Lightning Resistances"
         ],
         "imageLocal": "boots/two_toned_boots.webp"
       },
@@ -7588,9 +7945,9 @@
           "dexReq": 62
         },
         "implicitMods": [
-          "+(8–12)% to Fire and Cold Resistances"
+          "+(16–20)% to Fire and Cold Resistances"
         ],
-        "imageLocal": "boots/two_toned_boots.webp"
+        "imageLocal": "boots/two_toned_boots_fire_cold.webp"
       },
       {
         "name": "Two-Toned Boots",
@@ -7606,9 +7963,9 @@
           "intReq": 62
         },
         "implicitMods": [
-          "+(8–12)% to Fire and Lightning Resistances"
+          "+(16–20)% to Fire and Lightning Resistances"
         ],
-        "imageLocal": "boots/two_toned_boots.webp"
+        "imageLocal": "boots/two_toned_boots_fire_lightning.webp"
       },
       {
         "name": "Fugitive Boots",
@@ -7624,38 +7981,50 @@
           "intReq": 76
         },
         "implicitMods": [
-          "+(13–17)% to Chaos Resistance"
+          "+(17–23)% to Chaos Resistance"
         ],
         "imageLocal": "boots/fugitive_boots.webp"
       },
       {
         "name": "Runic Greaves",
         "properties": {
+          "wardMin": 24,
+          "wardMax": 28,
+          "ward": 26,
           "levelReq": 24,
           "strReq": 20,
           "dexReq": 20,
           "intReq": 20
         },
+        "modifierSlug": "Runic_Sabatons",
         "imageLocal": "boots/runic_greaves.webp"
       },
       {
         "name": "Runic Sollerets",
         "properties": {
+          "wardMin": 62,
+          "wardMax": 71,
+          "ward": 67,
           "levelReq": 48,
           "strReq": 37,
           "dexReq": 37,
           "intReq": 37
         },
+        "modifierSlug": "Runic_Sabatons",
         "imageLocal": "boots/runic_sollerets.webp"
       },
       {
         "name": "Runic Sabatons",
         "properties": {
+          "wardMin": 102,
+          "wardMax": 117,
+          "ward": 110,
           "levelReq": 69,
           "strReq": 46,
           "dexReq": 46,
           "intReq": 46
         },
+        "modifierSlug": "Runic_Sabatons",
         "imageLocal": "boots/runic_sabatons.webp"
       }
     ],
@@ -7916,8 +8285,8 @@
           "evasionMax": 41,
           "evasion": 35,
           "movementSpeed": -3,
-          "levelReq": 2,
-          "dexReq": 14
+          "dexReq": 14,
+          "dropLevel": 2
         },
         "imageLocal": "body_armours/shabby_jerkin.webp"
       },
@@ -8158,8 +8527,8 @@
           "energyShieldMax": 20,
           "energyShield": 17,
           "movementSpeed": -3,
-          "levelReq": 3,
-          "intReq": 17
+          "intReq": 17,
+          "dropLevel": 3
         },
         "imageLocal": "body_armours/simple_robe.webp"
       },
@@ -8404,9 +8773,9 @@
           "evasionMax": 38,
           "evasion": 33,
           "movementSpeed": -3,
-          "levelReq": 4,
           "strReq": 10,
-          "dexReq": 10
+          "dexReq": 10,
+          "dropLevel": 4
         },
         "imageLocal": "body_armours/scale_vest.webp"
       },
@@ -8724,9 +9093,9 @@
           "energyShieldMax": 13,
           "energyShield": 11,
           "movementSpeed": -5,
-          "levelReq": 4,
           "strReq": 10,
-          "intReq": 10
+          "intReq": 10,
+          "dropLevel": 4
         },
         "imageLocal": "body_armours/chainmail_vest.webp"
       },
@@ -9044,9 +9413,9 @@
           "energyShieldMax": 13,
           "energyShield": 11,
           "movementSpeed": -3,
-          "levelReq": 4,
           "dexReq": 10,
-          "intReq": 10
+          "intReq": 10,
+          "dropLevel": 4
         },
         "imageLocal": "body_armours/padded_vest.webp"
       },
@@ -9583,8 +9952,8 @@
           "evasionMin": 19,
           "evasionMax": 27,
           "evasion": 23,
-          "levelReq": 3,
-          "dexReq": 13
+          "dexReq": 13,
+          "dropLevel": 3
         },
         "imageLocal": "helmets/leather_cap.webp"
       },
@@ -9726,8 +10095,8 @@
           "energyShieldMin": 7,
           "energyShieldMax": 10,
           "energyShield": 9,
-          "levelReq": 3,
-          "intReq": 13
+          "intReq": 13,
+          "dropLevel": 3
         },
         "imageLocal": "helmets/vine_circlet.webp"
       },
@@ -9883,9 +10252,9 @@
           "evasionMin": 13,
           "evasionMax": 18,
           "evasion": 16,
-          "levelReq": 4,
           "strReq": 8,
-          "dexReq": 8
+          "dexReq": 8,
+          "dropLevel": 4
         },
         "imageLocal": "helmets/battered_helm.webp"
       },
@@ -10083,7 +10452,8 @@
           "dexReq": 20
         },
         "implicitMods": [
-          "+2% to maximum Chaos Resistance-15% additional Physical Damage ReductionYou are Crushed"
+          "+2% to maximum Chaos Resistance",
+          "You are Crushed"
         ],
         "imageLocal": "helmets/sorrow_mask.webp"
       },
@@ -10101,7 +10471,8 @@
           "dexReq": 51
         },
         "implicitMods": [
-          "+3% to maximum Chaos Resistance-15% additional Physical Damage ReductionYou are Crushed"
+          "+3% to maximum Chaos Resistance",
+          "You are Crushed"
         ],
         "imageLocal": "helmets/atonement_mask.webp"
       },
@@ -10119,7 +10490,8 @@
           "dexReq": 79
         },
         "implicitMods": [
-          "+4% to maximum Chaos Resistance-15% additional Physical Damage ReductionYou are Crushed"
+          "+4% to maximum Chaos Resistance",
+          "You are Crushed"
         ],
         "imageLocal": "helmets/penitent_mask.webp"
       },
@@ -10332,7 +10704,8 @@
           "intReq": 20
         },
         "implicitMods": [
-          "-1 to Level of Socketed Support Gems+1 to Level of Socketed Skill Gems"
+          "-1 to Level of Socketed Support Gems",
+          "+1 to Level of Socketed Skill Gems"
         ],
         "imageLocal": "helmets/imp_crown.webp"
       },
@@ -10350,7 +10723,8 @@
           "intReq": 51
         },
         "implicitMods": [
-          "-1 to Level of Socketed Support Gems+1 to Level of Socketed Skill Gems"
+          "-1 to Level of Socketed Support Gems",
+          "+1 to Level of Socketed Skill Gems"
         ],
         "imageLocal": "helmets/demon_crown.webp"
       },
@@ -10368,7 +10742,8 @@
           "intReq": 79
         },
         "implicitMods": [
-          "-2 to Level of Socketed Support Gems+2 to Level of Socketed Skill Gems"
+          "-2 to Level of Socketed Support Gems",
+          "+2 to Level of Socketed Skill Gems"
         ],
         "imageLocal": "helmets/archdemon_crown.webp"
       },
@@ -10381,9 +10756,9 @@
           "energyShieldMin": 4,
           "energyShieldMax": 6,
           "energyShield": 5,
-          "levelReq": 4,
           "dexReq": 8,
-          "intReq": 8
+          "intReq": 8,
+          "dropLevel": 4
         },
         "imageLocal": "helmets/scare_mask.webp"
       },
@@ -10596,7 +10971,8 @@
           "intReq": 20
         },
         "implicitMods": [
-          "Adds (3–4) to (5–6) Cold DamageYour Hits treat Cold Resistance as 10% higher than actual value"
+          "Adds (3–4) to (5–6) Cold Damage",
+          "Your Hits treat Cold Resistance as 10% higher than actual value"
         ],
         "imageLocal": "helmets/gale_crown.webp"
       },
@@ -10614,7 +10990,8 @@
           "intReq": 51
         },
         "implicitMods": [
-          "Adds (15–20) to (28–35) Cold DamageYour Hits treat Cold Resistance as 10% higher than actual value"
+          "Adds (15–20) to (28–35) Cold Damage",
+          "Your Hits treat Cold Resistance as 10% higher than actual value"
         ],
         "imageLocal": "helmets/winter_crown.webp"
       },
@@ -10632,7 +11009,8 @@
           "intReq": 79
         },
         "implicitMods": [
-          "Adds (75–85) to (115–128) Cold DamageYour Hits treat Cold Resistance as 10% higher than actual value"
+          "Adds (75–85) to (115–128) Cold Damage",
+          "Your Hits treat Cold Resistance as 10% higher than actual value"
         ],
         "imageLocal": "helmets/blizzard_crown.webp"
       },
@@ -10670,38 +11048,50 @@
           "intReq": 76
         },
         "implicitMods": [
-          "Minions deal (15–20)% increased Damage"
+          "Minions deal (20–30)% increased Damage"
         ],
         "imageLocal": "helmets/bone_helmet.webp"
       },
       {
         "name": "Runic Helm",
         "properties": {
+          "wardMin": 41,
+          "wardMax": 47,
+          "ward": 44,
           "levelReq": 25,
           "strReq": 30,
           "dexReq": 30,
           "intReq": 30
         },
+        "modifierSlug": "Runic_Crown",
         "imageLocal": "helmets/runic_helm.webp"
       },
       {
         "name": "Runic Crest",
         "properties": {
+          "wardMin": 97,
+          "wardMax": 112,
+          "ward": 105,
           "levelReq": 49,
           "strReq": 55,
           "dexReq": 55,
           "intReq": 55
         },
+        "modifierSlug": "Runic_Crown",
         "imageLocal": "helmets/runic_crest.webp"
       },
       {
         "name": "Runic Crown",
         "properties": {
+          "wardMin": 164,
+          "wardMax": 189,
+          "ward": 177,
           "levelReq": 68,
           "strReq": 66,
           "dexReq": 66,
           "intReq": 66
         },
+        "modifierSlug": "Runic_Crown",
         "imageLocal": "helmets/runic_crown.webp"
       }
     ],
@@ -11030,8 +11420,8 @@
           "evasion": 17,
           "block": 25,
           "movementSpeed": -3,
-          "levelReq": 2,
-          "dexReq": 13
+          "dexReq": 13,
+          "dropLevel": 2
         },
         "implicitMods": [
           "3% increased Movement Speed"
@@ -11334,8 +11724,8 @@
           "energyShield": 7,
           "block": 22,
           "movementSpeed": -3,
-          "levelReq": 3,
-          "intReq": 15
+          "intReq": 15,
+          "dropLevel": 3
         },
         "implicitMods": [
           "(10–15)% increased Spell Damage"
@@ -11372,6 +11762,7 @@
         "implicitMods": [
           "Minions deal (5–10)% increased Damage"
         ],
+        "modifierSlug": "Bone_Spirit_Shield",
         "imageLocal": "shields/bone_spirit_shield.webp"
       },
       {
@@ -11449,6 +11840,7 @@
         "implicitMods": [
           "Minions deal (5–10)% increased Damage"
         ],
+        "modifierSlug": "Bone_Spirit_Shield",
         "imageLocal": "shields/ivory_spirit_shield.webp"
       },
       {
@@ -11526,6 +11918,7 @@
         "implicitMods": [
           "Minions deal (5–10)% increased Damage"
         ],
+        "modifierSlug": "Bone_Spirit_Shield",
         "imageLocal": "shields/fossilised_spirit_shield.webp"
       },
       {
@@ -12548,10 +12941,10 @@
       {
         "name": "Artillery Quiver",
         "properties": {
-          "levelReq": 74
+          "dropLevel": 74
         },
         "implicitMods": [
-          "(20–30)% increased Totem Placement speed"
+          "Attack Skills have +1 to maximum number of Summoned Totems"
         ],
         "imageLocal": "quivers/artillery_quiver.webp"
       }
@@ -12560,7 +12953,7 @@
       {
         "name": "Paua Amulet",
         "properties": {
-          "levelReq": 3
+          "dropLevel": 3
         },
         "implicitMods": [
           "(20–30)% increased Mana Regeneration Rate"
@@ -12570,7 +12963,7 @@
       {
         "name": "Coral Amulet",
         "properties": {
-          "levelReq": 3
+          "dropLevel": 3
         },
         "implicitMods": [
           "Regenerate (2–4) Life per second"
@@ -12580,7 +12973,8 @@
       {
         "name": "Amber Amulet",
         "properties": {
-          "levelReq": 7
+          "levelReq": 5,
+          "dropLevel": 7
         },
         "implicitMods": [
           "+(20–30) to Strength"
@@ -12590,7 +12984,8 @@
       {
         "name": "Jade Amulet",
         "properties": {
-          "levelReq": 7
+          "levelReq": 5,
+          "dropLevel": 7
         },
         "implicitMods": [
           "+(20–30) to Dexterity"
@@ -12600,7 +12995,8 @@
       {
         "name": "Lapis Amulet",
         "properties": {
-          "levelReq": 7
+          "levelReq": 5,
+          "dropLevel": 7
         },
         "implicitMods": [
           "+(20–30) to Intelligence"
@@ -12610,17 +13006,19 @@
       {
         "name": "Gold Amulet",
         "properties": {
-          "levelReq": 15
+          "levelReq": 8,
+          "dropLevel": 15
         },
         "implicitMods": [
-          "(12–20)% increased Rarity of Items found"
+          "+(12–20)% to Item Rarity"
         ],
         "imageLocal": "amulets/gold_amulet.webp"
       },
       {
         "name": "Onyx Amulet",
         "properties": {
-          "levelReq": 25
+          "levelReq": 20,
+          "dropLevel": 25
         },
         "implicitMods": [
           "+(10–16) to all Attributes"
@@ -12630,7 +13028,8 @@
       {
         "name": "Turquoise Amulet",
         "properties": {
-          "levelReq": 20
+          "levelReq": 16,
+          "dropLevel": 20
         },
         "implicitMods": [
           "+(16–24) to Dexterity and Intelligence"
@@ -12640,7 +13039,8 @@
       {
         "name": "Agate Amulet",
         "properties": {
-          "levelReq": 20
+          "levelReq": 16,
+          "dropLevel": 20
         },
         "implicitMods": [
           "+(16–24) to Strength and Intelligence"
@@ -12650,7 +13050,8 @@
       {
         "name": "Citrine Amulet",
         "properties": {
-          "levelReq": 20
+          "levelReq": 16,
+          "dropLevel": 20
         },
         "implicitMods": [
           "+(16–24) to Strength and Dexterity"
@@ -12660,7 +13061,7 @@
       {
         "name": "Ruby Amulet",
         "properties": {
-          "levelReq": 50
+          "dropLevel": 50
         },
         "implicitMods": [
           "+(20–30)% to Fire Resistance"
@@ -12670,7 +13071,8 @@
       {
         "name": "Unset Amulet",
         "properties": {
-          "levelReq": 45
+          "levelReq": 5,
+          "dropLevel": 45
         },
         "implicitMods": [
           "Has 1 Socket"
@@ -12678,38 +13080,62 @@
         "imageLocal": "amulets/unset_amulet.webp"
       },
       {
-        "name": "Astrolabe Amulet",
+        "name": "Pearlescent Amulet",
         "properties": {
-          "levelReq": 75
+          "levelReq": 8,
+          "dropLevel": 10
         },
         "implicitMods": [
-          "Implicit Modifiers Cannot Be ChangedHas Elder, Shaper and all Conqueror Influences"
+          "+(8–10)% to all Elemental Resistances"
+        ],
+        "imageLocal": "amulets/pearlescent_amulet.webp"
+      },
+      {
+        "name": "Astrolabe Amulet",
+        "properties": {
+          "levelReq": 69,
+          "dropLevel": 75
+        },
+        "implicitMods": [
+          "Implicit Modifiers Cannot Be Changed",
+          "Has Elder, Shaper and all Conqueror Influences"
         ],
         "imageLocal": "amulets/astrolabe_amulet.webp"
       },
       {
         "name": "Simplex Amulet",
         "properties": {
-          "levelReq": 80
+          "levelReq": 24,
+          "dropLevel": 80
         },
         "implicitMods": [
-          "-2 Prefix Modifiers allowed-1 Suffix Modifier allowedImplicit Modifiers Cannot Be Changed100% increased Explicit Modifier magnitudes"
+          "-2 Prefix Modifiers allowed",
+          "-1 Suffix Modifier allowed",
+          "Implicit Modifiers Cannot Be Changed",
+          "100% increased Explicit Modifier magnitudes"
         ],
         "imageLocal": "amulets/simplex_amulet.webp"
       },
       {
         "name": "Focused Amulet",
         "properties": {
-          "levelReq": 80
+          "levelReq": 24,
+          "dropLevel": 80
         },
         "implicitMods": [
-          "-1 Prefix Modifier allowed-2 Suffix Modifiers allowedImplicit Modifiers Cannot Be Changed100% increased Explicit Modifier magnitudes"
+          "-1 Prefix Modifier allowed",
+          "-2 Suffix Modifiers allowed",
+          "Implicit Modifiers Cannot Be Changed",
+          "100% increased Explicit Modifier magnitudes"
         ],
         "imageLocal": "amulets/focused_amulet.webp"
       },
       {
         "name": "Jet Amulet",
-        "properties": {},
+        "properties": {
+          "levelReq": 12,
+          "dropLevel": 1
+        },
         "implicitMods": [
           "+(8–12)% to all Elemental Resistances"
         ],
@@ -12731,7 +13157,7 @@
           "levelReq": 74
         },
         "implicitMods": [
-          "Regenerate (1.2–1.6)% of Life per second"
+          "Regenerate (1.4–2)% of Life per second"
         ],
         "imageLocal": "amulets/marble_amulet.webp"
       },
@@ -12741,14 +13167,14 @@
           "levelReq": 74
         },
         "implicitMods": [
-          "(10–15)% faster start of Energy Shield Recharge"
+          "(20–30)% faster start of Energy Shield Recharge"
         ],
         "imageLocal": "amulets/seaglass_amulet.webp"
       },
       {
         "name": "Onyx Amulet",
         "properties": {
-          "levelReq": 3
+          "dropLevel": 3
         },
         "implicitMods": [
           "+(10–16) to all Attributes"
@@ -12759,8 +13185,7 @@
         "name": "Black Maw Talisman",
         "properties": {},
         "implicitMods": [
-          "Has 1 Socket",
-          "local stat monsters pick up item [1]"
+          "Has 1 Socket"
         ],
         "imageLocal": "amulets/black_maw_talisman.webp"
       },
@@ -12768,8 +13193,7 @@
         "name": "Bonespire Talisman",
         "properties": {},
         "implicitMods": [
-          "(20–30)% increased maximum Mana",
-          "local stat monsters pick up item [1]"
+          "(20–30)% increased maximum Mana"
         ],
         "imageLocal": "amulets/bonespire_talisman.webp"
       },
@@ -12777,8 +13201,7 @@
         "name": "Ashscale Talisman",
         "properties": {},
         "implicitMods": [
-          "(20–30)% increased Fire Damage",
-          "local stat monsters pick up item [1]"
+          "(20–30)% increased Fire Damage"
         ],
         "imageLocal": "amulets/ashscale_talisman.webp"
       },
@@ -12786,8 +13209,7 @@
         "name": "Lone Antler Talisman",
         "properties": {},
         "implicitMods": [
-          "(20–30)% increased Lightning Damage",
-          "local stat monsters pick up item [1]"
+          "(20–30)% increased Lightning Damage"
         ],
         "imageLocal": "amulets/lone_antler_talisman.webp"
       },
@@ -12795,8 +13217,7 @@
         "name": "Deep One Talisman",
         "properties": {},
         "implicitMods": [
-          "(20–30)% increased Cold Damage",
-          "local stat monsters pick up item [1]"
+          "(20–30)% increased Cold Damage"
         ],
         "imageLocal": "amulets/deep_one_talisman.webp"
       },
@@ -12804,8 +13225,7 @@
         "name": "Breakrib Talisman",
         "properties": {},
         "implicitMods": [
-          "(20–30)% increased Global Physical Damage",
-          "local stat monsters pick up item [1]"
+          "(20–30)% increased Global Physical Damage"
         ],
         "imageLocal": "amulets/breakrib_talisman.webp"
       },
@@ -12813,8 +13233,7 @@
         "name": "Deadhand Talisman",
         "properties": {},
         "implicitMods": [
-          "(19–31)% increased Chaos Damage",
-          "local stat monsters pick up item [1]"
+          "(19–31)% increased Chaos Damage"
         ],
         "imageLocal": "amulets/deadhand_talisman.webp"
       },
@@ -12822,8 +13241,7 @@
         "name": "Undying Flesh Talisman",
         "properties": {},
         "implicitMods": [
-          "+1 to maximum number of Raised Zombies",
-          "local stat monsters pick up item [1]"
+          "+1 to maximum number of Raised Zombies"
         ],
         "imageLocal": "amulets/undying_flesh_talisman.webp"
       },
@@ -12831,8 +13249,7 @@
         "name": "Rot Head Talisman",
         "properties": {},
         "implicitMods": [
-          "(30–40)% increased Fish Bite Sensitivity",
-          "local stat monsters pick up item [1]"
+          "(30–40)% increased Fish Bite Sensitivity"
         ],
         "imageLocal": "amulets/rot_head_talisman.webp"
       },
@@ -12840,30 +13257,27 @@
         "name": "Mandible Talisman",
         "properties": {},
         "implicitMods": [
-          "(6–10)% increased Attack and Cast Speed",
-          "local stat monsters pick up item [1]"
+          "(6–10)% increased Attack and Cast Speed"
         ],
         "imageLocal": "amulets/mandible_talisman.webp"
       },
       {
         "name": "Chrysalis Talisman",
         "properties": {
-          "levelReq": 35
+          "dropLevel": 35
         },
         "implicitMods": [
-          "(20–30)% increased Spell Damage",
-          "local stat monsters pick up item [1]"
+          "(20–30)% increased Spell Damage"
         ],
         "imageLocal": "amulets/chrysalis_talisman.webp"
       },
       {
         "name": "Writhing Talisman",
         "properties": {
-          "levelReq": 35
+          "dropLevel": 35
         },
         "implicitMods": [
-          "(20–30)% increased Attack Damage",
-          "local stat monsters pick up item [1]"
+          "(20–30)% increased Attack Damage"
         ],
         "imageLocal": "amulets/writhing_talisman.webp"
       },
@@ -12871,8 +13285,7 @@
         "name": "Hexclaw Talisman",
         "properties": {},
         "implicitMods": [
-          "(40–50)% increased Global Critical Strike Chance",
-          "local stat monsters pick up item [1]"
+          "(40–50)% increased Global Critical Strike Chance"
         ],
         "imageLocal": "amulets/hexclaw_talisman.webp"
       },
@@ -12880,8 +13293,7 @@
         "name": "Primal Skull Talisman",
         "properties": {},
         "implicitMods": [
-          "Regenerate 2% of Life per second",
-          "local stat monsters pick up item [1]"
+          "Regenerate 2% of Life per second"
         ],
         "imageLocal": "amulets/primal_skull_talisman.webp"
       },
@@ -12889,8 +13301,7 @@
         "name": "Wereclaw Talisman",
         "properties": {},
         "implicitMods": [
-          "+(24–36)% to Global Critical Strike Multiplier",
-          "local stat monsters pick up item [1]"
+          "+(24–36)% to Global Critical Strike Multiplier"
         ],
         "imageLocal": "amulets/wereclaw_talisman.webp"
       },
@@ -12898,8 +13309,7 @@
         "name": "Splitnewt Talisman",
         "properties": {},
         "implicitMods": [
-          "(4–6)% chance to Freeze, Shock and Ignite",
-          "local stat monsters pick up item [1]"
+          "(4–6)% chance to Freeze, Shock and Ignite"
         ],
         "imageLocal": "amulets/splitnewt_talisman.webp"
       },
@@ -12907,8 +13317,7 @@
         "name": "Clutching Talisman",
         "properties": {},
         "implicitMods": [
-          "(15–25)% increased Global Defences",
-          "local stat monsters pick up item [1]"
+          "(15–25)% increased Global Defences"
         ],
         "imageLocal": "amulets/clutching_talisman.webp"
       },
@@ -12916,8 +13325,7 @@
         "name": "Avian Twins Talisman",
         "properties": {},
         "implicitMods": [
-          "50% of Fire Damage from Hits taken as Cold Damage",
-          "local stat monsters pick up item [1]"
+          "50% of Fire Damage from Hits taken as Cold Damage"
         ],
         "imageLocal": "amulets/avian_twins_talisman.webp"
       },
@@ -12925,8 +13333,7 @@
         "name": "Avian Twins Talisman",
         "properties": {},
         "implicitMods": [
-          "50% of Fire Damage from Hits taken as Lightning Damage",
-          "local stat monsters pick up item [1]"
+          "50% of Fire Damage from Hits taken as Lightning Damage"
         ],
         "imageLocal": "amulets/avian_twins_talisman.webp"
       },
@@ -12934,8 +13341,7 @@
         "name": "Avian Twins Talisman",
         "properties": {},
         "implicitMods": [
-          "50% of Cold Damage from Hits taken as Fire Damage",
-          "local stat monsters pick up item [1]"
+          "50% of Cold Damage from Hits taken as Fire Damage"
         ],
         "imageLocal": "amulets/avian_twins_talisman.webp"
       },
@@ -12943,8 +13349,7 @@
         "name": "Avian Twins Talisman",
         "properties": {},
         "implicitMods": [
-          "50% of Cold Damage from Hits taken as Lightning Damage",
-          "local stat monsters pick up item [1]"
+          "50% of Cold Damage from Hits taken as Lightning Damage"
         ],
         "imageLocal": "amulets/avian_twins_talisman.webp"
       },
@@ -12952,8 +13357,7 @@
         "name": "Avian Twins Talisman",
         "properties": {},
         "implicitMods": [
-          "50% of Lightning Damage from Hits taken as Cold Damage",
-          "local stat monsters pick up item [1]"
+          "50% of Lightning Damage from Hits taken as Cold Damage"
         ],
         "imageLocal": "amulets/avian_twins_talisman.webp"
       },
@@ -12961,8 +13365,7 @@
         "name": "Avian Twins Talisman",
         "properties": {},
         "implicitMods": [
-          "50% of Lightning Damage from Hits taken as Fire Damage",
-          "local stat monsters pick up item [1]"
+          "50% of Lightning Damage from Hits taken as Fire Damage"
         ],
         "imageLocal": "amulets/avian_twins_talisman.webp"
       },
@@ -12970,8 +13373,7 @@
         "name": "Fangjaw Talisman",
         "properties": {},
         "implicitMods": [
-          "(8–12)% increased maximum Life",
-          "local stat monsters pick up item [1]"
+          "(8–12)% increased maximum Life"
         ],
         "imageLocal": "amulets/fangjaw_talisman.webp"
       },
@@ -12979,8 +13381,7 @@
         "name": "Horned Talisman",
         "properties": {},
         "implicitMods": [
-          "Projectiles Pierce 2 additional Targets",
-          "local stat monsters pick up item [1]"
+          "Projectiles Pierce 2 additional Targets"
         ],
         "imageLocal": "amulets/horned_talisman.webp"
       },
@@ -12988,8 +13389,7 @@
         "name": "Spinefuse Talisman",
         "properties": {},
         "implicitMods": [
-          "+(12–18)% to Damage over Time Multiplier",
-          "local stat monsters pick up item [1]"
+          "+(12–18)% to Damage over Time Multiplier"
         ],
         "imageLocal": "amulets/spinefuse_talisman.webp"
       },
@@ -12997,8 +13397,7 @@
         "name": "Three Rat Talisman",
         "properties": {},
         "implicitMods": [
-          "(12–16)% increased Attributes",
-          "local stat monsters pick up item [1]"
+          "(12–16)% increased Attributes"
         ],
         "imageLocal": "amulets/three_rat_talisman.webp"
       },
@@ -13006,8 +13405,7 @@
         "name": "Monkey Twins Talisman",
         "properties": {},
         "implicitMods": [
-          "(5–8)% increased Area of Effect",
-          "local stat monsters pick up item [1]"
+          "(5–8)% increased Area of Effect"
         ],
         "imageLocal": "amulets/monkey_twins_talisman.webp"
       },
@@ -13015,8 +13413,7 @@
         "name": "Longtooth Talisman",
         "properties": {},
         "implicitMods": [
-          "(4–6)% additional Physical Damage Reduction",
-          "local stat monsters pick up item [1]"
+          "(4–6)% additional Physical Damage Reduction"
         ],
         "imageLocal": "amulets/longtooth_talisman.webp"
       },
@@ -13024,8 +13421,7 @@
         "name": "Rotfeather Talisman",
         "properties": {},
         "implicitMods": [
-          "(25–35)% increased Damage",
-          "local stat monsters pick up item [1]"
+          "(25–35)% increased Damage"
         ],
         "imageLocal": "amulets/rotfeather_talisman.webp"
       },
@@ -13033,8 +13429,7 @@
         "name": "Monkey Paw Talisman",
         "properties": {},
         "implicitMods": [
-          "10% chance to gain a Power Charge on Kill",
-          "local stat monsters pick up item [1]"
+          "10% chance to gain a Power Charge on Kill"
         ],
         "imageLocal": "amulets/monkey_paw_talisman.webp"
       },
@@ -13042,8 +13437,7 @@
         "name": "Monkey Paw Talisman",
         "properties": {},
         "implicitMods": [
-          "10% chance to gain a Frenzy Charge on Kill",
-          "local stat monsters pick up item [1]"
+          "10% chance to gain a Frenzy Charge on Kill"
         ],
         "imageLocal": "amulets/monkey_paw_talisman.webp"
       },
@@ -13051,8 +13445,7 @@
         "name": "Monkey Paw Talisman",
         "properties": {},
         "implicitMods": [
-          "10% chance to gain an Endurance Charge on Kill",
-          "local stat monsters pick up item [1]"
+          "10% chance to gain an Endurance Charge on Kill"
         ],
         "imageLocal": "amulets/monkey_paw_talisman.webp"
       },
@@ -13060,8 +13453,7 @@
         "name": "Three Hands Talisman",
         "properties": {},
         "implicitMods": [
-          "Gain (6–12)% of Physical Damage as Extra Damage of a random Element",
-          "local stat monsters pick up item [1]"
+          "Gain (6–12)% of Physical Damage as Extra Damage of a random Element"
         ],
         "imageLocal": "amulets/three_hands_talisman.webp"
       },
@@ -13069,6 +13461,454 @@
         "name": "Greatwolf Talisman",
         "properties": {},
         "imageLocal": "amulets/greatwolf_talisman.webp"
+      },
+      {
+        "name": "Chieftain Talisman",
+        "properties": {},
+        "implicitMods": [
+          "16% increased Area of Effect (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/chieftain_talisman.webp"
+      },
+      {
+        "name": "Gargantuan Talisman",
+        "properties": {},
+        "implicitMods": [
+          "15% increased maximum Life (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/gargantuan_talisman.webp"
+      },
+      {
+        "name": "Goliath Talisman",
+        "properties": {},
+        "implicitMods": [
+          "Projectiles Pierce 3 additional Targets (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/goliath_talisman.webp"
+      },
+      {
+        "name": "Rhoa Talisman",
+        "properties": {},
+        "implicitMods": [
+          "Gain 15% of Maximum Life as Extra Armour (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/rhoa_talisman.webp"
+      },
+      {
+        "name": "Blood Viper Talisman",
+        "properties": {
+          "levelReq": 28,
+          "dropLevel": 1
+        },
+        "implicitMods": [
+          "20% increased Cooldown Recovery Rate (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/blood_viper_talisman.webp"
+      },
+      {
+        "name": "Chimeral Talisman",
+        "properties": {},
+        "implicitMods": [
+          "30% increased Projectile Speed (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/chimeral_talisman.webp"
+      },
+      {
+        "name": "Squid Talisman",
+        "properties": {},
+        "implicitMods": [
+          "30% increased maximum Mana (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/squid_talisman.webp"
+      },
+      {
+        "name": "Sand Spitter Talisman",
+        "properties": {},
+        "implicitMods": [
+          "12% increased Movement Speed (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/sand_spitter_talisman.webp"
+      },
+      {
+        "name": "Shield Crab Talisman",
+        "properties": {},
+        "implicitMods": [
+          "30% increased Global Defences (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/shield_crab_talisman.webp"
+      },
+      {
+        "name": "Goatman Talisman",
+        "properties": {},
+        "implicitMods": [
+          "Hits ignore Enemy Physical Damage Reduction (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/goatman_talisman.webp"
+      },
+      {
+        "name": "Devourer Talisman",
+        "properties": {},
+        "implicitMods": [
+          "Damage Penetrates 15% Fire Resistance (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/devourer_talisman.webp"
+      },
+      {
+        "name": "Plagued Arachnid Talisman",
+        "properties": {},
+        "implicitMods": [
+          "35% increased Effect of Withered (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/plagued_arachnid_talisman.webp"
+      },
+      {
+        "name": "Watcher Talisman",
+        "properties": {},
+        "implicitMods": [
+          "Damage Penetrates 15% Lightning Resistance (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/watcher_talisman.webp"
+      },
+      {
+        "name": "Savage Crab Talisman",
+        "properties": {},
+        "implicitMods": [
+          "Damage Penetrates 15% Cold Resistance (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/savage_crab_talisman.webp"
+      },
+      {
+        "name": "Flame Hellion Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+4% to maximum Fire Resistance (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/flame_hellion_talisman.webp"
+      },
+      {
+        "name": "Frost Hellion Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+4% to maximum Cold Resistance (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/frost_hellion_talisman.webp"
+      },
+      {
+        "name": "Lynx Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+4% to maximum Lightning Resistance (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/lynx_talisman.webp"
+      },
+      {
+        "name": "Ape Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+1 to Minimum Endurance, Frenzy and Power Charges (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/ape_talisman.webp"
+      },
+      {
+        "name": "Wolf Alpha Talisman",
+        "properties": {
+          "dropLevel": 28
+        },
+        "implicitMods": [
+          "+40% to Global Critical Strike Multiplier (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/wolf_alpha_talisman.webp"
+      },
+      {
+        "name": "Magma Hound Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "Unaffected by Ignite (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/magma_hound_talisman.webp"
+      },
+      {
+        "name": "Pitbull Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "Warcries Exert 1 additional Attack (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/pitbull_talisman.webp"
+      },
+      {
+        "name": "Ursa Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "30% increased Effect of your Marks (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/ursa_talisman.webp"
+      },
+      {
+        "name": "Taurus Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+1 to Maximum Endurance Charges (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/taurus_talisman.webp"
+      },
+      {
+        "name": "Retch Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+1 to Maximum Power Charges (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/retch_talisman.webp"
+      },
+      {
+        "name": "Cobra Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+1 to Maximum Frenzy Charges (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/cobra_talisman.webp"
+      },
+      {
+        "name": "Carrion Queen Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+1 to maximum number of Spectres (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/carrion_queen_talisman.webp"
+      },
+      {
+        "name": "Scrabbler Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+2 to Level of all Herald Skill Gems (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/scrabbler_talisman.webp"
+      },
+      {
+        "name": "Black Widow Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "Utility Flasks gain 2 Charges every 3 seconds (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/black_widow_talisman.webp"
+      },
+      {
+        "name": "Scorpion Talisman",
+        "properties": {
+          "levelReq": 28
+        },
+        "implicitMods": [
+          "+20% to Damage over Time Multiplier (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/scorpion_talisman.webp"
+      },
+      {
+        "name": "Tiger Talisman",
+        "properties": {
+          "levelReq": 36
+        },
+        "implicitMods": [
+          "8% increased Action Speed (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/tiger_talisman.webp"
+      },
+      {
+        "name": "Vulture Talisman",
+        "properties": {
+          "levelReq": 36
+        },
+        "implicitMods": [
+          "Skills fire an additional Projectile (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/vulture_talisman.webp"
+      },
+      {
+        "name": "Rhex Talisman",
+        "properties": {
+          "levelReq": 36
+        },
+        "implicitMods": [
+          "100% of Cold and Lightning Damage from Hits taken as Fire Damage (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/rhex_talisman.webp"
+      },
+      {
+        "name": "Hybrid Arachnid Talisman",
+        "properties": {
+          "levelReq": 36
+        },
+        "implicitMods": [
+          "Minions have +30% to Damage over Time Multiplier (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/hybrid_arachnid_talisman.webp"
+      },
+      {
+        "name": "Octopus Talisman",
+        "properties": {
+          "levelReq": 36
+        },
+        "implicitMods": [
+          "20% chance to Freeze Enemies for 1 second when they Hit you (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/octopus_talisman.webp"
+      },
+      {
+        "name": "Spider Crab Talisman",
+        "properties": {
+          "levelReq": 36
+        },
+        "implicitMods": [
+          "+15% to Quality of all Skill Gems (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/spider_crab_talisman.webp"
+      },
+      {
+        "name": "Great Maw Talisman",
+        "properties": {
+          "levelReq": 36
+        },
+        "implicitMods": [
+          "15% increased Attributes (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/great_maw_talisman.webp"
+      },
+      {
+        "name": "Croaker Talisman",
+        "properties": {
+          "levelReq": 36
+        },
+        "implicitMods": [
+          "+1 to Level of all Skill Gems (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/croaker_talisman.webp"
+      },
+      {
+        "name": "Craicic Talisman",
+        "properties": {
+          "levelReq": 44,
+          "dropLevel": 45
+        },
+        "implicitMods": [
+          "100% increased Aspect of the Crab Buff Effect (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/craicic_talisman.webp"
+      },
+      {
+        "name": "Fenumal Talisman",
+        "properties": {
+          "levelReq": 44,
+          "dropLevel": 45
+        },
+        "implicitMods": [
+          "100% increased Aspect of the Spider Debuff Effect (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/fenumal_talisman.webp"
+      },
+      {
+        "name": "Saqawine Talisman",
+        "properties": {
+          "levelReq": 44,
+          "dropLevel": 45
+        },
+        "implicitMods": [
+          "100% increased Aspect of the Avian Buff Effect (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/saqawine_talisman.webp"
+      },
+      {
+        "name": "Farric Talisman",
+        "properties": {
+          "levelReq": 44,
+          "dropLevel": 45
+        },
+        "implicitMods": [
+          "100% increased Aspect of the Cat Buff Effect (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/farric_talisman.webp"
+      },
+      {
+        "name": "Greatwolf Talisman",
+        "properties": {},
+        "implicitMods": [
+          "44% increased Damage per Moon Rite completed (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/greatwolf_talisman.webp"
+      },
+      {
+        "name": "Black Maw Talisman",
+        "properties": {},
+        "implicitMods": [
+          "Has 1 Socket (enchant)",
+          "Cannot be Anointed"
+        ],
+        "imageLocal": "amulets/black_maw_talisman.webp"
       }
     ],
     "Rings": [
@@ -13085,7 +13925,7 @@
       {
         "name": "Iron Ring",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "Adds 1 to 4 Physical Damage to Attacks"
@@ -13095,7 +13935,7 @@
       {
         "name": "Coral Ring",
         "properties": {
-          "levelReq": 4
+          "dropLevel": 4
         },
         "implicitMods": [
           "+(20–30) to maximum Life"
@@ -13105,7 +13945,7 @@
       {
         "name": "Paua Ring",
         "properties": {
-          "levelReq": 5
+          "dropLevel": 5
         },
         "implicitMods": [
           "+(20–30) to maximum Mana"
@@ -13118,7 +13958,7 @@
           "levelReq": 20
         },
         "implicitMods": [
-          "(6–15)% increased Rarity of Items found"
+          "+(6–15)% to Item Rarity"
         ],
         "imageLocal": "rings/gold_ring.webp"
       },
@@ -13165,27 +14005,30 @@
       {
         "name": "Moonstone Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 20,
+          "dropLevel": 25
         },
         "implicitMods": [
-          "+(15–25) to maximum Energy Shield"
+          "(7–10)% increased Cast Speed"
         ],
         "imageLocal": "rings/moonstone_ring.webp"
       },
       {
         "name": "Amethyst Ring",
         "properties": {
-          "levelReq": 38
+          "levelReq": 30,
+          "dropLevel": 38
         },
         "implicitMods": [
-          "+(17–23)% to Chaos Resistance"
+          "+(13–19)% to Chaos Resistance"
         ],
         "imageLocal": "rings/amethyst_ring.webp"
       },
       {
         "name": "Diamond Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 20,
+          "dropLevel": 25
         },
         "implicitMods": [
           "(20–30)% increased Global Critical Strike Chance"
@@ -13210,7 +14053,7 @@
         "implicitMods": [
           "+(12–16)% to Cold and Lightning Resistances"
         ],
-        "imageLocal": "rings/two_stone_ring.webp"
+        "imageLocal": "rings/two_stone_ring_cold_lightning.webp"
       },
       {
         "name": "Two-Stone Ring",
@@ -13220,82 +14063,97 @@
         "implicitMods": [
           "+(12–16)% to Fire and Cold Resistances"
         ],
-        "imageLocal": "rings/two_stone_ring.webp"
+        "imageLocal": "rings/two_stone_ring_fire_cold.webp"
       },
       {
         "name": "Unset Ring",
         "properties": {
-          "levelReq": 45
+          "levelReq": 5,
+          "dropLevel": 45
         },
         "implicitMods": [
           "Has 1 Socket"
         ],
+        "modifierSlug": "Unset_Ring",
         "imageLocal": "rings/unset_ring.webp"
       },
       {
         "name": "Bone Ring",
         "properties": {
-          "levelReq": 30
+          "levelReq": 25,
+          "dropLevel": 30
         },
         "implicitMods": [
           "Minions have +(10–15)% to all Elemental Resistances"
         ],
+        "modifierSlug": "Bone_Ring",
         "imageLocal": "rings/bone_ring.webp"
       },
       {
         "name": "Cryonic Ring",
         "properties": {
-          "levelReq": 40
+          "levelReq": 32,
+          "dropLevel": 40
         },
         "implicitMods": [
-          "+2% to maximum Cold ResistanceCannot roll Modifiers of Non-Cold Damage Types"
+          "+2% to maximum Cold Resistance",
+          "Cannot roll Modifiers of Non-Cold Damage Types"
         ],
         "imageLocal": "rings/cryonic_ring.webp"
       },
       {
         "name": "Enthalpic Ring",
         "properties": {
-          "levelReq": 40
+          "levelReq": 32,
+          "dropLevel": 40
         },
         "implicitMods": [
-          "+2% to maximum Fire ResistanceCannot roll Modifiers of Non-Fire Damage Types"
+          "+2% to maximum Fire Resistance",
+          "Cannot roll Modifiers of Non-Fire Damage Types"
         ],
         "imageLocal": "rings/enthalpic_ring.webp"
       },
       {
         "name": "Synaptic Ring",
         "properties": {
-          "levelReq": 40
+          "levelReq": 32,
+          "dropLevel": 40
         },
         "implicitMods": [
-          "+2% to maximum Lightning ResistanceCannot roll Modifiers of Non-Lightning Damage Types"
+          "+2% to maximum Lightning Resistance",
+          "Cannot roll Modifiers of Non-Lightning Damage Types"
         ],
         "imageLocal": "rings/synaptic_ring.webp"
       },
       {
         "name": "Organic Ring",
         "properties": {
-          "levelReq": 403
+          "levelReq": 32,
+          "dropLevel": 40
         },
         "implicitMods": [
-          "3% additional Physical Damage ReductionCannot roll Modifiers of Non-Physical Damage Types"
+          "3% additional Physical Damage Reduction",
+          "Cannot roll Modifiers of Non-Physical Damage Types"
         ],
         "imageLocal": "rings/organic_ring.webp"
       },
       {
         "name": "Fugitive Ring",
         "properties": {
-          "levelReq": 40
+          "levelReq": 32,
+          "dropLevel": 40
         },
         "implicitMods": [
-          "+2% to maximum Chaos ResistanceCannot roll Modifiers of Non-Chaos Damage Types"
+          "+2% to maximum Chaos Resistance",
+          "Cannot roll Modifiers of Non-Chaos Damage Types"
         ],
         "imageLocal": "rings/fugitive_ring.webp"
       },
       {
         "name": "Formless Ring",
         "properties": {
-          "levelReq": 40
+          "levelReq": 42,
+          "dropLevel": 40
         },
         "implicitMods": [
           "(5–7)% increased Global Defences"
@@ -13305,147 +14163,186 @@
       {
         "name": "Cogwork Ring",
         "properties": {
-          "levelReq": 68
+          "levelReq": 24,
+          "dropLevel": 68
         },
         "implicitMods": [
-          "-1 Prefix Modifier allowed+1 Suffix Modifier allowedImplicit Modifiers Cannot Be Changed25% increased Suffix Modifier magnitudes"
+          "-1 Prefix Modifier allowed",
+          "+1 Suffix Modifier allowed",
+          "Implicit Modifiers Cannot Be Changed",
+          "25% increased Suffix Modifier magnitudes"
         ],
         "imageLocal": "rings/cogwork_ring.webp"
       },
       {
         "name": "Geodesic Ring",
         "properties": {
-          "levelReq": 68
+          "levelReq": 24,
+          "dropLevel": 68
         },
         "implicitMods": [
-          "+1 Prefix Modifier allowed-1 Suffix Modifier allowedImplicit Modifiers Cannot Be Changed25% increased Prefix Modifier magnitudes"
+          "+1 Prefix Modifier allowed",
+          "-1 Suffix Modifier allowed",
+          "Implicit Modifiers Cannot Be Changed",
+          "25% increased Prefix Modifier magnitudes"
         ],
         "imageLocal": "rings/geodesic_ring.webp"
       },
       {
         "name": "Composite Ring",
         "properties": {
-          "levelReq": 68
+          "levelReq": 24,
+          "dropLevel": 68
         },
         "implicitMods": [
-          "+3 Prefix Modifiers allowed-3 Suffix Modifiers allowedImplicit Modifiers Cannot Be Changed"
+          "+3 Prefix Modifiers allowed",
+          "-3 Suffix Modifiers allowed",
+          "Implicit Modifiers Cannot Be Changed"
         ],
         "imageLocal": "rings/composite_ring.webp"
       },
       {
         "name": "Manifold Ring",
         "properties": {
-          "levelReq": 75
+          "levelReq": 24,
+          "dropLevel": 75
         },
         "implicitMods": [
-          "+1 Prefix Modifier allowed-2 Suffix Modifiers allowedImplicit Modifiers Cannot Be Changed50% increased Prefix Modifier magnitudes"
+          "+1 Prefix Modifier allowed",
+          "-2 Suffix Modifiers allowed",
+          "Implicit Modifiers Cannot Be Changed",
+          "50% increased Prefix Modifier magnitudes"
         ],
         "imageLocal": "rings/manifold_ring.webp"
       },
       {
         "name": "Ratcheting Ring",
         "properties": {
-          "levelReq": 68
+          "levelReq": 24,
+          "dropLevel": 68
         },
         "implicitMods": [
-          "-3 Prefix Modifiers allowed+3 Suffix Modifiers allowedImplicit Modifiers Cannot Be Changed"
+          "-3 Prefix Modifiers allowed",
+          "+3 Suffix Modifiers allowed",
+          "Implicit Modifiers Cannot Be Changed"
         ],
         "imageLocal": "rings/ratcheting_ring.webp"
       },
       {
         "name": "Helical Ring",
         "properties": {
-          "levelReq": 75
+          "levelReq": 24,
+          "dropLevel": 75
         },
         "implicitMods": [
-          "-2 Prefix Modifiers allowed+1 Suffix Modifier allowedImplicit Modifiers Cannot Be Changed50% increased Suffix Modifier magnitudes"
+          "-2 Prefix Modifiers allowed",
+          "+1 Suffix Modifier allowed",
+          "Implicit Modifiers Cannot Be Changed",
+          "50% increased Suffix Modifier magnitudes"
         ],
         "imageLocal": "rings/helical_ring.webp"
       },
       {
         "name": "Dusk Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 24,
+          "dropLevel": 25
         },
         "implicitMods": [
-          "Left ring slot: 15% reduced Skill Effect DurationRight ring slot: 15% increased Skill Effect Duration"
+          "Left ring slot: 15% reduced Skill Effect Duration",
+          "Right ring slot: 15% increased Skill Effect Duration"
         ],
         "imageLocal": "rings/dusk_ring.webp"
       },
       {
         "name": "Penumbra Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 24,
+          "dropLevel": 25
         },
         "implicitMods": [
-          "Left ring slot: 30% reduced Effect of Curses on youRight ring slot: 30% increased Effect of Curses on you"
+          "Left ring slot: 30% reduced Effect of Curses on you",
+          "Right ring slot: 30% increased Effect of Curses on you"
         ],
         "imageLocal": "rings/penumbra_ring.webp"
       },
       {
         "name": "Gloam Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 24,
+          "dropLevel": 25
         },
         "implicitMods": [
-          "Left ring slot: Minions take 15% reduced DamageRight ring slot: Minions take 15% increased Damage"
+          "Left ring slot: Minions take 15% reduced Damage",
+          "Right ring slot: Minions take 15% increased Damage"
         ],
+        "modifierSlug": "Bone_Ring",
         "imageLocal": "rings/gloam_ring.webp"
       },
       {
         "name": "Tenebrous Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 24,
+          "dropLevel": 25
         },
         "implicitMods": [
-          "Left ring slot: 30% reduced Duration of Ailments on YouRight ring slot: 30% increased Duration of Ailments on You"
+          "Left ring slot: 30% reduced Duration of Ailments on You",
+          "Right ring slot: 30% increased Duration of Ailments on You"
         ],
         "imageLocal": "rings/tenebrous_ring.webp"
       },
       {
         "name": "Shadowed Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 24,
+          "dropLevel": 25
         },
         "implicitMods": [
-          "Left ring slot: 25% of Cold Damage from Hits taken as Fire DamageRight ring slot: 25% of Fire Damage from Hits taken as Cold Damage"
+          "Left ring slot: 25% of Cold Damage from Hits taken as Fire Damage",
+          "Right ring slot: 25% of Fire Damage from Hits taken as Cold Damage"
         ],
         "imageLocal": "rings/shadowed_ring.webp"
       },
       {
         "name": "Shadowed Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 24,
+          "dropLevel": 25
         },
         "implicitMods": [
-          "Left ring slot: 25% of Fire Damage from Hits taken as Lightning DamageRight ring slot: 25% of Lightning Damage from Hits taken as Fire Damage"
+          "Left ring slot: 25% of Fire Damage from Hits taken as Lightning Damage",
+          "Right ring slot: 25% of Lightning Damage from Hits taken as Fire Damage"
         ],
         "imageLocal": "rings/shadowed_ring.webp"
       },
       {
         "name": "Shadowed Ring",
         "properties": {
-          "levelReq": 25
+          "levelReq": 24,
+          "dropLevel": 25
         },
         "implicitMods": [
-          "Left ring slot: 25% of Lightning Damage from Hits taken as Cold DamageRight ring slot: 25% of Cold Damage from Hits taken as Lightning Damage"
+          "Left ring slot: 25% of Lightning Damage from Hits taken as Cold Damage",
+          "Right ring slot: 25% of Cold Damage from Hits taken as Lightning Damage"
         ],
         "imageLocal": "rings/shadowed_ring.webp"
       },
       {
         "name": "Nameless Ring",
         "properties": {
-          "levelReq": 6850
+          "levelReq": 24,
+          "dropLevel": 68
         },
         "implicitMods": [
-          "50% increased Elemental Ailment Duration on you50% reduced Effect of Curses on you"
+          "50% increased Elemental Ailment Duration on you",
+          "50% reduced Effect of Curses on you"
         ],
         "imageLocal": "rings/nameless_ring.webp"
       },
       {
         "name": "Jet Ring",
         "properties": {
-          "levelReq": 15
+          "dropLevel": 15
         },
         "implicitMods": [
           "(5–10)% increased Global Defences"
@@ -13455,7 +14352,8 @@
       {
         "name": "Steel Ring",
         "properties": {
-          "levelReq": 78
+          "levelReq": 80,
+          "dropLevel": 78
         },
         "implicitMods": [
           "Adds (3–4) to (10–14) Physical Damage to Attacks"
@@ -13465,7 +14363,8 @@
       {
         "name": "Opal Ring",
         "properties": {
-          "levelReq": 78
+          "levelReq": 80,
+          "dropLevel": 78
         },
         "implicitMods": [
           "(15–25)% increased Elemental Damage"
@@ -13495,7 +14394,8 @@
       {
         "name": "Iolite Ring",
         "properties": {
-          "levelReq": 78
+          "levelReq": 80,
+          "dropLevel": 78
         },
         "implicitMods": [
           "(17–23)% increased Chaos Damage"
@@ -13518,7 +14418,7 @@
       {
         "name": "Opal Ring",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "(12–16)% increased Elemental Damage"
@@ -13528,7 +14428,7 @@
       {
         "name": "Prismatic Ring",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "+(8–10)% to all Elemental Resistances"
@@ -13538,7 +14438,7 @@
       {
         "name": "Diamond Ring",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "(30–40)% increased Global Critical Strike Chance"
@@ -13548,7 +14448,7 @@
       {
         "name": "Paua Ring",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "+(20–30) to maximum Mana"
@@ -13560,7 +14460,7 @@
       {
         "name": "Rustic Sash",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "(12–24)% increased Global Physical Damage"
@@ -13570,7 +14470,7 @@
       {
         "name": "Chain Belt",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "+(9–20) to maximum Energy Shield"
@@ -13580,7 +14480,8 @@
       {
         "name": "Leather Belt",
         "properties": {
-          "levelReq": 10
+          "levelReq": 8,
+          "dropLevel": 10
         },
         "implicitMods": [
           "+(25–40) to maximum Life"
@@ -13590,7 +14491,8 @@
       {
         "name": "Heavy Belt",
         "properties": {
-          "levelReq": 10
+          "levelReq": 8,
+          "dropLevel": 10
         },
         "implicitMods": [
           "+(25–35) to Strength"
@@ -13600,7 +14502,8 @@
       {
         "name": "Cloth Belt",
         "properties": {
-          "levelReq": 20
+          "levelReq": 16,
+          "dropLevel": 20
         },
         "implicitMods": [
           "(15–25)% increased Stun and Block Recovery"
@@ -13610,7 +14513,8 @@
       {
         "name": "Studded Belt",
         "properties": {
-          "levelReq": 20
+          "levelReq": 16,
+          "dropLevel": 20
         },
         "implicitMods": [
           "(20–30)% increased Stun Duration on Enemies"
@@ -13620,17 +14524,20 @@
       {
         "name": "Micro-Distillery Belt",
         "properties": {
-          "levelReq": 68
+          "levelReq": 24,
+          "dropLevel": 68
         },
         "implicitMods": [
-          "Flasks applied to you have 30% increased EffectCan't use Flask in Fifth Slot"
+          "Flasks applied to you have 30% increased Effect",
+          "Can't use Flask in Fifth Slot"
         ],
         "imageLocal": "belts/micro_distillery_belt.webp"
       },
       {
         "name": "Mechalarm Belt",
         "properties": {
-          "levelReq": 70
+          "levelReq": 56,
+          "dropLevel": 70
         },
         "implicitMods": [
           "Trigger Level 20 Summon Taunting Contraption when you use a Flask"
@@ -13640,7 +14547,8 @@
       {
         "name": "Mechanical Belt",
         "properties": {
-          "levelReq": 70
+          "levelReq": 56,
+          "dropLevel": 70
         },
         "implicitMods": [
           "Has 1 Socket"
@@ -13650,45 +14558,59 @@
       {
         "name": "Vanguard Belt",
         "properties": {
-          "levelReq": 73
+          "levelReq": 78,
+          "dropLevel": 73
         },
         "implicitMods": [
-          "+(260–320) to Armour and Evasion Rating"
+          "+(260–480) to Armour and Evasion Rating"
         ],
         "imageLocal": "belts/vanguard_belt.webp"
       },
       {
         "name": "Crystal Belt",
         "properties": {
-          "levelReq": 73
+          "levelReq": 79,
+          "dropLevel": 73
         },
         "implicitMods": [
-          "+(60–80) to maximum Energy Shield"
+          "+(60–100) to maximum Energy Shield"
         ],
         "imageLocal": "belts/crystal_belt.webp"
       },
       {
         "name": "Golden Obi",
         "properties": {
-          "levelReq": 12
+          "dropLevel": 12
         },
         "implicitMods": [
-          "(20–30)% increased Rarity of Items found"
+          "+(20–30)% to Item Rarity"
         ],
         "imageLocal": "belts/golden_obi.webp"
       },
       {
         "name": "Stygian Vise",
-        "properties": {},
+        "properties": {
+          "dropLevel": 75
+        },
         "implicitMods": [
           "Has 1 Abyssal Socket"
         ],
         "imageLocal": "belts/stygian_vise.webp"
       },
       {
+        "name": "Cord Belt",
+        "properties": {
+          "dropLevel": 75
+        },
+        "implicitMods": [
+          "Can be Anointed"
+        ],
+        "imageLocal": "belts/cord_belt.webp"
+      },
+      {
         "name": "Leather Belt",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "+(20–30) to maximum Life"
@@ -13698,7 +14620,7 @@
       {
         "name": "Heavy Belt",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "+(25–35) to Strength"
@@ -13708,7 +14630,7 @@
       {
         "name": "Cloth Belt",
         "properties": {
-          "levelReq": 2
+          "dropLevel": 2
         },
         "implicitMods": [
           "(30–40)% increased Stun and Block Recovery"
@@ -13719,12 +14641,21 @@
     "Life_Flasks": [
       {
         "name": "Small Life Flask",
-        "properties": {},
+        "properties": {
+          "lifePerUse": 70,
+          "duration": 3,
+          "chargesPerUse": 7,
+          "chargesMax": 21
+        },
         "imageLocal": "life_flasks/small_life_flask.webp"
       },
       {
         "name": "Medium Life Flask",
         "properties": {
+          "lifePerUse": 150,
+          "duration": 3.5,
+          "chargesPerUse": 8,
+          "chargesMax": 28,
           "levelReq": 3
         },
         "imageLocal": "life_flasks/medium_life_flask.webp"
@@ -13732,6 +14663,10 @@
       {
         "name": "Large Life Flask",
         "properties": {
+          "lifePerUse": 250,
+          "duration": 3.5,
+          "chargesPerUse": 9,
+          "chargesMax": 30,
           "levelReq": 6
         },
         "imageLocal": "life_flasks/large_life_flask.webp"
@@ -13739,6 +14674,10 @@
       {
         "name": "Greater Life Flask",
         "properties": {
+          "lifePerUse": 360,
+          "duration": 3.5,
+          "chargesPerUse": 10,
+          "chargesMax": 32,
           "levelReq": 12
         },
         "imageLocal": "life_flasks/greater_life_flask.webp"
@@ -13746,6 +14685,10 @@
       {
         "name": "Grand Life Flask",
         "properties": {
+          "lifePerUse": 640,
+          "duration": 3,
+          "chargesPerUse": 10,
+          "chargesMax": 25,
           "levelReq": 18
         },
         "imageLocal": "life_flasks/grand_life_flask.webp"
@@ -13753,6 +14696,10 @@
       {
         "name": "Giant Life Flask",
         "properties": {
+          "lifePerUse": 830,
+          "duration": 4,
+          "chargesPerUse": 10,
+          "chargesMax": 30,
           "levelReq": 24
         },
         "imageLocal": "life_flasks/giant_life_flask.webp"
@@ -13760,6 +14707,10 @@
       {
         "name": "Colossal Life Flask",
         "properties": {
+          "lifePerUse": 1000,
+          "duration": 3.5,
+          "chargesPerUse": 10,
+          "chargesMax": 32,
           "levelReq": 30
         },
         "imageLocal": "life_flasks/colossal_life_flask.webp"
@@ -13767,6 +14718,10 @@
       {
         "name": "Sacred Life Flask",
         "properties": {
+          "lifePerUse": 1200,
+          "duration": 3,
+          "chargesPerUse": 10,
+          "chargesMax": 25,
           "levelReq": 36
         },
         "imageLocal": "life_flasks/sacred_life_flask.webp"
@@ -13774,6 +14729,10 @@
       {
         "name": "Hallowed Life Flask",
         "properties": {
+          "lifePerUse": 1990,
+          "duration": 4,
+          "chargesPerUse": 10,
+          "chargesMax": 30,
           "levelReq": 42
         },
         "imageLocal": "life_flasks/hallowed_life_flask.webp"
@@ -13781,6 +14740,10 @@
       {
         "name": "Sanctified Life Flask",
         "properties": {
+          "lifePerUse": 1460,
+          "duration": 1.5,
+          "chargesPerUse": 15,
+          "chargesMax": 30,
           "levelReq": 50
         },
         "imageLocal": "life_flasks/sanctified_life_flask.webp"
@@ -13788,6 +14751,10 @@
       {
         "name": "Divine Life Flask",
         "properties": {
+          "lifePerUse": 2400,
+          "duration": 3.5,
+          "chargesPerUse": 15,
+          "chargesMax": 45,
           "levelReq": 60
         },
         "imageLocal": "life_flasks/divine_life_flask.webp"
@@ -13795,13 +14762,22 @@
       {
         "name": "Eternal Life Flask",
         "properties": {
+          "lifePerUse": 2080,
+          "duration": 2,
+          "chargesPerUse": 15,
+          "chargesMax": 45,
           "levelReq": 65
         },
         "imageLocal": "life_flasks/eternal_life_flask.webp"
       },
       {
         "name": "Small Life Flask",
-        "properties": {},
+        "properties": {
+          "lifePerUse": 70,
+          "duration": 4,
+          "chargesPerUse": 7,
+          "chargesMax": 21
+        },
         "implicitMods": [
           "Effect is removed when Hit by a Player"
         ],
@@ -13810,6 +14786,10 @@
       {
         "name": "Medium Life Flask",
         "properties": {
+          "lifePerUse": 130,
+          "duration": 5,
+          "chargesPerUse": 8,
+          "chargesMax": 28,
           "levelReq": 3
         },
         "implicitMods": [
@@ -13820,6 +14800,10 @@
       {
         "name": "Large Life Flask",
         "properties": {
+          "lifePerUse": 200,
+          "duration": 6,
+          "chargesPerUse": 9,
+          "chargesMax": 30,
           "levelReq": 6
         },
         "implicitMods": [
@@ -13831,12 +14815,21 @@
     "Mana_Flasks": [
       {
         "name": "Small Mana Flask",
-        "properties": {},
+        "properties": {
+          "manaPerUse": 50,
+          "duration": 3,
+          "chargesPerUse": 6,
+          "chargesMax": 24
+        },
         "imageLocal": "mana_flasks/small_mana_flask.webp"
       },
       {
         "name": "Medium Mana Flask",
         "properties": {
+          "manaPerUse": 70,
+          "duration": 3.5,
+          "chargesPerUse": 7,
+          "chargesMax": 30,
           "levelReq": 3
         },
         "imageLocal": "mana_flasks/medium_mana_flask.webp"
@@ -13844,6 +14837,10 @@
       {
         "name": "Large Mana Flask",
         "properties": {
+          "manaPerUse": 90,
+          "duration": 4,
+          "chargesPerUse": 8,
+          "chargesMax": 35,
           "levelReq": 6
         },
         "imageLocal": "mana_flasks/large_mana_flask.webp"
@@ -13851,6 +14848,10 @@
       {
         "name": "Greater Mana Flask",
         "properties": {
+          "manaPerUse": 120,
+          "duration": 4,
+          "chargesPerUse": 9,
+          "chargesMax": 36,
           "levelReq": 12
         },
         "imageLocal": "mana_flasks/greater_mana_flask.webp"
@@ -13858,6 +14859,10 @@
       {
         "name": "Grand Mana Flask",
         "properties": {
+          "manaPerUse": 170,
+          "duration": 4.5,
+          "chargesPerUse": 7,
+          "chargesMax": 30,
           "levelReq": 18
         },
         "imageLocal": "mana_flasks/grand_mana_flask.webp"
@@ -13865,6 +14870,10 @@
       {
         "name": "Giant Mana Flask",
         "properties": {
+          "manaPerUse": 250,
+          "duration": 5,
+          "chargesPerUse": 8,
+          "chargesMax": 36,
           "levelReq": 24
         },
         "imageLocal": "mana_flasks/giant_mana_flask.webp"
@@ -13872,6 +14881,10 @@
       {
         "name": "Colossal Mana Flask",
         "properties": {
+          "manaPerUse": 350,
+          "duration": 5,
+          "chargesPerUse": 8,
+          "chargesMax": 38,
           "levelReq": 30
         },
         "imageLocal": "mana_flasks/colossal_mana_flask.webp"
@@ -13879,6 +14892,10 @@
       {
         "name": "Sacred Mana Flask",
         "properties": {
+          "manaPerUse": 480,
+          "duration": 5.5,
+          "chargesPerUse": 7,
+          "chargesMax": 35,
           "levelReq": 36
         },
         "imageLocal": "mana_flasks/sacred_mana_flask.webp"
@@ -13886,6 +14903,10 @@
       {
         "name": "Hallowed Mana Flask",
         "properties": {
+          "manaPerUse": 700,
+          "duration": 6,
+          "chargesPerUse": 6,
+          "chargesMax": 30,
           "levelReq": 42
         },
         "imageLocal": "mana_flasks/hallowed_mana_flask.webp"
@@ -13893,6 +14914,10 @@
       {
         "name": "Sanctified Mana Flask",
         "properties": {
+          "manaPerUse": 1100,
+          "duration": 6.5,
+          "chargesPerUse": 7,
+          "chargesMax": 35,
           "levelReq": 50
         },
         "imageLocal": "mana_flasks/sanctified_mana_flask.webp"
@@ -13900,6 +14925,10 @@
       {
         "name": "Divine Mana Flask",
         "properties": {
+          "manaPerUse": 1400,
+          "duration": 5,
+          "chargesPerUse": 8,
+          "chargesMax": 42,
           "levelReq": 60
         },
         "imageLocal": "mana_flasks/divine_mana_flask.webp"
@@ -13907,89 +14936,211 @@
       {
         "name": "Eternal Mana Flask",
         "properties": {
+          "manaPerUse": 1800,
+          "duration": 7,
+          "chargesPerUse": 8,
+          "chargesMax": 42,
           "levelReq": 65
         },
         "imageLocal": "mana_flasks/eternal_mana_flask.webp"
+      }
+    ],
+    "Hybrid_Flasks": [
+      {
+        "name": "Small Hybrid Flask",
+        "properties": {
+          "lifePerUse": 100,
+          "manaPerUse": 70,
+          "duration": 5,
+          "chargesPerUse": 20,
+          "chargesMax": 40,
+          "levelReq": 10
+        },
+        "imageLocal": "hybrid_flasks/small_hybrid_flask.webp"
+      },
+      {
+        "name": "Medium Hybrid Flask",
+        "properties": {
+          "lifePerUse": 230,
+          "manaPerUse": 100,
+          "duration": 5,
+          "chargesPerUse": 20,
+          "chargesMax": 40,
+          "levelReq": 20
+        },
+        "imageLocal": "hybrid_flasks/medium_hybrid_flask.webp"
+      },
+      {
+        "name": "Large Hybrid Flask",
+        "properties": {
+          "lifePerUse": 510,
+          "manaPerUse": 140,
+          "duration": 5,
+          "chargesPerUse": 20,
+          "chargesMax": 40,
+          "levelReq": 30
+        },
+        "imageLocal": "hybrid_flasks/large_hybrid_flask.webp"
+      },
+      {
+        "name": "Colossal Hybrid Flask",
+        "properties": {
+          "lifePerUse": 690,
+          "manaPerUse": 200,
+          "duration": 5,
+          "chargesPerUse": 20,
+          "chargesMax": 40,
+          "levelReq": 40
+        },
+        "imageLocal": "hybrid_flasks/colossal_hybrid_flask.webp"
+      },
+      {
+        "name": "Sacred Hybrid Flask",
+        "properties": {
+          "lifePerUse": 1440,
+          "manaPerUse": 400,
+          "duration": 5,
+          "chargesPerUse": 20,
+          "chargesMax": 40,
+          "levelReq": 50
+        },
+        "imageLocal": "hybrid_flasks/sacred_hybrid_flask.webp"
+      },
+      {
+        "name": "Hallowed Hybrid Flask",
+        "properties": {
+          "lifePerUse": 1740,
+          "manaPerUse": 480,
+          "duration": 5,
+          "chargesPerUse": 20,
+          "chargesMax": 40,
+          "levelReq": 60
+        },
+        "imageLocal": "hybrid_flasks/hallowed_hybrid_flask.webp"
       }
     ],
     "Utility_Flasks": [
       {
         "name": "Diamond Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 6,
+          "chargesPerUse": 20,
+          "chargesMax": 40,
+          "levelReq": 27,
+          "buff": "100% increased Global Critical Strike Chance"
         },
         "imageLocal": "utility_flasks/diamond_flask.webp"
       },
       {
         "name": "Ruby Flask",
         "properties": {
-          "levelReq": 18
+          "duration": 8,
+          "chargesPerUse": 20,
+          "chargesMax": 50,
+          "levelReq": 18,
+          "buff": "+5% to maximum Fire Resistance\n+40% to Fire Resistance"
         },
         "imageLocal": "utility_flasks/ruby_flask.webp"
       },
       {
         "name": "Sapphire Flask",
         "properties": {
-          "levelReq": 18
+          "duration": 8,
+          "chargesPerUse": 20,
+          "chargesMax": 50,
+          "levelReq": 18,
+          "buff": "+5% to maximum Cold Resistance\n+40% to Cold Resistance"
         },
         "imageLocal": "utility_flasks/sapphire_flask.webp"
       },
       {
         "name": "Topaz Flask",
         "properties": {
-          "levelReq": 18
+          "duration": 8,
+          "chargesPerUse": 20,
+          "chargesMax": 50,
+          "levelReq": 18,
+          "buff": "+5% to maximum Lightning Resistance\n+40% to Lightning Resistance"
         },
         "imageLocal": "utility_flasks/topaz_flask.webp"
       },
       {
         "name": "Granite Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 6,
+          "chargesPerUse": 30,
+          "chargesMax": 60,
+          "levelReq": 27,
+          "buff": "+1500 to Armour"
         },
         "imageLocal": "utility_flasks/granite_flask.webp"
       },
       {
         "name": "Quicksilver Flask",
         "properties": {
-          "levelReq": 4
+          "duration": 6,
+          "chargesPerUse": 30,
+          "chargesMax": 60,
+          "levelReq": 4,
+          "buff": "40% increased Movement Speed"
         },
         "imageLocal": "utility_flasks/quicksilver_flask.webp"
       },
       {
         "name": "Amethyst Flask",
         "properties": {
-          "levelReq": 18
+          "duration": 6.5,
+          "chargesPerUse": 35,
+          "chargesMax": 65,
+          "levelReq": 18,
+          "buff": "+35% to Chaos Resistance"
         },
         "imageLocal": "utility_flasks/amethyst_flask.webp"
       },
       {
         "name": "Quartz Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 6,
+          "chargesPerUse": 30,
+          "chargesMax": 60,
+          "levelReq": 27,
+          "buff": "+10% chance to Suppress Spell Damage\nPhasing"
         },
         "imageLocal": "utility_flasks/quartz_flask.webp"
       },
       {
         "name": "Jade Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 6,
+          "chargesPerUse": 30,
+          "chargesMax": 60,
+          "levelReq": 27,
+          "buff": "+1500 to Evasion Rating"
         },
         "imageLocal": "utility_flasks/jade_flask.webp"
       },
       {
         "name": "Basalt Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 8,
+          "chargesPerUse": 40,
+          "chargesMax": 60,
+          "levelReq": 27,
+          "buff": "20% more Armour"
         },
         "implicitMods": [
-          "Taunts nearby Enemies on use"
+          "Taunts Enemies within 3 metres on use"
         ],
         "imageLocal": "utility_flasks/basalt_flask.webp"
       },
       {
         "name": "Aquamarine Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 8,
+          "chargesPerUse": 20,
+          "chargesMax": 50,
+          "levelReq": 27,
+          "buff": "60% reduced Effect of Freeze on you"
         },
         "implicitMods": [
           "Creates Chilled Ground on Use"
@@ -13999,7 +15150,11 @@
       {
         "name": "Stibnite Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 8,
+          "chargesPerUse": 40,
+          "chargesMax": 60,
+          "levelReq": 27,
+          "buff": "20% more Evasion Rating"
         },
         "implicitMods": [
           "Creates a Smoke Cloud on Use"
@@ -14009,7 +15164,11 @@
       {
         "name": "Sulphur Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 8,
+          "chargesPerUse": 40,
+          "chargesMax": 60,
+          "levelReq": 27,
+          "buff": "40% increased Damage"
         },
         "implicitMods": [
           "Creates Consecrated Ground on Use"
@@ -14019,39 +15178,61 @@
       {
         "name": "Silver Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 6,
+          "chargesPerUse": 40,
+          "chargesMax": 60,
+          "levelReq": 27,
+          "buff": "Onslaught"
         },
+        "modifierSlug": "Silver_Flask",
         "imageLocal": "utility_flasks/silver_flask.webp"
       },
       {
         "name": "Bismuth Flask",
         "properties": {
-          "levelReq": 8
+          "duration": 8.5,
+          "chargesPerUse": 15,
+          "chargesMax": 40,
+          "levelReq": 8,
+          "buff": "+35% to all Elemental Resistances"
         },
         "imageLocal": "utility_flasks/bismuth_flask.webp"
       },
       {
         "name": "Gold Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 5,
+          "chargesPerUse": 60,
+          "chargesMax": 80,
+          "levelReq": 27,
+          "buff": "+30% to Item Rarity"
         },
         "imageLocal": "utility_flasks/gold_flask.webp"
       },
       {
         "name": "Corundum Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 7.5,
+          "chargesPerUse": 20,
+          "chargesMax": 50,
+          "levelReq": 27,
+          "buff": "30% increased Stun Threshold\nCannot be Stunned if you've been Stunned during Effect"
         },
         "imageLocal": "utility_flasks/corundum_flask.webp"
       },
       {
         "name": "Iron Flask",
         "properties": {
-          "levelReq": 27
+          "duration": 4,
+          "chargesPerUse": 40,
+          "chargesMax": 60,
+          "levelReq": 27,
+          "buff": "+200 to Ward"
         },
         "implicitMods": [
           "Restores Ward on use"
         ],
+        "modifierSlug": "Iron_Flask",
         "imageLocal": "utility_flasks/iron_flask.webp"
       }
     ]

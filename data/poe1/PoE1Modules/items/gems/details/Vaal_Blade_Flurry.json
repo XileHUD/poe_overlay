@@ -2,319 +2,390 @@
   "name": "Vaal Blade Flurry",
   "slug": "Vaal_Blade_Flurry",
   "metadata": {
-    "Tags": "Attack, AoE, Channelling, Vaal, Melee",
+    "Tags": "Attack, AoE, Channelling, Melee, Vaal",
     "Level": "(1-20)",
     "Cooldown Time": "0.50 sec",
-    "Can Store": "1 Use(s)",
     "Souls Per Use": "30",
+    "Can Store": "1 use",
     "Soul Gain Prevention": "3 sec",
-    "Attack Speed": "160% of base",
-    "Attack Damage": "(68-125)% of base",
-    "Effectiveness of Added Damage": "(68-125)%",
+    "Attack Speed": "320% of base",
+    "Attack Damage": "(404-690)% of base",
+    "Effectiveness of Added Damage": "(404-690)%",
     "Requires Level": "28",
-    "Info 11": "Corrupted",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted",
+    "Requires": "Claw, Dagger, One Hand Sword, Thrusting One Hand Sword, Rune Dagger",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "28",
-    "Vaal Blade Flurry can drop from the Vaal Vessels found in Vaal side areas , or by corrupting Blade FlurryBlade FlurryAttack, AoE, Channelling, MeleeLevel": "(1-20)Cost: (5-6) ManaAttack Speed: 160% of baseAttack Damage: (68-125)% of baseEffectiveness of Added Damage: (68-125)%AoE Radius: 14 / 17 / 19Requires Level 28Repeatedly hit enemies in a circle in front of you while channelling, dealing damage to and around the enemy. The damage is continually boosted while channelling. You unleash an additional hit for each stage reached once the channelling ends. Requires a Dagger, Claw or One-Handed Sword.25% more Damage with Hits and Ailments for each stageMaximum 6 Stages Additional Effects From 1-20% Quality: (1-20)% more Damage while at maximum StagesPlace into an item socket of the right colour to gain this skill. Right click to remove from a socket. .",
-    "Info 16": "Attack , AoE , Channelling , Melee",
-    "Cost": "(5-6) Mana",
-    "AoE Radius": "14 / 17 / 19",
-    "Info 19": "Repeatedly hit enemies in a circle in front of you while channelling, dealing damage to and around the enemy. The damage is continually boosted while channelling. You unleash an additional hit for each stage reached once the channelling ends. Requires a Dagger, Claw or One-Handed Sword.",
-    "Info 20": "25% more Damage with Hits and Ailments for each stage",
-    "Info 21": "Maximum 6 Stages",
-    "Additional Effects From 1-20% Quality": "(1-20)% more Damage while at maximum Stages",
-    "Info 23": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
     "Item class": "Skill Gem",
+    "Acquisition": "Vaal gem. Obtainable from Vaal Vessels in Vaal side areas.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemVaalChargedAttack"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "28",
-      "Mana": "5",
-      "Base Damage": "68.2%, 68.2%",
-      "Experience": ""
+      "Dex": "42",
+      "Int": "29",
+      "Base Damage (%)": "403.6",
+      "Increased blind effect (%)": "30",
+      "Experience": "199345"
     },
     {
       "Level": "2",
       "Requires Level": "31",
-      "Mana": "5",
-      "Base Damage": "70.4%, 70.4%",
-      "Experience": ""
+      "Dex": "46",
+      "Int": "32",
+      "Base Damage (%)": "415.2",
+      "Increased blind effect (%)": "32",
+      "Experience": "285815"
     },
     {
       "Level": "3",
       "Requires Level": "34",
-      "Mana": "5",
-      "Base Damage": "72.8%, 72.8%",
-      "Experience": ""
+      "Dex": "50",
+      "Int": "35",
+      "Base Damage (%)": "427.1",
+      "Increased blind effect (%)": "34",
+      "Experience": "401344"
     },
     {
       "Level": "4",
       "Requires Level": "37",
-      "Mana": "5",
-      "Base Damage": "75.4%, 75.4%",
-      "Experience": ""
+      "Dex": "54",
+      "Int": "37",
+      "Base Damage (%)": "439.3",
+      "Increased blind effect (%)": "36",
+      "Experience": "554379"
     },
     {
       "Level": "5",
       "Requires Level": "40",
-      "Mana": "5",
-      "Base Damage": "78%, 78%",
-      "Experience": ""
+      "Dex": "58",
+      "Int": "40",
+      "Base Damage (%)": "451.9",
+      "Increased blind effect (%)": "38",
+      "Experience": "477437"
     },
     {
       "Level": "6",
       "Requires Level": "42",
-      "Mana": "5",
-      "Base Damage": "80.3%, 80.3%",
-      "Experience": ""
+      "Dex": "60",
+      "Int": "42",
+      "Base Damage (%)": "464.9",
+      "Increased blind effect (%)": "40",
+      "Experience": "583786"
     },
     {
       "Level": "7",
       "Requires Level": "44",
-      "Mana": "5",
-      "Base Damage": "82.9%, 82.9%",
-      "Experience": ""
+      "Dex": "63",
+      "Int": "44",
+      "Base Damage (%)": "478.2",
+      "Increased blind effect (%)": "42",
+      "Experience": "710359"
     },
     {
       "Level": "8",
       "Requires Level": "46",
-      "Mana": "5",
-      "Base Damage": "85.7%, 85.7%",
-      "Experience": ""
+      "Dex": "66",
+      "Int": "46",
+      "Base Damage (%)": "491.9",
+      "Increased blind effect (%)": "44",
+      "Experience": "1355511"
     },
     {
       "Level": "9",
       "Requires Level": "48",
-      "Mana": "5",
-      "Base Damage": "88.4%, 88.4%",
-      "Experience": ""
+      "Dex": "68",
+      "Int": "48",
+      "Base Damage (%)": "506",
+      "Increased blind effect (%)": "46",
+      "Experience": "1138877"
     },
     {
       "Level": "10",
       "Requires Level": "50",
-      "Mana": "5",
-      "Base Damage": "91.2%, 91.2%",
-      "Experience": ""
+      "Dex": "71",
+      "Int": "49",
+      "Base Damage (%)": "520.5",
+      "Increased blind effect (%)": "48",
+      "Experience": "1368233"
     },
     {
       "Level": "11",
       "Requires Level": "52",
-      "Mana": "6",
-      "Base Damage": "94.2%, 94.2%",
-      "Experience": ""
+      "Dex": "74",
+      "Int": "51",
+      "Base Damage (%)": "535.4",
+      "Increased blind effect (%)": "50",
+      "Experience": "1638338"
     },
     {
       "Level": "12",
       "Requires Level": "54",
-      "Mana": "6",
-      "Base Damage": "97.2%, 97.2%",
-      "Experience": ""
+      "Dex": "76",
+      "Int": "53",
+      "Base Damage (%)": "550.7",
+      "Increased blind effect (%)": "52",
+      "Experience": "1956648"
     },
     {
       "Level": "13",
       "Requires Level": "56",
-      "Mana": "6",
-      "Base Damage": "100.2%, 100.2%",
-      "Experience": ""
+      "Dex": "79",
+      "Int": "55",
+      "Base Damage (%)": "566.5",
+      "Increased blind effect (%)": "54",
+      "Experience": "3655184"
     },
     {
       "Level": "14",
       "Requires Level": "58",
-      "Mana": "6",
-      "Base Damage": "103.5%, 103.5%",
-      "Experience": ""
+      "Dex": "82",
+      "Int": "57",
+      "Base Damage (%)": "582.7",
+      "Increased blind effect (%)": "56",
+      "Experience": "3017327"
     },
     {
       "Level": "15",
       "Requires Level": "60",
-      "Mana": "6",
-      "Base Damage": "106.8%, 106.8%",
-      "Experience": ""
+      "Dex": "84",
+      "Int": "59",
+      "Base Damage (%)": "599.4",
+      "Increased blind effect (%)": "58",
+      "Experience": "7759995"
     },
     {
       "Level": "16",
       "Requires Level": "62",
-      "Mana": "6",
-      "Base Damage": "110.3%, 110.3%",
-      "Experience": ""
+      "Dex": "87",
+      "Int": "60",
+      "Base Damage (%)": "616.6",
+      "Increased blind effect (%)": "60",
+      "Experience": "15138193"
     },
     {
       "Level": "17",
       "Requires Level": "64",
-      "Mana": "6",
-      "Base Damage": "113.9%, 113.9%",
-      "Experience": ""
+      "Dex": "90",
+      "Int": "62",
+      "Base Damage (%)": "634.3",
+      "Increased blind effect (%)": "62",
+      "Experience": "26083825"
     },
     {
       "Level": "18",
       "Requires Level": "66",
-      "Mana": "6",
-      "Base Damage": "117.5%, 117.5%",
-      "Experience": ""
+      "Dex": "92",
+      "Int": "64",
+      "Base Damage (%)": "652.4",
+      "Increased blind effect (%)": "64",
+      "Experience": "62620247"
     },
     {
       "Level": "19",
       "Requires Level": "68",
-      "Mana": "6",
-      "Base Damage": "121.3%, 121.3%",
-      "Experience": ""
+      "Dex": "95",
+      "Int": "66",
+      "Base Damage (%)": "671.1",
+      "Increased blind effect (%)": "66",
+      "Experience": "211708088"
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Mana": "6",
-      "Base Damage": "125.1%, 125.1%",
+      "Dex": "98",
+      "Int": "68",
+      "Base Damage (%)": "690.4",
+      "Increased blind effect (%)": "68",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Mana": "6",
-      "Base Damage": "129%, 129%",
+      "Dex": "100",
+      "Int": "70",
+      "Base Damage (%)": "710.1",
+      "Increased blind effect (%)": "70",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Mana": "6",
-      "Base Damage": "133.3%, 133.3%",
+      "Dex": "103",
+      "Int": "72",
+      "Base Damage (%)": "730.5",
+      "Increased blind effect (%)": "72",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Mana": "7",
-      "Base Damage": "137.5%, 137.5%",
+      "Dex": "106",
+      "Int": "73",
+      "Base Damage (%)": "751.4",
+      "Increased blind effect (%)": "74",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Mana": "7",
-      "Base Damage": "141.9%, 141.9%",
+      "Dex": "108",
+      "Int": "75",
+      "Base Damage (%)": "772.9",
+      "Increased blind effect (%)": "76",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Mana": "7",
-      "Base Damage": "146.5%, 146.5%",
+      "Dex": "111",
+      "Int": "77",
+      "Base Damage (%)": "795.1",
+      "Increased blind effect (%)": "78",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Mana": "7",
-      "Base Damage": "151.1%, 151.1%",
+      "Dex": "113",
+      "Int": "79",
+      "Base Damage (%)": "817.9",
+      "Increased blind effect (%)": "80",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Mana": "7",
-      "Base Damage": "156%, 156%",
+      "Dex": "116",
+      "Int": "81",
+      "Base Damage (%)": "841.3",
+      "Increased blind effect (%)": "82",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Mana": "7",
-      "Base Damage": "160.9%, 160.9%",
+      "Dex": "119",
+      "Int": "83",
+      "Base Damage (%)": "865.4",
+      "Increased blind effect (%)": "84",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Mana": "7",
-      "Base Damage": "166.2%, 166.2%",
+      "Dex": "121",
+      "Int": "85",
+      "Base Damage (%)": "890.2",
+      "Increased blind effect (%)": "86",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Mana": "7",
-      "Base Damage": "171.3%, 171.3%",
+      "Dex": "124",
+      "Int": "86",
+      "Base Damage (%)": "915.7",
+      "Increased blind effect (%)": "88",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Mana": "7",
-      "Base Damage": "179.1%, 179.1%",
+      "Dex": "125",
+      "Int": "87",
+      "Base Damage (%)": "955.4",
+      "Increased blind effect (%)": "90",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Mana": "7",
-      "Base Damage": "181.9%, 181.9%",
+      "Dex": "127",
+      "Int": "88",
+      "Base Damage (%)": "969.1",
+      "Increased blind effect (%)": "92",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Mana": "7",
-      "Base Damage": "184.8%, 184.8%",
+      "Dex": "128",
+      "Int": "89",
+      "Base Damage (%)": "983",
+      "Increased blind effect (%)": "94",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Mana": "7",
-      "Base Damage": "187.8%, 187.8%",
+      "Dex": "129",
+      "Int": "90",
+      "Base Damage (%)": "997.1",
+      "Increased blind effect (%)": "96",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Mana": "7",
-      "Base Damage": "190.8%, 190.8%",
+      "Dex": "131",
+      "Int": "91",
+      "Base Damage (%)": "1011.4",
+      "Increased blind effect (%)": "98",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Mana": "7",
-      "Base Damage": "193.7%, 193.7%",
+      "Dex": "132",
+      "Int": "92",
+      "Base Damage (%)": "1025.8",
+      "Increased blind effect (%)": "100",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Mana": "7",
-      "Base Damage": "196.9%, 196.9%",
+      "Dex": "133",
+      "Int": "93",
+      "Base Damage (%)": "1040.5",
+      "Increased blind effect (%)": "102",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Mana": "7",
-      "Base Damage": "200.1%, 200.1%",
+      "Dex": "135",
+      "Int": "94",
+      "Base Damage (%)": "1055.4",
+      "Increased blind effect (%)": "104",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Mana": "7",
-      "Base Damage": "203.2%, 203.2%",
+      "Dex": "136",
+      "Int": "95",
+      "Base Damage (%)": "1070.6",
+      "Increased blind effect (%)": "106",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Mana": "8",
-      "Base Damage": "206.4%, 206.4%",
+      "Dex": "137",
+      "Int": "96",
+      "Base Damage (%)": "1085.9",
+      "Increased blind effect (%)": "108",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Channel to create an expanding circle area around you that blinds enemies within it. When you stop channelling, deals damage in a smaller area around each enemy in the circle. Requires a Dagger, Claw or One-Handed Sword.",
   "stats": [
-    "100% chance to Blind enemies on hit",
     "Can't be Evaded",
     "(30-68)% increased Blind Effect",
+    "100% chance to Blind enemies on hit",
     "50% less Damage Taken while Channelling",
     "Base Circle Radius is 1 metre",
     "+0.5 metres to Circle Radius per Stage",
@@ -325,7 +396,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "+(0.25-5)% more Damage with Hits and Ailments for each stage",
+      "text": "+(0-5)% more Damage with Hits and Ailments for each stage",
       "values": []
     }
   ]

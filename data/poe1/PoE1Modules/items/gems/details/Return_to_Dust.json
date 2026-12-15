@@ -1,371 +1,347 @@
 {
   "name": "Return to Dust",
   "slug": "Return_to_Dust",
-  "metadata": {},
+  "metadata": {
+    "Tags": "Graft, Melee, AoE, Physical, Attack, Bow, Legacy",
+    "Level": "(1-40)",
+    "Cooldown Time": "10.00 sec",
+    "Requires Level": "1",
+    "Usage": "Granted by a Graft. The skill level is determined by the Graft.",
+    "Acquisition": "Legacy Graft skill. Grafts can no longer be grown on the Genesis Tree.",
+    "Item class": "Graft Skill",
+    "Metadata ID": "Metadata/Items/Chayula/UulNetolGraftGem1"
+  },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "1",
       "Str": "0",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "57, 85",
-      "40% increased Stun Duration on enemies": "40",
-      "Experience": "2"
+      "Added Physical Damage": "57, 85",
+      "Increased stun duration (%)": "40",
+      "Experience": ""
     },
     {
       "Level": "2",
       "Requires Level": "2",
       "Str": "0",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "66, 99",
-      "40% increased Stun Duration on enemies": "42",
-      "Experience": "1"
+      "Added Physical Damage": "66, 99",
+      "Increased stun duration (%)": "42",
+      "Experience": ""
     },
     {
       "Level": "3",
       "Requires Level": "4",
       "Str": "16",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "87, 131",
-      "40% increased Stun Duration on enemies": "46",
-      "Experience": "1"
+      "Added Physical Damage": "87, 131",
+      "Increased stun duration (%)": "46",
+      "Experience": ""
     },
     {
       "Level": "4",
       "Requires Level": "7",
       "Str": "22",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "128, 193",
-      "40% increased Stun Duration on enemies": "48",
-      "Experience": "1"
+      "Added Physical Damage": "128, 193",
+      "Increased stun duration (%)": "48",
+      "Experience": ""
     },
     {
       "Level": "5",
       "Requires Level": "11",
       "Str": "31",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "204, 306",
-      "40% increased Stun Duration on enemies": "50",
-      "Experience": "1"
+      "Added Physical Damage": "204, 306",
+      "Increased stun duration (%)": "50",
+      "Experience": ""
     },
     {
       "Level": "6",
       "Requires Level": "16",
       "Str": "41",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "346, 520",
-      "40% increased Stun Duration on enemies": "54",
-      "Experience": "1"
+      "Added Physical Damage": "346, 520",
+      "Increased stun duration (%)": "54",
+      "Experience": ""
     },
     {
       "Level": "7",
       "Requires Level": "20",
       "Str": "50",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "514, 771",
-      "40% increased Stun Duration on enemies": "56",
-      "Experience": "1"
+      "Added Physical Damage": "514, 771",
+      "Increased stun duration (%)": "56",
+      "Experience": ""
     },
     {
       "Level": "8",
       "Requires Level": "24",
       "Str": "58",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "749, 1123",
-      "40% increased Stun Duration on enemies": "58",
-      "Experience": "1"
+      "Added Physical Damage": "749, 1123",
+      "Increased stun duration (%)": "58",
+      "Experience": ""
     },
     {
       "Level": "9",
       "Requires Level": "28",
       "Str": "67",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "1076, 1614",
-      "40% increased Stun Duration on enemies": "60",
-      "Experience": "1"
+      "Added Physical Damage": "1076, 1614",
+      "Increased stun duration (%)": "60",
+      "Experience": ""
     },
     {
       "Level": "10",
       "Requires Level": "32",
       "Str": "75",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "1528, 2292",
-      "40% increased Stun Duration on enemies": "64",
-      "Experience": "1"
+      "Added Physical Damage": "1528, 2292",
+      "Increased stun duration (%)": "64",
+      "Experience": ""
     },
     {
       "Level": "11",
       "Requires Level": "36",
       "Str": "83",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "2151, 3226",
-      "40% increased Stun Duration on enemies": "66",
-      "Experience": "1"
+      "Added Physical Damage": "2151, 3226",
+      "Increased stun duration (%)": "66",
+      "Experience": ""
     },
     {
       "Level": "12",
       "Requires Level": "40",
       "Str": "92",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "3004, 4506",
-      "40% increased Stun Duration on enemies": "68",
-      "Experience": "1"
+      "Added Physical Damage": "3004, 4506",
+      "Increased stun duration (%)": "68",
+      "Experience": ""
     },
     {
       "Level": "13",
       "Requires Level": "44",
       "Str": "100",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "4169, 6254",
-      "40% increased Stun Duration on enemies": "72",
-      "Experience": "1"
+      "Added Physical Damage": "4169, 6254",
+      "Increased stun duration (%)": "72",
+      "Experience": ""
     },
     {
       "Level": "14",
       "Requires Level": "48",
       "Str": "109",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "5754, 8630",
-      "40% increased Stun Duration on enemies": "74",
-      "Experience": "1"
+      "Added Physical Damage": "5754, 8630",
+      "Increased stun duration (%)": "74",
+      "Experience": ""
     },
     {
       "Level": "15",
       "Requires Level": "52",
       "Str": "117",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "7902, 11853",
-      "40% increased Stun Duration on enemies": "76",
-      "Experience": "1"
+      "Added Physical Damage": "7902, 11853",
+      "Increased stun duration (%)": "76",
+      "Experience": ""
     },
     {
       "Level": "16",
       "Requires Level": "56",
       "Str": "125",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "10808, 16212",
-      "40% increased Stun Duration on enemies": "80",
-      "Experience": "1"
+      "Added Physical Damage": "10808, 16212",
+      "Increased stun duration (%)": "80",
+      "Experience": ""
     },
     {
       "Level": "17",
       "Requires Level": "60",
       "Str": "134",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "14727, 22091",
-      "40% increased Stun Duration on enemies": "82",
-      "Experience": "1"
+      "Added Physical Damage": "14727, 22091",
+      "Increased stun duration (%)": "82",
+      "Experience": ""
     },
     {
       "Level": "18",
       "Requires Level": "64",
       "Str": "142",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "20002, 30003",
-      "40% increased Stun Duration on enemies": "84",
-      "Experience": "1"
+      "Added Physical Damage": "20002, 30003",
+      "Increased stun duration (%)": "84",
+      "Experience": ""
     },
     {
       "Level": "19",
       "Requires Level": "67",
       "Str": "148",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "25115, 37673",
-      "40% increased Stun Duration on enemies": "86",
-      "Experience": "1"
+      "Added Physical Damage": "25115, 37673",
+      "Increased stun duration (%)": "86",
+      "Experience": ""
     },
     {
       "Level": "20",
       "Requires Level": "70",
       "Str": "155",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "31488, 47232",
-      "40% increased Stun Duration on enemies": "90",
-      "Experience": "1"
+      "Added Physical Damage": "31488, 47232",
+      "Increased stun duration (%)": "90",
+      "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "36582, 54873",
-      "40% increased Stun Duration on enemies": "92",
-      "Experience": "1"
+      "Str": "159",
+      "Added Physical Damage": "36582, 54873",
+      "Increased stun duration (%)": "92",
+      "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "42475, 63713",
-      "40% increased Stun Duration on enemies": "94",
-      "Experience": "1"
+      "Str": "163",
+      "Added Physical Damage": "42475, 63713",
+      "Increased stun duration (%)": "94",
+      "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "49289, 73934",
-      "40% increased Stun Duration on enemies": "98",
-      "Experience": "1"
+      "Str": "167",
+      "Added Physical Damage": "49289, 73934",
+      "Increased stun duration (%)": "98",
+      "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "57165, 85748",
-      "40% increased Stun Duration on enemies": "100",
-      "Experience": "1"
+      "Str": "172",
+      "Added Physical Damage": "57165, 85748",
+      "Increased stun duration (%)": "100",
+      "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "66266, 99399",
-      "40% increased Stun Duration on enemies": "102",
-      "Experience": "1"
+      "Str": "176",
+      "Added Physical Damage": "66266, 99399",
+      "Increased stun duration (%)": "102",
+      "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "76777, 115166",
-      "40% increased Stun Duration on enemies": "106",
-      "Experience": "1"
+      "Str": "180",
+      "Added Physical Damage": "76777, 115166",
+      "Increased stun duration (%)": "106",
+      "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "88913, 133370",
-      "40% increased Stun Duration on enemies": "108",
-      "Experience": "1"
+      "Str": "184",
+      "Added Physical Damage": "88913, 133370",
+      "Increased stun duration (%)": "108",
+      "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "102921, 154381",
-      "40% increased Stun Duration on enemies": "110",
-      "Experience": "1"
+      "Str": "188",
+      "Added Physical Damage": "102921, 154381",
+      "Increased stun duration (%)": "110",
+      "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "119083, 178625",
-      "40% increased Stun Duration on enemies": "112",
-      "Experience": "1"
+      "Str": "193",
+      "Added Physical Damage": "119083, 178625",
+      "Increased stun duration (%)": "112",
+      "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "137726, 206589",
-      "40% increased Stun Duration on enemies": "116",
-      "Experience": "1"
+      "Str": "197",
+      "Added Physical Damage": "137726, 206589",
+      "Increased stun duration (%)": "116",
+      "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "148093, 222139",
-      "40% increased Stun Duration on enemies": "118",
-      "Experience": "1"
+      "Str": "199",
+      "Added Physical Damage": "148093, 222139",
+      "Increased stun duration (%)": "118",
+      "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "159224, 238836",
-      "40% increased Stun Duration on enemies": "120",
-      "Experience": "1"
+      "Str": "201",
+      "Added Physical Damage": "159224, 238836",
+      "Increased stun duration (%)": "120",
+      "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "171175, 256763",
-      "40% increased Stun Duration on enemies": "124",
-      "Experience": "1"
+      "Str": "203",
+      "Added Physical Damage": "171175, 256763",
+      "Increased stun duration (%)": "124",
+      "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "184006, 276009",
-      "40% increased Stun Duration on enemies": "126",
-      "Experience": "1"
+      "Str": "205",
+      "Added Physical Damage": "184006, 276009",
+      "Increased stun duration (%)": "126",
+      "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "197780, 296670",
-      "40% increased Stun Duration on enemies": "128",
-      "Experience": "1"
+      "Str": "207",
+      "Added Physical Damage": "197780, 296670",
+      "Increased stun duration (%)": "128",
+      "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "212566, 318849",
-      "40% increased Stun Duration on enemies": "132",
-      "Experience": "1"
+      "Str": "209",
+      "Added Physical Damage": "212566, 318849",
+      "Increased stun duration (%)": "132",
+      "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "228437, 342656",
-      "40% increased Stun Duration on enemies": "134",
-      "Experience": "1"
+      "Str": "211",
+      "Added Physical Damage": "228437, 342656",
+      "Increased stun duration (%)": "134",
+      "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "245472, 368207",
-      "40% increased Stun Duration on enemies": "136",
-      "Experience": "1"
+      "Str": "214",
+      "Added Physical Damage": "245472, 368207",
+      "Increased stun duration (%)": "136",
+      "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "263754, 395630",
-      "40% increased Stun Duration on enemies": "138",
-      "Experience": "1"
+      "Str": "216",
+      "Added Physical Damage": "263754, 395630",
+      "Increased stun duration (%)": "138",
+      "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "57 to 85 Physical Damage": "283373, 425060",
-      "40% increased Stun Duration on enemies": "142",
+      "Str": "218",
+      "Added Physical Damage": "283373, 425060",
+      "Increased stun duration (%)": "142",
       "Experience": ""
     }
   ],
-  "description": "",
-  "stats": [],
+  "description": "This Graft will periodically target Rare or Unique Enemies in range, calling forth massive hands which slam down dealing high damage and stunning.",
+  "stats": [
+    "(57-283373) to (85-425060) Added Physical Damage",
+    "Creates 4 Hands",
+    "(40-142)% increased Stun Duration on enemies",
+    "Stuns Enemies",
+    "+8% to Critical Strike Chance",
+    "Base radius is 2 metres"
+  ],
   "gemDescription": "This Graft will periodically target Rare or Unique Enemies in range, calling forth massive hands which slam down dealing high damage and stunning.",
   "explicitMods": [],
   "modDescriptions": [],

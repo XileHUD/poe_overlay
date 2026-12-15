@@ -473,7 +473,7 @@
     "category": "Boots_str_int",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "#% increased Rarity of Items found",
+    "text_plain": "#% to Item Rarity",
     "tier": 2,
     "ilvl": 39,
     "weight": 2000,
@@ -486,14 +486,14 @@
       {
         "tier_name": "Magpie's",
         "tier_level": 20,
-        "text_plain": "20 (8–12)% increased Rarity of Items found",
+        "text_plain": "20 +(8–12)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 2.041
       },
       {
         "tier_name": "Pirate's",
         "tier_level": 39,
-        "text_plain": "39 (13–18)% increased Rarity of Items found",
+        "text_plain": "39 +(13–18)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 2.041
       }
@@ -661,7 +661,7 @@
     "category": "Boots_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% increased Rarity of Items found",
+    "text_plain": "#% to Item Rarity",
     "tier": 2,
     "ilvl": 30,
     "weight": 2000,
@@ -674,14 +674,14 @@
       {
         "tier_name": "of Plunder",
         "tier_level": 3,
-        "text_plain": "3 (6–10)% increased Rarity of Items found",
+        "text_plain": "3 +(6–10)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 1.767
       },
       {
         "tier_name": "of Raiding",
         "tier_level": 30,
-        "text_plain": "30 (11–14)% increased Rarity of Items found",
+        "text_plain": "30 +(11–14)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 1.767
       }
@@ -4522,8 +4522,8 @@
     "category": "Boots_str_int",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -4533,7 +4533,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5458,8 +5472,8 @@
     "category": "Boots_str_int",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -5469,7 +5483,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5795,8 +5823,8 @@
     "category": "Boots_str_int",
     "domain": "essence",
     "side": "prefix",
-    "text_plain": "#% increased Movement Speed",
-    "tier": 4,
+    "text_plain": "#% increased Movement Speed#% increased Movement Speed for each Enemy within # metres, up to a maximum of #%",
+    "tier": 5,
     "ilvl": 82,
     "weight": 0,
     "weight_pct": 0,
@@ -5830,6 +5858,13 @@
         "tier_name": "Deafening Essence of Zeal",
         "tier_level": 82,
         "text_plain": "82 32% increased Movement Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 5% increased Movement Speed for each Enemy within 6 metres, up to a maximum of 50%",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7024,87 +7059,11 @@
     "category": "Boots_str_int",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "# Armour while stationary",
-    "tier": 3,
-    "ilvl": 75,
-    "weight": 2500,
-    "weight_pct": 12.5,
-    "tags": [
-      "defences",
-      "armour"
-    ],
-    "family": "AddedArmourWhileStationary",
-    "tiers": [
-      {
-        "tier_name": "V2AddedArmourWhileStationaryCorrupted1",
-        "tier_level": 1,
-        "text_plain": "1 +(35–60) Armour while stationary",
-        "weight": 1000,
-        "weight_pct": 5
-      },
-      {
-        "tier_name": "V2AddedArmourWhileStationaryCorrupted2",
-        "tier_level": 31,
-        "text_plain": "31 +(61–138) Armour while stationary",
-        "weight": 1000,
-        "weight_pct": 5
-      },
-      {
-        "tier_name": "V2AddedArmourWhileStationaryCorrupted3",
-        "tier_level": 75,
-        "text_plain": "75 +(139–322) Armour while stationary",
-        "weight": 500,
-        "weight_pct": 2.5
-      }
-    ]
-  },
-  {
-    "category": "Boots_str_int",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "# to Global Evasion Rating while moving",
-    "tier": 3,
-    "ilvl": 75,
-    "weight": 2500,
-    "weight_pct": 12.5,
-    "tags": [
-      "defences",
-      "evasion"
-    ],
-    "family": "AddedEvasionWhileMovingCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2AddedEvasionWhileMovingCorrupted1_",
-        "tier_level": 1,
-        "text_plain": "1 +(35–60) to Global Evasion Rating while moving",
-        "weight": 1000,
-        "weight_pct": 5
-      },
-      {
-        "tier_name": "V2AddedEvasionWhileMovingCorrupted2",
-        "tier_level": 31,
-        "text_plain": "31 +(61–138) to Global Evasion Rating while moving",
-        "weight": 1000,
-        "weight_pct": 5
-      },
-      {
-        "tier_name": "V2AddedEvasionWhileMovingCorrupted3",
-        "tier_level": 75,
-        "text_plain": "75 +(139–322) to Global Evasion Rating while moving",
-        "weight": 500,
-        "weight_pct": 2.5
-      }
-    ]
-  },
-  {
-    "category": "Boots_str_int",
-    "domain": "corrupted",
-    "side": "none",
     "text_plain": "+(6–9)% chance to Suppress Spell Damage",
     "tier": 1,
     "ilvl": 45,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [],
     "family": "ChanceToSuppressSpells",
     "tiers": [
@@ -7113,7 +7072,7 @@
         "tier_level": 45,
         "text_plain": "45 +(6–9)% chance to Suppress Spell Damage",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7125,7 +7084,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "gem"
     ],
@@ -7136,28 +7095,7 @@
         "tier_level": 1,
         "text_plain": "1 +1 to Level of Socketed Gems",
         "weight": 1000,
-        "weight_pct": 5
-      }
-    ]
-  },
-  {
-    "category": "Boots_str_int",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Grants Level 21 Haste Skill",
-    "tier": 1,
-    "ilvl": 56,
-    "weight": 500,
-    "weight_pct": 2.5,
-    "tags": [],
-    "family": "GrantedSkill",
-    "tiers": [
-      {
-        "tier_name": "V2HasteSkillCorrupted_",
-        "tier_level": 56,
-        "text_plain": "56 Grants Level 21 Haste Skill",
-        "weight": 500,
-        "weight_pct": 2.5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7167,18 +7105,18 @@
     "side": "none",
     "text_plain": "+1 to Maximum Endurance Charges",
     "tier": 1,
-    "ilvl": 60,
+    "ilvl": 75,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [],
     "family": "MaximumEnduranceCharges",
     "tiers": [
       {
         "tier_name": "V2MaximumEnduranceChargesCorruption",
-        "tier_level": 60,
-        "text_plain": "60 +1 to Maximum Endurance Charges",
+        "tier_level": 75,
+        "text_plain": "75 +1 to Maximum Endurance Charges",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7189,8 +7127,8 @@
     "text_plain": "(8–10)% increased Movement Speed",
     "tier": 1,
     "ilvl": 1,
-    "weight": 500,
-    "weight_pct": 2.5,
+    "weight": 1000,
+    "weight_pct": 4.651,
     "tags": [
       "speed"
     ],
@@ -7200,8 +7138,8 @@
         "tier_name": "V2MovementVelocityCorrupted",
         "tier_level": 1,
         "text_plain": "1 (8–10)% increased Movement Speed",
-        "weight": 500,
-        "weight_pct": 2.5
+        "weight": 1000,
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7213,7 +7151,7 @@
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "life"
     ],
@@ -7224,7 +7162,7 @@
         "tier_level": 60,
         "text_plain": "60 Regenerate 100 Life per second while moving",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7236,7 +7174,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "gem"
     ],
@@ -7247,7 +7185,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Duration Gems",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7259,7 +7197,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "gem"
     ],
@@ -7270,7 +7208,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed AoE Gems",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7282,7 +7220,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "aura",
       "gem"
@@ -7294,7 +7232,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Aura Gems",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7306,7 +7244,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "caster",
       "gem",
@@ -7319,7 +7257,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Curse Gems",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7331,7 +7269,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "gem"
     ],
@@ -7342,7 +7280,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Trap or Mine Gems",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7354,7 +7292,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "minion",
       "gem"
@@ -7366,7 +7304,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Minion Gems",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7378,7 +7316,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "gem"
     ],
@@ -7389,7 +7327,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Warcry Gems",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7401,7 +7339,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "gem"
     ],
@@ -7412,7 +7350,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Projectile Gems",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7424,7 +7362,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "life"
     ],
@@ -7435,7 +7373,7 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Life",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
       }
     ]
   },
@@ -7447,7 +7385,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5,
+    "weight_pct": 4.651,
     "tags": [
       "defences",
       "energy_shield"
@@ -7459,7 +7397,191 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Energy Shield",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 4.651
+      }
+    ]
+  },
+  {
+    "category": "Boots_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(10–15)% chance to gain Onslaught for 4 seconds on Kill",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 4.651,
+    "tags": [],
+    "family": "ChanceToGainOnslaughtOnKill",
+    "tiers": [
+      {
+        "tier_name": "V2ChanceToGainOnslaughtOnKillCorrupted_",
+        "tier_level": 1,
+        "text_plain": "1 (10–15)% chance to gain Onslaught for 4 seconds on Kill",
+        "weight": 1000,
+        "weight_pct": 4.651
+      }
+    ]
+  },
+  {
+    "category": "Boots_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+2% to maximum Fire Resistance",
+    "tier": 1,
+    "ilvl": 55,
+    "weight": 1000,
+    "weight_pct": 4.651,
+    "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+    ],
+    "family": "MaximumFireResist",
+    "tiers": [
+      {
+        "tier_name": "V2MaximumFireResistanceCorrupted",
+        "tier_level": 55,
+        "text_plain": "55 +2% to maximum Fire Resistance",
+        "weight": 1000,
+        "weight_pct": 4.651
+      }
+    ]
+  },
+  {
+    "category": "Boots_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(4–6)% increased Action Speed",
+    "tier": 1,
+    "ilvl": 75,
+    "weight": 250,
+    "weight_pct": 1.163,
+    "tags": [],
+    "family": "ActionSpeedReduction",
+    "tiers": [
+      {
+        "tier_name": "V2ActionSpeedCorrupted",
+        "tier_level": 75,
+        "text_plain": "75 (4–6)% increased Action Speed",
+        "weight": 250,
+        "weight_pct": 1.163
+      }
+    ]
+  },
+  {
+    "category": "Boots_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Unaffected by Burning GroundUnaffected by Chilled GroundUnaffected by Shocked GroundUnaffected by Desecrated Ground",
+    "tier": 4,
+    "ilvl": 32,
+    "weight": 1750,
+    "weight_pct": 8.14,
+    "tags": [
+      "elemental",
+      "fire"
+    ],
+    "family": "GroundEffectEffectiveness",
+    "tiers": [
+      {
+        "tier_name": "V2UnaffectedByBurningGroundCorrupted",
+        "tier_level": 32,
+        "text_plain": "32 Unaffected by Burning Ground",
+        "weight": 500,
+        "weight_pct": 2.326
+      },
+      {
+        "tier_name": "V2UnaffectedByChilledGroundCorrupted",
+        "tier_level": 32,
+        "text_plain": "32 Unaffected by Chilled Ground",
+        "weight": 500,
+        "weight_pct": 2.326
+      },
+      {
+        "tier_name": "V2UnaffectedByShockedGroundCorrupted",
+        "tier_level": 32,
+        "text_plain": "32 Unaffected by Shocked Ground",
+        "weight": 500,
+        "weight_pct": 2.326
+      },
+      {
+        "tier_name": "V2UnaffectedByDesecratedGroundCorrupted",
+        "tier_level": 32,
+        "text_plain": "32 Unaffected by Desecrated Ground",
+        "weight": 250,
+        "weight_pct": 1.163
+      }
+    ]
+  },
+  {
+    "category": "Boots_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Unwavering Stance",
+    "tier": 1,
+    "ilvl": 40,
+    "weight": 1000,
+    "weight_pct": 4.651,
+    "tags": [
+      "defences",
+      "evasion"
+    ],
+    "family": "Keystone",
+    "tiers": [
+      {
+        "tier_name": "V2UnwaveringStanceCorrupted",
+        "tier_level": 40,
+        "text_plain": "40 Unwavering Stance",
+        "weight": 1000,
+        "weight_pct": 4.651
+      }
+    ]
+  },
+  {
+    "category": "Boots_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(14–16)% to all Elemental Resistances",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 4.651,
+    "tags": [
+      "elemental",
+      "resistance"
+    ],
+    "family": "AllResistancesCorrupted",
+    "tiers": [
+      {
+        "tier_name": "V2AllResistancesCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(14–16)% to all Elemental Resistances",
+        "weight": 1000,
+        "weight_pct": 4.651
+      }
+    ]
+  },
+  {
+    "category": "Boots_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(19–29)% to Chaos Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 500,
+    "weight_pct": 2.326,
+    "tags": [
+      "chaos",
+      "resistance"
+    ],
+    "family": "ChaosResistance",
+    "tiers": [
+      {
+        "tier_name": "V2ChaosResistanceCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(19–29)% to Chaos Resistance",
+        "weight": 500,
+        "weight_pct": 2.326
       }
     ]
   },

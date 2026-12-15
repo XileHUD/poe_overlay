@@ -1,5 +1,33 @@
 [
   {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(4–5)% of Damage taken Recouped as Mana",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 1000,
+    "weight_pct": 74.074,
+    "tags": [
+      "mana"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 (4–5)% of Damage taken Recouped as Mana",
+        "weight": 1000,
+        "weight_pct": 74.074
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel",
+      "Hypnotic_Eye_Jewel",
+      "Murderous_Eye_Jewel",
+      "Searching_Eye_Jewel"
+    ]
+  },
+  {
     "category": "Bows",
     "domain": "veiled",
     "side": "prefix",
@@ -111,7 +139,7 @@
     "category": "Amulets",
     "domain": "veiled",
     "side": "prefix",
-    "text_plain": "# to maximum ManaRegenerate # Mana per second# to maximum Mana#% reduced Mana Cost of Skills# to maximum Mana#% of Damage taken Recouped as Mana# to maximum ManaRegenerate # Life per second",
+    "text_plain": "# to maximum ManaRegenerate # Mana per second# to maximum Mana#% increased Mana Cost Efficiency# to maximum Mana#% of Damage taken Recouped as Mana# to maximum ManaRegenerate # Life per second",
     "tier": 4,
     "ilvl": 60,
     "weight": 2800,
@@ -130,7 +158,7 @@
       {
         "tier_name": "Chosen",
         "tier_level": 60,
-        "text_plain": "60 +(51–55) to maximum Mana(6–7)% reduced Mana Cost of Skills",
+        "text_plain": "60 +(51–55) to maximum Mana(13–15)% increased Mana Cost Efficiency",
         "weight": 600,
         "weight_pct": 8.824
       },
@@ -486,6 +514,52 @@
     ]
   },
   {
+    "category": "Murderous_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Attacks with Axes or Swords grant 1 Rage on Hit",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 19.355,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 Attacks with Axes or Swords grant 1 Rage on Hit",
+        "weight": 300,
+        "weight_pct": 19.355
+      }
+    ],
+    "sourceCategories": [
+      "Murderous_Eye_Jewel"
+    ]
+  },
+  {
+    "category": "Searching_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(30–40)% increased Damage with Claws against Enemies that are on Low Life",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 19.355,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 (30–40)% increased Damage with Claws against Enemies that are on Low Life",
+        "weight": 300,
+        "weight_pct": 19.355
+      }
+    ],
+    "sourceCategories": [
+      "Searching_Eye_Jewel"
+    ]
+  },
+  {
     "category": "Belts",
     "domain": "veiled",
     "side": "prefix",
@@ -561,6 +635,52 @@
     ],
     "sourceCategories": [
       "Quivers"
+    ]
+  },
+  {
+    "category": "Hypnotic_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Gain Added Spell Damage equal to 20% of Damage of Equipped DaggerIf two Daggers are Equipped, each contributes 60% as much Added Damage",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 18.182,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 Gain Added Spell Damage equal to 20% of Damage of Equipped DaggerIf two Daggers are Equipped, each contributes 60% as much Added Damage",
+        "weight": 300,
+        "weight_pct": 18.182
+      }
+    ],
+    "sourceCategories": [
+      "Hypnotic_Eye_Jewel"
+    ]
+  },
+  {
+    "category": "Hypnotic_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Gain Added Spell Damage equal to 20% of Damage of Equipped WandIf two Wands are Equipped, each contributes half as much Added Damage",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 18.182,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 Gain Added Spell Damage equal to 20% of Damage of Equipped WandIf two Wands are Equipped, each contributes half as much Added Damage",
+        "weight": 300,
+        "weight_pct": 18.182
+      }
+    ],
+    "sourceCategories": [
+      "Hypnotic_Eye_Jewel"
     ]
   },
   {
@@ -781,6 +901,31 @@
     ]
   },
   {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Final Repeat of Spells has (10–15)% increased Area of Effect",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 1000,
+    "weight_pct": 15.625,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 Final Repeat of Spells has (10–15)% increased Area of Effect",
+        "weight": 1000,
+        "weight_pct": 15.625
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
     "category": "Amulets",
     "domain": "veiled",
     "side": "prefix",
@@ -862,6 +1007,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -900,6 +1046,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -938,6 +1085,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1028,6 +1176,39 @@
       "Two_Hand_Swords",
       "Wands",
       "Warstaves"
+    ]
+  },
+  {
+    "category": "Murderous_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "#% increased Impale Effect",
+    "tier": 2,
+    "ilvl": 68,
+    "weight": 200,
+    "weight_pct": 12.903,
+    "tags": [
+      "physical"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 (6–8)% increased Impale Effect",
+        "weight": 100,
+        "weight_pct": 6.452
+      },
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 (6–8)% increased Impale Effect",
+        "weight": 100,
+        "weight_pct": 6.452
+      }
+    ],
+    "sourceCategories": [
+      "Murderous_Eye_Jewel",
+      "Searching_Eye_Jewel"
     ]
   },
   {
@@ -1477,6 +1658,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1652,6 +1834,110 @@
     ]
   },
   {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(15–20)% increased Evasion Rating from Equipped Body Armour",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 9.375,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 (15–20)% increased Evasion Rating from Equipped Body Armour",
+        "weight": 600,
+        "weight_pct": 9.375
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(20–30)% increased Armour from Equipped Boots and Gloves",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 9.375,
+    "tags": [
+      "defences"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 (20–30)% increased Armour from Equipped Boots and Gloves",
+        "weight": 600,
+        "weight_pct": 9.375
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "You take (8–12)% reduced Extra Damage from Critical Strikes",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 9.375,
+    "tags": [
+      "critical"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 You take (8–12)% reduced Extra Damage from Critical Strikes",
+        "weight": 600,
+        "weight_pct": 9.375
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(25–35)% increased Mirage Archer Duration",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 9.375,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 (25–35)% increased Mirage Archer Duration",
+        "weight": 600,
+        "weight_pct": 9.375
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
     "category": "Helmets_dex",
     "domain": "veiled",
     "side": "prefix",
@@ -1675,7 +1961,8 @@
       }
     ],
     "sourceCategories": [
-      "Helmets_dex"
+      "Helmets_dex",
+      "Shields_dex"
     ]
   },
   {
@@ -1791,6 +2078,87 @@
     "sourceCategories": [
       "Helmets_str_int",
       "Shields_str_int"
+    ]
+  },
+  {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Minions convert (4–8)% of Physical Damage to Fire Damage",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 100,
+    "weight_pct": 7.407,
+    "tags": [
+      "elemental",
+      "fire",
+      "minion"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 Minions convert (4–8)% of Physical Damage to Fire Damage",
+        "weight": 100,
+        "weight_pct": 7.407
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel"
+    ]
+  },
+  {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Minions convert (4–8)% of Physical Damage to Cold Damage",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 100,
+    "weight_pct": 7.407,
+    "tags": [
+      "elemental",
+      "cold",
+      "minion"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 Minions convert (4–8)% of Physical Damage to Cold Damage",
+        "weight": 100,
+        "weight_pct": 7.407
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel"
+    ]
+  },
+  {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Minions convert (4–8)% of Physical Damage to Lightning Damage",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 100,
+    "weight_pct": 7.407,
+    "tags": [
+      "elemental",
+      "lightning",
+      "minion"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 Minions convert (4–8)% of Physical Damage to Lightning Damage",
+        "weight": 100,
+        "weight_pct": 7.407
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel"
     ]
   },
   {
@@ -1916,6 +2284,362 @@
     ]
   },
   {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Skills Cost Life instead of (3–5)% of Mana Cost",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [
+      "life"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 Skills Cost Life instead of (3–5)% of Mana Cost",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Skills that Summon a Totem have (4–6)% chance to Summon two Totems instead of one",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 Skills that Summon a Totem have (4–6)% chance to Summon two Totems instead of one",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "+0.1 metres to Melee Strike Range",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 +0.1 metres to Melee Strike Range",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Your Linked targets deal (12–16)% increased Damage",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 Your Linked targets deal (12–16)% increased Damage",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(3–5)% of Physical Damage Converted to Fire Damage",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [
+      "physical",
+      "elemental",
+      "fire"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 (3–5)% of Physical Damage Converted to Fire Damage",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(6–10)% increased Effect of Cruelty",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 (6–10)% increased Effect of Cruelty",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "The first (1–2) Mana Burn applied to you have no effect",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 The first (1–2) Mana Burn applied to you have no effect",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(2–4)% increased Movement Speed if you haven't taken Damage Recently",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [
+      "speed"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 (2–4)% increased Movement Speed if you haven't taken Damage Recently",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "(3–4)% chance to deal Double Damage with Attacks if Attack Time is longer than 1 second",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [
+      "attack"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 (3–4)% chance to deal Double Damage with Attacks if Attack Time is longer than 1 second",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "Projectiles deal (5–8)% increased Damage with Hits and Ailments for each time they have Chained",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 4.688,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Catarina's",
+        "tier_level": 68,
+        "text_plain": "68 Projectiles deal (5–8)% increased Damage with Hits and Ailments for each time they have Chained",
+        "weight": 300,
+        "weight_pct": 4.688
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "prefix",
+    "text_plain": "3% increased Cooldown Recovery Rate",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 50,
+    "weight_pct": 3.704,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 3% increased Cooldown Recovery Rate",
+        "weight": 50,
+        "weight_pct": 3.704
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel",
+      "Hypnotic_Eye_Jewel",
+      "Murderous_Eye_Jewel",
+      "Searching_Eye_Jewel"
+    ]
+  },
+  {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "Enemies Blinded by you have #% reduced Critical Strike Chance#% reduced Effect of Curses on you while on Consecrated Ground#% chance to Avoid Elemental Ailments while you have ElusiveEnemies Hindered by you have #% reduced Life Regeneration rateEnemies Intimidated by you have #% increased duration of stuns against themEnemies Maimed by you take #% increased Damage Over TimeEnemies Withered by you have #% to all Resistances",
+    "tier": 7,
+    "ilvl": 68,
+    "weight": 3500,
+    "weight_pct": 99.15,
+    "tags": [
+      "critical"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 Enemies Blinded by you have (20–30)% reduced Critical Strike Chance",
+        "weight": 500,
+        "weight_pct": 14.164
+      },
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 (15–25)% reduced Effect of Curses on you while on Consecrated Ground",
+        "weight": 500,
+        "weight_pct": 14.164
+      },
+      {
+        "tier_name": "Zorath's",
+        "tier_level": 68,
+        "text_plain": "68 (10–20)% chance to Avoid Elemental Ailments while you have Elusive",
+        "weight": 500,
+        "weight_pct": 14.164
+      },
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 Enemies Hindered by you have (25–35)% reduced Life Regeneration rate",
+        "weight": 500,
+        "weight_pct": 14.164
+      },
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 Enemies Intimidated by you have (10–15)% increased duration of stuns against them",
+        "weight": 500,
+        "weight_pct": 14.164
+      },
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 Enemies Maimed by you take (4–5)% increased Damage Over Time",
+        "weight": 500,
+        "weight_pct": 14.164
+      },
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 Enemies Withered by you have -2% to all Resistances",
+        "weight": 500,
+        "weight_pct": 14.164
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel",
+      "Hypnotic_Eye_Jewel",
+      "Murderous_Eye_Jewel",
+      "Searching_Eye_Jewel"
+    ]
+  },
+  {
     "category": "Quivers",
     "domain": "veiled",
     "side": "suffix",
@@ -1978,6 +2702,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2106,7 +2831,7 @@
     "category": "Belts",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+    "text_plain": "Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1500,
@@ -2119,7 +2844,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 1500,
         "weight_pct": 17.442
       }
@@ -2179,6 +2904,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2485,11 +3211,87 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
       "Shields_str_dex",
       "Shields_str_int"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(10–20)% increased Charge Duration",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 1000,
+    "weight_pct": 12.195,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 (10–20)% increased Charge Duration",
+        "weight": 1000,
+        "weight_pct": 12.195
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(30–40)% chance to Avoid Blind",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 1000,
+    "weight_pct": 12.195,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 (30–40)% chance to Avoid Blind",
+        "weight": 1000,
+        "weight_pct": 12.195
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(15–25)% increased Stun and Block Recovery",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 1000,
+    "weight_pct": 12.195,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 (15–25)% increased Stun and Block Recovery",
+        "weight": 1000,
+        "weight_pct": 12.195
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
     ]
   },
   {
@@ -2635,7 +3437,7 @@
     "category": "Bone_Ring",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "Focus has (5–8)% increased Cooldown Recovery RateShock nearby Enemies for 4 Seconds when you Focusgrant focus skill [1]",
+    "text_plain": "Focus has (5–8)% increased Cooldown Recovery RateShock Enemies within 3 metres for 4 Seconds when you Focusgrant focus skill [1]",
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
@@ -2649,7 +3451,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 Focus has (5–8)% increased Cooldown Recovery RateShock nearby Enemies for 4 Seconds when you Focusgrant focus skill [1]",
+        "text_plain": "60 Focus has (5–8)% increased Cooldown Recovery RateShock Enemies within 3 metres for 4 Seconds when you Focusgrant focus skill [1]",
         "weight": 1000,
         "weight_pct": 10.989
       }
@@ -2752,6 +3554,7 @@
       "One_Hand_Swords",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2792,6 +3595,7 @@
       "One_Hand_Swords",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2940,10 +3744,59 @@
     ]
   },
   {
+    "category": "Murderous_Eye_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(10–12)% increased Unarmed Attack Speed with Melee Skills",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 7.833,
+    "tags": [
+      "attack",
+      "speed"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 (10–12)% increased Unarmed Attack Speed with Melee Skills",
+        "weight": 300,
+        "weight_pct": 7.833
+      }
+    ],
+    "sourceCategories": [
+      "Murderous_Eye_Jewel"
+    ]
+  },
+  {
+    "category": "Searching_Eye_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "Critical Strikes with Bows have a 20% chance to Poison the Enemy",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 7.833,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 Critical Strikes with Bows have a 20% chance to Poison the Enemy",
+        "weight": 300,
+        "weight_pct": 7.833
+      }
+    ],
+    "sourceCategories": [
+      "Searching_Eye_Jewel"
+    ]
+  },
+  {
     "category": "Claws",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "+(36–40)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+    "text_plain": "+(36–40)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
@@ -2956,7 +3809,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 +(36–40)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 +(36–40)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 1000,
         "weight_pct": 7.813
       }
@@ -2978,7 +3831,7 @@
     "category": "Claws",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "(12–15)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+    "text_plain": "(12–15)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
@@ -2991,7 +3844,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 (12–15)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 (12–15)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 1000,
         "weight_pct": 7.813
       }
@@ -3043,7 +3896,7 @@
     "category": "Bows",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "+(54–60)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+    "text_plain": "+(54–60)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
@@ -3056,7 +3909,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 +(54–60)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 +(54–60)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 1000,
         "weight_pct": 7.692
       }
@@ -3074,7 +3927,7 @@
     "category": "Bows",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "(27–30)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+    "text_plain": "(27–30)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
@@ -3087,7 +3940,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 (27–30)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 (27–30)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 1000,
         "weight_pct": 7.692
       }
@@ -3407,11 +4260,166 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
       "Shields_str_dex",
       "Shields_str_int"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(3–5)% increased Elusive Effect",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 7.317,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 (3–5)% increased Elusive Effect",
+        "weight": 600,
+        "weight_pct": 7.317
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "Prevent +(10–20)% of Reflected Damage",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 7.317,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 Prevent +(10–20)% of Reflected Damage",
+        "weight": 600,
+        "weight_pct": 7.317
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "Recover (8–12) Life when you Block",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 7.317,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 Recover (8–12) Life when you Block",
+        "weight": 600,
+        "weight_pct": 7.317
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(10–20)% increased Trap Trigger Area of Effect",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 7.317,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 (10–20)% increased Trap Trigger Area of Effect",
+        "weight": 600,
+        "weight_pct": 7.317
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(1–2)% increased Attack Speed per Enemy in Close Range",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 7.317,
+    "tags": [
+      "attack"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 (1–2)% increased Attack Speed per Enemy in Close Range",
+        "weight": 600,
+        "weight_pct": 7.317
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "+(0.3–0.5)% to Off Hand Critical Strike Chance while Dual Wielding",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 600,
+    "weight_pct": 7.317,
+    "tags": [
+      "critical"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 +(0.3–0.5)% to Off Hand Critical Strike Chance while Dual Wielding",
+        "weight": 600,
+        "weight_pct": 7.317
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
     ]
   },
   {
@@ -3595,6 +4603,137 @@
     ]
   },
   {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(1–2)% increased Life Reservation Efficiency of Skills",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 3.659,
+    "tags": [
+      "life"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 (1–2)% increased Life Reservation Efficiency of Skills",
+        "weight": 300,
+        "weight_pct": 3.659
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "+(15–20)% to Critical Strike Multiplier if you haven't dealt a Critical Strike Recently",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 3.659,
+    "tags": [
+      "critical"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 +(15–20)% to Critical Strike Multiplier if you haven't dealt a Critical Strike Recently",
+        "weight": 300,
+        "weight_pct": 3.659
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "Regenerate (0.5–1)% of Life per Second if you've Detonated a Mine Recently",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 3.659,
+    "tags": [
+      "life"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 Regenerate (0.5–1)% of Life per Second if you've Detonated a Mine Recently",
+        "weight": 300,
+        "weight_pct": 3.659
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "Convocation has (10–15)% increased Cooldown Recovery Rate",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 3.659,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 Convocation has (10–15)% increased Cooldown Recovery Rate",
+        "weight": 300,
+        "weight_pct": 3.659
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "Brand Recall has (15–20)% increased Cooldown Recovery Rate",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 300,
+    "weight_pct": 3.659,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 Brand Recall has (15–20)% increased Cooldown Recovery Rate",
+        "weight": 300,
+        "weight_pct": 3.659
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
     "category": "Amulets",
     "domain": "veiled",
     "side": "suffix",
@@ -3704,6 +4843,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3771,6 +4911,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3838,6 +4979,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3917,6 +5059,33 @@
     ]
   },
   {
+    "category": "Cobalt_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "(1–2)% increased Attributes",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 100,
+    "weight_pct": 1.22,
+    "tags": [
+      "attribute"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Catarina",
+        "tier_level": 68,
+        "text_plain": "68 (1–2)% increased Attributes",
+        "weight": 100,
+        "weight_pct": 1.22
+      }
+    ],
+    "sourceCategories": [
+      "Cobalt_Jewel",
+      "Crimson_Jewel",
+      "Viridian_Jewel"
+    ]
+  },
+  {
     "category": "Claws",
     "domain": "veiled",
     "side": "suffix",
@@ -3980,6 +5149,96 @@
       "Two_Hand_Maces",
       "Two_Hand_Swords",
       "Warstaves"
+    ]
+  },
+  {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "+1% to maximum Fire Resistance",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 10,
+    "weight_pct": 0.283,
+    "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 +1% to maximum Fire Resistance",
+        "weight": 10,
+        "weight_pct": 0.283
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel",
+      "Hypnotic_Eye_Jewel",
+      "Murderous_Eye_Jewel",
+      "Searching_Eye_Jewel"
+    ]
+  },
+  {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "+1% to maximum Cold Resistance",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 10,
+    "weight_pct": 0.283,
+    "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 +1% to maximum Cold Resistance",
+        "weight": 10,
+        "weight_pct": 0.283
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel",
+      "Hypnotic_Eye_Jewel",
+      "Murderous_Eye_Jewel",
+      "Searching_Eye_Jewel"
+    ]
+  },
+  {
+    "category": "Ghastly_Eye_Jewel",
+    "domain": "veiled",
+    "side": "suffix",
+    "text_plain": "+1% to maximum Lightning Resistance",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 10,
+    "weight_pct": 0.283,
+    "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of Zorath",
+        "tier_level": 68,
+        "text_plain": "68 +1% to maximum Lightning Resistance",
+        "weight": 10,
+        "weight_pct": 0.283
+      }
+    ],
+    "sourceCategories": [
+      "Ghastly_Eye_Jewel",
+      "Hypnotic_Eye_Jewel",
+      "Murderous_Eye_Jewel",
+      "Searching_Eye_Jewel"
     ]
   }
 ]

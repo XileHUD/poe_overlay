@@ -38,6 +38,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -550,35 +551,35 @@
       {
         "tier_name": "Redeemer's",
         "tier_level": 68,
-        "text_plain": "68 Adds (5–7) to (10–12) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "68 Adds (8–11) to (15–18) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 500,
         "weight_pct": 6.098
       },
       {
         "tier_name": "Redeemer's",
         "tier_level": 71,
-        "text_plain": "71 Adds (8–10) to (16–18) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "71 Adds (12–15) to (24–27) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 500,
         "weight_pct": 6.098
       },
       {
         "tier_name": "Redeemer's",
         "tier_level": 74,
-        "text_plain": "74 Adds (11–15) to (22–25) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "74 Adds (17–23) to (33–38) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 500,
         "weight_pct": 6.098
       },
       {
         "tier_name": "Redeemer's",
         "tier_level": 77,
-        "text_plain": "77 Adds (14–18) to (27–32) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "77 Adds (21–27) to (41–48) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 400,
         "weight_pct": 4.878
       },
       {
         "tier_name": "Redeemer's",
         "tier_level": 80,
-        "text_plain": "80 Adds (17–23) to (34–40) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "80 Adds (26–35) to (51–60) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 300,
         "weight_pct": 3.659
       }
@@ -784,7 +785,7 @@
     "category": "Body_Armours_dex",
     "domain": "redeemer",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Elemental Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Elemental Damage",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -796,14 +797,14 @@
       {
         "tier_name": "Redeemer's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "75 You and your Minions prevent +100% of Reflected Elemental Damage",
         "weight": 500,
         "weight_pct": 22.222
       },
       {
         "tier_name": "Elevated Redeemer's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Elemental Damage takenYou and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Elemental Damage(3–5)% reduced Elemental Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -822,7 +823,7 @@
     "category": "Body_Armours_dex",
     "domain": "redeemer",
     "side": "prefix",
-    "text_plain": "Nearby Enemies are Blinded",
+    "text_plain": "Enemies within 3.5 metres are Blinded",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -832,14 +833,14 @@
       {
         "tier_name": "Redeemer's",
         "tier_level": 75,
-        "text_plain": "75 Nearby Enemies are Blinded",
+        "text_plain": "75 Enemies within 3.5 metres are Blinded",
         "weight": 500,
         "weight_pct": 22.222
       },
       {
         "tier_name": "Elevated Redeemer's",
         "tier_level": 85,
-        "text_plain": "85 Cannot be BlindedNearby Enemies are Blinded",
+        "text_plain": "85 Cannot be BlindedEnemies within 3.5 metres are Blinded",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2279,6 +2280,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2317,6 +2319,7 @@
     "sourceCategories": [
       "Bone_Spirit_Shield",
       "Quivers",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2354,6 +2357,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2972,14 +2976,14 @@
       {
         "tier_name": "of Redemption",
         "tier_level": 68,
-        "text_plain": "68 +(10–12)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
+        "text_plain": "68 +(15–18)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
         "weight": 500,
         "weight_pct": 6.757
       },
       {
         "tier_name": "of Redemption",
         "tier_level": 73,
-        "text_plain": "73 +(13–15)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
+        "text_plain": "73 +(19–22)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
         "weight": 500,
         "weight_pct": 6.757
       }
@@ -3003,14 +3007,14 @@
       {
         "tier_name": "of Redemption",
         "tier_level": 68,
-        "text_plain": "68 +(10–12)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
+        "text_plain": "68 +(15–18)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
         "weight": 500,
         "weight_pct": 6.757
       },
       {
         "tier_name": "of Redemption",
         "tier_level": 73,
-        "text_plain": "73 +(13–15)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
+        "text_plain": "73 +(19–22)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
         "weight": 500,
         "weight_pct": 6.757
       }
@@ -3131,6 +3135,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3257,6 +3262,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3474,6 +3480,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3485,7 +3492,7 @@
     "category": "Helmets_dex",
     "domain": "redeemer",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Cold Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Cold Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -3500,14 +3507,14 @@
       {
         "tier_name": "of Redemption",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Cold Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Cold Resistance",
         "weight": 250,
         "weight_pct": 4.762
       },
       {
         "tier_name": "of Elevated Redemption",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Cold Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Cold Resistance",
         "weight": 0,
         "weight_pct": 0
       }

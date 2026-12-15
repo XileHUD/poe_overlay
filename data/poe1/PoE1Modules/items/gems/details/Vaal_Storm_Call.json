@@ -5,394 +5,353 @@
     "Tags": "Spell, AoE, Duration, Vaal, Lightning",
     "Level": "(1-20)",
     "Souls Per Use": "30",
-    "Can Store": "1 Use(s)",
+    "Can Store": "1 use",
     "Soul Gain Prevention": "7 sec",
-    "Cast Time": "0.50 sec",
+    "Cast Time": "0.40 sec",
     "Critical Strike Chance": "6.00%",
-    "Effectiveness of Added Damage": "130%",
+    "Effectiveness of Added Damage": "(130-150)%",
     "Requires Level": "12",
-    "Info 10": "Corrupted",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted; Vaal Storm Call can drop from the Vaal Vessels found in Vaal side areas .",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "12",
     "Item class": "Skill Gem",
+    "Acquisition": "Vaal gem. Obtainable from Vaal Vessels in Vaal side areas.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemVaalStormCall"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "12",
-      "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "20, 60",
-      "# metres to radius": "0",
-      "Experience": ""
+      "Int": "33",
+      "Added Damage effectiveness (%)": "130",
+      "Lightning hit": "22, 40",
+      "Experience": "15249"
     },
     {
       "Level": "2",
       "Requires Level": "15",
-      "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "27, 80",
-      "# metres to radius": "0",
-      "Experience": ""
+      "Int": "39",
+      "Added Damage effectiveness (%)": "130",
+      "Lightning hit": "27, 51",
+      "Experience": "41517"
     },
     {
       "Level": "3",
       "Requires Level": "19",
-      "Mana": "7",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "37, 112",
-      "# metres to radius": "0.1",
-      "Experience": ""
+      "Int": "48",
+      "Added Damage effectiveness (%)": "130",
+      "Lightning hit": "37, 68",
+      "Experience": "81983"
     },
     {
       "Level": "4",
       "Requires Level": "23",
-      "Mana": "8",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "52, 155",
-      "# metres to radius": "0.1",
-      "Experience": ""
+      "Int": "56",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "48, 89",
+      "Experience": "147968"
     },
     {
       "Level": "5",
       "Requires Level": "27",
-      "Mana": "9",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "71, 212",
-      "# metres to radius": "0.1",
-      "Experience": ""
+      "Int": "64",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "62, 114",
+      "Experience": "250557"
     },
     {
       "Level": "6",
       "Requires Level": "31",
-      "Mana": "9",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "95, 286",
-      "# metres to radius": "0.2",
-      "Experience": ""
+      "Int": "73",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "78, 146",
+      "Experience": "405086"
     },
     {
       "Level": "7",
       "Requires Level": "35",
-      "Mana": "10",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "127, 381",
-      "# metres to radius": "0.2",
-      "Experience": ""
+      "Int": "81",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "99, 184",
+      "Experience": "447718"
     },
     {
       "Level": "8",
       "Requires Level": "38",
-      "Mana": "11",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "157, 471",
-      "# metres to radius": "0.2",
-      "Experience": ""
+      "Int": "88",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "117, 217",
+      "Experience": "615318"
     },
     {
       "Level": "9",
       "Requires Level": "41",
-      "Mana": "11",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "193, 580",
-      "# metres to radius": "0.3",
-      "Experience": ""
+      "Int": "94",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "138, 256",
+      "Experience": "834639"
     },
     {
       "Level": "10",
       "Requires Level": "44",
-      "Mana": "12",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "237, 711",
-      "# metres to radius": "0.3",
-      "Experience": ""
+      "Int": "100",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "162, 301",
+      "Experience": "1570760"
     },
     {
       "Level": "11",
       "Requires Level": "47",
-      "Mana": "12",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "289, 868",
-      "# metres to radius": "0.3",
-      "Experience": ""
+      "Int": "106",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "190, 353",
+      "Experience": "1633987"
     },
     {
       "Level": "12",
       "Requires Level": "50",
-      "Mana": "13",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "353, 1058",
-      "# metres to radius": "0.4",
-      "Experience": ""
+      "Int": "113",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "222, 412",
+      "Experience": "2151030"
     },
     {
       "Level": "13",
       "Requires Level": "53",
-      "Mana": "13",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "429, 1287",
-      "# metres to radius": "0.4",
-      "Experience": ""
+      "Int": "119",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "258, 480",
+      "Experience": "2812189"
     },
     {
       "Level": "14",
       "Requires Level": "56",
-      "Mana": "14",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "520, 1561",
-      "# metres to radius": "0.4",
-      "Experience": ""
+      "Int": "125",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "300, 558",
+      "Experience": "5099360"
     },
     {
       "Level": "15",
       "Requires Level": "59",
-      "Mana": "14",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "630, 1889",
-      "# metres to radius": "0.5",
-      "Experience": ""
+      "Int": "132",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "348, 647",
+      "Experience": "9400731"
     },
     {
       "Level": "16",
       "Requires Level": "62",
-      "Mana": "15",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "761, 2282",
-      "# metres to radius": "0.5",
-      "Experience": ""
+      "Int": "138",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "403, 749",
+      "Experience": "15273366"
     },
     {
       "Level": "17",
       "Requires Level": "64",
-      "Mana": "15",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "862, 2586",
-      "# metres to radius": "0.5",
-      "Experience": ""
+      "Int": "142",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "444, 825",
+      "Experience": "26286582"
     },
     {
       "Level": "18",
       "Requires Level": "66",
-      "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "976, 2929",
-      "# metres to radius": "0.6",
-      "Experience": ""
+      "Int": "146",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "489, 908",
+      "Experience": "62890590"
     },
     {
       "Level": "19",
       "Requires Level": "68",
-      "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "1105, 3314",
-      "# metres to radius": "0.6",
-      "Experience": ""
+      "Int": "151",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "538, 999",
+      "Experience": "212046017"
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "1249, 3748",
-      "# metres to radius": "0.6",
+      "Int": "155",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "591, 1098",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Mana": "17",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "1412, 4236",
-      "# metres to radius": "0.7",
+      "Int": "159",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "649, 1206",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Mana": "17",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "1595, 4784",
-      "# metres to radius": "0.7",
+      "Int": "163",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "713, 1324",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "1800, 5400",
-      "# metres to radius": "0.7",
+      "Int": "167",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "782, 1453",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "2031, 6093",
-      "# metres to radius": "0.8",
+      "Int": "172",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "858, 1593",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "2290, 6870",
-      "# metres to radius": "0.8",
+      "Int": "176",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "940, 1746",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "2581, 7743",
-      "# metres to radius": "0.8",
+      "Int": "180",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1030, 1913",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "2908, 8723",
-      "# metres to radius": "0.9",
+      "Int": "184",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1128, 2094",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "3274, 9822",
-      "# metres to radius": "0.9",
+      "Int": "188",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1234, 2292",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "3685, 11055",
-      "# metres to radius": "0.9",
+      "Int": "193",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1350, 2508",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "4146, 12437",
-      "# metres to radius": "1",
+      "Int": "197",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1477, 2742",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "4397, 13190",
-      "# metres to radius": "1",
+      "Int": "199",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1544, 2867",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "4662, 13987",
-      "# metres to radius": "1",
+      "Int": "201",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1614, 2998",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "4944, 14831",
-      "# metres to radius": "1",
+      "Int": "203",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1687, 3134",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "5241, 15724",
-      "# metres to radius": "1",
+      "Int": "205",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1764, 3276",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "5556, 16669",
-      "# metres to radius": "1",
+      "Int": "207",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1843, 3424",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "5890, 17669",
-      "# metres to radius": "1.1",
+      "Int": "209",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "1927, 3578",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "6243, 18728",
-      "# metres to radius": "1.1",
+      "Int": "211",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "2013, 3739",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "6616, 19849",
-      "# metres to radius": "1.1",
+      "Int": "214",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "2104, 3907",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "7011, 21034",
-      "# metres to radius": "1.1",
+      "Int": "216",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "2198, 4082",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 20 to 60 Lightning Damage": "7430, 22289",
-      "# metres to radius": "1.1",
+      "Int": "218",
+      "Added Damage effectiveness (%)": "150",
+      "Lightning hit": "2296, 4264",
       "Experience": ""
     }
   ],
-  "description": "Critical Strike: Because Vaal Storm Call is only a single spell, its critical strike chance is only rolled once. If it crits, every lightning strike including the final bolt will be a critical strike. If it doesn't crit, none of them will be.\nCast Speed: Affects the speed of the initial Vaal Storm Call cast, but does not affect the skill's periodic lightning strikes.",
+  "description": "Sets a marker at a location. Lightning strikes random enemies around the marker repeatedly over the skill's duration, dealing damage in an area around the strike. Modifiers to the skill's duration will also affect the delay between these strikes. When the duration ends, a large bolt of lightning strikes the marker, dealing damage around it.",
   "stats": [
-    "Deals (21-510) to (38-947) Lightning Damage",
+    "Deals (22-591) to (40-1098) Lightning Damage",
     "Base duration is 6.00 seconds",
-    "Modifiers to Skill Effect Duration also apply to this Skill's Soul Gain Prevention",
-    "Strikes an Enemy every 0.25 seconds"
+    "Strikes an Enemy every 0.20 seconds",
+    "Modifiers to Skill Effect Duration also apply to this Skill's Soul Gain Prevention"
   ],
   "gemDescription": "Sets a marker at a location. Lightning strikes random enemies around the marker repeatedly over the skill's duration, dealing damage in an area around the strike. Modifiers to the skill's duration will also affect the delay between these strikes. When the duration ends, a large bolt of lightning strikes the marker, dealing damage around it.",
   "explicitMods": [],
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "(0.5-10)% increased Area of Effect",
+      "text": "+(0-1) seconds to base duration",
       "values": []
     }
   ]

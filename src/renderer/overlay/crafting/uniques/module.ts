@@ -1,5 +1,8 @@
+import { withoutArmourReferences, withoutFiringVerbs } from "../../shared/effectText";
+import { catalogHelp } from "../../shared/catalogError";
 // Uniques panel module: encapsulates Uniques UI and logic and exposes a window facade for overlay.html delegation
-import { applyFilterChipChrome, type ChipChrome, sanitizeCraftingHtml } from "../../utils";
+import { fillCardGrids, type CardGrid } from "../../shared/cardGrid";
+import { applyFilterChipChrome, escapeHtml, type ChipChrome, sanitizeCraftingHtml } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
 import { bindImageFallback } from "../utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../utils/imagePlaceholder";
@@ -13,6 +16,7 @@ function getImagePath(item: any): string {
 type UniqueItem = {
   name: string;
   typeLine: string;
+  group?: string;
   image?: string;
   imageLocal?: string;
   requiredLevel?: number;
@@ -21,6 +25,51 @@ type UniqueItem = {
 };
 
 type UniqueGroups = Record<string, UniqueItem[]>; // e.g. { Weapon: [...], Armour: [...], Other: [...] }
+
+type PreparedUnique = {
+  item: UniqueItem;
+  cleanedImplicits: string[];
+  cleanedExplicits: string[];
+  tags: Set<string>;
+  searchText: string;
+};
+
+const DEFAULT_SECTION_ORDER = ["Weapon", "Armour", "Other"] as const;
+
+const ENEMY_ATTACK_RE = /\benem(?:y|ies'?)\s+attacks?\b|\battackers?\b/gi;
+
+type TagMatcher = {
+  tag: string;
+  test: (line: string) => boolean;
+};
+
+const TAG_MATCHERS: readonly TagMatcher[] = [
+  { tag: 'Attack', test: line => /\battacks?\b/i.test(line.replace(ENEMY_ATTACK_RE, ' ')) },
+  { tag: 'Attack Speed', test: line => /\battack(?:\s+and\s+cast)?\s+speed\b|\battacks?\s+per\s+second\b/i.test(line) },
+  { tag: 'Minion', test: line => /\bminions?\b/i.test(line) },
+  { tag: 'Curse', test: line => /\bcurs(?:e|ed|es|ing)\b/i.test(line) },
+  { tag: 'Cold', test: line => /\bcold\b/i.test(line) },
+  { tag: 'Lightning', test: line => /\blightning\b/i.test(line) },
+  { tag: 'Fire', test: line => /\bfire(?:bolt|ball|storm)?\b/i.test(withoutFiringVerbs(line)) },
+  { tag: 'Chaos', test: line => /\bchaos\b/i.test(line) },
+  { tag: 'Bleed', test: line => /\bbleed(?:ing|s)?\b/i.test(line) },
+  { tag: 'Electrocute', test: line => /\belectrocut(?:e|ed|es|ing|ion)\b/i.test(line) },
+  { tag: 'Poison', test: line => /\bpoison(?:ed|ing|s)?\b/i.test(line) },
+  { tag: 'Freeze', test: line => /\bfreez(?:e|es|ing)\b|\bfrozen\b/i.test(line) },
+  { tag: 'Stun', test: line => /\bstun(?:ned|ning|s)?\b/i.test(line) },
+  { tag: 'Critical', test: line => /\bcritical(?:ly)?\b/i.test(line) },
+  { tag: 'Life', test: line => /\blife\b|\bhealth\b/i.test(line) },
+  { tag: 'Mana', test: line => /\bmana\b/i.test(line) },
+  { tag: 'Energy Shield', test: line => /\benergy\s+shield\b/i.test(line) },
+  { tag: 'Armour', test: line => /\barmou?r\b/i.test(withoutArmourReferences(line)) },
+  { tag: 'Evasion', test: line => /\bevasion\b/i.test(line) },
+  { tag: 'Movement', test: line => /\bmovement\b|\bmoving\b|\bmove[sd]?\b/i.test(line) },
+  { tag: 'Aura', test: line => /\bauras?\b/i.test(line) },
+  { tag: 'Cast Speed', test: line => /\bcast\s+speed\b/i.test(line) },
+  { tag: 'Spell', test: line => /\bspells?\b/i.test(line) },
+  { tag: 'Projectile', test: line => /\bprojectiles?\b/i.test(line) },
+  { tag: 'Area', test: line => /\barea\s+(?:of\s+effect|damage|skills?)\b/i.test(line) },
+];
 
 const state = {
   panelEl: null as HTMLElement | null,
@@ -39,6 +88,74 @@ function ensurePanel(): HTMLElement {
   if (footer && footer.parentNode) footer.parentNode.insertBefore(el, footer);
   state.panelEl = el;
   return el;
+}
+
+function formatUniqueMod(raw: string): string | null {
+  let text = (raw || "").replace(/<img[^>]*>/gi, "").trim();
+  if (!text) return null;
+  if (/^local jewel effect base radius\s*\[1000\]$/i.test(text)) return "Radius: Small";
+  if (/^[a-z][a-z0-9 +%:'-]*\s*\[-?\d+\]$/.test(text)) return null;
+  if (/^local display [a-z0-9 X+%:'-]*\s*\[-?\d+\]$/.test(text)) return null;
+  text = text.replace(/\s*\[\d+,\d+\]\s*$/, "");
+  text = text.replace(/\s*\(Hidden\)\s*$/i, "");
+  return text.trim() || null;
+}
+
+function stripMarkup(text: string): string {
+  return (text || '')
+    .replace(/<img[^>]*>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractUniqueTags(plainMods: string[]): Set<string> {
+  const tags = new Set<string>();
+  for (const line of plainMods) {
+    if (!line) continue;
+    for (const matcher of TAG_MATCHERS) {
+      if (!tags.has(matcher.tag) && matcher.test(line)) {
+        tags.add(matcher.tag);
+      }
+    }
+  }
+  return tags;
+}
+
+function prepareUniqueItem(item: UniqueItem): PreparedUnique {
+  const cleanedImplicits = (Array.isArray(item.implicitMods) ? item.implicitMods : [])
+    .map(formatUniqueMod)
+    .filter((m): m is string => Boolean(m));
+  const cleanedExplicits = (Array.isArray(item.explicitMods) ? item.explicitMods : [])
+    .map(formatUniqueMod)
+    .filter((m): m is string => Boolean(m));
+  const plainMods = [...cleanedImplicits, ...cleanedExplicits].map(stripMarkup).filter(Boolean);
+  const tags = extractUniqueTags(plainMods);
+  const searchText = [item.name || '', item.typeLine || '', ...plainMods].join('\n').toLowerCase();
+  return {
+    item,
+    cleanedImplicits,
+    cleanedExplicits,
+    tags,
+    searchText,
+  };
+}
+
+function normalizeGroups(groups: UniqueGroups | null | undefined): UniqueGroups {
+  if (!groups || typeof groups !== 'object' || Array.isArray(groups)) return {};
+  return groups;
+}
+
+function getSectionKeys(groups: UniqueGroups): string[] {
+  const keys: string[] = [];
+  for (const sec of DEFAULT_SECTION_ORDER) {
+    if (Array.isArray(groups[sec])) keys.push(sec);
+  }
+  for (const sec of Object.keys(groups)) {
+    if (!keys.includes(sec) && Array.isArray(groups[sec])) keys.push(sec);
+  }
+  return keys;
 }
 
 function highlightNumbers(s: string): string {
@@ -74,64 +191,47 @@ export async function show(): Promise<void> {
   const panel = ensurePanel();
   panel.style.display = "";
   panel.innerHTML = `<div class='no-mods'>Loading...</div>`;
-  setTimeout(()=>{ panel.scrollTop = 0; }, 10);
+  const loader = panel.firstElementChild;
+  const loadCancelled = () => !loader?.isConnected || panel.style.display === 'none';
+  panel.scrollTop = 0;
   try {
     const data = await (window as any).electronAPI.getUniques();
+    if (loadCancelled()) return;
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Uniques (${data?.error||'unknown'})</div>`; return;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Uniques. ${catalogHelp(data?.error)}</div>`; return;
     }
     render(data.uniques || {});
-  } catch {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Uniques</div>`;
+  } catch (err) {
+    if (loadCancelled()) return;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Uniques. ${catalogHelp(err)}</div>`;
   }
 }
 
 export function render(groups: UniqueGroups): void {
   const panel = ensurePanel();
-  state.groups = groups || {};
-  const order = ["Weapon","Armour","Other"];
+  state.groups = normalizeGroups(groups);
+  const sectionKeys = getSectionKeys(state.groups);
 
-  // Build tag set and counts from mods
+  // Precompute cleaned mods, search text, and tags once so counts and filtering cannot drift
   const uniqueTags = new Set<string>();
   const tagCounts: Record<string, number> = {};
-  const considerTags = (mods: string)=>{
-    // Remove HTML tags & image URLs so regexes only see human-readable text (prevents false Chaos, etc.)
-    const plain = (mods||'').replace(/<img[^>]*>/gi,' ').replace(/<[^>]+>/g,' ').replace(/https?:\/\/\S+/g,' ');
-    const addOnce = (set: Set<string>, tag: string)=>{ if(!set.has(tag)) set.add(tag); };
-    const tmp = new Set<string>();
-    if(/Attack Speed|Attack/i.test(plain)) addOnce(tmp,'Attack Speed');
-    if(/Minion/i.test(plain)) addOnce(tmp,'Minion');
-    if(/Curse/i.test(plain)) addOnce(tmp,'Curse');
-    if(/Cold Damage|Cold/i.test(plain)) addOnce(tmp,'Cold');
-    if(/Lightning Damage|Lightning/i.test(plain)) addOnce(tmp,'Lightning');
-    if(/Fire Damage|Fire/i.test(plain)) addOnce(tmp,'Fire');
-    if(/Chaos Damage|Chaos/i.test(plain)) addOnce(tmp,'Chaos');
-    if(/Bleed/i.test(plain)) addOnce(tmp,'Bleed');
-    if(/Electrocute/i.test(plain)) addOnce(tmp,'Electrocute');
-    if(/Poison/i.test(plain)) addOnce(tmp,'Poison');
-    if(/Freeze|Frozen/i.test(plain)) addOnce(tmp,'Freeze');
-    if(/Stun/i.test(plain)) addOnce(tmp,'Stun');
-    if(/Critical/i.test(plain)) addOnce(tmp,'Critical');
-    if(/Life|Health/i.test(plain)) addOnce(tmp,'Life');
-    if(/Mana/i.test(plain)) addOnce(tmp,'Mana');
-    if(/Energy Shield/i.test(plain)) addOnce(tmp,'Energy Shield');
-    if(/Armour|Armor/i.test(plain)) addOnce(tmp,'Armour');
-    if(/Evasion/i.test(plain)) addOnce(tmp,'Evasion');
-    if(/Movement Speed|Move/i.test(plain)) addOnce(tmp,'Movement');
-    if(/Aura|Aura Effect/i.test(plain)) addOnce(tmp,'Aura');
-    if(/Cast Speed/i.test(plain)) addOnce(tmp,'Cast Speed');
-    if(/Spell/i.test(plain)) addOnce(tmp,'Spell');
-    if(/Projectile/i.test(plain)) addOnce(tmp,'Projectile');
-    if(/Area/i.test(plain)) addOnce(tmp,'Area');
-    return tmp;
-  };
-  order.forEach(sec => {
-    ((state.groups as any)[sec]||[]).forEach((item: UniqueItem) => {
-      const mods = [...(item.implicitMods || []), ...(item.explicitMods || [])].join(' ');
-      const tagsForItem = considerTags(mods);
-      tagsForItem.forEach(t=>{ uniqueTags.add(t); tagCounts[t] = (tagCounts[t]||0) + 1; });
+  const preparedBySection: Record<string, PreparedUnique[]> = {};
+
+  sectionKeys.forEach(sec => {
+    const rawItems = Array.isArray(state.groups[sec]) ? state.groups[sec] : [];
+    const preparedList: PreparedUnique[] = [];
+    rawItems.forEach((item: UniqueItem) => {
+      if (!item || typeof item !== 'object') return;
+      const prepared = prepareUniqueItem(item);
+      preparedList.push(prepared);
+      prepared.tags.forEach(t => {
+        uniqueTags.add(t);
+        tagCounts[t] = (tagCounts[t] || 0) + 1;
+      });
     });
+    preparedBySection[sec] = preparedList;
   });
+
   const sortedTags = [...uniqueTags].sort();
   const selectedTags = new Set<string>();
 
@@ -195,88 +295,64 @@ export function render(groups: UniqueGroups): void {
     }
   }
 
-  function itemMatchesTags(item: UniqueItem): boolean {
+  function itemMatchesTags(entry: PreparedUnique): boolean {
     if (selectedTags.size === 0) return true;
-    const modsRaw = [...(item.implicitMods || []), ...(item.explicitMods || [])].join(' ');
-    const mods = modsRaw.replace(/<img[^>]*>/gi,' ').replace(/<[^>]+>/g,' ').replace(/https?:\/\/\S+/g,' ');
-    return [...selectedTags].some(tag => {
-      switch(tag) {
-        case 'Attack Speed': return /Attack Speed|Attack/i.test(mods);
-        case 'Minion': return /Minion/i.test(mods);
-        case 'Curse': return /Curse/i.test(mods);
-        case 'Cold': return /Cold Damage|Cold/i.test(mods);
-        case 'Lightning': return /Lightning Damage|Lightning/i.test(mods);
-        case 'Fire': return /Fire Damage|Fire/i.test(mods);
-        case 'Chaos': return /Chaos Damage|Chaos/i.test(mods);
-        case 'Bleed': return /Bleed/i.test(mods);
-        case 'Electrocute': return /Electrocute/i.test(mods);
-        case 'Poison': return /Poison/i.test(mods);
-        case 'Freeze': return /Freeze|Frozen/i.test(mods);
-        case 'Stun': return /Stun/i.test(mods);
-        case 'Critical': return /Critical/i.test(mods);
-        case 'Life': return /Life|Health/i.test(mods);
-        case 'Mana': return /Mana/i.test(mods);
-        case 'Energy Shield': return /Energy Shield/i.test(mods);
-        case 'Armour': return /Armour|Armor/i.test(mods);
-        case 'Evasion': return /Evasion/i.test(mods);
-        case 'Movement': return /Movement Speed|Move/i.test(mods);
-        case 'Aura': return /Aura|Aura Effect/i.test(mods);
-        case 'Cast Speed': return /Cast Speed/i.test(mods);
-        case 'Spell': return /Spell/i.test(mods);
-        case 'Projectile': return /Projectile/i.test(mods);
-        case 'Area': return /Area/i.test(mods);
-        default: return false;
-      }
-    });
+    return [...selectedTags].some(tag => entry.tags.has(tag));
   }
 
   function build(filter = ''): void {
     const f = (filter||'').toLowerCase().trim();
-    container.innerHTML='';
-    const order = ["Weapon","Armour","Other"];
-    order.forEach(sec => {
-      const list = ((state.groups as any)[sec]||[]).filter((u: UniqueItem) => {
-        const matchesSearch = !f || u.name.toLowerCase().includes(f) || (u.typeLine||'').toLowerCase().includes(f) || [...(u.implicitMods||[]), ...(u.explicitMods||[])].some(m=>m.toLowerCase().includes(f));
-        return matchesSearch && itemMatchesTags(u);
+    container.replaceChildren();
+    const grids: CardGrid<PreparedUnique>[] = [];
+    sectionKeys.forEach(sec => {
+      const list = (preparedBySection[sec] || []).filter(entry => {
+        const matchesSearch = !f || entry.searchText.includes(f);
+        return matchesSearch && itemMatchesTags(entry);
       });
       if (!list.length) return;
       const section = document.createElement('div');
-      section.innerHTML = `<div style='font-weight:600; font-size:14px; margin-bottom:4px; text-align:center;'>${sec} (${list.length})</div>`;
+      section.innerHTML = `<div style='font-weight:600; font-size:14px; margin-bottom:4px; text-align:center;'>${escapeHtml(sec)} (${list.length})</div>`;
       const wrap = document.createElement('div');
       // Responsive grid like Essences (fills width, minimal side gaps)
       wrap.style.display='grid';
       wrap.style.gridTemplateColumns='repeat(auto-fit, minmax(320px, 1fr))';
       wrap.style.gap='12px';
-      list.forEach((u: UniqueItem)=>{
-        const card = document.createElement('div');
-        card.style.width='100%';
-        card.style.background='var(--bg-card)';
-        card.style.border='1px solid var(--border-color)';
-        card.style.borderRadius='8px';
-        card.style.padding='8px';
-        card.style.display='flex';
-        card.style.gap='12px';
-        card.style.alignItems='flex-start';
-  // Use imageLocal if available, fallback to image (legacy)
-  const imgSrc = getImagePath(u);
-  const imgBlock = imgSrc ? `<div style='flex:0 0 118px; display:flex; align-items:flex-start; justify-content:center;'><img class='unique-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${(u.imageLocal || u.image || '').replace(/'/g,"&#39;")}' alt='' decoding='async' style='width:118px; height:118px; object-fit:contain; image-rendering:crisp-edges;'></div>` : `<div style='flex:0 0 118px;'></div>`;
-  const implicitHtml = (u.implicitMods || []).map(m => highlightNumbers(sanitizeCraftingHtml(m))).join('<br>');
-  const cleanedMods = (u.explicitMods||[]).map(m=> m.replace(/<img[^>]*>/ig,'').trim()).filter(Boolean);
-  const modsHtml = `<div style='font-size:11px;'>${cleanedMods.map((m: string)=> highlightNumbers(sanitizeCraftingHtml(m)) ).join('<br>')}</div>`;
-        const right = `<div style='flex:1; display:flex; flex-direction:column;'>
-          <div style='font-weight:600; font-size:15px; margin-bottom:4px;'>${u.name}</div>
-          <div style='font-size:11px; color:var(--text-muted); margin-bottom:6px;'>${u.typeLine||''}${u.requiredLevel ? ' • Requires Level ' + u.requiredLevel : ''}</div>
-          ${implicitHtml ? `<div style="font-size:11px;color:var(--accent-blue);margin-bottom:5px;">${implicitHtml}</div>` : ''}
-          ${modsHtml}
-        </div>`;
-        card.innerHTML = imgBlock + right;
-        wrap.appendChild(card);
-      });
       section.appendChild(wrap);
       container.appendChild(section);
+      grids.push({ grid: wrap, items: list });
     });
-    // Standardized fallback & local path resolution for unique images
-    bindImageFallback(panel, 'img.unique-img', `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`, 0.55);
+    if (!grids.length) {
+      container.innerHTML = `<div class='no-mods'>No matching uniques.</div>`;
+      return;
+    }
+    fillCardGrids(grids, entry => {
+      const u = entry.item;
+      const card = document.createElement('div');
+      card.className = 'unique-card';
+      card.dataset.uniqueName = (u.name || '').toLowerCase();
+      card.dataset.uniqueType = (u.typeLine || '').toLowerCase();
+      card.style.width='100%';
+      card.style.background='var(--bg-card)';
+      card.style.border='1px solid var(--border-color)';
+      card.style.borderRadius='8px';
+      card.style.padding='8px';
+      card.style.display='flex';
+      card.style.gap='12px';
+      card.style.alignItems='flex-start';
+      // Use imageLocal if available, fallback to image (legacy)
+      const imgSrc = getImagePath(u);
+      const imgBlock = imgSrc ? `<div style='flex:0 0 118px; display:flex; align-items:flex-start; justify-content:center;'><img class='unique-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${escapeHtml(u.imageLocal || u.image || '')}' alt='' decoding='async' style='width:118px; height:118px; object-fit:contain; image-rendering:crisp-edges;'></div>` : `<div style='flex:0 0 118px;'></div>`;
+      const implicitHtml = entry.cleanedImplicits.map(m => highlightNumbers(sanitizeCraftingHtml(m))).join('<br>');
+      const modsHtml = `<div style='font-size:11px;'>${entry.cleanedExplicits.map((m: string)=> highlightNumbers(sanitizeCraftingHtml(m)) ).join('<br>')}</div>`;
+      const right = `<div style='flex:1; display:flex; flex-direction:column;'>
+        <div style='font-weight:600; font-size:15px; margin-bottom:4px;'>${escapeHtml(u.name || '')}</div>
+        <div style='font-size:11px; color:var(--text-muted); margin-bottom:6px;'>${escapeHtml(u.typeLine || '')}${u.requiredLevel ? ' • Requires Level ' + u.requiredLevel : ''}</div>
+        ${implicitHtml ? `<div style="font-size:11px;color:var(--accent-blue);margin-bottom:5px;">${implicitHtml}</div>` : ''}
+        ${modsHtml}
+      </div>`;
+      card.innerHTML = imgBlock + right;
+      return card;
+    }, cards => bindImageFallback(cards, 'img.unique-img', `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`, 0.55));
   }
 
   searchEl?.addEventListener('input', ()=> build(searchEl.value));
@@ -290,12 +366,15 @@ export async function reload(): Promise<void> {
   panel.querySelector('.no-mods')?.remove();
   const loader = document.createElement('div'); loader.className='no-mods'; loader.textContent='Reloading...';
   panel.appendChild(loader);
+  const loadCancelled = () => !loader?.isConnected || panel.style.display === 'none';
   try {
     const data = await (window as any).electronAPI.getUniques();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Uniques (${data?.error||'unknown'})</div>`; return; }
+    if (loadCancelled()) return;
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Uniques. ${catalogHelp(data?.error)}</div>`; return; }
     render(data.uniques || {});
-  } catch {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed</div>`;
+  } catch (err) {
+    if (loadCancelled()) return;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed. ${catalogHelp(err)}</div>`;
   }
 }
 
@@ -303,16 +382,21 @@ export function highlight(name?: string, baseType?: string): void {
   try {
     const root = ensurePanel()?.querySelector('#uniqueSections');
     if (!root) return;
-    const nameLc = (name||'').toLowerCase();
-    const baseLc = (baseType||'').toLowerCase();
-    let best: Element | null = null;
-    const cards = root.querySelectorAll('div');
-    cards.forEach(card=>{
-      if (best) return;
-      const text = (card.textContent||'').toLowerCase();
-      if (nameLc && text.includes(nameLc)) best=card;
-      else if (baseLc && text.includes(baseLc)) best=card;
-    });
+    const nameLc = (name||'').toLowerCase().trim();
+    const baseLc = (baseType||'').toLowerCase().trim();
+    if (!nameLc && !baseLc) return;
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.unique-card'));
+    let best: HTMLElement | null = null;
+    if (nameLc) {
+      best = cards.find(c => (c.dataset.uniqueName || '') === nameLc)
+        || cards.find(c => (c.dataset.uniqueName || '').includes(nameLc))
+        || null;
+    }
+    if (!best && baseLc) {
+      best = cards.find(c => (c.dataset.uniqueType || '') === baseLc)
+        || cards.find(c => (c.dataset.uniqueType || '').includes(baseLc))
+        || null;
+    }
     (best as any)?.scrollIntoView?.({behavior:'smooth', block:'center'});
   } catch {}
 }

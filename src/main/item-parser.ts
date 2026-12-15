@@ -125,6 +125,7 @@ export type GameVersion = 'poe1' | 'poe2';
 
 export class ItemParser {
     private game: GameVersion;
+    private hasPoe1Currency?: (name: string) => Promise<boolean>;
     private categoryMappings: Record<string, string> = {
         'Body Armours': 'Body_Armours',
         'Helmets': 'Helmets',
@@ -193,6 +194,7 @@ export class ItemParser {
         // New PoE2 item classes
         'Uncut Skill Gems': 'Gems',
         'Uncut Spirit Gems': 'Gems',
+        'Uncut Support Gems': 'Gems',
         'Socketable': 'Augments'
     };
     // Extend mapping at runtime for Jewels if not present
@@ -205,6 +207,10 @@ export class ItemParser {
         if (game === 'poe1') {
             this.categoryMappings['Maps'] = 'Maps';
         }
+    }
+
+    setPoe1CurrencyLookup(lookup: (name: string) => Promise<boolean>): void {
+        this.hasPoe1Currency = lookup;
     }
 
     async parse(itemText: string): Promise<ParsedItem> {
@@ -226,6 +232,12 @@ export class ItemParser {
         
     const attributeType = this.determineAttributeType(requirements, itemClass, baseType, lines);
         let category = this.determineCategory(itemClass, attributeType, baseType, name);
+
+        // Preserve the dedicated crafting views ahead of the generic currency catalog.
+        if (this.game === 'poe1' && category === 'Stackable_Currency' && name &&
+            await this.hasPoe1Currency?.(name)) {
+            category = 'Currency';
+        }
         
         // Only log successful parses (suppress unknown/empty spam during clipboard polling)
         if (category && category !== 'unknown') {
@@ -893,8 +905,9 @@ export class ItemParser {
         const hasDex = requirements.dex && requirements.dex > 0;
         const hasInt = requirements.int && requirements.int > 0;
 
-        const attributeItemClasses = new Set(['Body Armours', 'Helmets', 'Gloves', 'Boots', 'Shields']);
-        if (this.game === 'poe1' && attributeItemClasses.has(itemClass)) {
+        // Low-level bases may have no attribute requirement at all.
+        if (['Body Armours', 'Helmets', 'Gloves', 'Boots', 'Shields'].includes(itemClass) &&
+            (this.game === 'poe1' || (!hasStr && !hasDex && !hasInt))) {
             const inferred = this.inferAttributeFromDefences(lines, baseType);
             if (inferred) {
                 return inferred;
@@ -965,12 +978,17 @@ export class ItemParser {
         }
         if (/^Map Fragments$/i.test(itemClass)) {
             const fragmentSource = `${name} ${baseType}`.toLowerCase();
+            // Threads share the existing PoE1 Scarabs panel and saved feature key.
+            if (this.game === 'poe1' && [name, baseType].some(value => / Thread$/i.test(value))) return 'Scarabs';
             if (/scarab/.test(fragmentSource)) return 'Scarabs';
             if (/allflame|ember/.test(fragmentSource)) return 'Embers';
             // Fall through for other fragment types – handled by default logic.
         }
-        // PoE1: Runegraft detection
+        // Thread-related currency and Runegrafts have dedicated crafting views.
         if (/^Stackable Currency$/i.test(itemClass)) {
+            if (this.game === 'poe1' && [name, baseType].some(value =>
+                /^(?:Frayed Thread|Maven's Chisel of Threads|Threaded Delirium Orb)$/i.test(value)
+            )) return 'Currency';
             const runegraftCheck = `${name} ${baseType}`.toLowerCase();
             if (/runegraft/.test(runegraftCheck)) return 'Runegrafts';
         }
@@ -983,49 +1001,22 @@ export class ItemParser {
             return 'unknown';
         }
         if (baseCategory === 'Stackable_Currency') {
-            const stackableBlob = `${name} ${baseType}`.toLowerCase();
-            if (/essence/.test(stackableBlob)) return 'Essences';
-            if (/catalyst/.test(stackableBlob)) return 'Catalysts';
-            // Match oils (Silver Oil, Golden Oil, etc.) - route to PoE1 Anointments
-            if (/\boil\b/.test(stackableBlob)) return 'Annoints';
-            // Match any item containing "Liquid" (covers all liquid emotions: Liquid Paranoia, Concentrated Liquid Isolation, Diluted Liquid Ire, etc.)
-            if (/liquid/i.test(name) || /liquid/i.test(baseType)) {
-                return 'Liquid_Emotions';
+            const currency = name || baseType;
+            if (this.game === 'poe1') {
+                if (/\boil$/i.test(currency)) return 'Annoints';
+                if (/\blifeforce$/i.test(currency)) return 'Horticrafting';
+                if (/\bfossil$/i.test(currency)) return 'Fossils';
+                if (/\ballflame ember\b/i.test(currency)) return 'Embers';
+            } else {
+                if (/\bcatalyst$/i.test(currency)) return 'Catalysts';
+                if (/\bliquid\s+\w+$/i.test(currency)) return 'Liquid_Emotions';
+                if (/^omen\s+of\s+|\bsaga$/i.test(currency)) return 'Omens';
+                if (/\balloy$/i.test(currency)) return 'Essences';
             }
-            if (/^omen\s+of\s+/i.test(name)) return 'Omens';
+            if (/\bessence of\b/i.test(currency) || /^remnant of corruption$/i.test(currency)) return 'Essences';
             return 'Stackable_Currency';
         }
 
-        // Mechanics: Strongboxes (no attribute variants) & Expedition Logbooks (flat)
-        if (baseCategory === 'Strongbox') {
-            return 'Strongbox';
-        }
-        if (baseCategory === 'Expedition_Logbook') {
-            return 'Expedition_Logbook';
-        }
-        if (baseCategory === 'Essences') {
-            return 'Essences';
-        }
-
-        // Essences: treat stackable currency names containing 'Essence' as Essences crafting view trigger
-        if (itemClass === 'Stackable Currency') {
-            const stackableBlob = `${name} ${baseType}`.toLowerCase();
-            if (/essence/.test(stackableBlob)) return 'Essences';
-            if (/catalyst/.test(stackableBlob)) return 'Catalysts';
-            // Match oils (Silver Oil, Golden Oil, etc.) - route to PoE1 Anointments
-            if (/\boil\b/.test(stackableBlob)) return 'Annoints';
-            // Match any item containing "Liquid" (covers all liquid emotions)
-            if (/liquid/.test(stackableBlob)) return 'Liquid_Emotions';
-            if (/^omen\s+of\s+/i.test(name)) return 'Omens';
-        }
-        // Direct standalone Omen item class safeguard
-        if (/^Omen$/i.test(itemClass)) {
-            return 'Omens';
-        }
-        // Gems classes unify into single virtual 'Gems' grouping for character panel
-        if (/^(Skill Gems|Support Gems|Spirit Gems|Lineage Supports)$/i.test(itemClass)) {
-            return 'Gems';
-        }
         // Jewels: map to specific jewel type categories (Ruby/Emerald/Sapphire + Time-Lost variants)
         if (baseCategory === 'Jewels') {
             const bt = (baseType || name || '').toLowerCase();

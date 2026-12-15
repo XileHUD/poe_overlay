@@ -1,0 +1,30 @@
+{
+  "name": "Nullification Support",
+  "slug": "Nullification_Support",
+  "metadata": {
+    "Tags": "Support, Imbued",
+    "Level": "1",
+    "Icon": "!",
+    "Cost & Reservation Multiplier": "100%",
+    "Requires Level": "1",
+    "Usage": "A Soul Core can imbue a skill gem with this effect. It cannot be socketed separately.",
+    "Item class": "Imbued Support",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemNullification"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "1",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Experience": ""
+    }
+  ],
+  "description": "Imbued effect. Supported Skills cannot inflict Elemental Ailments. Supports any skill that hits enemies or inflicts elemental ailments.",
+  "stats": [
+    "Supported Skills cannot inflict Elemental Ailments"
+  ],
+  "gemDescription": "Imbued effect. Supported Skills cannot inflict Elemental Ailments. Supports any skill that hits enemies or inflicts elemental ailments.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": []
+}

@@ -1,0 +1,152 @@
+{
+  "name": "Hexpass Support",
+  "slug": "Hexpass_Support",
+  "metadata": {
+    "Tags": "Exceptional, Support, Hex",
+    "Level": "(1-3)",
+    "Icon": "-",
+    "Cost & Reservation Multiplier": "150%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemHexpass"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Int": "114",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "70",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Int": "117",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "75",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Int": "120",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "80",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Int": "123",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "85",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Int": "126",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "87",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Int": "129",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "90",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Int": "132",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "92",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Int": "135",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "95",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Int": "138",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "97",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Int": "141",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "100",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Int": "142",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "102",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Int": "144",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "105",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Int": "145",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "107",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Int": "147",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "110",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Int": "148",
+      "Cost & Reservation Multiplier (%)": "150",
+      "Curse area (% of base)": "112",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports hex curse skills.",
+  "stats": [
+    "Hexes applied by Supported Curse Skills affect Hexproof Enemies",
+    "(30-20)% reduced Area of Effect of Supported Curse Skills",
+    "Enemies affected by Hexes from Supported Curse Skills cannot deal Critical Strikes"
+  ],
+  "gemDescription": "Supports hex curse skills.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": [
+    {
+      "text": "Supported Skills have (0-10)% increased Curse Duration",
+      "values": []
+    }
+  ]
+}

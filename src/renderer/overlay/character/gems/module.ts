@@ -1,3 +1,6 @@
+import { catalogHelp } from "../../shared/catalogError";
+import { gameText } from "../../shared/gameText";
+import { fillCardGrids, type CardGrid } from "../../shared/cardGrid";
 import { bindImageFallback } from "../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER, createPlaceholderSvg } from "../../crafting/utils/imagePlaceholder";
 import { applyFilterChipChrome, sanitizeCraftingHtml, type ChipChrome } from "../../utils";
@@ -172,9 +175,13 @@ function renderTagFilters(): void {
 	}
 }
 
+function cleanGemDescription(raw: string): string {
+	return gameText(raw || "").replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
 function gemMatches(entry: GemEntry, query: string, tags: string[]): boolean {
 	const q = query.toLowerCase();
-	const desc = (entry.description || "").toLowerCase();
+	const desc = cleanGemDescription(entry.description || "").toLowerCase();
 	const matchesQuery = !q || entry.name.toLowerCase().includes(q) || (entry.type || "").toLowerCase().includes(q) || desc.includes(q);
 	if (!matchesQuery) return false;
 	if (!tags.length) return true;
@@ -184,8 +191,9 @@ function gemMatches(entry: GemEntry, query: string, tags: string[]): boolean {
 
 function renderSections(): void {
 	const container = state.sectionsEl;
-	if (!container) return;
-	container.innerHTML = "";
+	if (!container?.isConnected) return;
+	container.replaceChildren();
+	const grids: CardGrid<GemEntry>[] = [];
 	const query = (state.searchInput?.value || "").trim().toLowerCase();
 	const tags = Array.from(state.selectedTags);
 
@@ -208,93 +216,90 @@ function renderSections(): void {
 		wrap.style.gridTemplateColumns = "repeat(auto-fit, minmax(230px, 1fr))";
 		wrap.style.gap = "10px";
 
-		list.forEach(entry => {
-			const card = document.createElement("div");
-			card.style.background = "var(--bg-card)";
-			card.style.border = "1px solid var(--border-color)";
-			card.style.borderRadius = "6px";
-			card.style.padding = "6px";
-			card.style.display = "flex";
-			card.style.flexDirection = "column";
-			card.style.gap = "4px";
-
-			const header = document.createElement("div");
-			header.style.display = "flex";
-			header.style.alignItems = "center";
-			header.style.gap = "6px";
-
-			const img = document.createElement("img");
-			img.className = "gem-img";
-			img.width = 28;
-			img.height = 28;
-			img.style.width = "28px";
-			img.style.height = "28px";
-			img.style.objectFit = "contain";
-			img.src = TRANSPARENT_PLACEHOLDER;
-			const path = entry.imageLocal || entry.image || "";
-			if (path) {
-				img.setAttribute("data-orig-src", path);
-			} else {
-				img.src = PLACEHOLDER_ICON;
-				img.style.opacity = "0.55";
-				img.style.filter = "grayscale(1)";
-			}
-			header.appendChild(img);
-
-			const title = document.createElement("div");
-			title.style.fontWeight = "600";
-			title.textContent = entry.name;
-			header.appendChild(title);
-
-			card.appendChild(header);
-
-			const type = document.createElement("div");
-			type.style.fontSize = "10px";
-			type.style.color = "var(--text-muted)";
-			type.textContent = entry.type || "";
-			card.appendChild(type);
-
-			const desc = document.createElement("div");
-			desc.style.fontSize = "11px";
-			desc.style.maxHeight = "120px";
-			desc.style.overflow = "auto";
-			desc.innerHTML = sanitizeCraftingHtml(entry.description || "");
-			card.appendChild(desc);
-
-			const tagsRow = document.createElement("div");
-			tagsRow.style.fontSize = "10px";
-			tagsRow.style.display = "flex";
-			tagsRow.style.flexWrap = "wrap";
-			tagsRow.style.gap = "4px";
-			const gemTags = entry.tags || [];
-			if (gemTags.length) {
-				gemTags.forEach(tag => {
-					const chip = document.createElement("span");
-					chip.style.background = "var(--bg-tertiary)";
-					chip.style.padding = "2px 4px";
-					chip.style.borderRadius = "3px";
-					chip.style.lineHeight = "1";
-					chip.textContent = tag;
-					tagsRow.appendChild(chip);
-				});
-			} else {
-				const none = document.createElement("span");
-				none.style.opacity = "0.5";
-				none.textContent = "No tags";
-				tagsRow.appendChild(none);
-			}
-			card.appendChild(tagsRow);
-
-			wrap.appendChild(card);
-		});
-
-			section.appendChild(wrap);
-			container.appendChild(section);
+		section.appendChild(wrap);
+		container.appendChild(section);
+		grids.push({ grid: wrap, items: list });
 	});
 
-		if (container.childElementCount) {
-			bindGemImages(container);
-	}
+	fillCardGrids(grids, entry => {
+		const card = document.createElement("div");
+		card.style.background = "var(--bg-card)";
+		card.style.border = "1px solid var(--border-color)";
+		card.style.borderRadius = "6px";
+		card.style.padding = "6px";
+		card.style.display = "flex";
+		card.style.flexDirection = "column";
+		card.style.gap = "4px";
+
+		const header = document.createElement("div");
+		header.style.display = "flex";
+		header.style.alignItems = "center";
+		header.style.gap = "6px";
+
+		const img = document.createElement("img");
+		img.className = "gem-img";
+		img.width = 28;
+		img.height = 28;
+		img.style.width = "28px";
+		img.style.height = "28px";
+		img.style.objectFit = "contain";
+		img.src = TRANSPARENT_PLACEHOLDER;
+		const path = entry.imageLocal || entry.image || "";
+		if (path) {
+			img.setAttribute("data-orig-src", path);
+		} else {
+			img.src = PLACEHOLDER_ICON;
+			img.style.opacity = "0.55";
+			img.style.filter = "grayscale(1)";
+		}
+		header.appendChild(img);
+
+		const title = document.createElement("div");
+		title.style.fontWeight = "600";
+		title.textContent = entry.name;
+		header.appendChild(title);
+
+		card.appendChild(header);
+
+		const type = document.createElement("div");
+		type.style.fontSize = "10px";
+		type.style.color = "var(--text-muted)";
+		type.textContent = entry.type || "";
+		card.appendChild(type);
+
+		const desc = document.createElement("div");
+		desc.style.fontSize = "11px";
+		desc.style.maxHeight = "120px";
+		desc.style.overflow = "auto";
+		desc.innerHTML = sanitizeCraftingHtml(cleanGemDescription(entry.description || ""));
+		card.appendChild(desc);
+
+		const tagsRow = document.createElement("div");
+		tagsRow.style.fontSize = "10px";
+		tagsRow.style.display = "flex";
+		tagsRow.style.flexWrap = "wrap";
+		tagsRow.style.gap = "4px";
+		const gemTags = entry.tags || [];
+		if (gemTags.length) {
+			gemTags.forEach(tag => {
+				const chip = document.createElement("span");
+				chip.style.background = "var(--bg-tertiary)";
+				chip.style.padding = "2px 4px";
+				chip.style.borderRadius = "3px";
+				chip.style.lineHeight = "1";
+				chip.textContent = tag;
+				tagsRow.appendChild(chip);
+			});
+		} else {
+			const none = document.createElement("span");
+			none.style.opacity = "0.5";
+			none.textContent = "No tags";
+			tagsRow.appendChild(none);
+		}
+		card.appendChild(tagsRow);
+
+		return card;
+	}, cards => bindImageFallback(cards, "img.gem-img[data-orig-src]", PLACEHOLDER_ICON, 0.55));
 }
 
 function scheduleFilter(): void {
@@ -307,6 +312,11 @@ function scheduleFilter(): void {
 }
 
 export function applyFilter(): void {
+	if (state.filterTimer !== null) {
+		window.clearTimeout(state.filterTimer);
+		state.filterTimer = null;
+	}
+	if (!state.sectionsEl?.isConnected) return;
 	renderSections();
 	if (state.panelEl) {
 		state.panelEl.scrollTop = 0;
@@ -341,7 +351,7 @@ async function showImageLog(): Promise<void> {
 			`<div style='max-height:160px; overflow:auto; font-size:10px; line-height:1.25; background:var(--bg-tertiary); padding:4px; border:1px solid var(--border-color); border-radius:4px;'>` +
 			log.slice().reverse().map((entry: any) => {
 				const statusColor = entry.status >= 200 && entry.status < 300 ? "#6fbf73" : "var(--accent-red)";
-				const status = entry.status ? `<span style='color:${statusColor};'>${entry.status}</span>` : "<span style='color:var(--accent-red);'>ERR</span>";
+				const status = entry.status ? `<span style='color:${statusColor};'>${entry.status}</span>` : "<span style='color:var(--accent-red);'>Error</span>";
 				const errorLine = entry.error ? `<div style='color:var(--accent-red);'>${entry.error}</div>` : "";
 				return `<div style='margin-bottom:4px;'>${status} <span style='opacity:.7;'>${entry.method}</span> <span>${entry.url}</span>${errorLine}</div>`;
 			}).join("") +
@@ -359,75 +369,11 @@ function setupDebugHotkey(btn: HTMLButtonElement): void {
 	if ((window as any).__gemImgDebugHotkey) return;
 	(window as any).__gemImgDebugHotkey = true;
 	window.addEventListener("keydown", event => {
-		if (event.ctrlKey && event.shiftKey && event.code === "KeyI") {
-			btn.style.display = btn.style.display === "none" ? "" : "none";
+		const current = state.imgLogBtn;
+		if (current?.isConnected && event.ctrlKey && event.shiftKey && event.code === "KeyI") {
+			current.style.display = current.style.display === "none" ? "" : "none";
 		}
 	});
-}
-
-function bindGemImages(root: ParentNode): void {
-	const placeholder = PLACEHOLDER_ICON;
-	root.querySelectorAll<HTMLImageElement>("img.gem-img[data-orig-src]").forEach(img => {
-		if ((img as any)._gemBound) return;
-		(img as any)._gemBound = true;
-		const orig = img.getAttribute("data-orig-src") || "";
-		img.style.opacity = "0";
-		img.style.transition = "opacity 0.15s ease";
-
-		const onLoad = () => {
-			if (img.src === placeholder) {
-				img.style.opacity = "0.55";
-				img.style.filter = "grayscale(1)";
-			} else {
-				img.style.opacity = "1";
-				img.style.filter = "none";
-			}
-		};
-		const onError = () => {
-			if (!img.dataset.retry) {
-				img.dataset.retry = "1";
-				const bust = orig + (orig.includes("?") ? "&" : "?") + "r=" + Date.now();
-				setTimeout(() => {
-					img.src = bust;
-				}, 50);
-				return;
-			}
-			img.src = placeholder;
-			img.style.opacity = "0.55";
-			img.style.filter = "grayscale(1)";
-			try {
-				(window as any).__imageErrorEvents = (window as any).__imageErrorEvents || [];
-				(window as any).__imageErrorEvents.push({ ts: Date.now(), phase: "failed", src: orig });
-			} catch {}
-			img.removeEventListener("error", onError);
-		};
-
-		img.addEventListener("load", onLoad);
-		img.addEventListener("error", onError);
-
-		const setSrc = async (): Promise<void> => {
-			if (!orig) {
-				img.src = placeholder;
-				img.style.opacity = "0.55";
-				img.style.filter = "grayscale(1)";
-				return;
-			}
-			try {
-				if (!/^https?:/i.test(orig) && !/^file:/i.test(orig) && !/^data:/i.test(orig)) {
-					const local = await (window as any).electronAPI?.getBundledImagePath?.(orig);
-					if (local) {
-						img.src = local;
-						return;
-					}
-				}
-			} catch {}
-			img.src = orig;
-		};
-
-		void setSrc();
-	});
-
-	bindImageFallback(root, "img.gem-img", PLACEHOLDER_ICON, 0.55);
 }
 
 function renderPanel(panel: HTMLElement): void {
@@ -491,7 +437,7 @@ function renderPanel(panel: HTMLElement): void {
 	imgLogBtn.id = "gemImgLogBtn";
 	imgLogBtn.type = "button";
 	imgLogBtn.title = "Show recent image request log";
-	imgLogBtn.textContent = "Img Log";
+	imgLogBtn.textContent = "Image Log";
 	imgLogBtn.style.padding = "2px 6px";
 	imgLogBtn.style.fontSize = "11px";
 	imgLogBtn.style.background = "var(--bg-tertiary)";
@@ -537,7 +483,7 @@ function renderPanel(panel: HTMLElement): void {
 	setupDebugHotkey(imgLogBtn);
 
 	renderTagFilters();
-	renderSections();
+	applyFilter();
 }
 
 async function fetchGems(): Promise<GemGroups> {
@@ -548,41 +494,32 @@ async function fetchGems(): Promise<GemGroups> {
 	return (payload.gems || {}) as GemGroups;
 }
 
-export async function show(): Promise<void> {
-	(window as any).__lastPanel = "gems";
-	const panel = ensurePanel();
-	panel.innerHTML = "<div class='no-mods'>Loading...</div>";
-	setTimeout(() => {
-		if (state.panelEl) state.panelEl.scrollTop = 0;
-	}, 10);
+async function loadPanel(panel: HTMLElement, message: string): Promise<void> {
+	const loader = document.createElement("div");
+	loader.className = "no-mods";
+	loader.textContent = message;
+	panel.replaceChildren(loader);
 	try {
-		state.groups = await fetchGems();
+		const groups = await fetchGems();
+		if (!loader.isConnected) return;
+		state.groups = groups;
 		state.selectedTags.clear();
-		computeTagMetadata(state.groups);
+		computeTagMetadata(groups);
 		renderPanel(panel);
-		applyFilter();
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "unknown";
-		panel.innerHTML = `<div style="color:var(--accent-red);" class='no-mods'>Failed to load Gems (${message})</div>`;
+		loader.style.color = "var(--accent-red)";
+		loader.textContent = `Failed to load Gems. ${catalogHelp(err)}`;
 	}
 }
 
+export async function show(): Promise<void> {
+	(window as any).__lastPanel = "gems";
+	await loadPanel(ensurePanel(), "Loading...");
+}
+
 export async function reload(): Promise<void> {
-	if (!state.panelEl) {
-		await show();
-		return;
-	}
-	state.panelEl.innerHTML = "<div class='no-mods'>Reloading...</div>";
-	try {
-		state.groups = await fetchGems();
-		state.selectedTags.clear();
-		computeTagMetadata(state.groups);
-		renderPanel(state.panelEl);
-		applyFilter();
-	} catch (err) {
-		const message = err instanceof Error ? err.message : "unknown";
-		state.panelEl.innerHTML = `<div style="color:var(--accent-red);" class='no-mods'>Failed to load Gems (${message})</div>`;
-	}
+	if (state.panelEl) await loadPanel(state.panelEl, "Reloading...");
+	else await show();
 }
 
 export function hide(): void {

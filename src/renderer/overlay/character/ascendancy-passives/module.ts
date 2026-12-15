@@ -1,6 +1,7 @@
+import { catalogHelp } from "../../shared/catalogError";
 import { bindImageFallback } from "../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER, createPlaceholderSvg } from "../../crafting/utils/imagePlaceholder";
-import { applyFilterChipChrome, sanitizeCraftingHtml } from "../../utils";
+import { applyFilterChipChrome, escapeHtml, sanitizeCraftingHtml } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
 import { prepareCharacterPanel } from "../utils";
 
@@ -51,11 +52,21 @@ function resolveImage(entry: AscendancyPassive): string {
 	return "";
 }
 
+function isInternalMod(mod: string): boolean {
+	if (/^\s*\[DNT(?:-UNUSED)?\]/i.test(mod)) return true;
+	if (/<span[^>]*class\s*=\s*["']secondary["'][^>]*>/i.test(mod)) {
+		return true;
+	}
+	const plain = mod.replace(/<[^>]+>/g, "").trim();
+	return /\bno display\b/i.test(plain) && /\[\d+\]\s*$/.test(plain);
+}
+
 function cleanModText(mod: string): string {
+	if (isInternalMod(mod)) return "";
 	const sanitized = sanitizeCraftingHtml(mod)
-		.replace(/<img[^>]*grantsSkill[^>]*>/gi, "")
-		.replace(/<img[^>]*>/gi, "")
-		.trim();
+			.replace(/<img[^>]*grantsSkill[^>]*>/gi, "")
+			.replace(/<img[^>]*>/gi, "")
+			.trim();
 	return highlightNumbers(sanitized);
 }
 
@@ -186,7 +197,9 @@ function createCard(entry: AscendancyPassive): HTMLElement {
 		entry.name,
 		entry.ascendancy || "",
 		entry.character || "",
-		(entry.explicitMods || []).join(" ")
+		...(entry.explicitMods || [])
+			.filter(mod => !isInternalMod(mod))
+			.map(mod => mod.replace(/<[^>]+>/g, ""))
 	].join(" ").toLowerCase();
 	card.dataset.search = searchBlob;
 	card.dataset.ascendancy = (entry.ascendancy || "").trim().toLowerCase();
@@ -329,8 +342,8 @@ export async function show(): Promise<void> {
 		state.selectedAscendancies.clear();
 		renderPanel(panel);
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "unknown";
-		panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Ascendancy Passives (${message})</div>`;
+		const message = catalogHelp(err);
+		panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Ascendancy Passives. ${message}</div>`;
 	}
 }
 
@@ -346,8 +359,8 @@ export async function reload(): Promise<void> {
 		state.selectedAscendancies.clear();
 		renderPanel(state.panelEl);
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "unknown";
-		state.panelEl.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Ascendancy Passives (${message})</div>`;
+		const message = catalogHelp(err);
+		state.panelEl.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Ascendancy Passives. ${message}</div>`;
 	}
 }
 

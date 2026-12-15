@@ -689,6 +689,7 @@
       "Helmets_str_int",
       "Runic_Crown",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -794,6 +795,52 @@
       "Bone_Ring",
       "Rings",
       "Unset_Ring"
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "Equipped Magic Flasks have 30% increased effect on you if no Flasks are Adjacent to them",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 Equipped Magic Flasks have 30% increased effect on you if no Flasks are Adjacent to them",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Belts"
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "You are affected by Delirium Fog",
+    "tier": 1,
+    "ilvl": 85,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Essence of Trickery",
+        "tier_level": 85,
+        "text_plain": "85 You are affected by Delirium Fog",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Belts"
     ]
   },
   {
@@ -946,6 +993,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1046,6 +1094,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1120,6 +1169,37 @@
     ]
   },
   {
+    "category": "Body_Armours_dex",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "(70–90)% increased Global Defences if there are no Defence Modifiers on other Equipped Items",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "defences"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 (70–90)% increased Global Defences if there are no Defence Modifiers on other Equipped Items",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Body_Armours_dex",
+      "Body_Armours_dex_int",
+      "Body_Armours_int",
+      "Body_Armours_str",
+      "Body_Armours_str_dex",
+      "Body_Armours_str_dex_int",
+      "Body_Armours_str_int"
+    ]
+  },
+  {
     "category": "Bone_Ring",
     "domain": "essence",
     "side": "prefix",
@@ -1179,6 +1259,31 @@
     ]
   },
   {
+    "category": "Bone_Ring",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "Right ring slot: Shockwave has +1 to Cooldown UsesLeft ring slot: Skills supported by Unleash have +1 to maximum number of Seals",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 Right ring slot: Shockwave has +1 to Cooldown UsesLeft ring slot: Skills supported by Unleash have +1 to maximum number of Seals",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Bone_Ring",
+      "Rings",
+      "Unset_Ring"
+    ]
+  },
+  {
     "category": "Bone_Spirit_Shield",
     "domain": "essence",
     "side": "prefix",
@@ -1220,6 +1325,36 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
+      "Shields_dex_int",
+      "Shields_int",
+      "Shields_str",
+      "Shields_str_dex",
+      "Shields_str_int"
+    ]
+  },
+  {
+    "category": "Bone_Spirit_Shield",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "(2–4)% of Armour applies to Fire, Cold and Lightning Damage taken from Hits if you have Blocked Recently",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 (2–4)% of Armour applies to Fire, Cold and Lightning Damage taken from Hits if you have Blocked Recently",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1231,8 +1366,8 @@
     "category": "Boots_dex",
     "domain": "essence",
     "side": "prefix",
-    "text_plain": "#% increased Movement Speed",
-    "tier": 4,
+    "text_plain": "#% increased Movement Speed#% increased Movement Speed for each Enemy within # metres, up to a maximum of #%",
+    "tier": 5,
     "ilvl": 82,
     "weight": 0,
     "weight_pct": 0,
@@ -1265,6 +1400,13 @@
         "tier_name": "Deafening Essence of Zeal",
         "tier_level": 82,
         "text_plain": "82 32% increased Movement Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 5% increased Movement Speed for each Enemy within 6 metres, up to a maximum of 50%",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1381,49 +1523,49 @@
       {
         "tier_name": "Whispering Essence of Woe",
         "tier_level": 2,
-        "text_plain": "2 (15–29)% increased Spell Damage",
+        "text_plain": "2 (18–34)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Muttering Essence of Woe",
         "tier_level": 11,
-        "text_plain": "11 (30–44)% increased Spell Damage",
+        "text_plain": "11 (35–52)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Weeping Essence of Woe",
         "tier_level": 23,
-        "text_plain": "23 (45–59)% increased Spell Damage",
+        "text_plain": "23 (53–69)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Wailing Essence of Woe",
         "tier_level": 35,
-        "text_plain": "35 (60–84)% increased Spell Damage",
+        "text_plain": "35 (70–95)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Screaming Essence of Woe",
         "tier_level": 58,
-        "text_plain": "58 (85–106)% increased Spell Damage",
+        "text_plain": "58 (88–116)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Woe",
         "tier_level": 74,
-        "text_plain": "74 (107–122)% increased Spell Damage",
+        "text_plain": "74 (117–144)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Woe",
         "tier_level": 82,
-        "text_plain": "82 (123–144)% increased Spell Damage",
+        "text_plain": "82 (145–165)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
@@ -1747,105 +1889,105 @@
       {
         "tier_name": "Muttering Essence of Torment",
         "tier_level": 11,
-        "text_plain": "11 Adds (1–3) to (32–34) Lightning Damage to Spells",
+        "text_plain": "11 Adds (1–4) to (43–45) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Weeping Essence of Torment",
         "tier_level": 26,
-        "text_plain": "26 Adds (2–5) to (69–73) Lightning Damage to Spells",
+        "text_plain": "26 Adds (3–8) to (96–103) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Wailing Essence of Torment",
         "tier_level": 42,
-        "text_plain": "42 Adds (3–10) to (126–133) Lightning Damage to Spells",
+        "text_plain": "42 Adds (5–15) to (186–196) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Screaming Essence of Torment",
         "tier_level": 51,
-        "text_plain": "51 Adds (5–12) to (164–173) Lightning Damage to Spells",
+        "text_plain": "51 Adds (8–19) to (248–261) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Torment",
         "tier_level": 62,
-        "text_plain": "62 Adds (5–17) to (204–216) Lightning Damage to Spells",
+        "text_plain": "62 Adds (8–26) to (316–335) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Torment",
         "tier_level": 74,
-        "text_plain": "74 Adds (7–20) to (255–270) Lightning Damage to Spells",
+        "text_plain": "74 Adds (11–31) to (405–429) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Weeping Essence of Suffering",
         "tier_level": 26,
-        "text_plain": "26 Adds (16–22) to (33–38) Cold Damage to Spells",
+        "text_plain": "26 Adds (23–31) to (46–54) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Wailing Essence of Suffering",
         "tier_level": 42,
-        "text_plain": "42 Adds (30–40) to (59–69) Cold Damage to Spells",
+        "text_plain": "42 Adds (44–59) to (88–101) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Screaming Essence of Suffering",
         "tier_level": 51,
-        "text_plain": "51 Adds (39–52) to (77–90) Cold Damage to Spells",
+        "text_plain": "51 Adds (59–79) to (116–136) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Suffering",
         "tier_level": 62,
-        "text_plain": "62 Adds (49–64) to (96–113) Cold Damage to Spells",
+        "text_plain": "62 Adds (76–99) to (149–175) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Suffering",
         "tier_level": 74,
-        "text_plain": "74 Adds (61–81) to (120–140) Cold Damage to Spells",
+        "text_plain": "74 Adds (96–129) to (190–223) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Wailing Essence of Anguish",
         "tier_level": 42,
-        "text_plain": "42 Adds (32–44) to (65–76) Fire Damage to Spells",
+        "text_plain": "42 Adds (48–65) to (96–113) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Screaming Essence of Anguish",
         "tier_level": 51,
-        "text_plain": "51 Adds (42–56) to (85–99) Fire Damage to Spells",
+        "text_plain": "51 Adds (64–85) to (129–150) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Anguish",
         "tier_level": 62,
-        "text_plain": "62 Adds (53–70) to (107–123) Fire Damage to Spells",
+        "text_plain": "62 Adds (83–109) to (166–191) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Anguish",
         "tier_level": 74,
-        "text_plain": "74 Adds (66–88) to (132–155) Fire Damage to Spells",
+        "text_plain": "74 Adds (105–140) to (210–246) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2241,6 +2383,37 @@
       "Helmets_str_int",
       "Runic_Crown",
       "Runic_Gauntlets"
+    ]
+  },
+  {
+    "category": "Helmets_dex",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "+6 to Level of Socketed Gems while there is a single Gem Socketed in this Item",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "gem"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 +6 to Level of Socketed Gems while there is a single Gem Socketed in this Item",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Helmets_dex",
+      "Helmets_dex_int",
+      "Helmets_int",
+      "Helmets_str",
+      "Helmets_str_dex",
+      "Helmets_str_int",
+      "Runic_Crown"
     ]
   },
   {
@@ -2662,6 +2835,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2884,6 +3058,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3084,6 +3259,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3182,6 +3358,7 @@
       "Bone_Ring",
       "Bone_Spirit_Shield",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3376,6 +3553,31 @@
     ]
   },
   {
+    "category": "Amulets",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "(40–60)% increased Duration of Ailments of types you haven't inflicted Recently",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "ailment"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 (40–60)% increased Duration of Ailments of types you haven't inflicted Recently",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Amulets"
+    ]
+  },
+  {
     "category": "Belts",
     "domain": "essence",
     "side": "suffix",
@@ -3472,6 +3674,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3569,6 +3772,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3726,6 +3930,7 @@
       "Boots_str_dex",
       "Boots_str_int",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3885,6 +4090,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4148,6 +4354,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4321,6 +4528,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4387,6 +4595,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4446,6 +4655,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4731,7 +4941,7 @@
     "category": "Bone_Ring",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "You and your Minions take 40% reduced Reflected Damage",
+    "text_plain": "You and your Minions prevent +60% of Reflected Damage",
     "tier": 1,
     "ilvl": 63,
     "weight": 0,
@@ -4741,7 +4951,7 @@
       {
         "tier_name": "Essence of Insanity",
         "tier_level": 63,
-        "text_plain": "63 You and your Minions take 40% reduced Reflected Damage",
+        "text_plain": "63 You and your Minions prevent +60% of Reflected Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -4821,6 +5031,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4845,14 +5056,14 @@
       {
         "tier_name": "Screaming Essence of Scorn",
         "tier_level": 59,
-        "text_plain": "59 (80–99)% increased Spell Critical Strike Chance",
+        "text_plain": "59 (80–89)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Scorn",
         "tier_level": 76,
-        "text_plain": "76 (100–109)% increased Spell Critical Strike Chance",
+        "text_plain": "76 (90–109)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       },
@@ -4875,6 +5086,7 @@
       "One_Hand_Swords",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4914,6 +5126,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4942,6 +5155,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4953,7 +5167,7 @@
     "category": "Bone_Spirit_Shield",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "Chill Nearby Enemies when you Block",
+    "text_plain": "Chill Enemies within 3 metres when you Block",
     "tier": 1,
     "ilvl": 63,
     "weight": 0,
@@ -4967,13 +5181,14 @@
       {
         "tier_name": "Essence of Horror",
         "tier_level": 63,
-        "text_plain": "63 Chill Nearby Enemies when you Block",
+        "text_plain": "63 Chill Enemies within 3 metres when you Block",
         "weight": 0,
         "weight_pct": 0
       }
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -5002,6 +5217,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -5489,18 +5705,11 @@
       "Claws",
       "Convoking_Wand",
       "Daggers",
-      "Gloves_dex",
-      "Gloves_dex_int",
-      "Gloves_int",
-      "Gloves_str",
-      "Gloves_str_dex",
-      "Gloves_str_int",
       "One_Hand_Axes",
       "One_Hand_Maces",
       "One_Hand_Swords",
       "Quivers",
       "Rune_Daggers",
-      "Runic_Gauntlets",
       "Sceptres",
       "Staves",
       "Thrusting_One_Hand_Swords",
@@ -5726,6 +5935,36 @@
     ]
   },
   {
+    "category": "Bows",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "2% chance to deal Double Damage against Enemies for each type of Ailment you have inflicted on them",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "damage"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 2% chance to deal Double Damage against Enemies for each type of Ailment you have inflicted on them",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Bows",
+      "Staves",
+      "Two_Hand_Axes",
+      "Two_Hand_Maces",
+      "Two_Hand_Swords",
+      "Warstaves"
+    ]
+  },
+  {
     "category": "Claws",
     "domain": "essence",
     "side": "suffix",
@@ -5777,6 +6016,40 @@
     ]
   },
   {
+    "category": "Claws",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "1% chance to deal Double Damage against Enemies for each type of Ailment you have inflicted on them",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "damage"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 1% chance to deal Double Damage against Enemies for each type of Ailment you have inflicted on them",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Claws",
+      "Convoking_Wand",
+      "Daggers",
+      "One_Hand_Axes",
+      "One_Hand_Maces",
+      "One_Hand_Swords",
+      "Rune_Daggers",
+      "Sceptres",
+      "Thrusting_One_Hand_Swords",
+      "Wands"
+    ]
+  },
+  {
     "category": "Convoking_Wand",
     "domain": "essence",
     "side": "suffix",
@@ -5815,6 +6088,66 @@
       "Convoking_Wand",
       "Quivers",
       "Wands"
+    ]
+  },
+  {
+    "category": "Gloves_dex",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "#% increased Attack Speed#% increased Attack and Cast Speed for each Enemy within # metres, up to a maximum of #%",
+    "tier": 5,
+    "ilvl": 82,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "attack",
+      "speed"
+    ],
+    "tiers": [
+      {
+        "tier_name": "Wailing Essence of Zeal",
+        "tier_level": 11,
+        "text_plain": "11 (8–10)% increased Attack Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Screaming Essence of Zeal",
+        "tier_level": 22,
+        "text_plain": "22 (11–13)% increased Attack Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Shrieking Essence of Zeal",
+        "tier_level": 76,
+        "text_plain": "76 (14–16)% increased Attack Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Deafening Essence of Zeal",
+        "tier_level": 82,
+        "text_plain": "82 (17–18)% increased Attack Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 5% increased Attack and Cast Speed for each Enemy within 6 metres, up to a maximum of 30%",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Gloves_dex",
+      "Gloves_dex_int",
+      "Gloves_int",
+      "Gloves_str",
+      "Gloves_str_dex",
+      "Gloves_str_int",
+      "Runic_Gauntlets"
     ]
   },
   {
@@ -6112,6 +6445,29 @@
         "tier_name": "Essence of Delirium",
         "tier_level": 63,
         "text_plain": "63 25% increased Effect of your Marks",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Quivers"
+    ]
+  },
+  {
+    "category": "Quivers",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "Projectiles can Chain from any number of additional targets in Close Range",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 Projectiles can Chain from any number of additional targets in Close Range",
         "weight": 0,
         "weight_pct": 0
       }

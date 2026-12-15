@@ -1,0 +1,184 @@
+{
+  "name": "Invention Support",
+  "slug": "Invention_Support",
+  "metadata": {
+    "Tags": "Exceptional, Support, Trap, Mine",
+    "Level": "(1-3)",
+    "Cost & Reservation Multiplier": "130%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemInvention"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Dex": "72",
+      "Int": "50",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "14",
+      "Increased area per second placed (%)": "14",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Dex": "74",
+      "Int": "51",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "17",
+      "Increased area per second placed (%)": "17",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Dex": "75",
+      "Int": "52",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "20",
+      "Increased area per second placed (%)": "20",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Dex": "77",
+      "Int": "54",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "23",
+      "Increased area per second placed (%)": "23",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Dex": "79",
+      "Int": "55",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "24",
+      "Increased area per second placed (%)": "24",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Dex": "81",
+      "Int": "56",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "26",
+      "Increased area per second placed (%)": "26",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Dex": "83",
+      "Int": "58",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "27",
+      "Increased area per second placed (%)": "27",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Dex": "85",
+      "Int": "59",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "29",
+      "Increased area per second placed (%)": "29",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Dex": "87",
+      "Int": "60",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "30",
+      "Increased area per second placed (%)": "30",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Dex": "89",
+      "Int": "62",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "32",
+      "Increased area per second placed (%)": "32",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Dex": "90",
+      "Int": "62",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "33",
+      "Increased area per second placed (%)": "33",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Dex": "91",
+      "Int": "63",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "35",
+      "Increased area per second placed (%)": "35",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Dex": "91",
+      "Int": "64",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "36",
+      "Increased area per second placed (%)": "36",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Dex": "92",
+      "Int": "64",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "38",
+      "Increased area per second placed (%)": "38",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Dex": "93",
+      "Int": "65",
+      "Cost & Reservation Multiplier (%)": "130",
+      "More Damage per second placed (%)": "39",
+      "Increased area per second placed (%)": "39",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports skills which throw Traps or Mines.",
+  "stats": [
+    "Supported Skills deal (14-20)% more Damage for each second they have been placed before triggering, up to 100%",
+    "Supported Skills have (14-20)% increased Area of Effect for each second they have been placed before triggering, up to 100%"
+  ],
+  "gemDescription": "Supports skills which throw Traps or Mines.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": [
+    {
+      "text": "Supported Skills have (0-20)% increased Trap Duration",
+      "values": []
+    },
+    {
+      "text": "Supported Skills have (0-20)% increased Mine Duration",
+      "values": []
+    }
+  ]
+}

@@ -151,7 +151,8 @@
         "Stack Size": "1 / 30"
       },
       "mods": [
-        "Removes all modifiers from an item"
+        "Removes all modifiers from an item",
+        "The Crafting Bench can use one orb to make all sockets white. Corrupted items also require a Vaal Orb."
       ],
       "imageLocal": "currency/orb_of_scouring.webp"
     },
@@ -228,7 +229,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Reforges the colour of sockets on an item"
+        "Reforges the colour of sockets on an item",
+        "Guarantees at least one non-white socket. Higher item quality increases the chance of additional non-white sockets."
       ],
       "imageLocal": "currency/chromatic_orb.webp"
     },
@@ -250,7 +252,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Reforges the number of sockets on an item"
+        "Reforges the number of sockets on an item",
+        "New sockets are white."
       ],
       "imageLocal": "currency/jewellers_orb.webp"
     },
@@ -294,7 +297,9 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Improves the quality of a map"
+        "Improves the quality of a map enhancing Item Quantity",
+        "Replaces other quality types",
+        "Legacy chisel. Grants +10% Item Quantity at 20% Quality."
       ],
       "imageLocal": "currency/cartographers_chisel.webp"
     },
@@ -305,7 +310,9 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Improves the quality of a map enhancing Item Rarity\nReplaces other quality types"
+        "Improves the quality of a map enhancing Item Rarity",
+        "Replaces other quality types",
+        "+25% Item Rarity at 20% Quality."
       ],
       "imageLocal": "currency/mavens_chisel_of_procurement.webp"
     },
@@ -316,7 +323,9 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Improves the quality of a map enhancing Pack Size\nReplaces other quality types"
+        "Improves the quality of a map enhancing Pack Size",
+        "Replaces other quality types",
+        "+10% Monster Pack Size at 20% Quality."
       ],
       "imageLocal": "currency/mavens_chisel_of_proliferation.webp"
     },
@@ -327,20 +336,24 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Improves the quality of a map enhancing Divination Cards found\nReplaces other quality types"
+        "Improves the quality of a map enhancing Divination Cards found",
+        "Replaces other quality types",
+        "50% more Divination Cards at 20% Quality."
       ],
       "imageLocal": "currency/mavens_chisel_of_divination.webp"
     },
     {
-      "name": "Maven's Chisel of Scarabs",
-      "slug": "Mavens_Chisel_of_Scarabs",
+      "name": "Maven's Chisel of Threads",
+      "slug": "Mavens_Chisel_of_Threads",
       "properties": {
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Improves the quality of a map enhancing Scarabs found\nReplaces other quality types"
+        "Improves the quality of a map enhancing Threads found",
+        "Replaces other quality types",
+        "50% more Threads at 20% Quality."
       ],
-      "imageLocal": "currency/mavens_chisel_of_scarabs.webp"
+      "imageLocal": "currency/mavens_chisel_of_threads.webp"
     },
     {
       "name": "Maven's Chisel of Avarice",
@@ -349,7 +362,9 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Improves the quality of a map enhancing Currency found\nReplaces other quality types"
+        "Improves the quality of a map enhancing Currency found",
+        "Replaces other quality types",
+        "50% more Currency at 20% Quality."
       ],
       "imageLocal": "currency/mavens_chisel_of_avarice.webp"
     },
@@ -359,7 +374,9 @@
       "properties": {
         "Stack Size": "1 / 5"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 5 fragments becomes a Scroll of Wisdom."
+      ],
       "imageLocal": "currency/scroll_fragment.webp"
     },
     {
@@ -368,7 +385,9 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes an Orb of Transmutation."
+      ],
       "imageLocal": "currency/transmutation_shard.webp"
     },
     {
@@ -377,7 +396,9 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes an Orb of Alteration."
+      ],
       "imageLocal": "currency/alteration_shard.webp"
     },
     {
@@ -386,7 +407,9 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes an Orb of Alchemy."
+      ],
       "imageLocal": "currency/alchemy_shard.webp"
     },
     {
@@ -395,7 +418,9 @@
       "properties": {
         "Stack Size": "1 / 10"
       },
-      "mods": [],
+      "mods": [
+        "Drops from an Albino Rhoa."
+      ],
       "imageLocal": "currency/albino_rhoa_feather.webp"
     },
     {
@@ -412,9 +437,12 @@
     {
       "name": "Imprint",
       "slug": "Imprint",
-      "properties": {},
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
       "mods": [
-        "Restores an imprinted item onto the original\nCan't be applied to Fractured Items"
+        "Restores an imprinted item onto the original",
+        "Can't be applied to Fractured Items"
       ],
       "imageLocal": "currency/imprint.webp"
     },
@@ -425,7 +453,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Corrupts an item, modifying it unpredictably"
+        "Corrupts an item, modifying it unpredictably",
+        "One possible outcome changes a random white socket to a non-white socket."
       ],
       "imageLocal": "currency/vaal_orb.webp"
     },
@@ -446,29 +475,10 @@
       "properties": {
         "Stack Size": "1 / 10"
       },
-      "mods": [],
+      "mods": [
+        "Formerly allowed the Divine Font to enchant Corrupted gloves, boots, helmets or belts."
+      ],
       "imageLocal": "currency/tainted_blessing.webp"
-    },
-    {
-      "name": "Corrupt",
-      "slug": "Corrupt",
-      "properties": {},
-      "mods": [],
-      "imageLocal": "currency/corrupt.webp"
-    },
-    {
-      "name": "Corrupt",
-      "slug": "Corrupt",
-      "properties": {},
-      "mods": [],
-      "imageLocal": "currency/corrupt.webp"
-    },
-    {
-      "name": "Corrupt",
-      "slug": "Corrupt",
-      "properties": {},
-      "mods": [],
-      "imageLocal": "currency/corrupt.webp"
     },
     {
       "name": "Perandus Coin",
@@ -476,14 +486,20 @@
       "properties": {
         "Stack Size": "1 / 5000"
       },
-      "mods": [],
+      "mods": [
+        "Formerly traded to Cadiro Perandus. Existing coins have no use."
+      ],
       "imageLocal": "currency/perandus_coin.webp"
     },
     {
       "name": "Prophecy",
       "slug": "Prophecy",
-      "properties": {},
-      "mods": [],
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
+      "mods": [
+        "A sealed prophecy from Navali. The Prophecy system was removed in 3.17."
+      ],
       "imageLocal": "currency/prophecy.webp"
     },
     {
@@ -500,8 +516,12 @@
     {
       "name": "Imprinted Bestiary Orb",
       "slug": "Imprinted_Bestiary_Orb",
-      "properties": {},
-      "mods": [],
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
+      "mods": [
+        "Adds the captured beast to your Bestiary."
+      ],
       "imageLocal": "currency/imprinted_bestiary_orb.webp"
     },
     {
@@ -518,8 +538,12 @@
     {
       "name": "Filled Coffin",
       "slug": "Filled_Coffin",
-      "properties": {},
-      "mods": [],
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
+      "mods": [
+        "Formerly added the stored corpse to the Necropolis Morgue."
+      ],
       "imageLocal": "currency/filled_coffin.webp"
     },
     {
@@ -543,6 +567,29 @@
         "Adds Elder influence and a new Elder modifier to a rare item"
       ],
       "imageLocal": "currency/elders_exalted_orb.webp"
+    },
+    {
+      "name": "Originator's Exalted Orb",
+      "slug": "Originators_Exalted_Orb",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Removes a random Suffix modifier and adds a random rare-only modifier to a rare map item",
+        "Can be used on Nightmare Maps."
+      ],
+      "imageLocal": "currency/originators_exalted_orb.webp"
+    },
+    {
+      "name": "Primordial Exalted Orb",
+      "slug": "Primordial_Exalted_Orb",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Reveals a random Exotic Exalted Orb"
+      ],
+      "imageLocal": "currency/primordial_exalted_orb.webp"
     },
     {
       "name": "Orb of Remembrance",
@@ -633,50 +680,6 @@
       "imageLocal": "currency/tailoring_orb.webp"
     },
     {
-      "name": "Augmentation Implant",
-      "slug": "Augmentation_Implant",
-      "properties": {
-        "Stack Size": "1 / 10"
-      },
-      "mods": [
-        "Augments a magic Graft with a new random modifier"
-      ],
-      "imageLocal": "currency/augmentation_implant.webp"
-    },
-    {
-      "name": "Regal Implant",
-      "slug": "Regal_Implant",
-      "properties": {
-        "Stack Size": "1 / 10"
-      },
-      "mods": [
-        "Upgrades a magic Graft to a rare Graft"
-      ],
-      "imageLocal": "currency/regal_implant.webp"
-    },
-    {
-      "name": "Exalted Implant",
-      "slug": "Exalted_Implant",
-      "properties": {
-        "Stack Size": "1 / 10"
-      },
-      "mods": [
-        "Augments a rare Graft with a new random modifier"
-      ],
-      "imageLocal": "currency/exalted_implant.webp"
-    },
-    {
-      "name": "Unstable Implant",
-      "slug": "Unstable_Implant",
-      "properties": {
-        "Stack Size": "1 / 10"
-      },
-      "mods": [
-        "Corrupts a Graft, either destroying it entirely or replacing the implicit with a powerful modifier. This does not replace the Skill the Graft will use."
-      ],
-      "imageLocal": "currency/unstable_implant.webp"
-    },
-    {
       "name": "Foulborn Orb of Augmentation",
       "slug": "Foulborn_Orb_of_Augmentation",
       "properties": {
@@ -710,15 +713,15 @@
       "imageLocal": "currency/foulborn_exalted_orb.webp"
     },
     {
-      "name": "Veiled Scarab",
-      "slug": "Veiled_Scarab",
+      "name": "Frayed Thread",
+      "slug": "Frayed_Thread",
       "properties": {
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "A collection of unknown Scarabs"
+        "Reveals a random Thread for use in the Map Device"
       ],
-      "imageLocal": "currency/veiled_scarab.webp"
+      "imageLocal": "currency/frayed_thread.png"
     },
     {
       "name": "Apprentice Cartographer's Seal",
@@ -782,7 +785,9 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Upgrades a normal item to a rare item with up to four linked sockets"
+        "Upgrades a normal item to a rare item with up to four linked sockets",
+        "New sockets are white.",
+        "Legacy item. Existing orbs can still be used."
       ],
       "imageLocal": "currency/orb_of_binding.webp"
     },
@@ -793,7 +798,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Reforges a map item as another of the same tier"
+        "Formerly reforged a map item as another of the same tier",
+        "This item is no longer usable."
       ],
       "imageLocal": "currency/orb_of_horizons.webp"
     },
@@ -804,7 +810,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Reforges a map item as another of a higher tier"
+        "Formerly reforged a map item as another of a higher tier",
+        "This item is no longer usable."
       ],
       "imageLocal": "currency/harbingers_orb.webp"
     },
@@ -815,7 +822,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Improves the quality of a Strongbox"
+        "Formerly improved the quality of a Strongbox",
+        "This item is no longer usable."
       ],
       "imageLocal": "currency/engineers_orb.webp"
     },
@@ -826,7 +834,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Greatly improves the quality and rewards of a Strongbox and strengthens its defenders"
+        "Formerly greatly improved the quality and rewards of a Strongbox and strengthened its defenders",
+        "This item is no longer usable."
       ],
       "imageLocal": "currency/infused_engineers_orb.webp"
     },
@@ -858,53 +867,10 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes an Orb of Annulment."
+      ],
       "imageLocal": "currency/annulment_shard.webp"
-    },
-    {
-      "name": "Binding Shard",
-      "slug": "Binding_Shard",
-      "properties": {
-        "Stack Size": "1 / 20"
-      },
-      "mods": [],
-      "imageLocal": "currency/binding_shard.webp"
-    },
-    {
-      "name": "Horizon Shard",
-      "slug": "Horizon_Shard",
-      "properties": {
-        "Stack Size": "1 / 20"
-      },
-      "mods": [],
-      "imageLocal": "currency/horizon_shard.webp"
-    },
-    {
-      "name": "Harbinger's Shard",
-      "slug": "Harbingers_Shard",
-      "properties": {
-        "Stack Size": "1 / 20"
-      },
-      "mods": [],
-      "imageLocal": "currency/harbingers_shard.webp"
-    },
-    {
-      "name": "Engineer's Shard",
-      "slug": "Engineers_Shard",
-      "properties": {
-        "Stack Size": "1 / 20"
-      },
-      "mods": [],
-      "imageLocal": "currency/engineers_shard.webp"
-    },
-    {
-      "name": "Ancient Shard",
-      "slug": "Ancient_Shard",
-      "properties": {
-        "Stack Size": "1 / 20"
-      },
-      "mods": [],
-      "imageLocal": "currency/ancient_shard.webp"
     },
     {
       "name": "Chaos Shard",
@@ -912,7 +878,9 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes a Chaos Orb."
+      ],
       "imageLocal": "currency/chaos_shard.webp"
     },
     {
@@ -921,7 +889,9 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes a Mirror of Kalandra."
+      ],
       "imageLocal": "currency/mirror_shard.webp"
     },
     {
@@ -930,7 +900,9 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes an Exalted Orb."
+      ],
       "imageLocal": "currency/exalted_shard.webp"
     },
     {
@@ -939,7 +911,9 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes a Regal Orb."
+      ],
       "imageLocal": "currency/regal_shard.webp"
     },
     {
@@ -948,7 +922,9 @@
       "properties": {
         "Stack Size": "1 / 20"
       },
-      "mods": [],
+      "mods": [
+        "A stack of 20 shards becomes a Fracturing Orb."
+      ],
       "imageLocal": "currency/fracturing_shard.webp"
     },
     {
@@ -958,7 +934,8 @@
         "Stack Size": "1 / 10"
       },
       "mods": [
-        "Upgrades The Flow Untethered to a more powerful version"
+        "Upgrades The Flow Untethered to a more powerful version",
+        "Legacy scroll. No longer obtainable."
       ],
       "imageLocal": "currency/time_light_scroll.webp"
     },
@@ -969,7 +946,8 @@
         "Stack Size": "1 / 10"
       },
       "mods": [
-        "Upgrades The Fracturing Spinner to a more powerful version"
+        "Upgrades The Fracturing Spinner to a more powerful version",
+        "Legacy scroll. No longer obtainable."
       ],
       "imageLocal": "currency/fragmentation_scroll.webp"
     },
@@ -980,7 +958,8 @@
         "Stack Size": "1 / 10"
       },
       "mods": [
-        "Upgrades The Tempest's Binding to a more powerful version"
+        "Upgrades The Tempest's Binding to a more powerful version",
+        "Legacy scroll. No longer obtainable."
       ],
       "imageLocal": "currency/deregulation_scroll.webp"
     },
@@ -991,7 +970,8 @@
         "Stack Size": "1 / 10"
       },
       "mods": [
-        "Upgrades The Rippling Thoughts to a more powerful version"
+        "Upgrades The Rippling Thoughts to a more powerful version",
+        "Legacy scroll. No longer obtainable."
       ],
       "imageLocal": "currency/electroshock_scroll.webp"
     },
@@ -1002,7 +982,8 @@
         "Stack Size": "1 / 10"
       },
       "mods": [
-        "Upgrades The Enmity Divine to a more powerful version"
+        "Upgrades The Enmity Divine to a more powerful version",
+        "Legacy scroll. No longer obtainable."
       ],
       "imageLocal": "currency/haemocombustion_scroll.webp"
     },
@@ -1013,14 +994,17 @@
         "Stack Size": "1 / 10"
       },
       "mods": [
-        "Upgrades The Unshattered Will to a more powerful version"
+        "Upgrades The Unshattered Will to a more powerful version",
+        "Legacy scroll. No longer obtainable."
       ],
       "imageLocal": "currency/specularity_scroll.webp"
     },
     {
       "name": "Facetor's Lens",
       "slug": "Facetors_Lens",
-      "properties": {},
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
       "mods": [
         "Adds stored experience to a gem, up to its maximum level"
       ],
@@ -1029,7 +1013,9 @@
     {
       "name": "Magmatic Ore",
       "slug": "Magmatic_Ore",
-      "properties": {},
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
       "mods": [
         "Adds stored Crucible experience to an item"
       ],
@@ -1148,8 +1134,12 @@
     {
       "name": "Uncarved Gemstone",
       "slug": "Uncarved_Gemstone",
-      "properties": {},
-      "mods": [],
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
+      "mods": [
+        "Trade to Siosa in the Library for a Skill Gem in Ruthless."
+      ],
       "imageLocal": "currency/uncarved_gemstone.webp"
     },
     {
@@ -1279,7 +1269,9 @@
       "properties": {
         "Stack Size": "1 / 1000"
       },
-      "mods": [],
+      "mods": [
+        "These can be brought to Tujen to refresh his vendor inventory."
+      ],
       "imageLocal": "currency/exotic_coinage.webp"
     },
     {
@@ -1288,7 +1280,9 @@
       "properties": {
         "Stack Size": "1 / 1000"
       },
-      "mods": [],
+      "mods": [
+        "These can be brought to Rog to refresh his vendor inventory."
+      ],
       "imageLocal": "currency/scrap_metal.webp"
     },
     {
@@ -1297,7 +1291,9 @@
       "properties": {
         "Stack Size": "1 / 1000"
       },
-      "mods": [],
+      "mods": [
+        "These can be brought to Gwennen to take a chance on a rare equipment item."
+      ],
       "imageLocal": "currency/astragali.webp"
     },
     {
@@ -1306,7 +1302,9 @@
       "properties": {
         "Stack Size": "1 / 1000"
       },
-      "mods": [],
+      "mods": [
+        "These can be brought to Dannig to refresh his vendor inventory."
+      ],
       "imageLocal": "currency/burial_medallion.webp"
     },
     {
@@ -1315,7 +1313,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Gwennen."
+      ],
       "imageLocal": "currency/lesser_broken_circle_artifact.webp"
     },
     {
@@ -1324,7 +1324,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Gwennen."
+      ],
       "imageLocal": "currency/greater_broken_circle_artifact.webp"
     },
     {
@@ -1333,7 +1335,9 @@
       "properties": {
         "Stack Size": "1 / 25000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Gwennen."
+      ],
       "imageLocal": "currency/grand_broken_circle_artifact.webp"
     },
     {
@@ -1342,7 +1346,9 @@
       "properties": {
         "Stack Size": "1 / 5000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Gwennen."
+      ],
       "imageLocal": "currency/exceptional_broken_circle_artifact.webp"
     },
     {
@@ -1351,7 +1357,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Tujen."
+      ],
       "imageLocal": "currency/lesser_black_scythe_artifact.webp"
     },
     {
@@ -1360,7 +1368,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Tujen."
+      ],
       "imageLocal": "currency/greater_black_scythe_artifact.webp"
     },
     {
@@ -1369,7 +1379,9 @@
       "properties": {
         "Stack Size": "1 / 25000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Tujen."
+      ],
       "imageLocal": "currency/grand_black_scythe_artifact.webp"
     },
     {
@@ -1378,7 +1390,9 @@
       "properties": {
         "Stack Size": "1 / 5000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Tujen."
+      ],
       "imageLocal": "currency/exceptional_black_scythe_artifact.webp"
     },
     {
@@ -1387,7 +1401,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Rog."
+      ],
       "imageLocal": "currency/lesser_order_artifact.webp"
     },
     {
@@ -1396,7 +1412,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Rog."
+      ],
       "imageLocal": "currency/greater_order_artifact.webp"
     },
     {
@@ -1405,7 +1423,9 @@
       "properties": {
         "Stack Size": "1 / 25000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Rog."
+      ],
       "imageLocal": "currency/grand_order_artifact.webp"
     },
     {
@@ -1414,7 +1434,9 @@
       "properties": {
         "Stack Size": "1 / 5000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Rog."
+      ],
       "imageLocal": "currency/exceptional_order_artifact.webp"
     },
     {
@@ -1423,7 +1445,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Dannig."
+      ],
       "imageLocal": "currency/lesser_sun_artifact.webp"
     },
     {
@@ -1432,7 +1456,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Dannig."
+      ],
       "imageLocal": "currency/greater_sun_artifact.webp"
     },
     {
@@ -1441,7 +1467,9 @@
       "properties": {
         "Stack Size": "1 / 25000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Dannig."
+      ],
       "imageLocal": "currency/grand_sun_artifact.webp"
     },
     {
@@ -1450,7 +1478,9 @@
       "properties": {
         "Stack Size": "1 / 5000"
       },
-      "mods": [],
+      "mods": [
+        "These can be used to trade with Dannig."
+      ],
       "imageLocal": "currency/exceptional_sun_artifact.webp"
     },
     {
@@ -1460,7 +1490,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Unpredictably reforges the colour of sockets on a corrupted item"
+        "Unpredictably reforges the colour of sockets on a corrupted item",
+        "Guarantees at least one non-white socket. Higher item quality increases the chance of additional non-white sockets."
       ],
       "imageLocal": "currency/tainted_chromatic_orb.webp"
     },
@@ -1482,7 +1513,8 @@
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Unpredictably adds or removes a socket on a corrupted item"
+        "Unpredictably adds or removes a socket on a corrupted item",
+        "New sockets are white."
       ],
       "imageLocal": "currency/tainted_jewellers_orb.webp"
     },
@@ -1592,7 +1624,7 @@
         "Stack Size": "1 / 10"
       },
       "mods": [
-        "Destroys an Anointed Item to recover one of the Oils that was used to apply that Anointment"
+        "Destroys an Anointed Equipment or Map Item to recover one of the Oils that was used to apply that Anointment"
       ],
       "imageLocal": "currency/oil_extractor.webp"
     },
@@ -1679,7 +1711,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "Can be used at the Horticrafting bench in your hideout."
+      ],
       "imageLocal": "currency/wild_crystallised_lifeforce.webp"
     },
     {
@@ -1688,7 +1722,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "Can be used at the Horticrafting bench in your hideout."
+      ],
       "imageLocal": "currency/vivid_crystallised_lifeforce.webp"
     },
     {
@@ -1697,7 +1733,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "Can be used at the Horticrafting bench in your hideout."
+      ],
       "imageLocal": "currency/primal_crystallised_lifeforce.webp"
     },
     {
@@ -1706,21 +1744,31 @@
       "properties": {
         "Stack Size": "1 / 10"
       },
-      "mods": [],
+      "mods": [
+        "Can be used at the Horticrafting bench in your hideout."
+      ],
       "imageLocal": "currency/sacred_crystallised_lifeforce.webp"
     },
     {
       "name": "Igneous Geode",
       "slug": "Igneous_Geode",
-      "properties": {},
-      "mods": [],
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
+      "mods": [
+        "Formerly opened to reveal a rare Primeval Remnant in Crucible league."
+      ],
       "imageLocal": "currency/igneous_geode.webp"
     },
     {
       "name": "Crystalline Geode",
       "slug": "Crystalline_Geode",
-      "properties": {},
-      "mods": [],
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
+      "mods": [
+        "Formerly opened to reveal a rare Primordial Remnant in Crucible league."
+      ],
       "imageLocal": "currency/crystalline_geode.webp"
     },
     {
@@ -1730,7 +1778,7 @@
         "Stack Size": "1 / 30"
       },
       "mods": [
-        "Creates a portal to the Halls of the Dead from a Town or Hideout\nUsed as Currency in the Halls of the Dead to participate in the Trial of the Ancestors"
+        "Formerly opened a portal to the Halls of the Dead and paid for entry to the Trial of the Ancestors."
       ],
       "imageLocal": "currency/silver_coin.webp"
     },
@@ -1751,7 +1799,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "Empower monsters to drop a greater quantity of items."
+      ],
       "imageLocal": "currency/vivid_wisps.webp"
     },
     {
@@ -1760,7 +1810,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "Empower monsters to drop items with higher rarity."
+      ],
       "imageLocal": "currency/wild_wisps.webp"
     },
     {
@@ -1769,7 +1821,9 @@
       "properties": {
         "Stack Size": "1 / 50000"
       },
-      "mods": [],
+      "mods": [
+        "Empower monsters to drop additional currency items."
+      ],
       "imageLocal": "currency/primal_wisps.webp"
     },
     {
@@ -1778,7 +1832,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/sun_rune.webp"
     },
     {
@@ -1787,7 +1843,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/bound_rune.webp"
     },
     {
@@ -1796,7 +1854,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/life_rune.webp"
     },
     {
@@ -1805,7 +1865,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/war_rune.webp"
     },
     {
@@ -1814,7 +1876,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/river_rune.webp"
     },
     {
@@ -1823,7 +1887,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/bounty_rune.webp"
     },
     {
@@ -1832,7 +1898,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/journey_rune.webp"
     },
     {
@@ -1841,7 +1909,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/mountain_rune.webp"
     },
     {
@@ -1850,7 +1920,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/time_rune.webp"
     },
     {
@@ -1859,7 +1931,9 @@
       "properties": {
         "Stack Size": "1 / 250"
       },
-      "mods": [],
+      "mods": [
+        "Formerly used for Runesmithing at the Kingsmarch Blacksmith in Settlers league."
+      ],
       "imageLocal": "currency/power_rune.webp"
     },
     {
@@ -1874,62 +1948,15 @@
       "imageLocal": "currency/reflecting_mist.webp"
     },
     {
-      "name": "[DNT - UNUSED] Test Runegraft",
-      "slug": "DNT_-_UNUSED_Test_Runegraft",
-      "properties": {
-        "Stack Size": "1 / 10"
-      },
-      "mods": [
-        "+1000 to maximum Life"
-      ],
-      "imageLocal": "currency/dnt_unused_test_runegraft.webp"
-    },
-    {
-      "name": "[DNT - UNUSED] Arcane Orders Runegraft",
-      "slug": "DNT_-_UNUSED_Arcane_Orders_Runegraft",
-      "properties": {
-        "Stack Size": "1 / 10",
-        "Limited to": "1 Runegraft"
-      },
-      "mods": [
-        "[DNT] Your Minions have 15% increased Cooldown Recovery Rate with Spells",
-        "[DNT] Your Minions cannot use Attacks"
-      ],
-      "imageLocal": "currency/dnt_unused_arcane_orders_runegraft.webp"
-    },
-    {
-      "name": "[DNT - UNUSED] Martial Orders Runegraft",
-      "slug": "DNT_-_UNUSED_Martial_Orders_Runegraft",
-      "properties": {
-        "Stack Size": "1 / 10",
-        "Limited to": "1 Runegraft"
-      },
-      "mods": [
-        "[DNT] Your Minions have 15% increased Cooldown Recovery Rate with Attacks",
-        "[DNT] Your Minions cannot cast Spells"
-      ],
-      "imageLocal": "currency/dnt_unused_martial_orders_runegraft.webp"
-    },
-    {
-      "name": "[DNT - UNUSED] Limiting Runegraft",
-      "slug": "DNT_-_UNUSED_Limiting_Runegraft",
-      "properties": {
-        "Stack Size": "1 / 10",
-        "Limited to": "1 Runegraft"
-      },
-      "mods": [
-        "[DNT] Projectiles you create move at your speed"
-      ],
-      "imageLocal": "currency/dnt_unused_limiting_runegraft.webp"
-    },
-    {
       "name": "Djinn-Touched Vaal Orb",
       "slug": "Djinn-Touched_Vaal_Orb",
       "properties": {
         "Stack Size": "1 / 20"
       },
       "mods": [
-        "Corrupts a Unique item, modifying it unpredictably\nCan Modify Corrupted Items\nItems Corrupted this way can have up to 2 Implicit Modifiers"
+        "Unpredictably modifies a Unique item and makes it Twice Corrupted.",
+        "Can be used on Corrupted and Twice Corrupted items.",
+        "The item can have up to 2 Implicit Modifiers."
       ],
       "imageLocal": "currency/djinn_touched_vaal_orb.webp"
     },
@@ -1954,6 +1981,888 @@
         "Changes a Support or Skill Gem into another of the same type\nRetains Gem Level, Quality and Experience"
       ],
       "imageLocal": "currency/gemcutters_lens.webp"
+    },
+    {
+      "name": "Royal Visage",
+      "slug": "Royal_Visage",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Limit": "1"
+      },
+      "mods": [
+        "Enchants a non-Unique Tier 16 Map to contain Alluring Temporal Incursions. Also works on Nightmare Maps."
+      ],
+      "imageLocal": "currency/royal_visage.webp"
+    },
+    {
+      "name": "Divine Vessel",
+      "slug": "Divine_Vessel",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Enchants a Map to be Deified",
+        "Empowers Map Bosses and lets you capture certain boss souls for the Pantheon.",
+        "Use on a non-Unique Map, including a Nightmare Map."
+      ],
+      "imageLocal": "currency/divine_vessel.webp"
+    },
+    {
+      "name": "Flesh of Xesht",
+      "slug": "Flesh_of_Xesht",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Transforms a Breach Unique item to its alternate form"
+      ],
+      "imageLocal": "currency/flesh_of_xesht.webp"
+    },
+    {
+      "name": "Refracting Fog",
+      "slug": "Refracting_Fog",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Replaces the Small Passive Skill Enchantment of a Cluster Jewel"
+      ],
+      "imageLocal": "currency/refracting_fog.webp"
+    },
+    {
+      "name": "Volatile Vaal Orb",
+      "slug": "Volatile_Vaal_Orb",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Either rerolls random modifier values on a Unique equipment item and corrupts it, or destroys the item."
+      ],
+      "imageLocal": "currency/volatile_vaal_orb.webp"
+    },
+    {
+      "name": "Scrying Orb",
+      "slug": "Scrying_Orb",
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
+      "mods": [
+        "Scries the Divination Cards of the map where this Orb was found onto a map on your Atlas"
+      ],
+      "imageLocal": "currency/scrying_orb.webp"
+    },
+    {
+      "name": "Crystallised Rancour",
+      "slug": "Crystallised_Rancour",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Used with Lifeforce for Harvest crafts at the Horticrafting Bench."
+      ],
+      "imageLocal": "currency/crystallised_rancour.webp"
+    },
+    {
+      "name": "Turbulent Catalyst",
+      "slug": "Turbulent_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Elemental Damage modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/turbulent_catalyst.webp"
+    },
+    {
+      "name": "Imbued Catalyst",
+      "slug": "Imbued_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Caster modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/imbued_catalyst.webp"
+    },
+    {
+      "name": "Abrasive Catalyst",
+      "slug": "Abrasive_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Attack modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/abrasive_catalyst.webp"
+    },
+    {
+      "name": "Tempering Catalyst",
+      "slug": "Tempering_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Defence modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/tempering_catalyst.webp"
+    },
+    {
+      "name": "Fertile Catalyst",
+      "slug": "Fertile_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Life and Mana modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/fertile_catalyst.webp"
+    },
+    {
+      "name": "Prismatic Catalyst",
+      "slug": "Prismatic_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Resistance modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/prismatic_catalyst.webp"
+    },
+    {
+      "name": "Intrinsic Catalyst",
+      "slug": "Intrinsic_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Attribute modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/intrinsic_catalyst.webp"
+    },
+    {
+      "name": "Noxious Catalyst",
+      "slug": "Noxious_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Physical and Chaos Damage modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/noxious_catalyst.webp"
+    },
+    {
+      "name": "Accelerating Catalyst",
+      "slug": "Accelerating_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Speed modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/accelerating_catalyst.webp"
+    },
+    {
+      "name": "Unstable Catalyst",
+      "slug": "Unstable_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Critical modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/unstable_catalyst.webp"
+    },
+    {
+      "name": "Tainted Catalyst",
+      "slug": "Tainted_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Applies a random quality type and amount of quality to a Corrupted ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/tainted_catalyst.webp"
+    },
+    {
+      "name": "Sinistral Catalyst",
+      "slug": "Sinistral_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Prefix modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/sinistral_catalyst.webp"
+    },
+    {
+      "name": "Dextral Catalyst",
+      "slug": "Dextral_Catalyst",
+      "properties": {
+        "Stack Size": "1 / 20"
+      },
+      "mods": [
+        "Adds quality that enhances Suffix modifiers on a ring, amulet or belt",
+        "Replaces other quality types"
+      ],
+      "imageLocal": "currency/dextral_catalyst.webp"
+    },
+    {
+      "name": "Memory of Trauma",
+      "slug": "Memory_of_Trauma",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds a Memory Trace to the Atlas leading to the Incarnation of Fear"
+      ],
+      "imageLocal": "currency/memory_of_trauma.webp"
+    },
+    {
+      "name": "Memory of Reverence",
+      "slug": "Memory_of_Reverence",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds a Memory Trace to the Atlas leading to the Incarnation of Dread"
+      ],
+      "imageLocal": "currency/memory_of_reverence.webp"
+    },
+    {
+      "name": "Memory of Loneliness",
+      "slug": "Memory_of_Loneliness",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds a Memory Trace to the Atlas leading to the Incarnation of Neglect"
+      ],
+      "imageLocal": "currency/memory_of_loneliness.webp"
+    },
+    {
+      "name": "Soul Core of Intellect",
+      "slug": "Soul_Core_of_Intellect",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Corrupts a level 20 Skill Gem, Imbuing it with a random Intelligence Support effect",
+        "The Support effect can be detrimental."
+      ],
+      "imageLocal": "currency/soul_core_of_intellect.webp"
+    },
+    {
+      "name": "Soul Core of Might",
+      "slug": "Soul_Core_of_Might",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Corrupts a level 20 Skill Gem, Imbuing it with a random Strength Support effect",
+        "The Support effect can be detrimental."
+      ],
+      "imageLocal": "currency/soul_core_of_might.webp"
+    },
+    {
+      "name": "Soul Core of Finesse",
+      "slug": "Soul_Core_of_Finesse",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Corrupts a level 20 Skill Gem, Imbuing it with a random Dexterity Support effect",
+        "The Support effect can be detrimental."
+      ],
+      "imageLocal": "currency/soul_core_of_finesse.webp"
+    },
+    {
+      "name": "Soul Core of Instability",
+      "slug": "Soul_Core_of_Instability",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Corrupts a level 20 Skill Gem, Imbuing it with a random Support effect"
+      ],
+      "imageLocal": "currency/soul_core_of_instability.webp"
+    },
+    {
+      "name": "Lightless Astrolabe",
+      "slug": "Lightless_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing Abysses"
+      ],
+      "imageLocal": "currency/lightless_astrolabe.webp"
+    },
+    {
+      "name": "Grasping Astrolabe",
+      "slug": "Grasping_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing Breaches"
+      ],
+      "imageLocal": "currency/grasping_astrolabe.webp"
+    },
+    {
+      "name": "Nameless Astrolabe",
+      "slug": "Nameless_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing Ritual Altars"
+      ],
+      "imageLocal": "currency/nameless_astrolabe.webp"
+    },
+    {
+      "name": "Fungal Astrolabe",
+      "slug": "Fungal_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing a Blight Encounter"
+      ],
+      "imageLocal": "currency/fungal_astrolabe.webp"
+    },
+    {
+      "name": "Chaotic Astrolabe",
+      "slug": "Chaotic_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing an Ultimatum Encounter"
+      ],
+      "imageLocal": "currency/chaotic_astrolabe.webp"
+    },
+    {
+      "name": "Timeless Astrolabe",
+      "slug": "Timeless_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing Legion Encounters"
+      ],
+      "imageLocal": "currency/timeless_astrolabe.webp"
+    },
+    {
+      "name": "Runic Astrolabe",
+      "slug": "Runic_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing an Expedition Encounter"
+      ],
+      "imageLocal": "currency/runic_astrolabe.webp"
+    },
+    {
+      "name": "Immortal Astrolabe",
+      "slug": "Immortal_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing the Immortal Syndicate"
+      ],
+      "imageLocal": "currency/immortal_astrolabe.webp"
+    },
+    {
+      "name": "Feral Astrolabe",
+      "slug": "Feral_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing capturable Beasts"
+      ],
+      "imageLocal": "currency/feral_astrolabe.webp"
+    },
+    {
+      "name": "Royal Astrolabe",
+      "slug": "Royal_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds an Empowered Shaped Region containing Temporal Incursions"
+      ],
+      "imageLocal": "currency/royal_astrolabe.webp"
+    },
+    {
+      "name": "Cryptic Astrolabe",
+      "slug": "Cryptic_Astrolabe",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reveals a random Astrolabe"
+      ],
+      "imageLocal": "currency/cryptic_astrolabe.webp"
+    },
+    {
+      "name": "Karui Enshrouding Crystal",
+      "slug": "Karui_Enshrouding_Crystal",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Enshrouds Unique Gloves"
+      ],
+      "imageLocal": "currency/karui_enshrouding_crystal.webp"
+    },
+    {
+      "name": "Imperial Enshrouding Crystal",
+      "slug": "Imperial_Enshrouding_Crystal",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Enshrouds Unique Boots"
+      ],
+      "imageLocal": "currency/imperial_enshrouding_crystal.webp"
+    },
+    {
+      "name": "Vaal Enshrouding Crystal",
+      "slug": "Vaal_Enshrouding_Crystal",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Enshrouds Unique Helmets"
+      ],
+      "imageLocal": "currency/vaal_enshrouding_crystal.webp"
+    },
+    {
+      "name": "Templar Enshrouding Crystal",
+      "slug": "Templar_Enshrouding_Crystal",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Enshrouds Unique Shields"
+      ],
+      "imageLocal": "currency/templar_enshrouding_crystal.webp"
+    },
+    {
+      "name": "Maraketh Enshrouding Crystal",
+      "slug": "Maraketh_Enshrouding_Crystal",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Enshrouds Unique Body Armours"
+      ],
+      "imageLocal": "currency/maraketh_enshrouding_crystal.webp"
+    },
+    {
+      "name": "Afarud Enshrouding Crystal",
+      "slug": "Afarud_Enshrouding_Crystal",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Enshrouds Unique Quivers"
+      ],
+      "imageLocal": "currency/afarud_enshrouding_crystal.webp"
+    },
+    {
+      "name": "Fine Delirium Orb",
+      "slug": "Fine_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Currency Items",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/fine_delirium_orb.webp"
+    },
+    {
+      "name": "Singular Delirium Orb",
+      "slug": "Singular_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Unique Items",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/singular_delirium_orb.webp"
+    },
+    {
+      "name": "Thaumaturge's Delirium Orb",
+      "slug": "Thaumaturges_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Gems",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/thaumaturges_delirium_orb.webp"
+    },
+    {
+      "name": "Blacksmith's Delirium Orb",
+      "slug": "Blacksmiths_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Weapons",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/blacksmiths_delirium_orb.webp"
+    },
+    {
+      "name": "Armoursmith's Delirium Orb",
+      "slug": "Armoursmiths_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Armour",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/armoursmiths_delirium_orb.webp"
+    },
+    {
+      "name": "Cartographer's Delirium Orb",
+      "slug": "Cartographers_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Map Items",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/cartographers_delirium_orb.webp"
+    },
+    {
+      "name": "Jeweller's Delirium Orb",
+      "slug": "Jewellers_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Trinkets",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/jewellers_delirium_orb.webp"
+    },
+    {
+      "name": "Abyssal Delirium Orb",
+      "slug": "Abyssal_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Abyss Items",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it.",
+        "Legacy item. No longer drops."
+      ],
+      "imageLocal": "currency/abyssal_delirium_orb.webp"
+    },
+    {
+      "name": "Whispering Delirium Orb",
+      "slug": "Whispering_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Essences",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/whispering_delirium_orb.webp"
+    },
+    {
+      "name": "Threaded Delirium Orb",
+      "slug": "Threaded_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Threads",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/threaded_delirium_orb.webp"
+    },
+    {
+      "name": "Fossilised Delirium Orb",
+      "slug": "Fossilised_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Fossils",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it.",
+        "Legacy item. No longer drops."
+      ],
+      "imageLocal": "currency/fossilised_delirium_orb.webp"
+    },
+    {
+      "name": "Diviner's Delirium Orb",
+      "slug": "Diviners_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Divination Cards",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/diviners_delirium_orb.webp"
+    },
+    {
+      "name": "Delirium Orb",
+      "slug": "Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Ruthless only. Grants generic rewards.",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/delirium_orb.webp"
+    },
+    {
+      "name": "Timeless Delirium Orb",
+      "slug": "Timeless_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Legion",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it.",
+        "Legacy item. No longer drops."
+      ],
+      "imageLocal": "currency/timeless_delirium_orb.webp"
+    },
+    {
+      "name": "Blighted Delirium Orb",
+      "slug": "Blighted_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Blight",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it."
+      ],
+      "imageLocal": "currency/blighted_delirium_orb.webp"
+    },
+    {
+      "name": "Obscured Delirium Orb",
+      "slug": "Obscured_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Breach Rings",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it.",
+        "Legacy item. No longer drops."
+      ],
+      "imageLocal": "currency/obscured_delirium_orb.webp"
+    },
+    {
+      "name": "Primal Delirium Orb",
+      "slug": "Primal_Delirium_Orb",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a rare Map, making players in the area 5–50% Delirious.",
+        "Delirium Reward Type: Talismans",
+        "Repeated uses of the same type add to the effect up to 100%. Changing the reward type resets it.",
+        "Legacy item. No longer drops."
+      ],
+      "imageLocal": "currency/primal_delirium_orb.webp"
+    },
+    {
+      "name": "Merrick's Ducat",
+      "slug": "Merricks_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Adds a random modifier to a rare Abyssal Jewel and corrupts it, even if it already has the maximum number of modifiers."
+      ],
+      "imageLocal": "currency/merricks_ducat.webp"
+    },
+    {
+      "name": "Dead Man's Sulphur",
+      "slug": "Dead_Mans_Sulphur",
+      "properties": {
+        "Stack Size": "1 / 50000"
+      },
+      "mods": [
+        "Used for Allflame crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/dead_mans_sulphur.webp"
+    },
+    {
+      "name": "Message in a Bottle",
+      "slug": "Message_in_a_Bottle",
+      "properties": {
+        "Stack Size": "1 / 1"
+      },
+      "mods": [
+        "Opens to reveal a message and a random reward from the Allflame league."
+      ],
+      "imageLocal": "currency/message_in_a_bottle.webp"
+    },
+    {
+      "name": "Cyaxan's Ducat",
+      "slug": "Cyaxans_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Reforges a Rare item with random modifiers, including an Infamous modifier",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/cyaxans_ducat.webp"
+    },
+    {
+      "name": "The Changeling's Ducat",
+      "slug": "The_Changelings_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Transforms into a random Ducat",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/the_changelings_ducat.webp"
+    },
+    {
+      "name": "The Genteel's Ducat",
+      "slug": "The_Genteels_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Changes a modifier that grants a single Attribute to grant a different Attribute",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/the_genteels_ducat.webp"
+    },
+    {
+      "name": "Kishara's Ducat",
+      "slug": "Kisharas_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Splits an item into many ghostly forms, each retaining a single random modifier",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/kisharas_ducat.webp"
+    },
+    {
+      "name": "Telesia's Ducat",
+      "slug": "Telesias_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Rerolls the room type of a Chart, potentially changing the connections it will have when Charted.",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/telesias_ducat.webp"
+    },
+    {
+      "name": "Rotmother's Ducat",
+      "slug": "Rotmothers_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Augments a rare belt with a Trap or Mine modifier",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/rotmothers_ducat.webp"
+    },
+    {
+      "name": "Brinehook's Ducat",
+      "slug": "Brinehooks_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Crafts a random Pantheon Aspect Skill onto an item",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/brinehooks_ducat.webp"
+    },
+    {
+      "name": "Katakohi's Ducat",
+      "slug": "Katakohis_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Etches over between 1 to 3 sockets on a pair of Gloves, granting random enchantments but rendering the sockets unusable",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/katakohis_ducat.webp"
+    },
+    {
+      "name": "Tzamoto's Ducat",
+      "slug": "Tzamotos_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Randomly either removes all Intangibility from an item or destroys it.",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/tzamotos_ducat.webp"
+    },
+    {
+      "name": "Ukatoa's Ducat",
+      "slug": "Ukatoas_Ducat",
+      "properties": {
+        "Stack Size": "1 / 10"
+      },
+      "mods": [
+        "Replaces the implicit Modifier of a non-Unique Amulet with an Eldritch implicit, provided it does not already have one.",
+        "Used for crafting aboard The Sovereign in the Allflame league."
+      ],
+      "imageLocal": "currency/ukatoas_ducat.webp"
     }
   ]
 }

@@ -3,10 +3,11 @@
   "slug": "Enlighten_Support",
   "metadata": {
     "Tags": "Exceptional, Support",
-    "Icon": "+",
     "Level": "(1-3)",
+    "Icon": "+",
     "Cost & Reservation Multiplier": "(100-92)%",
-    "Usage": "This is a Support Gem. It does not grant a bonus to your character, but to skills in sockets connected to it. Place into an item socket connected to a socket containing the Skill Gem you wish to augment. Right click to remove from a socket.",
+    "Requires Level": "1",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
     "Drop level": "38",
     "Item class": "Support Gem",
     "Metadata ID": "Metadata/Items/Gems/SupportGemAdditionalXP"
@@ -16,91 +17,83 @@
       "Level": "1",
       "Requires Level": "1",
       "Int": "0",
-      "Mana": "100%",
-      "Base Damage": "100%, 100%",
-      "Experience": "226,854,909"
+      "Cost & Reservation Multiplier (%)": "100",
+      "Experience": "226854909"
     },
     {
       "Level": "2",
       "Requires Level": "10",
       "Int": "21",
-      "Mana": "96%",
-      "Base Damage": "100%, 100%",
-      "Experience": "1,439,190,228"
+      "Cost & Reservation Multiplier (%)": "96",
+      "Experience": "1439190228"
     },
     {
       "Level": "3",
       "Requires Level": "45",
       "Int": "73",
-      "Mana": "92%",
-      "Base Damage": "100%, 100%",
+      "Cost & Reservation Multiplier (%)": "92",
       "Experience": ""
     },
     {
       "Level": "4",
       "Requires Level": "60",
       "Int": "96",
-      "Mana": "88%",
-      "Base Damage": "100%, 100%",
+      "Cost & Reservation Multiplier (%)": "88",
       "Experience": ""
     },
     {
       "Level": "5",
       "Requires Level": "75",
       "Int": "118",
-      "Mana": "84%",
-      "Base Damage": "100%, 100%",
+      "Cost & Reservation Multiplier (%)": "84",
       "Experience": ""
     },
     {
       "Level": "6",
       "Requires Level": "90",
       "Int": "141",
-      "Mana": "80%",
-      "Base Damage": "100%, 100%",
+      "Cost & Reservation Multiplier (%)": "80",
       "Experience": ""
     },
     {
       "Level": "7",
       "Requires Level": "100",
       "Int": "156",
-      "Mana": "76%",
-      "Base Damage": "100%, 100%",
+      "Cost & Reservation Multiplier (%)": "76",
       "Experience": ""
     },
     {
       "Level": "8",
       "Requires Level": "100",
       "Int": "156",
-      "Mana": "72%",
-      "Base Damage": "100%, 100%",
+      "Cost & Reservation Multiplier (%)": "72",
       "Experience": ""
     },
     {
       "Level": "9",
       "Requires Level": "100",
       "Int": "156",
-      "Mana": "68%",
-      "Base Damage": "100%, 100%",
+      "Cost & Reservation Multiplier (%)": "68",
       "Experience": ""
     },
     {
       "Level": "10",
       "Requires Level": "100",
       "Int": "156",
-      "Mana": "64%",
-      "Base Damage": "100%, 100%",
+      "Cost & Reservation Multiplier (%)": "64",
       "Experience": ""
     }
   ],
-  "description": "",
-  "stats": [],
+  "description": "Supports any skill gem. Once this gem reaches level 2 or above, will apply a cost & reservation multiplier to supported gems. Cannot support skills that don't come from gems.",
+  "stats": [
+    "The cost and reservation multiplier falls from 100% to 92% by gem level 3."
+  ],
   "gemDescription": "Supports any skill gem. Once this gem reaches level 2 or above, will apply a cost & reservation multiplier to supported gems. Cannot support skills that don't come from gems.",
   "explicitMods": [],
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "This Gem gains (5-100)% increased Experience",
+      "text": "This Gem gains (0-100)% increased Experience",
       "values": []
     }
   ]

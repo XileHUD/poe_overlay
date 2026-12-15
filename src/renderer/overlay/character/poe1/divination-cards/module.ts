@@ -1,5 +1,6 @@
+import { catalogHelp } from "../../../shared/catalogError";
 // PoE1 Divination Cards module
-import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
+import { applyFilterChipChrome, type ChipChrome, escapeHtml } from "../../../utils";
 import { bindImageFallback } from "../../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../../../crafting/utils/imagePlaceholder";
 import { resolveLocalImage } from "../../../crafting/utils/localImage";
@@ -68,12 +69,12 @@ export async function show(): Promise<void> {
   try {
     const data = await (window as any).electronAPI.getPoe1DivinationCards?.();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Divination Cards (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Divination Cards. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Divination Cards: ${e}</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Divination Cards. ${catalogHelp(e)}</div>`;
   }
 }
 
@@ -281,21 +282,17 @@ export function render(list: DivinationCard[]): void {
       const imgHtml = orig ? `<img class='divcard-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${orig}' decoding='async' style='width:48px; height:48px; object-fit:contain; flex-shrink:0;'>` : '<div style="width:48px; height:48px; flex-shrink:0;"></div>';
       const stackSize = item.properties?.["Stack Size"] || "";
       
-      // Format mods: add space before capital letters, Quality, Implicit, Corrupted, etc
+      // Format reward lines cleanly without breaking compound terms (e.g. Double-Influenced, Twice Corrupted, Corrupted Blood)
       const formatMod = (m: string) => {
+        const lineStartPattern = /(?:Quality:|Item Level:|Map Tier:|Area Level:|Modifiers:|Delirium:|Fully Revealed|Unidentified|Twice Corrupted|Corrupted(?! Blood)|Double-Influenced Item|Double-Veiled Item|Elevated Item|Influenced Item|(?:Shaper|Elder|Crusader|Hunter|Redeemer|Warlord)(?: \+ (?:Shaper|Elder|Crusader|Hunter|Redeemer|Warlord))? Item|Perfect Eldritch Implicit Modifier|(?:Two|Three)-Implicit|Implicit Modifier:|Synthesised|Fractured|Primordial)/g;
         return m
-          .replace(/([a-z])([A-Z])/g, '$1 $2')  // Add space before capitals
-          .replace(/Quality:/g, '\nQuality:')
-          .replace(/Implicit/g, '\nImplicit')
-          .replace(/Corrupted/g, '\nCorrupted')
-          .replace(/Influenced/g, '\nInfluenced')
-          .replace(/Synthesised/g, '\nSynthesised')
-          .replace(/Fractured/g, '\nFractured')
-          .replace(/Item Level:/g, '\nItem Level:')
-          .replace(/^\s+/, ''); // Remove leading whitespace
+          .replace(lineStartPattern, (match, offset) => (offset === 0 ? match : `\n${match}`))
+          .replace(/[^\S\n]*\n[^\S\n]*/g, '\n')
+          .replace(/\n{2,}/g, '\n')
+          .trim();
       };
       
-      const modsFormatted = (item.mods || []).map(m => formatMod(m)).join('');
+      const modsFormatted = (item.mods || []).map(m => formatMod(m)).filter(Boolean).join('\n');
       const modsHtml = modsFormatted ? `<div style='font-size:11px; line-height:1.4; white-space:pre-line;'><strong>Reward:</strong> ${modsFormatted}</div>` : '';
       
       const tagsHtml = ((item as any)._tags||[]).map((t:string)=>{
@@ -307,7 +304,7 @@ export function render(list: DivinationCard[]): void {
         ${imgHtml}
         <div style='flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;'>
           <div style='font-weight:600; font-size:13px;'>${item.name||''}</div>
-          ${stackSize ? `<div style='font-size:11px; color:var(--text-secondary);'>${stackSize}</div>` : ''}
+          ${stackSize ? `<div style='font-size:11px; color:var(--text-secondary);'>Stack Size: ${stackSize}</div>` : ''}
           ${modsHtml}
           ${tagsHtml ? `<div style='margin-top:4px;'>${tagsHtml}</div>` : ''}
         </div>`;

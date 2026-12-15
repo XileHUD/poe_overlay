@@ -204,7 +204,7 @@
       "name": "Belt of the Deceiver",
       "slug": "Belt_of_the_Deceiver",
       "baseMods": [
-        "Nearby Enemies are Intimidatedis intimidated [1]"
+        "Nearby Enemies are Intimidated"
       ],
       "mutatedMods": [
         "Nearby Enemies are Unnerved"
@@ -858,7 +858,8 @@
       "name": "Null's Inclination",
       "slug": "Nulls_Inclination",
       "baseMods": [
-        "Trigger Socketed Minion Spells on Kill with this WeaponMinion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses"
+        "Trigger Socketed Minion Spells on Kill with this Weapon",
+        "Minion Spells Triggered by this Item have a 0.25 second Cooldown with 5 Uses"
       ],
       "mutatedMods": [
         "Socketed Gems are Supported by Level 20 Summon Phantasm"
@@ -1484,10 +1485,10 @@
       "name": "Kitava's Thirst",
       "slug": "Kitavas_Thirst",
       "baseMods": [
-        "50% chance to Trigger Socketed Spells when you Spend at least 100 Mana on anUpfront Cost to Use or Trigger a Skill, with a 0.1 second Cooldown"
+        "50% chance to Trigger Socketed Spells when you Spend at least 100 Mana on an Upfront Cost to Use or Trigger a Skill, with a 0.1 second Cooldown"
       ],
       "mutatedMods": [
-        "Trigger Socketed Spells when you Spend at least 200 Life on anUpfront Cost to Use or Trigger a Skill, with a 0.1 second Cooldown"
+        "Trigger Socketed Spells when you Spend at least 200 Life on an Upfront Cost to Use or Trigger a Skill, with a 0.1 second Cooldown"
       ],
       "imageLocal": "uniques/helmets/kitavas_thirst.webp"
     },
@@ -1517,10 +1518,14 @@
       "name": "Might of the Meek",
       "slug": "Might_of_the_Meek",
       "baseMods": [
-        "50% increased Effect of non-Keystone Passive Skills in RadiusNotable Passive Skills in Radius grant nothinglocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "50% increased Effect of non-Keystone Passive Skills in Radius",
+        "Notable Passive Skills in Radius grant nothing"
       ],
       "mutatedMods": [
-        "75% increased Effect of non-Keystone Passive Skills in RadiusNotable Passive Skills in Radius grant nothinglocal jewel effect base radius [1200]"
+        "Radius: Medium",
+        "75% increased Effect of non-Keystone Passive Skills in Radius",
+        "Notable Passive Skills in Radius grant nothing"
       ],
       "imageLocal": "uniques/crimson-jewels/might_of_the_meek.webp"
     },
@@ -1528,10 +1533,14 @@
       "name": "Might of the Meek",
       "slug": "Might_of_the_Meek",
       "baseMods": [
-        "50% increased Effect of non-Keystone Passive Skills in RadiusNotable Passive Skills in Radius grant nothinglocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "50% increased Effect of non-Keystone Passive Skills in Radius",
+        "Notable Passive Skills in Radius grant nothing"
       ],
       "mutatedMods": [
-        "100% increased Effect of non-Keystone Passive Skills in RadiusNotable Passive Skills in Radius grant nothinglocal jewel effect base radius [800]"
+        "Radius: Small",
+        "100% increased Effect of non-Keystone Passive Skills in Radius",
+        "Notable Passive Skills in Radius grant nothing"
       ],
       "imageLocal": "uniques/crimson-jewels/might_of_the_meek.webp"
     },
@@ -1550,10 +1559,12 @@
       "name": "Unnatural Instinct",
       "slug": "Unnatural_Instinct",
       "baseMods": [
-        "Grants all bonuses of Unallocated Small Passive Skills in Radiuslocal jewel effect base radius [800]"
+        "Radius: Small",
+        "Grants all bonuses of Unallocated Small Passive Skills in Radius"
       ],
       "mutatedMods": [
-        "Grants all bonuses of Unallocated Notable Passive Skills in Radiuslocal jewel effect base radius [800]"
+        "Radius: Small",
+        "Grants all bonuses of Unallocated Notable Passive Skills in Radius"
       ],
       "imageLocal": "uniques/viridian-jewels/unnatural_instinct.webp"
     },
@@ -1616,7 +1627,7 @@
       "name": "Witchbane",
       "slug": "Witchbane",
       "baseMods": [
-        "When you Kill an Enemy Cursed with a Non-Aura Hex, become Immune toCurses for remaining Hex Duration"
+        "When you Kill an Enemy Cursed with a Non-Aura Hex, become Immune to Curses for remaining Hex Duration"
       ],
       "mutatedMods": [
         "Cursed Enemies you or your Minions Kill have a (10-15)% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage"
@@ -1660,10 +1671,12 @@
       "name": "Inspired Learning",
       "slug": "Inspired_Learning",
       "baseMods": [
-        "With 4 Notables Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 secondslocal jewel effect base radius [800]"
+        "Radius: Small",
+        "With 4 Notables Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 seconds"
       ],
       "mutatedMods": [
-        "If no Notables Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 secondslocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "If no Notables Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 seconds"
       ],
       "imageLocal": "uniques/crimson-jewels/inspired_learning.webp"
     },
@@ -1671,10 +1684,12 @@
       "name": "Inspired Learning",
       "slug": "Inspired_Learning",
       "baseMods": [
-        "With 4 Notables Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 secondslocal jewel effect base radius [800]"
+        "Radius: Small",
+        "With 4 Notables Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 seconds"
       ],
       "mutatedMods": [
-        "With (8-12) Small Passives Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 secondslocal jewel effect base radius [800]"
+        "Radius: Small",
+        "With (8-12) Small Passives Allocated in Radius, When you Kill a Rare monster, you gain 1 of its Modifiers for 20 seconds"
       ],
       "imageLocal": "uniques/crimson-jewels/inspired_learning.webp"
     },
@@ -1682,10 +1697,12 @@
       "name": "Lioneye's Fall",
       "slug": "Lioneyes_Fall",
       "baseMods": [
-        "Melee and Melee Weapon Type modifiers in Radius are Transformed to Bow Modifierslocal jewel effect base radius [1200]"
+        "Radius: Medium",
+        "Melee and Melee Weapon Type modifiers in Radius are Transformed to Bow Modifiers"
       ],
       "mutatedMods": [
-        "Increases and Reductions to Evasion Rating in Radius are Transformed to apply to Armourlocal jewel effect base radius [1200]"
+        "Radius: Medium",
+        "Increases and Reductions to Evasion Rating in Radius are Transformed to apply to Armour"
       ],
       "imageLocal": "uniques/viridian-jewels/lioneyes_fall.webp"
     },
@@ -1693,10 +1710,13 @@
       "name": "Intuitive Leap",
       "slug": "Intuitive_Leap",
       "baseMods": [
-        "Passives in Radius can be Allocated without being connected to your treelocal jewel effect base radius [800]"
+        "Radius: Small",
+        "Passives in Radius can be Allocated without being connected to your tree"
       ],
       "mutatedMods": [
-        "Keystone Passive Skills in Radius can be Allocated without being connected to your treePassagelocal jewel effect base radius [2400]"
+        "Radius: Massive",
+        "Keystone Passive Skills in Radius can be Allocated without being connected to your tree",
+        "Passage"
       ],
       "imageLocal": "uniques/viridian-jewels/intuitive_leap.webp"
     },
@@ -1715,10 +1735,12 @@
       "name": "The Red Dream",
       "slug": "The_Red_Dream",
       "baseMods": [
-        "Passives granting Fire Resistance or all Elemental Resistances in Radiusalso grant an equal chance to gain an Endurance Charge on Killlocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Fire Resistance or all Elemental Resistances in Radius also grant an equal chance to gain an Endurance Charge on Kill"
       ],
       "mutatedMods": [
-        "Passives granting Fire Resistance or all Elemental Resistances in Radiusalso grant increased Maximum Life at 75% of its valuelocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Fire Resistance or all Elemental Resistances in Radius also grant increased Maximum Life at 75% of its value"
       ],
       "imageLocal": "uniques/crimson-jewels/the_red_dream.webp"
     },
@@ -1737,10 +1759,11 @@
       "name": "The Red Nightmare",
       "slug": "The_Red_Nightmare",
       "baseMods": [
-        "Passives granting Fire Resistance or all Elemental Resistances in Radiusalso grant Chance to Block Attack Damage at 50% of its value"
+        "Passives granting Fire Resistance or all Elemental Resistances in Radius also grant Chance to Block Attack Damage at 50% of its value"
       ],
       "mutatedMods": [
-        "Passives granting Fire Resistance or all Elemental Resistances in Radiusalso grant Fire Damage Converted to Chaos Damage at 100% of its valuelocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Fire Resistance or all Elemental Resistances in Radius also grant Fire Damage Converted to Chaos Damage at 100% of its value"
       ],
       "imageLocal": "uniques/crimson-jewels/the_red_nightmare.webp"
     },
@@ -1748,10 +1771,12 @@
       "name": "The Green Dream",
       "slug": "The_Green_Dream",
       "baseMods": [
-        "Passives granting Cold Resistance or all Elemental Resistances in Radiusalso grant an equal chance to gain a Frenzy Charge on Killlocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Cold Resistance or all Elemental Resistances in Radius also grant an equal chance to gain a Frenzy Charge on Kill"
       ],
       "mutatedMods": [
-        "Passives granting Cold Resistance or all Elemental Resistances in Radiusalso grant increased Maximum Mana at 100% of its valuelocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Cold Resistance or all Elemental Resistances in Radius also grant increased Maximum Mana at 100% of its value"
       ],
       "imageLocal": "uniques/viridian-jewels/the_green_dream.webp"
     },
@@ -1781,10 +1806,11 @@
       "name": "The Green Nightmare",
       "slug": "The_Green_Nightmare",
       "baseMods": [
-        "Passives granting Cold Resistance or all Elemental Resistances in Radiusalso grant Chance to Suppress Spell Damage at 70% of its value"
+        "Passives granting Cold Resistance or all Elemental Resistances in Radius also grant Chance to Suppress Spell Damage at 70% of its value"
       ],
       "mutatedMods": [
-        "Passives granting Cold Resistance or all Elemental Resistances in Radiusalso grant Cold Damage Converted to Chaos Damage at 100% of its valuelocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Cold Resistance or all Elemental Resistances in Radius also grant Cold Damage Converted to Chaos Damage at 100% of its value"
       ],
       "imageLocal": "uniques/viridian-jewels/the_green_nightmare.webp"
     },
@@ -1803,10 +1829,12 @@
       "name": "The Blue Dream",
       "slug": "The_Blue_Dream",
       "baseMods": [
-        "Passives granting Lightning Resistance or all Elemental Resistances in Radiusalso grant an equal chance to gain a Power Charge on Killlocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Lightning Resistance or all Elemental Resistances in Radius also grant an equal chance to gain a Power Charge on Kill"
       ],
       "mutatedMods": [
-        "Passives granting Lightning Resistance or all Elemental Resistances in Radiusalso grant increased Maximum Energy Shield at 100% of its valuelocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Lightning Resistance or all Elemental Resistances in Radius also grant increased Maximum Energy Shield at 100% of its value"
       ],
       "imageLocal": "uniques/cobalt-jewels/the_blue_dream.webp"
     },
@@ -1825,10 +1853,11 @@
       "name": "The Blue Nightmare",
       "slug": "The_Blue_Nightmare",
       "baseMods": [
-        "Passives granting Lightning Resistance or all Elemental Resistances in Radiusalso grant Chance to Block Spell Damage at 50% of its value"
+        "Passives granting Lightning Resistance or all Elemental Resistances in Radius also grant Chance to Block Spell Damage at 50% of its value"
       ],
       "mutatedMods": [
-        "Passives granting Lightning Resistance or all Elemental Resistances in Radiusalso grant Lightning Damage Converted to Chaos Damage at 100% of its valuelocal jewel effect base radius [1500]"
+        "Radius: Large",
+        "Passives granting Lightning Resistance or all Elemental Resistances in Radius also grant Lightning Damage Converted to Chaos Damage at 100% of its value"
       ],
       "imageLocal": "uniques/cobalt-jewels/the_blue_nightmare.webp"
     },
@@ -1880,10 +1909,11 @@
       "name": "Mjölner",
       "slug": "Mjölner",
       "baseMods": [
-        "Trigger a Socketed Lightning Spell on Hit, with a 0.25 second CooldownSocketed Lightning Spells have no Cost if Triggered"
+        "Trigger a Socketed Lightning Spell on Hit, with a 0.25 second Cooldown",
+        "Socketed Lightning Spells have no Cost if Triggered"
       ],
       "mutatedMods": [
-        "Trigger Level 20 Lightning Bolt on Melee Hit with this Weapon, with a 0.25 second cooldownlocal unique cast lightning bolt on melee hit % [100]"
+        "Trigger Level 20 Lightning Bolt on Melee Hit with this Weapon, with a 0.25 second cooldown"
       ],
       "imageLocal": "uniques/one-hand-maces/mj_lner.webp"
     },
@@ -2103,7 +2133,7 @@
         "When you Kill a Shocked Enemy, inflict an equivalent Shock on each nearby Enemy"
       ],
       "mutatedMods": [
-        "Shocked Enemies you Kill Explode, dealing 5% oftheir Life as Lightning Damage which cannot Shock"
+        "Shocked Enemies you Kill Explode, dealing 5% of their Life as Lightning Damage which cannot Shock"
       ],
       "imageLocal": "uniques/rings/bereks_respite.webp"
     },
@@ -2156,7 +2186,8 @@
         "+(0-60) to maximum Life"
       ],
       "mutatedMods": [
-        "+(0-60) to maximum Energy Shield+(0-60) to maximum Mana"
+        "+(0-60) to maximum Energy Shield",
+        "+(0-60) to maximum Mana"
       ],
       "imageLocal": "uniques/rings/ventors_gamble.webp"
     },
@@ -2708,7 +2739,8 @@
       "name": "Midnight Bargain",
       "slug": "Midnight_Bargain",
       "baseMods": [
-        "Cannot be used with Chaos InoculationReserves 30% of Life"
+        "Cannot be used with Chaos Inoculation",
+        "Reserves 30% of Life"
       ],
       "mutatedMods": [
         "Lose 0.5% Life and Energy Shield per Second per Minion"
@@ -2719,7 +2751,9 @@
       "name": "Midnight Bargain",
       "slug": "Midnight_Bargain",
       "baseMods": [
-        "+1 to maximum number of Raised Zombies+1 to maximum number of Spectres+1 to maximum number of Skeletons"
+        "+1 to maximum number of Raised Zombies",
+        "+1 to maximum number of Spectres",
+        "+1 to maximum number of Skeletons"
       ],
       "mutatedMods": [
         "+2 to maximum number of Summoned Golems"

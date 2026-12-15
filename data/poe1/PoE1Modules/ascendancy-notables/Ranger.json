@@ -20,9 +20,10 @@
       "slug": "Gathering_Winds",
       "ascendancy": "Deadeye",
       "mods": [
-        "Gain 1 Gale Force when you use a Skill10% increased Effect of Tailwind on you per Gale Force",
-        "(Each instance of Gale Force lasts 4 seconds. Maximum 10 Gale Force)",
+        "Gain 1 Gale Force when you use a Skill",
+        "10% increased Effect of Tailwind on you per Gale Force",
         "You and nearby Allies have Tailwind",
+        "(Each instance of Gale Force lasts 4 seconds. Maximum 10 Gale Force)",
         "(Tailwind increases Action Speed by 8%)"
       ],
       "properties": {
@@ -51,7 +52,7 @@
       "mods": [
         "75% increased Effect of your Marks",
         "25% less Damage taken from other Enemies near your Marked Enemy",
-        "Your Mark Transfers to another Enemy when Marked Enemy dies"
+        "Your Mark Transfers to another Enemy within 3 metres when Marked Enemy dies"
       ],
       "properties": {},
       "character": "Ranger",
@@ -97,7 +98,7 @@
       "slug": "Far_Shot",
       "ascendancy": "Deadeye",
       "mods": [
-        "Projectiles gain Damage as they travel farther, dealing upto 30% more Damage with Hits and Ailments",
+        "Projectiles gain Damage as they travel farther, dealing up to 30% more Damage with Hits and Ailments",
         "Projectile Barrages have no spread"
       ],
       "properties": {},
@@ -122,11 +123,12 @@
       "slug": "Avatar_of_the_Wilds",
       "ascendancy": "Warden",
       "mods": [
-        "Grants Level 20 Unbound Avatar Skill",
-        "Gain 1 Unbound Fury when you inflict an Elemental Ailment with a Hit on an Enemy, no more than once every 0.2 seconds for each type of AilmentCannot gain Unbound Fury while Unbound",
+        "Grants Level 20 Unbound Avatar",
+        "Gain 1 Unbound Fury when you inflict an Elemental Ailment with a Hit on an Enemy, no more than once every 0.2 seconds for each type of Ailment",
+        "Cannot gain Unbound Fury while Unbound",
         "Your Hits always inflict Freeze, Shock and Ignite while Unbound",
-        "80% more Elemental Damage while Unbound",
-        "(Unbound Avatar requires 100 Unbound Fury to use and causes you to become Unbound for 10 seconds, which has no effects beyond those listed here)"
+        "100% more Elemental Damage while Unbound",
+        "(Unbound Avatar requires 100 Unbound Fury, consumes all Unbound Fury on use and makes you Unbound for 15 seconds)"
       ],
       "properties": {},
       "character": "Ranger",
@@ -149,7 +151,7 @@
       "ascendancy": "Warden",
       "mods": [
         "Tincture Effects Linger on you for 0.5 seconds per Mana Burn on you when the Tincture was deactivated, up to a maximum of 6 seconds",
-        "Tinctures applied to you have 30% less Mana Burn rate",
+        "Tinctures applied to you have 50% less Mana Burn rate",
         "(Tinctures periodically inflict Mana Burn on you while active)"
       ],
       "properties": {},
@@ -161,6 +163,7 @@
       "slug": "Seasoned_Hunter",
       "ascendancy": "Warden",
       "mods": [
+        "50% increased Projectile Speed while you have an active Tincture",
         "Tincture Effects also apply to Ranged Weapons"
       ],
       "properties": {},
@@ -195,12 +198,12 @@
       "imageLocal": "ascendancy-notables/ranger/oath_of_winter.webp"
     },
     {
-      "name": "Mothers Teachings",
+      "name": "Mother's Teachings",
       "slug": "Mothers_Teachings",
       "ascendancy": "Warden",
       "mods": [
-        "Grants Level 20 Barkskin Skill",
-        "(Adopt the power of the forest, gradually covering your body in bark. Getting hit by enemy attacks causes bark to be removed. You take reduced damage from physical attack hits the more bark builds up, but higher chance to evade when less covered in bark)"
+        "Grants Level 20 Barkskin",
+        "(Barkskin grants 2 Bark each second if you haven't been Hit by an Enemy Attack Recently, up to 10 Bark. Lose 1 Bark when Hit by an Enemy Attack. Each Bark reduces Physical Damage taken from Attack Hits by 75. Each Bark below maximum grants 6% more chance to Evade Attacks)"
       ],
       "properties": {},
       "character": "Ranger",
@@ -211,9 +214,10 @@
       "slug": "Lesson_of_the_Seasons",
       "ascendancy": "Warden",
       "mods": [
-        "-15 Fire, Cold and Lightning Damage taken from Spell Hits per Bark",
+        "-40 Damage taken of each Damage Type from Spell Hits per Bark",
         "Prevent +3% of Suppressed Spell Damage per Bark below maximum",
-        "Lose 1 Bark when Hit by Enemy Spell Damage"
+        "Lose 1 Bark when Hit by Enemy Spell Damage",
+        "(The Damage Types are Physical, Fire, Cold, Lightning, and Chaos)"
       ],
       "properties": {},
       "character": "Ranger",
@@ -224,17 +228,17 @@
       "slug": "Master_Distiller",
       "ascendancy": "Pathfinder",
       "mods": [
-        "If Diamond Flask Charges are consumed, 250% increased Critical Strike Chance",
-        "If Amethyst Flask Charges are consumed, 37% of Physical Damage as Extra Chaos Damage",
-        "Grant bonuses to Non-Channelling Skills you use by consuming 3 Charges from a Flask ofeach of the following types, if possible:",
-        "If Bismuth Flask Charges are consumed, Penetrate 25% Elemental Resistances"
+        "Grant bonuses to Non-Channelling Skills you use by consuming 3 Charges from a Flask of each of the following types, if possible:",
+        "If Bismuth Flask Charges are consumed, Penetrate 30% Elemental Resistances",
+        "If Amethyst Flask Charges are consumed, 47% of Physical Damage as Extra Chaos Damage",
+        "If Diamond Flask Charges are consumed, +100% to Critical Strike Multiplier"
       ],
       "properties": {},
       "character": "Ranger",
       "imageLocal": "ascendancy-notables/ranger/master_distiller.webp"
     },
     {
-      "name": "Natures Reprisal",
+      "name": "Nature's Reprisal",
       "slug": "Natures_Reprisal",
       "ascendancy": "Pathfinder",
       "mods": [
@@ -251,7 +255,7 @@
       "slug": "Master_Toxicist",
       "ascendancy": "Pathfinder",
       "mods": [
-        "When you kill a Poisoned Enemy during any Flask Effect, nearby Enemies are Poisoned",
+        "When you kill a Poisoned Enemy during any Flask Effect, Enemies within 1.5 metres are Poisoned",
         "Poisons you inflict during any Flask Effect have 20% chance to deal 100% more Damage"
       ],
       "properties": {},
@@ -259,7 +263,7 @@
       "imageLocal": "ascendancy-notables/ranger/master_toxicist.webp"
     },
     {
-      "name": "Natures Adrenaline",
+      "name": "Nature's Adrenaline",
       "slug": "Natures_Adrenaline",
       "ascendancy": "Pathfinder",
       "mods": [
@@ -274,15 +278,16 @@
       "slug": "Master_Surgeon",
       "ascendancy": "Pathfinder",
       "mods": [
-        "Life Flask Effects are not removed when Unreserved Life is FilledLife Flask Effects do not Queue",
-        "50% less Life Recovery from Flasks"
+        "Life Flask Effects are not removed when Unreserved Life is Filled",
+        "Life Flask Effects do not Queue",
+        "50% less Flask Life Recovery rate"
       ],
       "properties": {},
       "character": "Ranger",
       "imageLocal": "ascendancy-notables/ranger/master_surgeon.webp"
     },
     {
-      "name": "Natures Boon",
+      "name": "Nature's Boon",
       "slug": "Natures_Boon",
       "ascendancy": "Pathfinder",
       "mods": [
@@ -297,9 +302,9 @@
       "slug": "Master_Alchemist",
       "ascendancy": "Pathfinder",
       "mods": [
-        "Removes Elemental Ailments when you use a Flask",
+        "Removes Ailments when you use a Flask",
         "50% chance for Flasks you use to not consume Charges",
-        "(Elemental Ailments are Ignited, Scorched, Chilled, Frozen, Brittle, Shocked, and Sapped)"
+        "(Ailments are Bleeding, Ignited, Scorched, Chilled, Frozen, Brittle, Shocked, Sapped, and Poisoned)"
       ],
       "properties": {},
       "character": "Ranger",

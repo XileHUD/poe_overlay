@@ -1,6 +1,7 @@
+import { catalogHelp } from "../../shared/catalogError";
 import { bindImageFallback } from "../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER, createPlaceholderSvg } from "../../crafting/utils/imagePlaceholder";
-import { applyFilterChipChrome, sanitizeCraftingHtml } from "../../utils";
+import { applyFilterChipChrome, escapeHtml, sanitizeCraftingHtml } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
 import { prepareCharacterPanel } from "../utils";
 
@@ -48,6 +49,40 @@ const CURATED_TAGS = [
 	"rare",
 	"magic"
 ] as const;
+
+const TAG_LABELS: Record<(typeof CURATED_TAGS)[number], string> = {
+	quantity: "Quantity",
+	rarity: "Rarity",
+	explicit: "Explicit",
+	prefix: "Prefix",
+	suffix: "Suffix",
+	delirium: "Delirium",
+	breach: "Breach",
+	expedition: "Expedition",
+	runic: "Runic",
+	remnants: "Remnants",
+	spirit: "Spirit",
+	ritual: "Ritual",
+	azmeri: "Azmeri",
+	essence: "Essence",
+	strongbox: "Strongbox",
+	shrine: "Shrine",
+	boss: "Boss",
+	waystone: "Waystone",
+	rogue: "Rogue Exile",
+	biome: "Biome",
+	"monster pack size": "Monster Pack Size",
+	rare: "Rare",
+	magic: "Magic"
+};
+
+function formatAtlasDescription(raw: string): string {
+	const sanitized = sanitizeCraftingHtml(raw);
+	if (/<[^>]+>/.test(sanitized)) return sanitized;
+	return sanitized
+		.replace(/([a-z])([+-]?\d+(?:\.\d+)?%)/g, "$1<br>$2")
+		.replace(/([a-z0-9])([A-Z])/g, "$1<br>$2");
+}
 
 const PLACEHOLDER_ICON = createPlaceholderSvg(28, 28, "?");
 
@@ -144,9 +179,10 @@ function renderTagFilters(): void {
 		const count = state.tagCounts[tag] || 0;
 		if (!count) return;
 		const active = state.selectedTags.has(key);
+		const label = TAG_LABELS[tag] || tag;
 		const chip = document.createElement("div");
 		chip.dataset.tag = key;
-		chip.textContent = count ? `${tag} (${count})` : tag;
+		chip.textContent = count ? `${label} (${count})` : label;
 		applyFilterChipChrome(chip, buildPoe2ChipChrome(tagPalette(tag), active), {
 			padding: "3px 10px",
 			fontWeight: active ? "600" : "500"
@@ -230,7 +266,7 @@ function createCard(node: AtlasNode): HTMLElement {
 	body.style.lineHeight = "1.35";
 	const rawHtml = node.description_html && node.description_html.trim()
 		? node.description_html
-		: sanitizeCraftingHtml(node.description || "");
+		: formatAtlasDescription(node.description || "");
 	body.innerHTML = rawHtml;
 	card.appendChild(body);
 
@@ -269,7 +305,7 @@ function buildPanel(): void {
 	const searchInput = document.createElement("input");
 	searchInput.id = "atlasSearch";
 	searchInput.type = "text";
-	searchInput.placeholder = "Search atlas nodes...";
+	searchInput.placeholder = "Search Atlas nodes...";
 	searchInput.style.flex = "1";
 	searchInput.style.padding = "4px 8px";
 	searchInput.style.background = "var(--bg-tertiary)";
@@ -380,8 +416,8 @@ export async function show(): Promise<void> {
 		recomputeTagCounts();
 		buildPanel();
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "unknown";
-		panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Atlas Nodes (${message})</div>`;
+		const message = catalogHelp(err);
+		panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Atlas Nodes. ${message}</div>`;
 	}
 }
 
@@ -397,8 +433,8 @@ export async function reload(): Promise<void> {
 		recomputeTagCounts();
 		buildPanel();
 	} catch (err) {
-		const message = err instanceof Error ? err.message : "unknown";
-		state.panelEl.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Atlas Nodes (${message})</div>`;
+		const message = catalogHelp(err);
+		state.panelEl.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Atlas Nodes. ${message}</div>`;
 	}
 }
 

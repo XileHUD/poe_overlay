@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../../shared/catalogError";
 import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
 import { bindImageFallback } from "../../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../../../crafting/utils/imagePlaceholder";
@@ -21,6 +22,7 @@ type RawRing = {
   slug?: string;
   oils?: RawOil[];
   title?: string;
+  effects?: string[];
 };
 
 type RawPayload = {
@@ -272,12 +274,12 @@ function normalizePayload(payload: RawPayload | undefined): AnointmentEntry[] {
       itemType: "ring",
       name: title,
       oils,
-      effects: [],
+      effects: Array.isArray(item?.effects) ? item.effects : [],
       tags: [],
       searchBlob: ""
     };
     const oilNames = oils.map((o) => o.name || "").join(" ");
-    entry.searchBlob = `${title} ${oilNames}`.toLowerCase();
+    entry.searchBlob = `${title} ${entry.effects.join(" ")} ${oilNames}`.toLowerCase();
     entry.tags = deriveTags(entry);
     entries.push(entry);
   }
@@ -454,14 +456,14 @@ export async function reload(): Promise<void> {
   try {
     const payload = await (window as any).electronAPI.getPoe1Anointments?.();
     if (!payload || payload.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Anointments (${escapeHtml(payload?.error || "unknown")})</div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Anointments. ${catalogHelp(payload?.error)}</div>`;
       return;
     }
     state.data = normalizePayload(payload);
     render();
     applyFilter();
   } catch (err: any) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed (${escapeHtml(err?.message || String(err))})</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed. ${catalogHelp(err)}</div>`;
   }
 }
 
@@ -475,7 +477,7 @@ export async function show(): Promise<void> {
   try {
     const payload = await (window as any).electronAPI.getPoe1Anointments?.();
     if (!payload || payload.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Anointments (${escapeHtml(payload?.error || "unknown")})</div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Anointments. ${catalogHelp(payload?.error)}</div>`;
       return;
     }
     state.data = normalizePayload(payload);
@@ -486,6 +488,6 @@ export async function show(): Promise<void> {
     render();
     applyFilter();
   } catch (err: any) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Anointments (${escapeHtml(err?.message || String(err))})</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Anointments. ${catalogHelp(err)}</div>`;
   }
 }

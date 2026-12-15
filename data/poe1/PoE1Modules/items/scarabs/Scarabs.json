@@ -2,6 +2,86 @@
   "slug": "Scarabs",
   "items": [
     {
+      "name": "Abyss Thread",
+      "slug": "Abyss_Thread",
+      "description": "Threads Abysses into an Area. Adds 1/2/3 extra pits at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/abyss_thread.webp"
+    },
+    {
+      "name": "Bestiary Thread",
+      "slug": "Bestiary_Thread",
+      "description": "Threads capturable Beasts into an Area. Adds 2/3/4 extra Red Beasts at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/bestiary_thread.webp"
+    },
+    {
+      "name": "Betrayal Thread",
+      "slug": "Betrayal_Thread",
+      "description": "Threads the Immortal Syndicate into an Area. Syndicate members have a 30/60/90% increased chance to bring reinforcements at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/betrayal_thread.webp"
+    },
+    {
+      "name": "Blight Thread",
+      "slug": "Blight_Thread",
+      "description": "Threads a Blight Encounter into an Area. Lanes have +40/80/120% Surpassing Chance to be at least Magic at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/blight_thread.webp"
+    },
+    {
+      "name": "Breach Thread",
+      "slug": "Breach_Thread",
+      "description": "Threads Breaches into an Area. Increases the number of Magic Breach Monsters by 20/40/60% at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/breach_thread.webp"
+    },
+    {
+      "name": "Expedition Thread",
+      "slug": "Expedition_Thread",
+      "description": "Threads an Expedition Encounter into an Area. Remnants have 15/30/50% Surpassing Chance to gain an extra Suffix at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/expedition_thread.webp"
+    },
+    {
+      "name": "Incursion Thread",
+      "slug": "Incursion_Thread",
+      "description": "Threads Temporal Incursions into an Area. Increases Incursion Pack Size by 20/30/40% at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/incursion_thread.webp"
+    },
+    {
+      "name": "Legion Thread",
+      "slug": "Legion_Thread",
+      "description": "Threads Legion Encounters into an Area. Adds 1/2/3 extra Legion Encounters at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/legion_thread.webp"
+    },
+    {
+      "name": "Ritual Thread",
+      "slug": "Ritual_Thread",
+      "description": "Threads Ritual Altars into an Area. Increases Favours offered by Ritual Altars by 20/40/60% at 3/6/8 Threads.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/ritual_thread.webp"
+    },
+    {
+      "name": "Ultimatum Thread",
+      "slug": "Ultimatum_Thread",
+      "description": "Threads an Ultimatum Encounter into an Area. Increases Rare Monsters by 15/15/30% at 3/6/8 Threads. From 6 Threads, rewards count one extra round.",
+      "stack_size": "1 / 100",
+      "limit": "8",
+      "imageLocal": "scarabs/ultimatum_thread.webp"
+    },
+    {
       "name": "Breach Scarab",
       "slug": "Breach_Scarab",
       "description": "Area contains 2 additional Breaches",
@@ -66,7 +146,7 @@
       "slug": "Cartography_Scarab_of_Escalation",
       "description": "10% increased Maps found in Area for each Map Modifier affecting Area",
       "stack_size": "1 / 20",
-      "limit": "110",
+      "limit": "1",
       "properties": {},
       "mods": [],
       "imageLocal": "scarabs/cartography_scarab_of_escalation.webp"
@@ -336,7 +416,7 @@
       "slug": "Ambush_Scarab_of_Hidden_Compartments",
       "description": "15% Chance for Strongboxes in Area to be openable again",
       "stack_size": "1 / 20",
-      "limit": "115",
+      "limit": "1",
       "properties": {},
       "mods": [],
       "imageLocal": "scarabs/ambush_scarab_of_hidden_compartments.webp"
@@ -346,7 +426,7 @@
       "slug": "Ambush_Scarab_of_Potency",
       "description": "75% Increased effect of Explicit Modifiers on Strongboxes in Area",
       "stack_size": "1 / 20",
-      "limit": "175",
+      "limit": "1",
       "properties": {},
       "mods": [],
       "imageLocal": "scarabs/ambush_scarab_of_potency.webp"
@@ -796,7 +876,7 @@
       "slug": "Betrayal_Scarab_of_the_Allflame",
       "description": "75% Increased number of Monster Packs Substituted by Allflame Embers in Area",
       "stack_size": "1 / 20",
-      "limit": "175",
+      "limit": "1",
       "properties": {},
       "mods": [],
       "imageLocal": "scarabs/betrayal_scarab_of_the_allflame.webp"
@@ -1056,7 +1136,7 @@
       "slug": "Scarab_of_Monstrous_Lineage",
       "description": "40% increased Magic Pack Size",
       "stack_size": "1 / 20",
-      "limit": "240",
+      "limit": "2",
       "properties": {},
       "mods": [],
       "imageLocal": "scarabs/scarab_of_monstrous_lineage.webp"
@@ -1116,7 +1196,7 @@
       "slug": "Scarab_of_Evolution",
       "description": "10 Monster Packs in Area are upgraded to Magic",
       "stack_size": "1 / 20",
-      "limit": "110",
+      "limit": "1",
       "properties": {},
       "mods": [],
       "imageLocal": "scarabs/scarab_of_evolution.webp"

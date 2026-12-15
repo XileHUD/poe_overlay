@@ -534,7 +534,7 @@
     "category": "Gloves_str",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "#% increased Rarity of Items found",
+    "text_plain": "#% to Item Rarity",
     "tier": 2,
     "ilvl": 39,
     "weight": 2000,
@@ -547,14 +547,14 @@
       {
         "tier_name": "Magpie's",
         "tier_level": 20,
-        "text_plain": "20 (8–12)% increased Rarity of Items found",
+        "text_plain": "20 +(8–12)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 2.174
       },
       {
         "tier_name": "Pirate's",
         "tier_level": 39,
-        "text_plain": "39 (13–18)% increased Rarity of Items found",
+        "text_plain": "39 +(13–18)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 2.174
       }
@@ -779,7 +779,7 @@
     "category": "Gloves_str",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% increased Rarity of Items found",
+    "text_plain": "#% to Item Rarity",
     "tier": 2,
     "ilvl": 30,
     "weight": 2000,
@@ -792,14 +792,14 @@
       {
         "tier_name": "of Plunder",
         "tier_level": 3,
-        "text_plain": "3 (6–10)% increased Rarity of Items found",
+        "text_plain": "3 +(6–10)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 1.299
       },
       {
         "tier_name": "of Raiding",
         "tier_level": 30,
-        "text_plain": "30 (11–14)% increased Rarity of Items found",
+        "text_plain": "30 +(11–14)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 1.299
       }
@@ -6048,8 +6048,8 @@
     "category": "Gloves_str",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -6059,7 +6059,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7081,8 +7095,8 @@
     "category": "Gloves_str",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -7092,7 +7106,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -8054,8 +8082,8 @@
     "category": "Gloves_str",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "#% increased Attack Speed",
-    "tier": 4,
+    "text_plain": "#% increased Attack Speed#% increased Attack and Cast Speed for each Enemy within # metres, up to a maximum of #%",
+    "tier": 5,
     "ilvl": 82,
     "weight": 0,
     "weight_pct": 0,
@@ -8090,6 +8118,13 @@
         "tier_name": "Deafening Essence of Zeal",
         "tier_level": 82,
         "text_plain": "82 (17–18)% increased Attack Speed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 5% increased Attack and Cast Speed for each Enemy within 6 metres, up to a maximum of 30%",
         "weight": 0,
         "weight_pct": 0
       }
@@ -8776,7 +8811,7 @@
     "tier": 1,
     "ilvl": 30,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "caster",
       "curse"
@@ -8788,7 +8823,7 @@
         "tier_level": 30,
         "text_plain": "30 Curse Enemies with Despair on Hit",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8800,7 +8835,7 @@
     "tier": 1,
     "ilvl": 30,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "caster",
       "curse"
@@ -8812,7 +8847,7 @@
         "tier_level": 30,
         "text_plain": "30 Curse Enemies with Elemental Weakness on Hit",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8824,7 +8859,7 @@
     "tier": 1,
     "ilvl": 30,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "caster",
       "curse"
@@ -8836,7 +8871,7 @@
         "tier_level": 30,
         "text_plain": "30 Curse Enemies with Enfeeble on Hit",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8848,7 +8883,7 @@
     "tier": 1,
     "ilvl": 30,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "caster",
       "curse"
@@ -8860,7 +8895,7 @@
         "tier_level": 30,
         "text_plain": "30 Curse Enemies with Temporal Chains on Hit",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8872,7 +8907,7 @@
     "tier": 1,
     "ilvl": 30,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "caster",
       "curse"
@@ -8884,7 +8919,7 @@
         "tier_level": 30,
         "text_plain": "30 Curse Enemies with Vulnerability on Hit",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8896,7 +8931,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "gem"
     ],
@@ -8907,7 +8942,7 @@
         "tier_level": 1,
         "text_plain": "1 +1 to Level of Socketed Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8919,7 +8954,7 @@
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "attack",
       "critical"
@@ -8931,7 +8966,7 @@
         "tier_level": 60,
         "text_plain": "60 Attacks have +(0.5–0.8)% to Critical Strike Chance",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8943,7 +8978,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "attack",
       "speed"
@@ -8955,7 +8990,7 @@
         "tier_level": 1,
         "text_plain": "1 (8–10)% increased Attack Speed",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8967,7 +9002,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "caster",
       "speed"
@@ -8979,7 +9014,7 @@
         "tier_level": 1,
         "text_plain": "1 (8–10)% increased Cast Speed",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -8991,7 +9026,7 @@
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "caster",
       "critical"
@@ -9003,7 +9038,7 @@
         "tier_level": 60,
         "text_plain": "60 +(0.5–0.8)% to Spell Critical Strike Chance",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9013,18 +9048,18 @@
     "side": "none",
     "text_plain": "+1 to Maximum Frenzy Charges",
     "tier": 1,
-    "ilvl": 60,
+    "ilvl": 75,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [],
     "family": "MaximumFrenzyCharges",
     "tiers": [
       {
         "tier_name": "V2MaxFrenzyChargesCorrupted",
-        "tier_level": 60,
-        "text_plain": "60 +1 to Maximum Frenzy Charges",
+        "tier_level": 75,
+        "text_plain": "75 +1 to Maximum Frenzy Charges",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9036,7 +9071,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "gem"
     ],
@@ -9047,7 +9082,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Duration Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9059,7 +9094,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "gem"
     ],
@@ -9070,7 +9105,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed AoE Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9082,7 +9117,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "aura",
       "gem"
@@ -9094,7 +9129,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Aura Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9106,7 +9141,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "caster",
       "gem",
@@ -9119,7 +9154,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Curse Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9131,7 +9166,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "gem"
     ],
@@ -9142,7 +9177,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Trap or Mine Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9154,7 +9189,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "minion",
       "gem"
@@ -9166,7 +9201,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Minion Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9178,7 +9213,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "gem"
     ],
@@ -9189,7 +9224,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Warcry Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9201,7 +9236,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "gem"
     ],
@@ -9212,7 +9247,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Projectile Gems",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9224,7 +9259,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "life"
     ],
@@ -9235,7 +9270,7 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Life",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
       }
     ]
   },
@@ -9247,7 +9282,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.762,
+    "weight_pct": 3.636,
     "tags": [
       "defences",
       "energy_shield"
@@ -9259,7 +9294,142 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Energy Shield",
         "weight": 1000,
-        "weight_pct": 4.762
+        "weight_pct": 3.636
+      }
+    ]
+  },
+  {
+    "category": "Gloves_str",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Curse Enemies with Flammability on HitCurse Enemies with Frostbite on HitCurse Enemies with Conductivity on Hit",
+    "tier": 3,
+    "ilvl": 30,
+    "weight": 3000,
+    "weight_pct": 10.909,
+    "tags": [
+      "caster",
+      "curse"
+    ],
+    "family": "CurseOnHitLevel",
+    "tiers": [
+      {
+        "tier_name": "V2CurseOnHitFlammability",
+        "tier_level": 30,
+        "text_plain": "30 Curse Enemies with Flammability on Hit",
+        "weight": 1000,
+        "weight_pct": 3.636
+      },
+      {
+        "tier_name": "V2CurseOnHitFrostbite",
+        "tier_level": 30,
+        "text_plain": "30 Curse Enemies with Frostbite on Hit",
+        "weight": 1000,
+        "weight_pct": 3.636
+      },
+      {
+        "tier_name": "V2CurseOnHitConductivity",
+        "tier_level": 30,
+        "text_plain": "30 Curse Enemies with Conductivity on Hit",
+        "weight": 1000,
+        "weight_pct": 3.636
+      }
+    ]
+  },
+  {
+    "category": "Gloves_str",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Curse Enemies with Punishment on Hit",
+    "tier": 1,
+    "ilvl": 30,
+    "weight": 1000,
+    "weight_pct": 3.636,
+    "tags": [
+      "caster",
+      "curse"
+    ],
+    "family": "MapPlayerPunishment",
+    "tiers": [
+      {
+        "tier_name": "V2CurseOnHitPunishment",
+        "tier_level": 30,
+        "text_plain": "30 Curse Enemies with Punishment on Hit",
+        "weight": 1000,
+        "weight_pct": 3.636
+      }
+    ]
+  },
+  {
+    "category": "Gloves_str",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+2% to maximum Cold Resistance",
+    "tier": 1,
+    "ilvl": 55,
+    "weight": 1000,
+    "weight_pct": 3.636,
+    "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+    ],
+    "family": "MaximumColdResist",
+    "tiers": [
+      {
+        "tier_name": "V2MaximumColdResistanceCorrupted",
+        "tier_level": 55,
+        "text_plain": "55 +2% to maximum Cold Resistance",
+        "weight": 1000,
+        "weight_pct": 3.636
+      }
+    ]
+  },
+  {
+    "category": "Gloves_str",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(14–16)% to all Elemental Resistances",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 3.636,
+    "tags": [
+      "elemental",
+      "resistance"
+    ],
+    "family": "AllResistancesCorrupted",
+    "tiers": [
+      {
+        "tier_name": "V2AllResistancesCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(14–16)% to all Elemental Resistances",
+        "weight": 1000,
+        "weight_pct": 3.636
+      }
+    ]
+  },
+  {
+    "category": "Gloves_str",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(19–29)% to Chaos Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 500,
+    "weight_pct": 1.818,
+    "tags": [
+      "chaos",
+      "resistance"
+    ],
+    "family": "ChaosResistance",
+    "tiers": [
+      {
+        "tier_name": "V2ChaosResistanceCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(19–29)% to Chaos Resistance",
+        "weight": 500,
+        "weight_pct": 1.818
       }
     ]
   },

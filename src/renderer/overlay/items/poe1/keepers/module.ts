@@ -1,3 +1,5 @@
+import { modifierNotes } from '../modifierNotes';
+import { catalogHelp } from "../../../shared/catalogError";
 import { ensurePanel, setupItemsPanelUI, escapeHtml, highlightNumbers, getImagePath } from '../../shared/itemUtils';
 import { bindImageFallback } from '../../../crafting/utils/imageFallback';
 import { TRANSPARENT_PLACEHOLDER } from '../../../crafting/utils/imagePlaceholder';
@@ -236,34 +238,9 @@ function createModList(mods?: string[]): HTMLElement {
     return list;
   }
   
-  // Extract descriptions from mods FIRST (before displaying)
-  const descriptions: string[] = [];
-  const cleanedMods = mods.map(mod => {
-    let cleanMod = mod;
-    const matches = mod.match(/\([^)]{15,}\)/g);
-    if (matches) {
-      matches.forEach(match => {
-        if (/\b(You|While|Grants|Elusive|your|you|if|when|the|The|are|have|is|cannot|grants|Cannot)\b/.test(match)) {
-          descriptions.push(match.replace(/[()]/g, '').trim());
-          // Remove the description AND any trailing bullet points/spaces
-          cleanMod = cleanMod.replace(match, '').replace(/\s*•\s*$/, '').replace(/\s+$/, '').trim();
-        }
-      });
-    }
-    
-    // Also check for standalone descriptive lines (not in parentheses)
-    // Lines that start with Cannot, Grants, You, etc. and don't have numbers
-    if (/^(Cannot|Grants|You|While|Enemies|Minions)\b/i.test(cleanMod) && !/\d/.test(cleanMod)) {
-      descriptions.push(cleanMod);
-      cleanMod = ''; // Remove entirely
-    }
-    
-    return cleanMod;
-  }).filter(m => m.length > 0); // Remove empty lines
-  
-  cleanedMods.forEach(mod => {
+  mods.forEach(mod => {
     const li = document.createElement('li');
-    li.innerHTML = highlightNumbers(escapeHtml(mod));
+    li.innerHTML = highlightNumbers(escapeHtml(mod.replace(/^Uses level # /, 'Uses ')));
     list.appendChild(li);
   });
   
@@ -301,16 +278,10 @@ function createImage(localPath: string | undefined, alt: string, className = 'ke
 function renderDatasetError(sectionEl: HTMLElement, payload: ErrorPayload | undefined, context: string): void {
   const errorBox = document.createElement('div');
   errorBox.className = 'keepers-error';
-  const message = payload?.error ? `Failed to load ${context}: ${payload.error}` : `No data available for ${context}.`;
+  const message = payload?.error
+    ? `Failed to load ${context}. ${catalogHelp(payload.error)}`
+    : `No data available for ${context}.`;
   errorBox.textContent = message;
-  if (payload?.filePath) {
-    const detail = document.createElement('div');
-    detail.style.marginTop = '6px';
-    detail.style.fontSize = '11px';
-    detail.style.opacity = '0.8';
-    detail.textContent = payload.filePath;
-    errorBox.appendChild(detail);
-  }
   sectionEl.appendChild(errorBox);
 }
 
@@ -378,13 +349,19 @@ function renderItemsSection(sectionEl: HTMLElement, payload: KeepersPayload): vo
           body.appendChild(typeEl);
         }
         if (item.description) {
-          const descEl = document.createElement('div');
-          descEl.className = 'keepers-item-subtitle';
-          descEl.style.marginTop = '4px';
-          descEl.style.fontSize = '11px';
-          descEl.style.lineHeight = '1.4';
-          descEl.innerHTML = highlightNumbers(escapeHtml(item.description));
-          body.appendChild(descEl);
+          const descLines = item.description
+            .split(/\r?\n/)
+            .map(line => line.trim())
+            .filter(Boolean);
+          if (descLines.length) {
+            const descEl = document.createElement('div');
+            descEl.className = 'keepers-item-subtitle';
+            descEl.style.marginTop = '4px';
+            descEl.style.fontSize = '11px';
+            descEl.style.lineHeight = '1.4';
+            descEl.innerHTML = descLines.map(line => highlightNumbers(escapeHtml(line))).join('<br>');
+            body.appendChild(descEl);
+          }
         }
         card.appendChild(body);
         grid.appendChild(card);
@@ -430,27 +407,9 @@ function renderUniquesSection(sectionEl: HTMLElement, payload: KeepersPayload): 
       const card = document.createElement('div');
       card.className = 'keepers-detail-card';
 
-      // Extract descriptions from mods first
-      const descriptions: string[] = [];
-      const allMods = [...(item.implicitMods || []), ...(item.explicitMods || [])];
-      allMods.forEach(mod => {
-        const matches = mod.match(/\([^)]{15,}\)/g);
-        if (matches) {
-          matches.forEach(match => {
-            if (/\b(You|While|Grants|Elusive|your|you|if|when|the|The|are|have|is|cannot|grants|Cannot)\b/.test(match)) {
-              const desc = match.replace(/[()]/g, '').trim();
-              if (!descriptions.includes(desc)) {
-                descriptions.push(desc);
-              }
-            }
-          });
-        }
-        if (/^(Cannot|Grants|You|While|Enemies|Minions)\b/i.test(mod) && !/\d/.test(mod)) {
-          if (!descriptions.includes(mod)) {
-            descriptions.push(mod);
-          }
-        }
-      });
+      const implicit = modifierNotes(item.implicitMods);
+      const explicit = modifierNotes(item.explicitMods);
+      const descriptions = Array.from(new Set([...implicit.notes, ...explicit.notes]));
 
       const header = document.createElement('div');
       header.className = 'keepers-detail-header';
@@ -532,8 +491,8 @@ function renderUniquesSection(sectionEl: HTMLElement, payload: KeepersPayload): 
       
       card.appendChild(header);
 
-      appendModsBlock(card, 'Implicit Mods', item.implicitMods);
-      appendModsBlock(card, 'Explicit Mods', item.explicitMods);
+      appendModsBlock(card, 'Implicit Mods', implicit.lines);
+      appendModsBlock(card, 'Explicit Mods', explicit.lines);
 
       if (Array.isArray(item.flavourText) && item.flavourText.length) {
         const flavour = document.createElement('div');
@@ -862,20 +821,21 @@ function renderPassiveDataset(sectionEl: HTMLElement, payload: PassiveDataset | 
 
 function filterContent(searchQuery: string): void {
   const query = searchQuery.toLowerCase().trim();
+  const root: ParentNode = state.panelEl || document;
   
   // Get all sections and their containers
-  const sections = document.querySelectorAll<HTMLElement>('.keepers-section');
-  const categoryBlocks = document.querySelectorAll<HTMLElement>('.keepers-category-block');
-  const groups = document.querySelectorAll<HTMLElement>('.keepers-group');
-  const detailGrids = document.querySelectorAll<HTMLElement>('.keepers-detail-grid');
-  const gemGrids = document.querySelectorAll<HTMLElement>('.keepers-gem-grid');
+  const sections = root.querySelectorAll<HTMLElement>('.keepers-section');
+  const categoryBlocks = root.querySelectorAll<HTMLElement>('.keepers-category-block');
+  const groups = root.querySelectorAll<HTMLDetailsElement>('.keepers-group');
+  const detailGrids = root.querySelectorAll<HTMLElement>('.keepers-detail-grid');
+  const gemGrids = root.querySelectorAll<HTMLElement>('.keepers-gems-grid');
   
   // Get all individual items
-  const cards = document.querySelectorAll<HTMLElement>('.keepers-card');
-  const detailCards = document.querySelectorAll<HTMLElement>('.keepers-detail-card');
-  const gemCards = document.querySelectorAll<HTMLElement>('.keepers-gem-card');
-  const variantEntries = document.querySelectorAll<HTMLElement>('.keepers-variant-entry');
-  const passiveCards = document.querySelectorAll<HTMLElement>('.keepers-passive-card');
+  const cards = root.querySelectorAll<HTMLElement>('.keepers-card');
+  const detailCards = root.querySelectorAll<HTMLElement>('.keepers-detail-card');
+  const gemCards = root.querySelectorAll<HTMLElement>('.keepers-gem-card');
+  const variantEntries = root.querySelectorAll<HTMLElement>('.keepers-variant-entry');
+  const passiveCards = root.querySelectorAll<HTMLElement>('.keepers-passive-card');
   
   if (!query) {
     // Show all
@@ -884,14 +844,19 @@ function filterContent(searchQuery: string): void {
         el.style.display = '';
       });
     });
+    groups.forEach(group => {
+      if (group.dataset.searchOpened === '1') {
+        group.open = false;
+        delete group.dataset.searchOpened;
+      }
+    });
     return;
   }
   
-  // First pass: mark all items as hidden
+  // First pass: mark all top-level items as hidden
   cards.forEach(card => card.style.display = 'none');
   detailCards.forEach(card => card.style.display = 'none');
   gemCards.forEach(card => card.style.display = 'none');
-  passiveCards.forEach(card => card.style.display = 'none');
   
   // Second pass: show matching items
   cards.forEach(card => {
@@ -915,43 +880,40 @@ function filterContent(searchQuery: string): void {
     }
   });
   
-  passiveCards.forEach(card => {
-    const text = card.textContent?.toLowerCase() || '';
-    if (text.includes(query)) {
-      card.style.display = '';
-    }
-  });
-  
-  // Handle groups (like Foulborn Uniques) - these contain variant entries
+  // Handle collapsible groups (Foulborn Uniques and Passive datasets)
   groups.forEach(group => {
     const summary = group.querySelector('summary');
-    const summaryText = summary?.textContent?.toLowerCase() || '';
-    const variantsInGroup = group.querySelectorAll<HTMLElement>('.keepers-variant-entry');
+    const summaryTitle = (summary?.firstElementChild?.textContent || summary?.textContent || '').toLowerCase();
+    const entriesInGroup = group.querySelectorAll<HTMLElement>('.keepers-variant-entry, .keepers-passive-card');
     
     let hasMatch = false;
     
-    // Check if group name matches
-    if (summaryText.includes(query)) {
+    // Check if group title matches (excluding the numeric count badge)
+    if (summaryTitle.includes(query)) {
       hasMatch = true;
-      // Show all variants in this group
-      variantsInGroup.forEach(variant => {
-        variant.style.display = '';
+      entriesInGroup.forEach(entry => {
+        entry.style.display = '';
       });
     } else {
-      // Check each variant
-      variantsInGroup.forEach(variant => {
-        const variantText = variant.textContent?.toLowerCase() || '';
-        if (variantText.includes(query)) {
-          variant.style.display = '';
+      entriesInGroup.forEach(entry => {
+        const entryText = entry.textContent?.toLowerCase() || '';
+        if (entryText.includes(query)) {
+          entry.style.display = '';
           hasMatch = true;
         } else {
-          variant.style.display = 'none';
+          entry.style.display = 'none';
         }
       });
     }
     
-    // Show/hide the entire group
     group.style.display = hasMatch ? '' : 'none';
+    if (hasMatch && !group.open) {
+      group.open = true;
+      group.dataset.searchOpened = '1';
+    } else if (!hasMatch && group.dataset.searchOpened === '1') {
+      group.open = false;
+      delete group.dataset.searchOpened;
+    }
   });
   
   // Handle category blocks - hide if all children are hidden
@@ -984,7 +946,7 @@ function filterContent(searchQuery: string): void {
   // Hide sections that have no visible content
   sections.forEach(section => {
     const hasVisibleCards = Array.from(section.querySelectorAll<HTMLElement>(
-      '.keepers-card, .keepers-detail-card, .keepers-gem-card, .keepers-variant-entry, .keepers-passive-card, .keepers-group'
+      '.keepers-card, .keepers-detail-card, .keepers-gem-card, .keepers-group'
     )).some(el => el.style.display !== 'none');
     
     section.style.display = hasVisibleCards ? '' : 'none';
@@ -1108,7 +1070,7 @@ export async function show(): Promise<void> {
     if (!payload) {
       const data = await window.electronAPI.getPoe1Keepers();
       if (!data || typeof data !== 'object') {
-        panel.innerHTML = `<div class="keepers-error">Failed to load Keepers datasets.</div>`;
+        panel.innerHTML = `<div class="keepers-error">Failed to load Keepers data.</div>`;
         return;
       }
       payload = data as KeepersPayload;

@@ -1,4 +1,5 @@
-import { applyFilterChipChrome, type ChipChrome } from '../../../utils';
+import { catalogHelp } from "../../../shared/catalogError";
+import { applyFilterChipChrome, type ChipChrome, escapeHtml } from '../../../utils';
 import { bindImageFallback } from '../../../crafting/utils/imageFallback';
 import { TRANSPARENT_PLACEHOLDER } from '../../../crafting/utils/imagePlaceholder';
 
@@ -107,12 +108,12 @@ function normalizeList(values?: string[]): string[] {
 export async function show(): Promise<void> {
   const panel = prepareCharacterPanel();
   (window as any).__lastPanel = 'poe1_ascendancy_notables';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Ascendancy Notables...</div>`;
+  panel.innerHTML = `<div class='no-mods'>Loading Ascendancy Notables...</div>`;
   setTimeout(() => { panel.scrollTop = 0; }, 10);
   try {
     const data = await (window as any).electronAPI?.getPoe1AscendancyNotables?.();
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Ascendancy Notables (${data?.error || 'unknown'})</div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Ascendancy Notables. ${catalogHelp(data?.error)}</div>`;
       return;
     }
     const dataset: AscendancyDataset = {
@@ -123,7 +124,7 @@ export async function show(): Promise<void> {
     };
     render(dataset);
   } catch (error) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Ascendancy Notables: ${error}</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Ascendancy Notables. ${catalogHelp(error)}</div>`;
   }
 }
 
@@ -357,12 +358,12 @@ export async function reload(): Promise<void> {
   panel.querySelector('.no-mods')?.remove();
   const loader = document.createElement('div');
   loader.className = 'no-mods';
-  loader.textContent = 'Reloading PoE1 Ascendancy Notables...';
+  loader.textContent = 'Reloading Ascendancy Notables...';
   panel.appendChild(loader);
   try {
     const data = await (window as any).electronAPI?.getPoe1AscendancyNotables?.();
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload PoE1 Ascendancy Notables (${data?.error || 'unknown'})</div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload Ascendancy Notables. ${catalogHelp(data?.error)}</div>`;
       return;
     }
     const dataset: AscendancyDataset = {
@@ -373,6 +374,6 @@ export async function reload(): Promise<void> {
     };
     render(dataset);
   } catch (error) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed: ${error}</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed. ${catalogHelp(error)}</div>`;
   }
 }

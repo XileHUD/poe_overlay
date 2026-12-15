@@ -1,0 +1,30 @@
+{
+  "name": "Taxation Support",
+  "slug": "Taxation_Support",
+  "metadata": {
+    "Tags": "Support, Imbued",
+    "Level": "1",
+    "Icon": "!",
+    "Cost & Reservation Multiplier": "100%",
+    "Requires Level": "1",
+    "Usage": "A Soul Core can imbue a skill gem with this effect. It cannot be socketed separately.",
+    "Item class": "Imbued Support",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemTaxation"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "1",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Experience": ""
+    }
+  ],
+  "description": "Imbued effect. Supported Skills have 100% more Attribute Requirements. Supports any skill gem. Cannot support skills that don't come from gems.",
+  "stats": [
+    "Supported Skills have 100% more Attribute Requirements"
+  ],
+  "gemDescription": "Imbued effect. Supported Skills have 100% more Attribute Requirements. Supports any skill gem. Cannot support skills that don't come from gems.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": []
+}

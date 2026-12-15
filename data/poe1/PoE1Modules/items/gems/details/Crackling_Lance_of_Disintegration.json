@@ -4,341 +4,381 @@
   "metadata": {
     "Tags": "Spell, AoE, Lightning",
     "Level": "(1-20)",
-    "Cost": "(13-25) Mana",
-    "Cast Time": "0.75 sec",
+    "Cost": "(16-31) Mana",
+    "Cast Time": "0.60 sec",
     "Critical Strike Chance": "6.00%",
-    "Effectiveness of Added Damage": "(260-360)%",
+    "Effectiveness of Added Damage": "(260-400)%",
     "Requires Level": "28",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted; This item is a transfigured gem . It can be obtained through the use of the Divine Font in the Lord's Labyrinth .",
-    "Drop level": "28",
-    "Item class": "Skill Gem"
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Item class": "Skill Gem",
+    "Acquisition": "Transfigured gem from the Divine Font in the Labyrinth.",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemCracklingLance"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "28",
-      "Mana": "13",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "59, 178",
-      "Experience": ""
+      "Int": "67",
+      "Mana": "16",
+      "Added Damage effectiveness (%)": "260",
+      "Lightning hit": "61, 183",
+      "Experience": "199345"
     },
     {
       "Level": "2",
       "Requires Level": "31",
-      "Mana": "14",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "75, 224",
-      "Experience": ""
+      "Int": "73",
+      "Mana": "18",
+      "Added Damage effectiveness (%)": "270",
+      "Lightning hit": "77, 230",
+      "Experience": "285815"
     },
     {
       "Level": "3",
       "Requires Level": "34",
-      "Mana": "15",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "93, 280",
-      "Experience": ""
+      "Int": "79",
+      "Mana": "19",
+      "Added Damage effectiveness (%)": "280",
+      "Lightning hit": "96, 289",
+      "Experience": "401344"
     },
     {
       "Level": "4",
       "Requires Level": "37",
-      "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "116, 348",
-      "Experience": ""
+      "Int": "85",
+      "Mana": "20",
+      "Added Damage effectiveness (%)": "290",
+      "Lightning hit": "120, 360",
+      "Experience": "554379"
     },
     {
       "Level": "5",
       "Requires Level": "40",
-      "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "144, 431",
-      "Experience": ""
+      "Int": "92",
+      "Mana": "20",
+      "Added Damage effectiveness (%)": "290",
+      "Lightning hit": "149, 447",
+      "Experience": "477437"
     },
     {
       "Level": "6",
       "Requires Level": "42",
-      "Mana": "17",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "165, 496",
-      "Experience": ""
+      "Int": "96",
+      "Mana": "21",
+      "Added Damage effectiveness (%)": "300",
+      "Lightning hit": "172, 516",
+      "Experience": "583786"
     },
     {
       "Level": "7",
       "Requires Level": "44",
-      "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "190, 570",
-      "Experience": ""
+      "Int": "100",
+      "Mana": "23",
+      "Added Damage effectiveness (%)": "310",
+      "Lightning hit": "198, 594",
+      "Experience": "710359"
     },
     {
       "Level": "8",
       "Requires Level": "46",
-      "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "218, 655",
-      "Experience": ""
+      "Int": "104",
+      "Mana": "23",
+      "Added Damage effectiveness (%)": "310",
+      "Lightning hit": "228, 683",
+      "Experience": "1355511"
     },
     {
       "Level": "9",
       "Requires Level": "48",
-      "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "250, 751",
-      "Experience": ""
+      "Int": "109",
+      "Mana": "24",
+      "Added Damage effectiveness (%)": "320",
+      "Lightning hit": "262, 785",
+      "Experience": "1138877"
     },
     {
       "Level": "10",
       "Requires Level": "50",
-      "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "286, 859",
-      "Experience": ""
+      "Int": "113",
+      "Mana": "24",
+      "Added Damage effectiveness (%)": "330",
+      "Lightning hit": "300, 900",
+      "Experience": "1368233"
     },
     {
       "Level": "11",
       "Requires Level": "52",
-      "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "328, 983",
-      "Experience": ""
+      "Int": "117",
+      "Mana": "25",
+      "Added Damage effectiveness (%)": "330",
+      "Lightning hit": "344, 1032",
+      "Experience": "1638338"
     },
     {
       "Level": "12",
       "Requires Level": "54",
-      "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "374, 1123",
-      "Experience": ""
+      "Int": "121",
+      "Mana": "25",
+      "Added Damage effectiveness (%)": "340",
+      "Lightning hit": "394, 1181",
+      "Experience": "1956648"
     },
     {
       "Level": "13",
       "Requires Level": "56",
-      "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "427, 1282",
-      "Experience": ""
+      "Int": "125",
+      "Mana": "26",
+      "Added Damage effectiveness (%)": "350",
+      "Lightning hit": "450, 1351",
+      "Experience": "3655184"
     },
     {
       "Level": "14",
       "Requires Level": "58",
-      "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "487, 1462",
-      "Experience": ""
+      "Int": "130",
+      "Mana": "26",
+      "Added Damage effectiveness (%)": "360",
+      "Lightning hit": "514, 1543",
+      "Experience": "3017327"
     },
     {
       "Level": "15",
       "Requires Level": "60",
-      "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "555, 1666",
-      "Experience": ""
+      "Int": "134",
+      "Mana": "28",
+      "Added Damage effectiveness (%)": "360",
+      "Lightning hit": "587, 1762",
+      "Experience": "7759995"
     },
     {
       "Level": "16",
       "Requires Level": "62",
-      "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "632, 1896",
-      "Experience": ""
+      "Int": "138",
+      "Mana": "28",
+      "Added Damage effectiveness (%)": "370",
+      "Lightning hit": "670, 2009",
+      "Experience": "15138193"
     },
     {
       "Level": "17",
       "Requires Level": "64",
-      "Mana": "23",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "719, 2157",
-      "Experience": ""
+      "Int": "142",
+      "Mana": "29",
+      "Added Damage effectiveness (%)": "380",
+      "Lightning hit": "763, 2290",
+      "Experience": "26083825"
     },
     {
       "Level": "18",
       "Requires Level": "66",
-      "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "817, 2452",
-      "Experience": ""
+      "Int": "146",
+      "Mana": "30",
+      "Added Damage effectiveness (%)": "390",
+      "Lightning hit": "869, 2608",
+      "Experience": "62620247"
     },
     {
       "Level": "19",
       "Requires Level": "68",
-      "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "928, 2785",
-      "Experience": ""
+      "Int": "151",
+      "Mana": "30",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "989, 2968",
+      "Experience": "211708088"
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "1054, 3161",
+      "Int": "155",
+      "Mana": "31",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "1125, 3376",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "1195, 3586",
+      "Int": "159",
+      "Mana": "31",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "1279, 3837",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "1355, 4066",
+      "Int": "163",
+      "Mana": "33",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "1453, 4358",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "1536, 4607",
+      "Int": "167",
+      "Mana": "33",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "1649, 4948",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "1739, 5218",
+      "Int": "172",
+      "Mana": "34",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "1871, 5614",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "1969, 5906",
+      "Int": "176",
+      "Mana": "34",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "2122, 6367",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "2227, 6682",
+      "Int": "180",
+      "Mana": "35",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "2406, 7217",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "2519, 7556",
+      "Int": "184",
+      "Mana": "35",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "2725, 8176",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "2847, 8541",
+      "Int": "188",
+      "Mana": "36",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "3086, 9259",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "3217, 9650",
+      "Int": "193",
+      "Mana": "38",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "3494, 10481",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "3633, 10898",
+      "Int": "197",
+      "Mana": "38",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "3953, 11859",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "3860, 11579",
+      "Int": "199",
+      "Mana": "38",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "4204, 12613",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "4101, 12302",
+      "Int": "201",
+      "Mana": "39",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "4471, 13413",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "4356, 13069",
+      "Int": "203",
+      "Mana": "39",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "4754, 14263",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "4627, 13882",
+      "Int": "205",
+      "Mana": "39",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "5055, 15165",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "4915, 14745",
+      "Int": "207",
+      "Mana": "39",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "5374, 16123",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Mana": "32",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "5220, 15660",
+      "Int": "209",
+      "Mana": "40",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "5713, 17139",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Mana": "32",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "5543, 16630",
+      "Int": "211",
+      "Mana": "40",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "6073, 18218",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Mana": "32",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "5886, 17658",
+      "Int": "214",
+      "Mana": "40",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "6454, 19363",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Mana": "33",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "6250, 18749",
+      "Int": "216",
+      "Mana": "41",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "6860, 20579",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Mana": "33",
-      "Base Damage": "100%, 100%",
-      "Deals 59 to 178 Lightning Damage": "6635, 19905",
+      "Int": "218",
+      "Mana": "41",
+      "Added Damage effectiveness (%)": "400",
+      "Lightning hit": "7289, 21868",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Release a concentrated beam which deals lightning damage to enemies in a long area in front of you.",
   "stats": [
-    "Deals (59-1054) to (178-3161) Lightning Damage",
+    "Deals (61-1125) to (183-3376) Lightning Damage",
     "25% chance to Shock enemies",
     "+10% to Maximum Effect of Shock"
   ],
@@ -347,7 +387,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "+(0.5-10)% to Maximum Effect of Shock",
+      "text": "+(0-10)% to Maximum Effect of Shock",
       "values": []
     }
   ]

@@ -1,0 +1,174 @@
+{
+  "name": "Hiveborn Support",
+  "slug": "Hiveborn_Support",
+  "metadata": {
+    "Tags": "Exceptional, Minion, Cold, Support, Spell, Trigger",
+    "Level": "(1-3)",
+    "Icon": "B",
+    "Cost & Reservation Multiplier": "130%",
+    "Requires Level": "72",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Drop level": "72",
+    "Item class": "Support Gem",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemHiveborn"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "72",
+      "Int": "114",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "3",
+      "Summon Hiveborn - Minion level": "72",
+      "Experience": "226854909"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "74",
+      "Int": "117",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "4",
+      "Summon Hiveborn - Minion level": "74",
+      "Experience": "1439190228"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "76",
+      "Int": "120",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "5",
+      "Summon Hiveborn - Minion level": "76",
+      "Experience": ""
+    },
+    {
+      "Level": "4",
+      "Requires Level": "78",
+      "Int": "123",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "6",
+      "Summon Hiveborn - Minion level": "78",
+      "Experience": ""
+    },
+    {
+      "Level": "5",
+      "Requires Level": "80",
+      "Int": "126",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "6",
+      "Summon Hiveborn - Minion level": "80",
+      "Experience": ""
+    },
+    {
+      "Level": "6",
+      "Requires Level": "82",
+      "Int": "129",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "7",
+      "Summon Hiveborn - Minion level": "82",
+      "Experience": ""
+    },
+    {
+      "Level": "7",
+      "Requires Level": "84",
+      "Int": "132",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "7",
+      "Summon Hiveborn - Minion level": "84",
+      "Experience": ""
+    },
+    {
+      "Level": "8",
+      "Requires Level": "86",
+      "Int": "135",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "8",
+      "Summon Hiveborn - Minion level": "86",
+      "Experience": ""
+    },
+    {
+      "Level": "9",
+      "Requires Level": "88",
+      "Int": "138",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "8",
+      "Summon Hiveborn - Minion level": "88",
+      "Experience": ""
+    },
+    {
+      "Level": "10",
+      "Requires Level": "90",
+      "Int": "141",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "9",
+      "Summon Hiveborn - Minion level": "90",
+      "Experience": ""
+    },
+    {
+      "Level": "11",
+      "Requires Level": "91",
+      "Int": "142",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "9",
+      "Summon Hiveborn - Minion level": "91",
+      "Experience": ""
+    },
+    {
+      "Level": "12",
+      "Requires Level": "92",
+      "Int": "144",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "10",
+      "Summon Hiveborn - Minion level": "92",
+      "Experience": ""
+    },
+    {
+      "Level": "13",
+      "Requires Level": "93",
+      "Int": "145",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "10",
+      "Summon Hiveborn - Minion level": "93",
+      "Experience": ""
+    },
+    {
+      "Level": "14",
+      "Requires Level": "94",
+      "Int": "147",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "11",
+      "Summon Hiveborn - Minion level": "94",
+      "Experience": ""
+    },
+    {
+      "Level": "15",
+      "Requires Level": "95",
+      "Int": "148",
+      "Cost & Reservation Multiplier (%)": "130",
+      "Summon Hiveborn - Hiveborn": "11",
+      "Summon Hiveborn - Minion level": "95",
+      "Experience": ""
+    }
+  ],
+  "description": "Supports offering skills you use yourself.",
+  "stats": [
+    "Supported Offerings Trigger Summon Hiveborn when used",
+    "Summon Hiveborn - Cooldown 5.00 sec",
+    "Summon Hiveborn - Base duration is 10.00 seconds",
+    "Summon Hiveborn - Maximum 12 Hiveborn",
+    "Summon Hiveborn - Base radius is 4.5 metres",
+    "Summon Hiveborn - Summons (3-5) Hiveborn",
+    "Summon Hiveborn - Minions have 20% chance to Cover Enemies in Frost on Hit",
+    "Summon Hiveborn - Minion level (72-76)"
+  ],
+  "gemDescription": "Supports offering skills you use yourself.",
+  "explicitMods": [],
+  "modDescriptions": [
+    "Summon Hiveborn - Summons a horde of Hiveborn Breach monsters to do your bidding. These summoned monsters have all their physical damage converted to cold."
+  ],
+  "qualityMods": [
+    {
+      "text": "Summon Hiveborn - Maximum +(0-2) Hiveborn",
+      "values": []
+    }
+  ]
+}

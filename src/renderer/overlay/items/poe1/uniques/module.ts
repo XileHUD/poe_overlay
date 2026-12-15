@@ -1,5 +1,9 @@
+import { withoutArmourReferences, withoutFiringVerbs } from "../../../shared/effectText";
+import { modifierNotes } from '../modifierNotes';
+import { catalogHelp } from "../../../shared/catalogError";
 // PoE1 Uniques module: Displays all PoE1 unique items including replicas with virtual scrolling
 import { highlightNumbers, ensurePanel, setupItemsPanelUI, escapeHtml } from '../../shared/itemUtils';
+import { fillCardGrids, type CardGrid } from '../../../shared/cardGrid';
 import { bindImageFallback } from '../../../crafting/utils/imageFallback';
 import { TRANSPARENT_PLACEHOLDER } from '../../../crafting/utils/imagePlaceholder';
 
@@ -22,6 +26,7 @@ type Poe1UniqueItem = {
   slug?: string;
   image?: string;
   imageLocal?: string;
+  implicitMods?: string[];
   explicitMods?: string[];
   flavourText?: string;
   isReplica?: boolean;
@@ -73,9 +78,9 @@ export async function show(): Promise<void> {
   const panel = ensurePanel();
   state.panelEl = panel;
   panel.style.display = '';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Uniques...</div>`;
-  
-  setTimeout(() => { panel.scrollTop = 0; }, 10);
+  panel.innerHTML = `<div class='no-mods'>Loading Uniques...</div>`;
+  let loading = panel.firstElementChild;
+  const loadCancelled = () => loading && (!loading.isConnected || panel.style.display === 'none');
   
   // Only reset filters on first load
   const isFirstLoad = !state.payload;
@@ -83,13 +88,15 @@ export async function show(): Promise<void> {
     searchValue = '';
     selectedCategoryId = 'all';
     selectedFilters.clear();
+    tagsExpanded = false;
   }
   
   try {
     if (!state.payload) {
       const data = await (window as any).electronAPI.getPoe1Uniques();
+      if (loadCancelled()) return;
       if (!data || data.error) {
-        panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Uniques (${data?.error || 'unknown'})</div>`;
+        panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Uniques. ${catalogHelp(data?.error)}</div>`;
         return;
       }
       state.payload = data;
@@ -98,10 +105,12 @@ export async function show(): Promise<void> {
       }
     }
     
+    loading = null; // Rendering replaces the loading message itself.
     render();
   } catch (e) {
+    if (loadCancelled()) return;
     console.error('[PoE1 Uniques] Load error:', e);
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Uniques</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Uniques. ${catalogHelp()}</div>`;
   }
 }
 
@@ -114,10 +123,11 @@ function prepareUniques(payload: Poe1UniquesPayload): PreparedUnique[] {
   payload.categories.forEach(category => {
     const items = category.items || [];
     items.forEach(item => {
-      const tags = extractTags(item);
+      const tags = extractTags(item, category);
       const searchText = [
         item.name,
         item.baseType,
+        ...(item.implicitMods || []),
         ...(item.explicitMods || []),
         item.flavourText || ''
       ].join(' ').toLowerCase();
@@ -135,117 +145,78 @@ function prepareUniques(payload: Poe1UniquesPayload): PreparedUnique[] {
   return prepared;
 }
 
-function getPreferredCategoryForBase(baseType: string): 'WeaponUnique' | 'ArmourUnique' | 'OtherUnique' {
-  const lower = baseType.toLowerCase();
-
-  const weaponKeywords = [
-    'sword',
-    'axe',
-    'mace',
-    'bow',
-    'wand',
-    'dagger',
-    'claw',
-    'staff',
-    'sceptre',
-    'scepter',
-    'quiver',
-    'hammer',
-    'flail',
-    'spear',
-    'crossbow'
-  ];
-
-  if (weaponKeywords.some(keyword => lower.includes(keyword))) {
-    return 'WeaponUnique';
-  }
-
-  const armourKeywords = [
-    'helmet',
-    'helm',
-    'hood',
-    'circlet',
-    'hat',
-    'body',
-    'armour',
-    'armor',
-    'robe',
-    'plate',
-    'mail',
-    'glove',
-    'gauntlet',
-    'mitten',
-    'boot',
-    'sandal',
-    'greave',
-    'shield',
-    'buckler',
-    'tower'
-  ];
-
-  if (armourKeywords.some(keyword => lower.includes(keyword))) {
-    return 'ArmourUnique';
-  }
-
-  // Accessories, jewels, flasks, idols, etc. default to OtherUnique
-  return 'OtherUnique';
-}
+const MINION_MOD_PATTERN =
+  /\b(minions?|golems?|spectres?|zombies?|raging spirits?|phantasms?|holy relics?|skitterbots?|arbalists?|spectral wol(?:f|ves)|bestial (?:rhoa|snake|ursa)|void spawns?|harbinger of|skeleton warriors?|summon(?:ed)? skeletons?|spirit of akoya|shaper memory)\b/;
 
 /**
  * Extract filter tags from unique item
  */
-function extractTags(item: Poe1UniqueItem): string[] {
+function extractTags(item: Poe1UniqueItem, category: Poe1UniqueCategory): string[] {
   const tags = new Set<string>();
-  
+  const catId = category.id;
+
   // Replica tag
   if (item.isReplica || item.name?.startsWith('Replica ')) {
     tags.add('Replica');
   }
-  
-  // Combine all text for analysis
-  const fullText = [item.name, item.baseType, ...(item.explicitMods || [])].join(' ').toLowerCase();
-  
+
+  // Exact structural category tags (never derived from loose name/baseType substrings)
+  if (catId.endsWith('-flasks')) tags.add('Flasks');
+  if (catId === 'life-flasks' || catId === 'hybrid-flasks') tags.add('Life');
+  if (catId === 'mana-flasks' || catId === 'hybrid-flasks') tags.add('Mana');
+  if (catId === 'bows' || catId === 'quivers') tags.add('Projectile');
+
+  // Modifier lines only (implicit + explicit), excluding standalone parenthesized reminder lines
+  const modText = [
+    ...(item.implicitMods || []),
+    ...(item.explicitMods || [])
+  ]
+    .map((line) => String(line || '').trim())
+    .filter((line) => line && !(line.startsWith('(') && line.endsWith(')')))
+    .join(' ')
+    .toLowerCase();
+
   // Damage types
-  if (/\bfire\b|burning|ignite|combustion/.test(fullText)) tags.add('Fire');
-  if (/\bcold\b|freeze|chill|frostbite/.test(fullText)) tags.add('Cold');
-  if (/lightning|shock|electrocute/.test(fullText)) tags.add('Lightning');
-  if (/chaos|poison|wither/.test(fullText)) tags.add('Chaos');
-  if (/physical damage/.test(fullText)) tags.add('Physical');
-  
+  if (/\b(fire|burning|ignite[ds]?|combustion|scorch(ed|ing)?)\b/.test(withoutFiringVerbs(modText))) tags.add('Fire');
+  if (/\b(cold|freeze[ds]?|frozen|chill(ed|ing|s)?|frostbite|brittle)\b/.test(modText)) tags.add('Cold');
+  if (/\b(lightning|shock(ed|ing|s)?|electrocute[ds]?|sap(ped|ping)?)\b/.test(modText)) tags.add('Lightning');
+  if (/\b(chaos|poison(ed|s)?|wither(ed|ing)?)\b/.test(modText)) tags.add('Chaos');
+  if (/\bphysical\b/.test(modText.replace(/\bdeal no physical\b/g, ''))) tags.add('Physical');
+
   // Defenses
-  if (/\blife\b|maximum life|life regeneration/.test(fullText)) tags.add('Life');
-  if (/\bmana\b|maximum mana/.test(fullText)) tags.add('Mana');
-  if (/energy shield/.test(fullText)) tags.add('Energy Shield');
-  if (/armour/.test(fullText)) tags.add('Armour');
-  if (/evasion/.test(fullText)) tags.add('Evasion');
-  
+  if (/\blife\b/.test(modText)) tags.add('Life');
+  if (/\bmana\b/.test(modText)) tags.add('Mana');
+  if (/\benergy shield\b/.test(modText)) tags.add('Energy Shield');
+  if (/\barmou?r\b/.test(withoutArmourReferences(modText))) tags.add('Armour');
+  if (/\bevasion\b/.test(modText)) tags.add('Evasion');
+
   // Offense
-  if (/critical|crit/.test(fullText)) tags.add('Critical');
-  if (/attack speed|attacks per second/.test(fullText)) tags.add('Attack Speed');
-  if (/cast speed/.test(fullText)) tags.add('Cast Speed');
-  if (/increased damage|more damage/.test(fullText)) tags.add('Damage');
-  if (/accuracy/.test(fullText)) tags.add('Accuracy');
-  
+  if (/\bcritical\b|\bcrit\b/.test(modText)) tags.add('Critical');
+  if (/\battack(?:\s+and\s+cast)?\s+speed\b|\battacks per second\b/.test(modText)) tags.add('Attack Speed');
+  if (/\bcast speed\b/.test(modText)) tags.add('Cast Speed');
+  if (/\b(?:increased|more) damage\b/.test(modText)) tags.add('Damage');
+  if (/\baccuracy\b/.test(modText)) tags.add('Accuracy');
+
   // Utility
-  if (/movement speed/.test(fullText)) tags.add('Movement');
-  if (/resistance|resist/.test(fullText)) tags.add('Resistances');
-  if (/minion|summon/.test(fullText)) tags.add('Minions');
-  if (/curse/.test(fullText)) tags.add('Curses');
-  if (/aura/.test(fullText)) tags.add('Auras');
-  if (/flask/.test(fullText)) tags.add('Flasks');
-  if (/charge/.test(fullText)) tags.add('Charges');
-  if (/leech/.test(fullText)) tags.add('Leech');
-  if (/block/.test(fullText)) tags.add('Block');
-  
+  if (/\bmovement speed\b/.test(modText)) tags.add('Movement');
+  if (/\bresistances?\b|\bresist(ed)?\b/.test(modText)) tags.add('Resistances');
+  if (catId !== 'maps' && MINION_MOD_PATTERN.test(modText)) tags.add('Minions');
+  if (/\bcurses?\b|\bcursed\b|\bhex(es|ed)?\b/.test(modText)) tags.add('Curses');
+  if (/\bauras?\b/.test(modText)) tags.add('Auras');
+  if (/\bflasks?\b/.test(modText)) tags.add('Flasks');
+  if (/\bcharges?\b/.test(modText)) tags.add('Charges');
+  if (/\bleech(ed|es|ing)?\b/.test(modText)) tags.add('Leech');
+  if (/\bblock(ed|ing|s)?\b/.test(modText.replace(/\bstun and block recovery\b/g, ''))) tags.add('Block');
+
   // Skills
-  if (/spell/.test(fullText)) tags.add('Spell');
-  if (/melee/.test(fullText)) tags.add('Melee');
-  if (/projectile|bow/.test(fullText)) tags.add('Projectile');
-  if (/area/.test(fullText)) tags.add('Area');
-  if (/totem/.test(fullText)) tags.add('Totems');
-  if (/trap/.test(fullText)) tags.add('Traps');
-  if (/mine/.test(fullText)) tags.add('Mines');
-  
+  if (/\bspells?\b/.test(modText)) tags.add('Spell');
+  if (/\bmelee\b/.test(modText)) tags.add('Melee');
+  if (/\b(projectiles?|arrows?|bows?)\b/.test(modText)) tags.add('Projectile');
+  if (/\barea of effect\b|\barea damage\b|\barea skills?\b|\bchilling areas?\b|\bin (?:a smaller|an|its) area\b/.test(modText)) tags.add('Area');
+  if (/\btotems?\b/.test(modText)) tags.add('Totems');
+  if (/\btraps?\b/.test(modText)) tags.add('Traps');
+  if (/\bmines?\b/.test(modText)) tags.add('Mines');
+
   return Array.from(tags).sort((a, b) => a.localeCompare(b));
 }
 
@@ -265,10 +236,17 @@ export function render(): void {
   
   // Build categories dropdown options
   const categoryOptions = ['<option value="all">All Categories</option>'];
+  const validCategoryIds = new Set<string>();
   if (state.payload) {
     state.payload.categories.forEach(cat => {
-      categoryOptions.push(`<option value="${cat.id}">${cat.name} (${cat.total || cat.items.length})</option>`);
+      validCategoryIds.add(cat.id);
+      categoryOptions.push(
+        `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.name)} (${cat.items.length})</option>`
+      );
     });
+  }
+  if (selectedCategoryId !== 'all' && !validCategoryIds.has(selectedCategoryId)) {
+    selectedCategoryId = 'all';
   }
   
   // Build UI
@@ -343,21 +321,26 @@ export function render(): void {
   };
   
   let updateListFrame = 0;
-  const RENDER_BATCH_SIZE = 24;
-  const RENDER_TIME_BUDGET = 12;
   let renderToken = 0;
   let searchDebounce: number | undefined;
   const SEARCH_DEBOUNCE_MS = 120;
 
-  const scheduleUpdateList = () => {
-    if (updateListFrame) {
-      cancelAnimationFrame(updateListFrame);
-    }
-    updateListFrame = requestAnimationFrame(() => {
-      updateListFrame = 0;
-      updateList();
-    });
+  const isActive = () => container.isConnected && panel.style.display !== 'none';
+  const scheduleUpdateList = (delay = 0) => {
+    // Stop the current batch queue even while a new search is debouncing.
+    ++renderToken;
+    window.clearTimeout(searchDebounce);
+    if (updateListFrame) cancelAnimationFrame(updateListFrame);
+    const requestUpdate = () => {
+      updateListFrame = requestAnimationFrame(updateList);
+    };
+    if (delay) searchDebounce = window.setTimeout(requestUpdate, delay);
+    else requestUpdate();
   };
+
+  setTimeout(() => {
+    if (isActive()) panel.scrollTop = 0;
+  }, 10);
 
   // Render filter chips
   const renderFilterChips = (visibleItems: PreparedUnique[] = state.prepared) => {
@@ -372,18 +355,28 @@ export function render(): void {
       });
     });
     
-    // Filter tags that have counts
-    const tagsWithCounts = sortedTags.filter(tag => (tagCounts[tag] || 0) > 0);
-    
+    // Filter tags that have counts or are currently active
+    const tagsWithCounts = sortedTags.filter(tag => (tagCounts[tag] || 0) > 0 || selectedFilters.has(tag));
+
     // Calculate if we need Show More button (approx 3 rows = ~21 tags @ 11px font with typical tag lengths)
     const MAX_TAGS_COLLAPSED = 21;
-    const tagsToShow = (tagsExpanded || tagsWithCounts.length <= MAX_TAGS_COLLAPSED) ? tagsWithCounts : tagsWithCounts.slice(0, MAX_TAGS_COLLAPSED);
-    const needsShowMore = tagsWithCounts.length > MAX_TAGS_COLLAPSED;
-    
+    let tagsToShow: string[];
+    if (tagsExpanded || tagsWithCounts.length <= MAX_TAGS_COLLAPSED) {
+      tagsToShow = tagsWithCounts;
+    } else {
+      const collapsed = tagsWithCounts.slice(0, MAX_TAGS_COLLAPSED);
+      const shownSet = new Set(collapsed);
+      const hiddenActive = tagsWithCounts.filter(tag => selectedFilters.has(tag) && !shownSet.has(tag));
+      tagsToShow = [...collapsed, ...hiddenActive];
+    }
+    const hiddenCount = tagsWithCounts.length - tagsToShow.length;
+    const needsShowMore = hiddenCount > 0 || (tagsExpanded && tagsWithCounts.length > MAX_TAGS_COLLAPSED);
+
     tagsToShow.forEach(tag => {
       const count = tagCounts[tag] || 0;
       const isActive = selectedFilters.has(tag);
       const chip = document.createElement('div');
+      chip.dataset.tag = tag;
       chip.textContent = `${tag} (${count})`;
       
       // Apply individual style properties to preserve user font scaling
@@ -419,7 +412,7 @@ export function render(): void {
     // Show More/Less button
     if (needsShowMore) {
       const showMoreBtn = document.createElement('div');
-      showMoreBtn.textContent = tagsExpanded ? 'Show Less' : `Show More (${tagsWithCounts.length - MAX_TAGS_COLLAPSED} more)`;
+      showMoreBtn.textContent = tagsExpanded ? 'Show Less' : `Show More (${hiddenCount} more)`;
       // Apply individual style properties to preserve user font scaling
       showMoreBtn.style.cursor = 'pointer';
       showMoreBtn.style.userSelect = 'none';
@@ -451,8 +444,10 @@ export function render(): void {
   
   // Update items list
   const updateList = () => {
+    updateListFrame = 0;
+    if (!isActive()) return;
     const query = searchValue.trim().toLowerCase();
-    const token = ++renderToken;
+    const token = renderToken;
 
     const categoryLabelsShort: Record<string, string> = {
       WeaponUnique: 'Weapon',
@@ -472,10 +467,11 @@ export function render(): void {
     });
 
     container.innerHTML = '';
+    const total = state.prepared.length;
 
     if (!filtered.length) {
       container.innerHTML = `<div class='no-mods'>No uniques found</div>`;
-      countEl.textContent = '0 uniques';
+      countEl.textContent = `0 / ${total} uniques`;
       renderFilterChips([]);
       return;
     }
@@ -492,8 +488,7 @@ export function render(): void {
     const fragment = document.createDocumentFragment();
     const sortedCategories = Array.from(groups.keys()).sort();
 
-    type RenderQueueEntry = { grid: HTMLElement; items: PreparedUnique[] };
-    const renderQueue: RenderQueueEntry[] = [];
+    const renderQueue: CardGrid<PreparedUnique>[] = [];
 
     sortedCategories.forEach((catId) => {
       const items = groups.get(catId)!;
@@ -514,49 +509,27 @@ export function render(): void {
       grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(280px, 1fr))';
       grid.style.gap = '14px';
 
-      renderQueue.push({ grid, items: items.slice() });
+      renderQueue.push({ grid, items });
 
       section.appendChild(grid);
       fragment.appendChild(section);
     });
 
     container.appendChild(fragment);
-    countEl.textContent = `${filtered.length} uniques`;
+    countEl.textContent = filtered.length === total ? `${total} uniques` : `${filtered.length} / ${total} uniques`;
     renderFilterChips(filtered);
 
-    const finalize = () => {
-      if (token !== renderToken) return;
-      bindImageFallback(
-        container,
+    fillCardGrids(
+      renderQueue,
+      entry => buildItemCard(entry.item),
+      batch => bindImageFallback(
+        batch,
         'img.unique-img',
         `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`,
         0.55
-      );
-    };
-
-    const processQueue = () => {
-      if (token !== renderToken) return;
-      const start = performance.now();
-      while (renderQueue.length && performance.now() - start < RENDER_TIME_BUDGET) {
-        const entry = renderQueue[0];
-        let processed = 0;
-        while (entry.items.length && processed < RENDER_BATCH_SIZE) {
-          const next = entry.items.shift()!;
-          entry.grid.appendChild(buildItemCard(next.item));
-          processed++;
-        }
-        if (!entry.items.length) {
-          renderQueue.shift();
-        }
-      }
-      if (renderQueue.length && token === renderToken) {
-        requestAnimationFrame(processQueue);
-      } else if (token === renderToken) {
-        finalize();
-      }
-    };
-
-    requestAnimationFrame(processQueue);
+      ),
+      () => token === renderToken && isActive()
+    );
   };
   
   // Build individual item card
@@ -579,30 +552,10 @@ export function render(): void {
       card.style.borderColor = 'var(--border-color)';
     });
     
-    const modLines = item.explicitMods || [];
-    
-    // Extract descriptions from mods FIRST (before displaying)
-    const descriptions: string[] = [];
-    const cleanedModLines = modLines.map(mod => {
-      let cleanMod = mod;
-      const matches = mod.match(/\([^)]{15,}\)/g);
-      if (matches) {
-        matches.forEach(match => {
-          if (/\b(You|While|Grants|Elusive|your|you|if|when|the|The|are|have|is|cannot|grants|Cannot)\b/.test(match)) {
-            descriptions.push(match.replace(/[()]/g, '').trim());
-            cleanMod = cleanMod.replace(match, '').replace(/\s*•\s*$/, '').replace(/\s+$/, '').trim();
-          }
-        });
-      }
-      
-      if (/^(Cannot|Grants|You|While|Enemies|Minions)\b/i.test(cleanMod) && !/\d/.test(cleanMod)) {
-        descriptions.push(cleanMod);
-        cleanMod = '';
-      }
-      
-      return cleanMod;
-    }).filter(m => m.length > 0);
-    
+    const implicit = modifierNotes(item.implicitMods);
+    const { lines: cleanedModLines, notes } = modifierNotes(item.explicitMods);
+    const descriptions = Array.from(new Set([...implicit.notes, ...notes]));
+
     // Header with image and title
     const header = document.createElement('div');
     header.style.display = 'flex';
@@ -679,7 +632,7 @@ export function render(): void {
       
       // Create tooltip
       const tooltip = document.createElement('div');
-      tooltip.style.position = 'absolute';
+      tooltip.style.position = 'fixed';
       tooltip.style.display = 'none';
       tooltip.style.background = 'rgba(20,20,20,0.95)';
       tooltip.style.border = '1px solid rgba(255,152,0,0.5)';
@@ -692,7 +645,7 @@ export function render(): void {
       tooltip.style.pointerEvents = 'none';
       tooltip.style.whiteSpace = 'pre-wrap';
       tooltip.innerHTML = descriptions.map(d => `• ${escapeHtml(d)}`).join('\n\n');
-      document.body.appendChild(tooltip);
+      header.appendChild(tooltip);
       
       detailsChip.addEventListener('mouseenter', (e: MouseEvent) => {
         const rect = detailsChip.getBoundingClientRect();
@@ -705,19 +658,18 @@ export function render(): void {
         tooltip.style.display = 'none';
       });
       
-      // Cleanup
-      card.addEventListener('DOMNodeRemoved', () => {
-        if (tooltip.parentNode) {
-          tooltip.parentNode.removeChild(tooltip);
-        }
-      });
-      
       header.appendChild(detailsChip);
     }
     
     card.appendChild(header);
     
-    // Mods section (using cleaned mods without descriptions)
+    if (implicit.lines.length) {
+      const block = document.createElement('div');
+      block.style.cssText = 'font-size:13px;line-height:1.5;color:var(--text-secondary);border-bottom:1px solid var(--border-color);padding-bottom:6px';
+      block.innerHTML = implicit.lines.map(line => highlightNumbers(escapeHtml(line))).join('<br>');
+      card.appendChild(block);
+    }
+
     const mods = document.createElement('div');
     mods.style.fontSize = '13px';
     mods.style.lineHeight = '1.5';
@@ -775,21 +727,15 @@ export function render(): void {
   
   searchInput.addEventListener('input', () => {
     searchValue = searchInput.value;
-    if (searchDebounce) {
-      window.clearTimeout(searchDebounce);
-    }
-    searchDebounce = window.setTimeout(() => {
-      scheduleUpdateList();
-    }, SEARCH_DEBOUNCE_MS);
+    scheduleUpdateList(SEARCH_DEBOUNCE_MS);
   });
   
   clearButton.addEventListener('click', () => {
     searchValue = '';
     searchInput.value = '';
-    if (searchDebounce) {
-      window.clearTimeout(searchDebounce);
-      searchDebounce = undefined;
-    }
+    selectedCategoryId = 'all';
+    categorySelect.value = 'all';
+    selectedFilters.clear();
     scheduleUpdateList();
   });
   

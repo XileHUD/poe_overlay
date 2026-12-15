@@ -137,7 +137,7 @@
       "group": "Oshabi Bloodline",
       "mods": [
         "+20 to Maximum Rage",
-        "Lose all Rage on reaching Maximum Rage and gain Wild Savageryfor 1 second per 10 Rage lost this way",
+        "Lose all Rage on reaching Maximum Rage and gain Wild Savagery for 1 second per 10 Rage lost this way",
         "(Every Rage grants 1% more Attack Damage. Maximum Rage is 30. Lose 10 Rage per second if you have not been Hit or gained Rage in the last 2 seconds)",
         "(Wild Savagery grants 100% increased Physical Damage, 10% increased Action Speed, Hits ignore Enemy Physical Damage Reduction and Cannot be Stunned)"
       ],
@@ -561,8 +561,6 @@
       "group": "Olroth Bloodline",
       "mods": [
         "Trigger Level 20 Ward Shatter when your Ward Breaks",
-        "has trigger when ward breaks [1]",
-        "track ward broken in the past 2 seconds [1]",
         "(Explodes when your Ward is broken, dealing Physical Spell Damage around you equal to a percentage of your Ward and inflicting Enervation on Hit, a debuff that lowers Movement Speed by 20% and prevents Life and Energy Shield Recovery for 4 seconds)"
       ],
       "imageLocal": "bloodline-passives/volatile_runes.webp"
@@ -721,8 +719,7 @@
       "group": "Farrul Bloodline",
       "mods": [
         "Minions have 25% increased maximum Life",
-        "Maximum number of Raised Spectres is 1",
-        "can see monster type beasts [1]"
+        "Maximum number of Raised Spectres is 1"
       ],
       "imageLocal": "bloodline-passives/maximum_spectres_and_minion_life.webp"
     },
@@ -744,7 +741,6 @@
       "mods": [
         "Grants Level 1 Embrace Madness Skill",
         "While affected by Glorious Madness, inflict Mania on nearby Enemies every second",
-        "unique insanity do weird things [1]",
         "(Grants Glorious Madness. While under Glorious Madness gain a random Touched Debuff every 2 seconds. Using this skill again will remove Glorious Madness and the Touched Debuffs it inflicts, but you will be unable to Embrace Madness again until the cooldown expires)",
         "(Mania applies 4% increased Damage taken, 2% reduced Action Speed and 10% reduced Life and Energy Shield Recovery Rate for 15 seconds, and can be inflicted up to 15 times)"
       ],
@@ -769,7 +765,6 @@
       "group": "Delirious Bloodline",
       "mods": [
         "Grants Level 20 Misty Reflection Skill",
-        "unique insanity do weird things [1]",
         "(Dash backwards, leaving a short-lived mist copy of yourself that Taunts nearby Enemies for a short duration. The copy can be damaged by Enemies, and copies that are killed by an Enemy will apply a debuff in an area that makes affected targets take 30% increased Damage and deal 30% less Damage for 4 seconds)"
       ],
       "imageLocal": "bloodline-passives/it_wasnt_me.webp"
@@ -794,8 +789,7 @@
       "mods": [
         "Take 40% less Damage from Hits",
         "Four seconds after each Hit you take, lose Life equal to 40% of the Damage taken from that Hit",
-        "Non-Cluster, Non-Passage Jewels Socketed in your Passive Skill Tree have no effect",
-        "unique insanity do weird things [1]"
+        "Non-Cluster, Non-Passage Jewels Socketed in your Passive Skill Tree have no effect"
       ],
       "imageLocal": "bloodline-passives/that_didnt_happen.webp"
     },

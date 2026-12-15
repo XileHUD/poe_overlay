@@ -7,9 +7,9 @@
     "Cost": "(15-27) Mana",
     "Cast Time": "0.75 sec",
     "Critical Strike Chance": "6.00%",
-    "Effectiveness of Added Damage": "(470-570)%",
+    "Effectiveness of Added Damage": "(520-630)%",
     "Requires Level": "28",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "28",
     "Item class": "Skill Gem",
     "Metadata ID": "Metadata/Items/Gems/SkillGemPenanceBrand"
@@ -21,9 +21,9 @@
       "Str": "29",
       "Int": "42",
       "Mana": "15",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "177, 265",
-      "Experience": "199,345"
+      "Added Damage effectiveness (%)": "520",
+      "Physical hit": "194, 292",
+      "Experience": "199345"
     },
     {
       "Level": "2",
@@ -31,9 +31,9 @@
       "Str": "32",
       "Int": "46",
       "Mana": "15",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "219, 328",
-      "Experience": "285,815"
+      "Added Damage effectiveness (%)": "530",
+      "Physical hit": "241, 361",
+      "Experience": "285815"
     },
     {
       "Level": "3",
@@ -41,9 +41,9 @@
       "Str": "35",
       "Int": "50",
       "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "269, 404",
-      "Experience": "401,344"
+      "Added Damage effectiveness (%)": "530",
+      "Physical hit": "296, 445",
+      "Experience": "401344"
     },
     {
       "Level": "4",
@@ -51,9 +51,9 @@
       "Str": "37",
       "Int": "54",
       "Mana": "17",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "330, 495",
-      "Experience": "554,379"
+      "Added Damage effectiveness (%)": "540",
+      "Physical hit": "363, 545",
+      "Experience": "554379"
     },
     {
       "Level": "5",
@@ -61,19 +61,19 @@
       "Str": "40",
       "Int": "58",
       "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "403, 604",
-      "Experience": "477,437"
+      "Added Damage effectiveness (%)": "550",
+      "Physical hit": "443, 665",
+      "Experience": "477437"
     },
     {
       "Level": "6",
       "Requires Level": "42",
       "Str": "42",
-      "Int": "61",
+      "Int": "60",
       "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "459, 689",
-      "Experience": "583,786"
+      "Added Damage effectiveness (%)": "550",
+      "Physical hit": "505, 758",
+      "Experience": "583786"
     },
     {
       "Level": "7",
@@ -81,9 +81,9 @@
       "Str": "44",
       "Int": "63",
       "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "523, 784",
-      "Experience": "710,359"
+      "Added Damage effectiveness (%)": "560",
+      "Physical hit": "575, 862",
+      "Experience": "710359"
     },
     {
       "Level": "8",
@@ -91,19 +91,19 @@
       "Str": "46",
       "Int": "66",
       "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "594, 891",
-      "Experience": "1,355,511"
+      "Added Damage effectiveness (%)": "560",
+      "Physical hit": "653, 980",
+      "Experience": "1355511"
     },
     {
       "Level": "9",
       "Requires Level": "48",
       "Str": "48",
-      "Int": "69",
+      "Int": "68",
       "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "674, 1011",
-      "Experience": "1,138,877"
+      "Added Damage effectiveness (%)": "570",
+      "Physical hit": "741, 1112",
+      "Experience": "1138877"
     },
     {
       "Level": "10",
@@ -111,9 +111,9 @@
       "Str": "49",
       "Int": "71",
       "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "764, 1146",
-      "Experience": "1,368,233"
+      "Added Damage effectiveness (%)": "570",
+      "Physical hit": "840, 1260",
+      "Experience": "1368233"
     },
     {
       "Level": "11",
@@ -121,9 +121,9 @@
       "Str": "51",
       "Int": "74",
       "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "865, 1297",
-      "Experience": "1,638,338"
+      "Added Damage effectiveness (%)": "580",
+      "Physical hit": "951, 1427",
+      "Experience": "1638338"
     },
     {
       "Level": "12",
@@ -131,9 +131,9 @@
       "Str": "53",
       "Int": "76",
       "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "978, 1467",
-      "Experience": "1,956,648"
+      "Added Damage effectiveness (%)": "580",
+      "Physical hit": "1076, 1614",
+      "Experience": "1956648"
     },
     {
       "Level": "13",
@@ -141,9 +141,9 @@
       "Str": "55",
       "Int": "79",
       "Mana": "23",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "1105, 1658",
-      "Experience": "3,655,184"
+      "Added Damage effectiveness (%)": "590",
+      "Physical hit": "1216, 1824",
+      "Experience": "3655184"
     },
     {
       "Level": "14",
@@ -151,9 +151,9 @@
       "Str": "57",
       "Int": "82",
       "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "1248, 1872",
-      "Experience": "3,017,327"
+      "Added Damage effectiveness (%)": "590",
+      "Physical hit": "1373, 2059",
+      "Experience": "3017327"
     },
     {
       "Level": "15",
@@ -161,9 +161,9 @@
       "Str": "59",
       "Int": "84",
       "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "1408, 2111",
-      "Experience": "7,759,995"
+      "Added Damage effectiveness (%)": "600",
+      "Physical hit": "1548, 2323",
+      "Experience": "7759995"
     },
     {
       "Level": "16",
@@ -171,9 +171,9 @@
       "Str": "60",
       "Int": "87",
       "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "1586, 2380",
-      "Experience": "15,138,193"
+      "Added Damage effectiveness (%)": "600",
+      "Physical hit": "1745, 2618",
+      "Experience": "15138193"
     },
     {
       "Level": "17",
@@ -181,9 +181,9 @@
       "Str": "62",
       "Int": "90",
       "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "1787, 2680",
-      "Experience": "26,083,825"
+      "Added Damage effectiveness (%)": "610",
+      "Physical hit": "1965, 2948",
+      "Experience": "26083825"
     },
     {
       "Level": "18",
@@ -191,9 +191,9 @@
       "Str": "64",
       "Int": "92",
       "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "2010, 3016",
-      "Experience": "62,620,247"
+      "Added Damage effectiveness (%)": "620",
+      "Physical hit": "2212, 3317",
+      "Experience": "62620247"
     },
     {
       "Level": "19",
@@ -201,9 +201,9 @@
       "Str": "66",
       "Int": "95",
       "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "2261, 3391",
-      "Experience": "211,708,088"
+      "Added Damage effectiveness (%)": "620",
+      "Physical hit": "2487, 3730",
+      "Experience": "211708088"
     },
     {
       "Level": "20",
@@ -211,218 +211,217 @@
       "Str": "68",
       "Int": "98",
       "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "2541, 3811",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "2795, 4192",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Str": "",
-      "Int": "",
+      "Str": "70",
+      "Int": "100",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "2853, 4280",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "3139, 4708",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Str": "",
-      "Int": "",
+      "Str": "72",
+      "Int": "103",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "3203, 4804",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "3523, 5285",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Str": "",
-      "Int": "",
+      "Str": "73",
+      "Int": "106",
       "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "3593, 5389",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "3952, 5928",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Str": "",
-      "Int": "",
+      "Str": "75",
+      "Int": "108",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "4028, 6042",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "4431, 6646",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Str": "",
-      "Int": "",
+      "Str": "77",
+      "Int": "111",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "4514, 6771",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "4965, 7448",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Str": "",
-      "Int": "",
+      "Str": "79",
+      "Int": "113",
       "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "5056, 7583",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "5561, 8342",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Str": "",
-      "Int": "",
+      "Str": "81",
+      "Int": "116",
       "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "5660, 8490",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "6226, 9339",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Str": "",
-      "Int": "",
+      "Str": "83",
+      "Int": "119",
       "Mana": "32",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "6333, 9500",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "6967, 10450",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Str": "",
-      "Int": "",
+      "Str": "85",
+      "Int": "121",
       "Mana": "32",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "7084, 10626",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "7792, 11688",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Str": "",
-      "Int": "",
+      "Str": "86",
+      "Int": "124",
       "Mana": "33",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "7920, 11880",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "8712, 13068",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Str": "",
-      "Int": "",
+      "Str": "87",
+      "Int": "125",
       "Mana": "33",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "8373, 12559",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "9210, 13815",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Str": "",
-      "Int": "",
+      "Str": "88",
+      "Int": "127",
       "Mana": "34",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "8851, 13277",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "9736, 14604",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Str": "",
-      "Int": "",
+      "Str": "89",
+      "Int": "128",
       "Mana": "34",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "9356, 14033",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "10291, 15437",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Str": "",
-      "Int": "",
+      "Str": "90",
+      "Int": "129",
       "Mana": "34",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "9888, 14832",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "10877, 16315",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Str": "",
-      "Int": "",
+      "Str": "91",
+      "Int": "131",
       "Mana": "35",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "10450, 15674",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "11495, 17242",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Str": "",
-      "Int": "",
+      "Str": "92",
+      "Int": "132",
       "Mana": "35",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "11042, 16563",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "12146, 18220",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Str": "",
-      "Int": "",
+      "Str": "93",
+      "Int": "133",
       "Mana": "35",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "11667, 17501",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "12834, 19251",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Str": "",
-      "Int": "",
+      "Str": "94",
+      "Int": "135",
       "Mana": "35",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "12327, 18490",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "13560, 20339",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Str": "",
-      "Int": "",
+      "Str": "95",
+      "Int": "136",
       "Mana": "36",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "13022, 19534",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "14325, 21487",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Str": "",
-      "Int": "",
+      "Str": "96",
+      "Int": "137",
       "Mana": "36",
-      "Base Damage": "100%, 100%",
-      "Deals 177 to 265 Physical Damage": "13756, 20634",
+      "Added Damage effectiveness (%)": "630",
+      "Physical hit": "15132, 22698",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Creates a magical brand which can attach to a nearby enemy. It periodically activates while attached, adding energy to the branded enemy. When the branded enemy reaches 20 energy, a large explosion occurs and the brand is removed. All energy is removed from the enemy when the brand is detached.",
   "stats": [
-    "Deals (177-2541) to (265-3811) Physical Damage",
+    "Deals (194-2795) to (292-4192) Physical Damage",
     "50% of Physical Damage Converted to Lightning Damage",
     "Activates every 0.1 seconds while Attached",
     "Increases and Reductions to Cast Speed also apply to this Skill's Activation frequency",
-    "30% less Damage with Ailments",
     "Can be Detached for a total Duration of 6.00 seconds"
   ],
   "gemDescription": "Creates a magical brand which can attach to a nearby enemy. It periodically activates while attached, adding energy to the branded enemy. When the branded enemy reaches 20 energy, a large explosion occurs and the brand is removed. All energy is removed from the enemy when the brand is detached.",
@@ -430,7 +429,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "Deals +(0.5-10)% more Damage with Hits against Branded Enemy",
+      "text": "Deals +(0-15)% more Damage with Hits against Branded Enemy",
       "values": []
     }
   ]

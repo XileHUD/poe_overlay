@@ -1,3 +1,6 @@
+import { withoutArmourReferences, withoutFiringVerbs } from "../../shared/effectText";
+import { gameText } from "../../shared/gameText";
+import { catalogHelp } from "../../shared/catalogError";
 // Augments module: encapsulates augment crafting UI (Runes/Idols/Thesis - refactored to grid + shared image fallback)
 import { applyFilterChipChrome, type ChipChrome } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
@@ -68,28 +71,43 @@ function setCraftingTabActive(): void {
   document.body.classList.add("crafting-mode");
 }
 
+function augmentEffectText(e: Augment): string {
+  return (e.implicitMods || [])
+    .map((line) => {
+      const m = line.match(/^([^:]+):\s*(.*)$/);
+      if (!m) return line;
+      if (/^(?:Limited to|Bonded)$/i.test(m[1].trim())) return '';
+      return m[2].trim();
+    })
+    .filter(Boolean)
+    .join(' ');
+}
+
 function deriveTags(e: Augment): string[] {
-  const text = `${e.name||''} ${(e.implicitMods||[]).join(' ')}`;
+  const text = augmentEffectText(e);
   const tags = new Set<string>();
-  if(/Damage/i.test(text)) tags.add('Damage');
-  if(/Ailment|Bleed|Ignite|Chill|Freeze|Shock|Poison|Stun|Electrocute/i.test(text)) tags.add('Ailments');
-  if(/Attribute|Strength|Dexterity|Intelligence/i.test(text)) tags.add('Attributes');
-  if(/Energy Shield|\bES\b/i.test(text)) tags.add('Energy Shield');
-  if(/Armour|Armor|Evasion/i.test(text)) tags.add('Defences');
-  if(/\bLife\b/i.test(text)) tags.add('Life');
-  if(/\bMana\b/i.test(text)) tags.add('Mana');
-  if(/\bFire\b/i.test(text)) tags.add('Fire');
-  if(/\bCold\b/i.test(text)) tags.add('Cold');
-  if(/Lightning|Electrocute/i.test(text)) tags.add('Lightning');
-  if(/\bChaos\b/i.test(text)) tags.add('Chaos');
-  if(/Resist/i.test(text)) tags.add('Resistances');
-  if(/Projectile/i.test(text)) tags.add('Projectile');
-  if(/\bArea\b/i.test(text)) tags.add('Area');
-  if(/Critical/i.test(text)) tags.add('Critical');
-  if(/Cast|Spell/i.test(text)) tags.add('Spell');
-  if(/\bAttack\b/i.test(text)) tags.add('Attack');
-  if(/Minion/i.test(text)) tags.add('Minion');
-  if(/Trap|Totem|Trigger/i.test(text)) tags.add('Mechanics');
+  if (/\bDamage\b/i.test(text)) tags.add('Damage');
+  if (/\b(?:Ailments?|Bleed(?:ing|s)?|Ignit(?:e|ed|es|ing)|Chill(?:ed|ing|s)?|Freez(?:e|es|ing)|Frozen|Shock(?:ed|ing|s)?|Poison(?:ed|ing|s)?|Stun(?:ned|ning|s)?|Electrocut(?:e|ed|es|ing))\b/i.test(text)) tags.add('Ailments');
+  if (/\b(?:Attributes?|Strength|Dexterity|Intelligence)\b/i.test(text)) tags.add('Attributes');
+  if (/\bEnergy Shield\b|\bES\b/i.test(text)) tags.add('Energy Shield');
+  const defensiveStats = withoutArmourReferences(text).replace(
+    /\b(?:broken|breaks?(?:\s+\d+%\s+increased)?)\s+armou?r\b/gi, ' '
+  );
+  if (/\b(?:Armour|Armor|Evasion)\b/i.test(defensiveStats)) tags.add('Defences');
+  if (/\bLife\b/i.test(text)) tags.add('Life');
+  if (/\bMana\b/i.test(text)) tags.add('Mana');
+  if (/\bFire\b/i.test(withoutFiringVerbs(text))) tags.add('Fire');
+  if (/\bCold\b/i.test(text)) tags.add('Cold');
+  if (/\b(?:Lightning|Electrocut(?:e|ed|es|ing))\b/i.test(text)) tags.add('Lightning');
+  if (/\bChaos\b/i.test(text)) tags.add('Chaos');
+  if (/\bResist(?:ance|ances|s|ed|ing)?\b/i.test(text)) tags.add('Resistances');
+  if (/\bProjectiles?\b/i.test(text)) tags.add('Projectile');
+  if (/\bArea\b/i.test(text)) tags.add('Area');
+  if (/\bCritical(?:ly)?\b/i.test(text)) tags.add('Critical');
+  if (/\b(?:Cast(?:ing)?|Spells?)\b/i.test(text)) tags.add('Spell');
+  if (/\bAttacks?\b/i.test(text)) tags.add('Attack');
+  if (/\bMinions?\b/i.test(text)) tags.add('Minion');
+  if (/\b(?:Traps?|Totems?|Triggers?|Triggered|Triggering)\b/i.test(text)) tags.add('Mechanics');
   return [...tags];
 }
 
@@ -103,18 +121,23 @@ export async function show(): Promise<void> {
     const api = (window as any).electronAPI;
     const data = await (api.getAugments ? api.getAugments() : api.getSocketables());
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Augments (${data?.error||'unknown'})<br><span style='color:var(--text-muted); font-size:11px;'>Run collector scraper</span></div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Augments. ${catalogHelp()}</div>`;
       return;
     }
     render(data.augments || data.socketables || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Augments</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Augments. ${catalogHelp()}</div>`;
   }
 }
 
 export function render(list: Augment[]): void {
   const panel = ensurePanel();
-  state.cache = [...(list||[])];
+  state.selectedTags.clear();
+  // Keep search, tag counts and cards on the same readable text.
+  state.cache = (list || []).map(entry => ({
+    ...entry,
+    implicitMods: (entry.implicitMods || []).map(formatAugmentMod).filter(Boolean),
+  }));
   // annotate tags & counts
   state.tagCounts = {};
   state.cache.forEach(e=>{
@@ -174,6 +197,17 @@ export function render(list: Augment[]): void {
 
   function matchTags(e: Augment){ if(!state.selectedTags.size) return true; const lc=((e as any).__tags||[]).map((t:string)=>t.toLowerCase()); return [...state.selectedTags].every(t=> lc.includes(t)); }
 
+  function formatAugmentMod(raw: string): string {
+    let text = (raw || '').replace(/<a[^>]*>(.*?)<\/a>/g, '$1').trim();
+    if (!text) return '';
+    // Match internal stats before gameText unwraps bracketed links and values.
+    text = text.replace(/\s*,\s*display additional socketable mods for idols\s*\[\d+\]\s*$/i, '');
+    text = text.replace(/\s*,\s*local maximum mods allowed\s*\+\s*\[\d+\]\s*$/i, '');
+    text = text.replace(/\bcompanions gain onslaught when you parry\s*\[\d+\]/i, 'Companions gain Onslaught when you Parry');
+    text = gameText(text).trim();
+    return text === 'Bonded' ? 'Bonded:' : text;
+  }
+
   function highlight(s: string): string { return (s||"")
       .replace(/(\d+\s*[–-]\s*\d+)/g,'<span class="mod-value">$1</span>')
       .replace(/(?<![A-Za-z0-9])([+\-]?\d+)(?![A-Za-z0-9])/g,'<span class="mod-value">$1</span>')
@@ -199,7 +233,8 @@ export function render(list: Augment[]): void {
       card.style.flexDirection = 'column';
       card.style.gap = '4px';
       card.style.height = '100%';
-      const modsHtml = (e.implicitMods && e.implicitMods.length) ? `<div style='font-size:11px;'>${e.implicitMods.map((m)=>highlight(m.replace(/<a[^>]*>(.*?)<\/a>/g,'$1'))).join('<br>')}</div>` : '';
+      const cleanedMods = e.implicitMods || [];
+      const modsHtml = cleanedMods.length ? `<div style='font-size:11px;'>${cleanedMods.map((m)=>highlight(m)).join('<br>')}</div>` : '';
       const stackInfo = (e.stack_current!=null || e.stack_max!=null) ? `<div style='font-size:11px; color:var(--text-muted);'>Stack: ${e.stack_current ?? '?'} / ${e.stack_max ?? '?'}</div>` : '';
       const levelInfo = (e.level_req!=null) ? `<div style='font-size:11px; color:var(--text-muted);'>Requires Level ${e.level_req}</div>` : '';
     const origPath = e.imageLocal || e.image || '';
@@ -231,7 +266,7 @@ export async function reload(): Promise<void> {
   try {
     const api = (window as any).electronAPI;
     const data = await (api.getAugments ? api.getAugments() : api.getSocketables());
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Augments (${data?.error||'unknown'})</div>`; return; }
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Augments. ${catalogHelp(data?.error)}</div>`; return; }
     render(data.augments || data.socketables || []);
-  } catch { panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed</div>`; }
+  } catch { panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed. ${catalogHelp()}</div>`; }
 }

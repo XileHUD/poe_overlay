@@ -178,6 +178,116 @@
       ]
     },
     {
+      "slug": "reforge_a_rare_item_with_random_modifiers_including_a_minion_modifier",
+      "description": "Reforge a Rare item with random modifiers, including a Minion modifier",
+      "action": "Reforge",
+      "tags": [
+        "Minion"
+      ],
+      "costs": [
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 200,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 3,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "reforge_a_rare_item_with_random_modifiers_including_a_elemental_modifier",
+      "description": "Reforge a Rare item with random modifiers, including a Elemental modifier",
+      "action": "Reforge",
+      "tags": [
+        "Elemental"
+      ],
+      "costs": [
+        {
+          "name": "Wild Crystallised Lifeforce",
+          "slug": "Wild_Crystallised_Lifeforce",
+          "amount": 200,
+          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 1,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "reforge_a_rare_item_with_random_modifiers_including_a_attribute_modifier",
+      "description": "Reforge a Rare item with random modifiers, including a Attribute modifier",
+      "action": "Reforge",
+      "tags": [
+        "Attribute"
+      ],
+      "costs": [
+        {
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 200,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 2,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "reforge_a_rare_item_with_random_modifiers_including_a_mana_modifier",
+      "description": "Reforge a Rare item with random modifiers, including a Mana modifier",
+      "action": "Reforge",
+      "tags": [
+        "Mana"
+      ],
+      "costs": [
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 200,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 2,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "reforge_a_rare_item_with_random_modifiers_including_a_drop_modifier",
+      "description": "Reforge a Rare item with random modifiers, including a Drop modifier",
+      "action": "Reforge",
+      "tags": [
+        "Drop"
+      ],
+      "costs": [
+        {
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 200,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 1,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
       "slug": "reforge_a_rare_item_being_more_likely_to_receive_the_same_modifier_types",
       "description": "Reforge a Rare item, being more likely to receive the same modifier types",
       "action": "Reforge",
@@ -295,6 +405,19 @@
       ]
     },
     {
+      "slug": "change_a_stack_of_league_specific_astrolabes_into_a_different_type_of_league_spe",
+      "description": "Change a stack of League-Specific Astrolabes into a different type of League-Specific Astrolabe. Cost is proportional to stack size.",
+      "action": "Change",
+      "costs": [
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 400,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+        }
+      ]
+    },
+    {
       "slug": "change_a_divination_card_into_another_random_divination_card",
       "description": "Change a Divination Card into another random Divination Card",
       "action": "Change",
@@ -317,9 +440,15 @@
       ],
       "costs": [
         {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+        },
+        {
           "name": "Wild Crystallised Lifeforce",
           "slug": "Wild_Crystallised_Lifeforce",
-          "amount": 500,
+          "amount": 300,
           "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
         }
       ]
@@ -334,9 +463,15 @@
       ],
       "costs": [
         {
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
           "name": "Wild Crystallised Lifeforce",
           "slug": "Wild_Crystallised_Lifeforce",
-          "amount": 500,
+          "amount": 300,
           "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
         }
       ]
@@ -351,10 +486,16 @@
       ],
       "costs": [
         {
-          "name": "Vivid Crystallised Lifeforce",
-          "slug": "Vivid_Crystallised_Lifeforce",
-          "amount": 500,
-          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+          "name": "Wild Crystallised Lifeforce",
+          "slug": "Wild_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
         }
       ]
     },
@@ -370,8 +511,14 @@
         {
           "name": "Vivid Crystallised Lifeforce",
           "slug": "Vivid_Crystallised_Lifeforce",
-          "amount": 500,
+          "amount": 300,
           "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
         }
       ]
     },
@@ -385,10 +532,16 @@
       ],
       "costs": [
         {
-          "name": "Primal Crystallised Lifeforce",
-          "slug": "Primal_Crystallised_Lifeforce",
-          "amount": 500,
-          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+          "name": "Wild Crystallised Lifeforce",
+          "slug": "Wild_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
         }
       ]
     },
@@ -404,72 +557,188 @@
         {
           "name": "Primal Crystallised Lifeforce",
           "slug": "Primal_Crystallised_Lifeforce",
-          "amount": 500,
+          "amount": 300,
           "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
-        }
-      ]
-    },
-    {
-      "slug": "enchant_a_flask_with_a_modifier_that_grants_increased_duration_the_magnitude_of_",
-      "description": "Enchant a Flask with a modifier that grants increased Duration. The magnitude of this effect decreases with each use",
-      "action": "Enchant",
-      "tags": [
-        "Enchanted"
-      ],
-      "costs": [
-        {
-          "name": "Wild Crystallised Lifeforce",
-          "slug": "Wild_Crystallised_Lifeforce",
-          "amount": 800,
-          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
-        }
-      ]
-    },
-    {
-      "slug": "enchant_a_flask_with_a_modifier_that_grants_increased_maximum_charges_the_magnit",
-      "description": "Enchant a Flask with a modifier that grants increased Maximum Charges. The magnitude of this effect decreases with each use",
-      "action": "Enchant",
-      "tags": [
-        "Enchanted"
-      ],
-      "costs": [
-        {
-          "name": "Wild Crystallised Lifeforce",
-          "slug": "Wild_Crystallised_Lifeforce",
-          "amount": 800,
-          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
-        }
-      ]
-    },
-    {
-      "slug": "enchant_a_flask_with_a_modifier_that_grants_increased_effect_the_magnitude_of_th",
-      "description": "Enchant a Flask with a modifier that grants increased Effect. The magnitude of this effect decreases with each use",
-      "action": "Enchant",
-      "tags": [
-        "Enchanted"
-      ],
-      "costs": [
+        },
         {
           "name": "Vivid Crystallised Lifeforce",
           "slug": "Vivid_Crystallised_Lifeforce",
-          "amount": 800,
+          "amount": 300,
           "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
         }
       ]
     },
     {
-      "slug": "enchant_a_flask_with_a_modifier_that_grants_reduced_charges_used_the_magnitude_o",
-      "description": "Enchant a Flask with a modifier that grants reduced Charges used. The magnitude of this effect decreases with each use",
-      "action": "Enchant",
+      "slug": "change_a_modifier_that_grants_cold_damage_into_a_similar_tier_modifier_that_gran",
+      "description": "Change a modifier that grants Cold Damage into a similar-tier modifier that grants Fire Damage",
+      "action": "Change",
       "tags": [
-        "Enchanted"
+        "Cold",
+        "Fire"
       ],
       "costs": [
         {
           "name": "Primal Crystallised Lifeforce",
           "slug": "Primal_Crystallised_Lifeforce",
-          "amount": 800,
+          "amount": 300,
           "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Wild Crystallised Lifeforce",
+          "slug": "Wild_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 1,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "change_a_modifier_that_grants_lightning_damage_into_a_similar_tier_modifier_that",
+      "description": "Change a modifier that grants Lightning Damage into a similar-tier modifier that grants Fire Damage",
+      "action": "Change",
+      "tags": [
+        "Lightning",
+        "Fire"
+      ],
+      "costs": [
+        {
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Wild Crystallised Lifeforce",
+          "slug": "Wild_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 1,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "change_a_modifier_that_grants_fire_damage_into_a_similar_tier_modifier_that_gran",
+      "description": "Change a modifier that grants Fire Damage into a similar-tier modifier that grants Cold Damage",
+      "action": "Change",
+      "tags": [
+        "Fire",
+        "Cold"
+      ],
+      "costs": [
+        {
+          "name": "Wild Crystallised Lifeforce",
+          "slug": "Wild_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 1,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "change_a_modifier_that_grants_lightning_damage_into_a_similar_tier_modifier_that_37",
+      "description": "Change a modifier that grants Lightning Damage into a similar-tier modifier that grants Cold Damage",
+      "action": "Change",
+      "tags": [
+        "Lightning",
+        "Cold"
+      ],
+      "costs": [
+        {
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 1,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "change_a_modifier_that_grants_fire_damage_into_a_similar_tier_modifier_that_gran_38",
+      "description": "Change a modifier that grants Fire Damage into a similar-tier modifier that grants Lightning Damage",
+      "action": "Change",
+      "tags": [
+        "Fire",
+        "Lightning"
+      ],
+      "costs": [
+        {
+          "name": "Wild Crystallised Lifeforce",
+          "slug": "Wild_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 1,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
+        }
+      ]
+    },
+    {
+      "slug": "change_a_modifier_that_grants_cold_damage_into_a_similar_tier_modifier_that_gran_39",
+      "description": "Change a modifier that grants Cold Damage into a similar-tier modifier that grants Lightning Damage",
+      "action": "Change",
+      "tags": [
+        "Cold",
+        "Lightning"
+      ],
+      "costs": [
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 300,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
+          "amount": 1,
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
         }
       ]
     },
@@ -513,19 +782,6 @@
       ]
     },
     {
-      "slug": "change_a_stack_of_sacrifice_or_mortal_fragments_into_other_random_fragments_of_t",
-      "description": "Change a stack of Sacrifice or Mortal Fragments into other random Fragments of that type. Cost is proportional to stack size.",
-      "action": "Change",
-      "costs": [
-        {
-          "name": "Primal Crystallised Lifeforce",
-          "slug": "Primal_Crystallised_Lifeforce",
-          "amount": 500,
-          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
-        }
-      ]
-    },
-    {
       "slug": "change_a_stack_of_fragments_of_terror_or_emptiness_into_the_other_fragment_or_ch",
       "description": "Change a stack of Fragments of Terror or Emptiness into the other Fragment. Or change a stack of Fragments of Shape or Knowledge into the other Fragment. Cost is proportional to stack size.",
       "action": "Change",
@@ -544,10 +800,22 @@
       "action": "Sacrifice",
       "costs": [
         {
+          "name": "Wild Crystallised Lifeforce",
+          "slug": "Wild_Crystallised_Lifeforce",
+          "amount": 1000,
+          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+        },
+        {
           "name": "Vivid Crystallised Lifeforce",
           "slug": "Vivid_Crystallised_Lifeforce",
-          "amount": 1500,
+          "amount": 1000,
           "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
+        },
+        {
+          "name": "Primal Crystallised Lifeforce",
+          "slug": "Primal_Crystallised_Lifeforce",
+          "amount": 1000,
+          "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
         }
       ]
     },
@@ -706,8 +974,8 @@
       ]
     },
     {
-      "slug": "enchant_a_melee_weapon_quality_does_not_increase_its_physical_damage_has_1_weapo",
-      "description": "Enchant a Melee Weapon. Quality does not increase its Physical Damage, has +1 Weapon Range per 10% Quality",
+      "slug": "enchant_a_melee_weapon_quality_does_not_increase_its_physical_damage_has_0_1_met",
+      "description": "Enchant a Melee Weapon. Quality does not increase its Physical Damage, has +0.1 metres to Weapon Range per 10% Quality",
       "action": "Enchant",
       "tags": [
         "Enchanted"
@@ -802,21 +1070,21 @@
       ]
     },
     {
-      "slug": "reforge_the_colour_of_a_random_socket_on_an_item_turning_it_white",
-      "description": "Reforge the colour of a random socket on an item, turning it White",
-      "action": "Reforge",
+      "slug": "transform_a_support_gem_to_be_a_random_support_gem_of_the_same_colour",
+      "description": "Transform a Support Gem to be a random Support Gem of the same colour",
+      "action": "Transform",
       "costs": [
         {
-          "name": "Wild Crystallised Lifeforce",
-          "slug": "Wild_Crystallised_Lifeforce",
-          "amount": 12500,
-          "imageLocal": "crafting/horticrafting/wild_crystallised_lifeforce.webp"
+          "name": "Vivid Crystallised Lifeforce",
+          "slug": "Vivid_Crystallised_Lifeforce",
+          "amount": 500,
+          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
         },
         {
-          "name": "Sacred Crystallised Lifeforce",
-          "slug": "Sacred_Crystallised_Lifeforce",
+          "name": "Crystallised Rancour",
+          "slug": "Crystallised_Rancour",
           "amount": 1,
-          "imageLocal": "crafting/horticrafting/sacred_crystallised_lifeforce.webp"
+          "imageLocal": "crafting/horticrafting/crystallised_rancour.webp"
         }
       ]
     },
@@ -1053,25 +1321,6 @@
           "slug": "Primal_Crystallised_Lifeforce",
           "amount": 20000,
           "imageLocal": "crafting/horticrafting/primal_crystallised_lifeforce.webp"
-        },
-        {
-          "name": "Sacred Crystallised Lifeforce",
-          "slug": "Sacred_Crystallised_Lifeforce",
-          "amount": 1,
-          "imageLocal": "crafting/horticrafting/sacred_crystallised_lifeforce.webp"
-        }
-      ]
-    },
-    {
-      "slug": "synthesise_an_item_giving_random_synthesised_implicits_cannot_be_used_on_unique_",
-      "description": "Synthesise an item, giving random Synthesised implicits. Cannot be used on Unique, Influenced, Synthesised or Fractured items",
-      "action": "Synthesise",
-      "costs": [
-        {
-          "name": "Vivid Crystallised Lifeforce",
-          "slug": "Vivid_Crystallised_Lifeforce",
-          "amount": 5000,
-          "imageLocal": "crafting/horticrafting/vivid_crystallised_lifeforce.webp"
         },
         {
           "name": "Sacred Crystallised Lifeforce",

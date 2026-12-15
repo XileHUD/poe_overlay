@@ -1,333 +1,395 @@
 {
   "name": "Earthbreaker Support",
   "slug": "Earthbreaker_Support",
-  "metadata": {},
+  "metadata": {
+    "Tags": "Attack, Melee, Slam, AoE, Support, Totem, Legacy",
+    "Level": "(1-20)",
+    "Icon": "|",
+    "Cost & Reservation Multiplier": "200%",
+    "Requires Level": "8",
+    "Usage": "Link this support to a compatible skill to modify that skill.",
+    "Item class": "Support Gem",
+    "Acquisition": "Legacy entry. No longer available.",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemEarthbreaker"
+  },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "8",
       "Str": "18",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "",
-      "Experience": "3,231"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "8",
+      "More Totem Damage (%)": "0",
+      "Experience": "3231"
     },
     {
       "Level": "2",
       "Requires Level": "10",
       "Str": "21",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "1",
-      "Experience": "9,569"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "10",
+      "More Totem Damage (%)": "1",
+      "Experience": "9569"
     },
     {
       "Level": "3",
       "Requires Level": "13",
       "Str": "25",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "2",
-      "Experience": "28,189"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "13",
+      "More Totem Damage (%)": "2",
+      "Experience": "28189"
     },
     {
       "Level": "4",
       "Requires Level": "17",
       "Str": "31",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "3",
-      "Experience": "59,146"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "17",
+      "More Totem Damage (%)": "3",
+      "Experience": "59146"
     },
     {
       "Level": "5",
       "Requires Level": "21",
       "Str": "37",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "4",
-      "Experience": "111,192"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "21",
+      "More Totem Damage (%)": "4",
+      "Experience": "111192"
     },
     {
       "Level": "6",
       "Requires Level": "25",
       "Str": "43",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "5",
-      "Experience": "193,800"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "25",
+      "More Totem Damage (%)": "5",
+      "Experience": "193800"
     },
     {
       "Level": "7",
       "Requires Level": "29",
       "Str": "49",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "6",
-      "Experience": "320,280"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "29",
+      "More Totem Damage (%)": "6",
+      "Experience": "320280"
     },
     {
       "Level": "8",
       "Requires Level": "33",
       "Str": "55",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "7",
-      "Experience": "507,839"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "33",
+      "More Totem Damage (%)": "7",
+      "Experience": "507839"
     },
     {
       "Level": "9",
       "Requires Level": "37",
       "Str": "61",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "8",
-      "Experience": "554,379"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "37",
+      "More Totem Damage (%)": "8",
+      "Experience": "554379"
     },
     {
       "Level": "10",
       "Requires Level": "40",
       "Str": "66",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "9",
-      "Experience": "755,049"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "40",
+      "More Totem Damage (%)": "9",
+      "Experience": "755049"
     },
     {
       "Level": "11",
       "Requires Level": "43",
       "Str": "70",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "10",
-      "Experience": "1,016,533"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "43",
+      "More Totem Damage (%)": "10",
+      "Experience": "1016533"
     },
     {
       "Level": "12",
       "Requires Level": "46",
       "Str": "75",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "11",
-      "Experience": "1,898,602"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "46",
+      "More Totem Damage (%)": "11",
+      "Experience": "1898602"
     },
     {
       "Level": "13",
       "Requires Level": "49",
       "Str": "79",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "12",
-      "Experience": "1,964,019"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "49",
+      "More Totem Damage (%)": "12",
+      "Experience": "1964019"
     },
     {
       "Level": "14",
       "Requires Level": "52",
       "Str": "84",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "13",
-      "Experience": "2,573,731"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "52",
+      "More Totem Damage (%)": "13",
+      "Experience": "2573731"
     },
     {
       "Level": "15",
       "Requires Level": "55",
       "Str": "88",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "14",
-      "Experience": "7,610,839"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "55",
+      "More Totem Damage (%)": "14",
+      "Experience": "7610839"
     },
     {
       "Level": "16",
       "Requires Level": "58",
       "Str": "93",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "15",
-      "Experience": "13,436,884"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "58",
+      "More Totem Damage (%)": "15",
+      "Experience": "13436884"
     },
     {
       "Level": "17",
       "Requires Level": "61",
       "Str": "97",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "16",
-      "Experience": "25,050,611"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "61",
+      "More Totem Damage (%)": "16",
+      "Experience": "25050611"
     },
     {
       "Level": "18",
       "Requires Level": "64",
       "Str": "102",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "17",
-      "Experience": "43,867,388"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "64",
+      "More Totem Damage (%)": "17",
+      "Experience": "43867388"
     },
     {
       "Level": "19",
       "Requires Level": "67",
       "Str": "106",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "18",
-      "Experience": "242,078,618"
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "67",
+      "More Totem Damage (%)": "18",
+      "Experience": "242078618"
     },
     {
       "Level": "20",
       "Requires Level": "70",
       "Str": "111",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "19",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "70",
+      "More Totem Damage (%)": "19",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "20",
+      "Str": "114",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "72",
+      "More Totem Damage (%)": "20",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "21",
+      "Str": "117",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "74",
+      "More Totem Damage (%)": "21",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "22",
+      "Str": "120",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "76",
+      "More Totem Damage (%)": "22",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "23",
+      "Str": "123",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "78",
+      "More Totem Damage (%)": "23",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "24",
+      "Str": "126",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "80",
+      "More Totem Damage (%)": "24",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "25",
+      "Str": "129",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "82",
+      "More Totem Damage (%)": "25",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "26",
+      "Str": "132",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "84",
+      "More Totem Damage (%)": "26",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "27",
+      "Str": "135",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "86",
+      "More Totem Damage (%)": "27",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "28",
+      "Str": "138",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "88",
+      "More Totem Damage (%)": "28",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "29",
+      "Str": "141",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "90",
+      "More Totem Damage (%)": "29",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "29",
+      "Str": "142",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "91",
+      "More Totem Damage (%)": "29",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "30",
+      "Str": "144",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "92",
+      "More Totem Damage (%)": "30",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "30",
+      "Str": "145",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "93",
+      "More Totem Damage (%)": "30",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "31",
+      "Str": "147",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "94",
+      "More Totem Damage (%)": "31",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "31",
+      "Str": "148",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "95",
+      "More Totem Damage (%)": "31",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "32",
+      "Str": "150",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "96",
+      "More Totem Damage (%)": "32",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "32",
+      "Str": "151",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "97",
+      "More Totem Damage (%)": "32",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "33",
+      "Str": "153",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "98",
+      "More Totem Damage (%)": "33",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "33",
+      "Str": "154",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "99",
+      "More Totem Damage (%)": "33",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Str": "",
-      "Base Damage": "100%, 100%",
-      "Supported Skills deal #% more Damage": "34",
+      "Str": "156",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Totem level": "100",
+      "More Totem Damage (%)": "34",
       "Experience": ""
     }
   ],
-  "description": "",
-  "stats": [],
+  "description": "Supports slam skills, causing them to summon an ancestor totem that uses the skill for you while you're near it. Being near it grants you increased area of effect for melee skills.",
+  "stats": [
+    "Supported Skills will summon a Totem which uses that Skill",
+    "Totem lasts 12 seconds",
+    "Supported Skills have 50% increased Totem Placement speed",
+    "Supported Skills have 30% less Attack Speed",
+    "Totem level (8-70)",
+    "Supported Skills deal (0-19)% more Totem Damage"
+  ],
   "gemDescription": "Supports slam skills, causing them to summon an ancestor totem that uses the skill for you while you're near it. Being near it grants you increased area of effect for melee skills.",
   "explicitMods": [],
   "modDescriptions": [],
-  "qualityMods": []
+  "qualityMods": [
+    {
+      "text": "(0-10)% increased Totem Damage",
+      "values": []
+    }
+  ]
 }

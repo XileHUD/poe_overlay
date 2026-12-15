@@ -579,7 +579,7 @@ function renderPanel(): void {
           <div id="voriciError" style="display:none; color:var(--accent-red); font-size:12px;"></div>
         </div>
         <div id="voriciSubtitle" style="font-size:12px; color:var(--text-secondary);"></div>
-        <div id="voriciGemWarning" style="display:none; font-size:12px; color:var(--accent-orange);">Socketed gems detected. Remove gems before recoloring or you may brick them.</div>
+        <div id="voriciGemWarning" style="display:none; font-size:12px; color:var(--accent-orange);">Socketed gems detected. Remove gems and re-copy the item for accurate attribute requirements and recoloring odds.</div>
       </div>
       
       <div class="vorici-section" style="display:flex; flex-direction:column; gap:8px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:6px; padding:12px;">
@@ -629,7 +629,7 @@ function renderPanel(): void {
       
       <div class="vorici-section" style="display:flex; flex-direction:column; gap:10px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:6px; padding:12px;">
         <div id="voriciProbSummary" style="font-size:14px; font-weight:600;">Chance: N/A</div>
-        <div id="voriciProbDetails" style="font-size:12px; color:var(--text-secondary);">Probabilities pending input.</div>
+        <div id="voriciProbDetails" style="font-size:12px; color:var(--text-secondary);">Enter socket count and desired colors.</div>
         <div id="voriciCraftTable" style="margin-top:8px;"></div>
       </div>
     </div>
@@ -748,7 +748,7 @@ function updateOutputs(): void {
   const chance = combinationProbability(state.red, state.green, state.blue, probs, state.sockets);
   
   if (elements.probDetails) {
-    elements.probDetails.textContent = `Per-socket weights → R ${formatPercent(probs.red)}, G ${formatPercent(probs.green)}, B ${formatPercent(probs.blue)}`;
+    elements.probDetails.textContent = `Per-socket chance → R ${formatPercent(probs.red)}, G ${formatPercent(probs.green)}, B ${formatPercent(probs.blue)}`;
   }
   
   if (elements.probSummary) {

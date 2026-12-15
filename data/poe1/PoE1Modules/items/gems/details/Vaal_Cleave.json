@@ -2,313 +2,385 @@
   "name": "Vaal Cleave",
   "slug": "Vaal_Cleave",
   "metadata": {
-    "Tags": "Attack, AoE, Vaal, Duration, Melee",
+    "Tags": "Attack, AoE, Melee, Vaal, Duration",
     "Level": "(1-20)",
     "Souls Per Use": "25",
-    "Can Store": "3 Use(s)",
+    "Can Store": "3 uses",
     "Soul Gain Prevention": "4 sec",
     "Attack Speed": "80% of base",
-    "Attack Damage": "(179-511)% of base",
-    "Effectiveness of Added Damage": "(179-511)%",
-    "Info 9": "Corrupted",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted",
+    "Attack Damage": "(288-727)% of base",
+    "Effectiveness of Added Damage": "(288-727)%",
+    "Requires Level": "1",
+    "Requires": "One Hand Sword, Thrusting One Hand Sword, One Hand Axe, Two Hand Sword, Two Hand Axe",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "1",
-    "Vaal Cleave can drop from the Vaal Vessels found in Vaal side areas , or by corrupting CleaveCleaveAttack, AoE, MeleeLevel": "(1-20)Cost: (7-13) ManaAttack Speed: 80% of baseAttack Damage: (179-511)% of baseEffectiveness of Added Damage: (179-511)%AoE Radius: 20The character swings their weapon (or both weapons if dual wielding) in an arc, damaging monsters in an area in front of them. Only works with Axes and Swords.When Dual Wielding, Deals 60% Damage from each Weapon combined+(0-1) metre to radius Additional Effects From 1-20% Quality: +0.1 metres to radius per Nearby Enemy, up to a maximum of +1 metrePlace into an item socket of the right colour to gain this skill. Right click to remove from a socket. .",
-    "Info 14": "Attack , AoE , Melee",
-    "Cost": "(7-13) Mana",
-    "AoE Radius": "20",
-    "Info 17": "The character swings their weapon (or both weapons if dual wielding) in an arc, damaging monsters in an area in front of them. Only works with Axes and Swords.",
-    "Info 18": "When Dual Wielding, Deals 60% Damage from each Weapon combined",
-    "Info 19": "+(0-1) metre to radius",
-    "Additional Effects From 1-20% Quality": "+0.1 metres to radius per Nearby Enemy, up to a maximum of +1 metre",
-    "Info 21": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
     "Item class": "Skill Gem",
+    "Acquisition": "Vaal gem. Obtainable from Vaal Vessels in Vaal side areas.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemVaalCleave"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "1",
-      "Base Damage": "211.2%, 211.2%",
-      "# metres to radius": "0",
-      "Experience": ""
+      "Str": "0",
+      "Dex": "0",
+      "Base Damage (%)": "287.5",
+      "Radius bonus (m)": "1.5",
+      "Experience": "70"
     },
     {
       "Level": "2",
       "Requires Level": "2",
-      "Base Damage": "224.2%, 224.2%",
-      "# metres to radius": "0.1",
-      "Experience": ""
+      "Str": "0",
+      "Dex": "0",
+      "Base Damage (%)": "301.9",
+      "Radius bonus (m)": "1.5",
+      "Experience": "308"
     },
     {
       "Level": "3",
       "Requires Level": "4",
-      "Base Damage": "238.5%, 238.5%",
-      "# metres to radius": "0.1",
-      "Experience": ""
+      "Str": "0",
+      "Dex": "0",
+      "Base Damage (%)": "317",
+      "Radius bonus (m)": "1.6",
+      "Experience": "1554"
     },
     {
       "Level": "4",
       "Requires Level": "7",
-      "Base Damage": "254%, 254%",
-      "# metres to radius": "0.2",
-      "Experience": ""
+      "Str": "14",
+      "Dex": "0",
+      "Base Damage (%)": "332.8",
+      "Radius bonus (m)": "1.6",
+      "Experience": "6667"
     },
     {
       "Level": "5",
       "Requires Level": "11",
-      "Base Damage": "270.9%, 270.9%",
-      "# metres to radius": "0.2",
-      "Experience": ""
+      "Str": "19",
+      "Dex": "0",
+      "Base Damage (%)": "349.5",
+      "Radius bonus (m)": "1.7",
+      "Experience": "26047"
     },
     {
       "Level": "6",
       "Requires Level": "16",
-      "Base Damage": "289.6%, 289.6%",
-      "# metres to radius": "0.3",
-      "Experience": ""
+      "Str": "26",
+      "Dex": "18",
+      "Base Damage (%)": "366.9",
+      "Radius bonus (m)": "1.7",
+      "Experience": "49725"
     },
     {
       "Level": "7",
       "Requires Level": "20",
-      "Base Damage": "308.5%, 308.5%",
-      "# metres to radius": "0.3",
-      "Experience": ""
+      "Str": "31",
+      "Dex": "22",
+      "Base Damage (%)": "385.3",
+      "Radius bonus (m)": "1.8",
+      "Experience": "95714"
     },
     {
       "Level": "8",
       "Requires Level": "24",
-      "Base Damage": "328.3%, 328.3%",
-      "# metres to radius": "0.4",
-      "Experience": ""
+      "Str": "37",
+      "Dex": "25",
+      "Base Damage (%)": "404.5",
+      "Radius bonus (m)": "1.8",
+      "Experience": "169595"
     },
     {
       "Level": "9",
       "Requires Level": "28",
-      "Base Damage": "349.6%, 349.6%",
-      "# metres to radius": "0.4",
-      "Experience": ""
+      "Str": "42",
+      "Dex": "29",
+      "Base Damage (%)": "424.8",
+      "Radius bonus (m)": "1.9",
+      "Experience": "283759"
     },
     {
       "Level": "10",
       "Requires Level": "32",
-      "Base Damage": "372%, 372%",
-      "# metres to radius": "0.5",
-      "Experience": ""
+      "Str": "47",
+      "Dex": "33",
+      "Base Damage (%)": "446",
+      "Radius bonus (m)": "1.9",
+      "Experience": "453996"
     },
     {
       "Level": "11",
       "Requires Level": "36",
-      "Base Damage": "395.5%, 395.5%",
-      "# metres to radius": "0.5",
-      "Experience": ""
+      "Str": "52",
+      "Dex": "36",
+      "Base Damage (%)": "468.3",
+      "Radius bonus (m)": "2",
+      "Experience": "703128"
     },
     {
       "Level": "12",
       "Requires Level": "40",
-      "Base Damage": "420.5%, 420.5%",
-      "# metres to radius": "0.6",
-      "Experience": ""
+      "Str": "58",
+      "Dex": "40",
+      "Base Damage (%)": "491.7",
+      "Radius bonus (m)": "2",
+      "Experience": "1061223"
     },
     {
       "Level": "13",
       "Requires Level": "44",
-      "Base Damage": "446.9%, 446.9%",
-      "# metres to radius": "0.6",
-      "Experience": ""
+      "Str": "63",
+      "Dex": "44",
+      "Base Damage (%)": "516.3",
+      "Radius bonus (m)": "2.1",
+      "Experience": "2065870"
     },
     {
       "Level": "14",
       "Requires Level": "48",
-      "Base Damage": "474.8%, 474.8%",
-      "# metres to radius": "0.7",
-      "Experience": ""
+      "Str": "68",
+      "Dex": "48",
+      "Base Damage (%)": "542.1",
+      "Radius bonus (m)": "2.1",
+      "Experience": "2507110"
     },
     {
       "Level": "15",
       "Requires Level": "52",
-      "Base Damage": "504.2%, 504.2%",
-      "# metres to radius": "0.7",
-      "Experience": ""
+      "Str": "74",
+      "Dex": "51",
+      "Base Damage (%)": "569.2",
+      "Radius bonus (m)": "2.2",
+      "Experience": "5798936"
     },
     {
       "Level": "16",
       "Requires Level": "56",
-      "Base Damage": "535.4%, 535.4%",
-      "# metres to radius": "0.8",
-      "Experience": ""
+      "Str": "79",
+      "Dex": "55",
+      "Base Damage (%)": "597.7",
+      "Radius bonus (m)": "2.2",
+      "Experience": "15083919"
     },
     {
       "Level": "17",
       "Requires Level": "60",
-      "Base Damage": "568%, 568%",
-      "# metres to radius": "0.8",
-      "Experience": ""
+      "Str": "84",
+      "Dex": "59",
+      "Base Damage (%)": "627.6",
+      "Radius bonus (m)": "2.3",
+      "Experience": "27792735"
     },
     {
       "Level": "18",
       "Requires Level": "64",
-      "Base Damage": "602.7%, 602.7%",
-      "# metres to radius": "0.9",
-      "Experience": ""
+      "Str": "90",
+      "Dex": "62",
+      "Base Damage (%)": "659",
+      "Radius bonus (m)": "2.3",
+      "Experience": "43869739"
     },
     {
       "Level": "19",
       "Requires Level": "67",
-      "Base Damage": "638.2%, 638.2%",
-      "# metres to radius": "0.9",
-      "Experience": ""
+      "Str": "94",
+      "Dex": "65",
+      "Base Damage (%)": "691.9",
+      "Radius bonus (m)": "2.4",
+      "Experience": "242081556"
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Base Damage": "675.7%, 675.7%",
-      "# metres to radius": "1",
+      "Str": "98",
+      "Dex": "68",
+      "Base Damage (%)": "726.5",
+      "Radius bonus (m)": "2.4",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Base Damage": "713.9%, 713.9%",
-      "# metres to radius": "1",
+      "Str": "100",
+      "Dex": "70",
+      "Base Damage (%)": "762.8",
+      "Radius bonus (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Base Damage": "754.2%, 754.2%",
-      "# metres to radius": "1.1",
+      "Str": "103",
+      "Dex": "72",
+      "Base Damage (%)": "801",
+      "Radius bonus (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Base Damage": "796.6%, 796.6%",
-      "# metres to radius": "1.1",
+      "Str": "106",
+      "Dex": "73",
+      "Base Damage (%)": "841",
+      "Radius bonus (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Base Damage": "841.3%, 841.3%",
-      "# metres to radius": "1.2",
+      "Str": "108",
+      "Dex": "75",
+      "Base Damage (%)": "883.1",
+      "Radius bonus (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Base Damage": "888.5%, 888.5%",
-      "# metres to radius": "1.2",
+      "Str": "111",
+      "Dex": "77",
+      "Base Damage (%)": "927.2",
+      "Radius bonus (m)": "2.7",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Base Damage": "937.9%, 937.9%",
-      "# metres to radius": "1.3",
+      "Str": "113",
+      "Dex": "79",
+      "Base Damage (%)": "973.6",
+      "Radius bonus (m)": "2.7",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Base Damage": "990.1%, 990.1%",
-      "# metres to radius": "1.3",
+      "Str": "116",
+      "Dex": "81",
+      "Base Damage (%)": "1022.3",
+      "Radius bonus (m)": "2.8",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Base Damage": "1045.1%, 1045.1%",
-      "# metres to radius": "1.4",
+      "Str": "119",
+      "Dex": "83",
+      "Base Damage (%)": "1073.4",
+      "Radius bonus (m)": "2.8",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Base Damage": "1103.1%, 1103.1%",
-      "# metres to radius": "1.4",
+      "Str": "121",
+      "Dex": "85",
+      "Base Damage (%)": "1127",
+      "Radius bonus (m)": "2.9",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Base Damage": "1164%, 1164%",
-      "# metres to radius": "1.5",
+      "Str": "124",
+      "Dex": "86",
+      "Base Damage (%)": "1183.4",
+      "Radius bonus (m)": "2.9",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Base Damage": "1257.8%, 1257.8%",
-      "# metres to radius": "1.5",
+      "Str": "125",
+      "Dex": "87",
+      "Base Damage (%)": "1273.6",
+      "Radius bonus (m)": "2.9",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Base Damage": "1292.4%, 1292.4%",
-      "# metres to radius": "1.5",
+      "Str": "127",
+      "Dex": "88",
+      "Base Damage (%)": "1305.5",
+      "Radius bonus (m)": "3",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Base Damage": "1327.9%, 1327.9%",
-      "# metres to radius": "1.6",
+      "Str": "128",
+      "Dex": "89",
+      "Base Damage (%)": "1338.1",
+      "Radius bonus (m)": "3",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Base Damage": "1364.2%, 1364.2%",
-      "# metres to radius": "1.6",
+      "Str": "129",
+      "Dex": "90",
+      "Base Damage (%)": "1371.6",
+      "Radius bonus (m)": "3",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Base Damage": "1401.6%, 1401.6%",
-      "# metres to radius": "1.6",
+      "Str": "131",
+      "Dex": "91",
+      "Base Damage (%)": "1405.8",
+      "Radius bonus (m)": "3",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Base Damage": "1440.1%, 1440.1%",
-      "# metres to radius": "1.7",
+      "Str": "132",
+      "Dex": "92",
+      "Base Damage (%)": "1441",
+      "Radius bonus (m)": "3.1",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Base Damage": "1479.6%, 1479.6%",
-      "# metres to radius": "1.7",
+      "Str": "133",
+      "Dex": "93",
+      "Base Damage (%)": "1477",
+      "Radius bonus (m)": "3.1",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Base Damage": "1519.9%, 1519.9%",
-      "# metres to radius": "1.7",
+      "Str": "135",
+      "Dex": "94",
+      "Base Damage (%)": "1513.9",
+      "Radius bonus (m)": "3.1",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Base Damage": "1561.5%, 1561.5%",
-      "# metres to radius": "1.8",
+      "Str": "136",
+      "Dex": "95",
+      "Base Damage (%)": "1551.8",
+      "Radius bonus (m)": "3.1",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Base Damage": "1604%, 1604%",
-      "# metres to radius": "1.8",
+      "Str": "137",
+      "Dex": "96",
+      "Base Damage (%)": "1590.6",
+      "Radius bonus (m)": "3.2",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "The character swings their weapon (or both weapons if dual wielding) in an arc, damaging monsters in an area in front of them. Killing Blows on Rare or Unique enemies grant a buff that improves Cleave for a duration. Killing Blows on Rare Enemies also steal their modifiers for a secondary duration. Only works with Axes and Swords.",
   "stats": [
     "When Dual Wielding, Deals 60% Damage from each Weapon combined",
     "Base duration is 20.00 seconds",
@@ -327,7 +399,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "+0.1 metres to radius per Nearby Enemy, up to a maximum of +1 metre",
+      "text": "+(0-0.1) metres to radius",
       "values": []
     }
   ]
