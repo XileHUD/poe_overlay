@@ -3,15 +3,14 @@
  * Provides a unified interface for all app settings.
  */
 
-import { BrowserWindow, screen, shell, dialog, app } from 'electron';
-import { createPassiveTreeWindow, sendTreeData, isTreeWindowOpen } from '../windows/levelingTreeWindow.js';
+import { BrowserWindow, ipcMain, screen, shell, dialog, app } from 'electron';
+import { createPassiveTreeWindow, sendTreeData, closeTreeWindow, isTreeWindowOpen } from '../windows/levelingTreeWindow.js';
 import { passiveTreeDiff327to328 } from '../../data/leveling-data/trees/passiveTreeDiff.js';
 import { atlasTreeDiff327to328 } from '../../data/leveling-data/trees/atlasTreeDiff.js';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import * as https from 'https';
-import { fitToWorkArea } from './windowBounds.js';
-import { registerOverlayWindow, bringToFront, withOverlayDialog } from './windowZManager.js';
+import { registerOverlayWindow, unregisterOverlayWindow } from './windowZManager.js';
 import type { SettingsService } from '../services/settingsService.js';
 import { isOverlayVersion, type OverlayVersion } from '../../types/overlayVersion.js';
 
@@ -126,7 +125,7 @@ async function handleMissingLatestYaml(event: Electron.IpcMainEvent, currentVers
       event.reply('settings-update-result', {
         available: true,
         version: github.version,
-        message: `New version available: ${github.version}. Download it from the releases page.`
+        message: `New version available: v${remoteNorm}. Download it from the releases page.`
       });
     } else {
       event.reply('settings-update-result', {
@@ -166,7 +165,6 @@ let activeSettingsWindow: BrowserWindow | null = null;
 export async function showSettingsSplash(params: SettingsSplashParams): Promise<void> {
   // If a settings window is already open, focus it instead of creating a new one
   if (activeSettingsWindow && !activeSettingsWindow.isDestroyed()) {
-    bringToFront('settings');
     activeSettingsWindow.focus();
     return;
   }
@@ -188,16 +186,44 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
   let currentOverlayVersion: OverlayVersion = isOverlayVersion(overlayVersion) ? overlayVersion : 'poe2';
 
   return new Promise((resolve) => {
-    const anchor = overlayWindow && !overlayWindow.isDestroyed()
-      ? overlayWindow.getBounds()
-      : screen.getPrimaryDisplay().workArea;
-    const area = screen.getDisplayMatching(anchor).workArea;
+    const { width, height } = screen.getPrimaryDisplay().workAreaSize;
+    const splashWidth = 1100;
+    const splashHeight = 640;
+    let initialX = Math.round(width / 2 - splashWidth / 2);
+    let initialY = Math.round(height / 2 - splashHeight / 2);
+
+    try {
+      if (overlayWindow && !overlayWindow.isDestroyed()) {
+        const overlayBounds = overlayWindow.getBounds();
+        
+        // Center the settings splash on the overlay window
+        initialX = Math.round(overlayBounds.x + overlayBounds.width / 2 - splashWidth / 2);
+        initialY = Math.round(overlayBounds.y + overlayBounds.height / 2 - splashHeight / 2);
+        
+        // Ensure it stays within screen bounds
+        const display = screen.getDisplayMatching(overlayBounds);
+        const workArea = (display.workArea || display.workAreaSize || { width, height, x: 0, y: 0 }) as any;
+        const workX = typeof workArea.x === 'number' ? workArea.x : 0;
+        const workY = typeof workArea.y === 'number' ? workArea.y : 0;
+        const workWidth = typeof workArea.width === 'number' ? workArea.width : width;
+        const workHeight = typeof workArea.height === 'number' ? workArea.height : height;
+
+        if (initialX < workX) initialX = workX + 16;
+        if (initialY < workY) initialY = workY + 16;
+        if (initialX + splashWidth > workX + workWidth) {
+          initialX = workX + workWidth - splashWidth - 16;
+        }
+        if (initialY + splashHeight > workY + workHeight) {
+          initialY = workY + workHeight - splashHeight - 16;
+        }
+      }
+    } catch {}
+
     const window = new BrowserWindow({
-      ...fitToWorkArea({
-        width: 1100, height: 640,
-        x: anchor.x + Math.round((anchor.width - 1100) / 2),
-        y: anchor.y + Math.round((anchor.height - 640) / 2)
-      }, area),
+      width: splashWidth,
+      height: splashHeight,
+      x: initialX,
+      y: initialY,
       frame: false,
       transparent: true,
       resizable: false,
@@ -218,7 +244,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     // Allow focus for this window so text inputs work properly
     try { registerOverlayWindow('settings', window, true, true); } catch {}
 
-    window.webContents.ipc.on('settings-save-overlay-version', (event, version: unknown) => {
+    ipcMain.on('settings-save-overlay-version', (event, version: unknown) => {
       try {
         if (!isOverlayVersion(version)) {
           throw new Error('Please choose a valid overlay version.');
@@ -351,7 +377,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle close button
-    window.webContents.ipc.once('settings-close', () => {
+    ipcMain.once('settings-close', () => {
       try {
         window.close();
       } catch {}
@@ -359,7 +385,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle check for updates
-    window.webContents.ipc.on('settings-check-updates', async (event) => {
+    ipcMain.on('settings-check-updates', async (event) => {
       try {
         if (autoUpdater) {
           // Check for updates with real feedback
@@ -482,8 +508,20 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
       }
     });
 
+    // Handle install update now
+    ipcMain.on('settings-install-update-now', () => {
+      try {
+        if (autoUpdater) {
+          console.log('[Settings] User requested immediate update installation');
+          autoUpdater.quitAndInstall(false, true);
+        }
+      } catch (error) {
+        console.error('[Settings] Install update failed:', error);
+      }
+    });
+
     // Handle hotkey save
-    window.webContents.ipc.on('settings-save-hotkey', (event, newKey: string) => {
+    ipcMain.on('settings-save-hotkey', (event, newKey: string) => {
       try {
         // Call the hotkey save callback with the new key
         onHotkeySave(newKey);
@@ -495,7 +533,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
   // Handle feature config
-    window.webContents.ipc.once('settings-open-features', () => {
+    ipcMain.once('settings-open-features', () => {
       try {
         window.close();
       } catch {}
@@ -505,7 +543,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle league save
-    window.webContents.ipc.on('settings-save-league', (event, league: string) => {
+    ipcMain.on('settings-save-league', (event, league: string) => {
       try {
         // Save to version-specific settings
         const leagueKey = currentOverlayVersion === 'poe1' ? 'merchantHistoryLeaguePoe1' : 'merchantHistoryLeaguePoe2';
@@ -521,7 +559,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle font size preview (live update, not saved)
-    window.webContents.ipc.on('settings-font-size-preview', (event, value: number) => {
+    ipcMain.on('settings-font-size-preview', (event, value: number) => {
       try {
         // Send to overlay window for live preview
         if (overlayWindow && !overlayWindow.isDestroyed()) {
@@ -533,7 +571,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle font size save
-    window.webContents.ipc.on('settings-font-size-save', (event, value: number) => {
+    ipcMain.on('settings-font-size-save', (event, value: number) => {
       try {
         settingsService.set('fontSize', value);
         // Also send to overlay for immediate application
@@ -547,12 +585,12 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle show overlay
-    window.webContents.ipc.on('settings-show-overlay', () => {
+    ipcMain.on('settings-show-overlay', () => {
       onShowOverlay();
     });
 
     // Handle reload data
-    window.webContents.ipc.on('settings-reload-data', (event) => {
+    ipcMain.once('settings-reload-data', (event) => {
       try {
         reloadData();
         event.reply('settings-data-reloaded', { success: true });
@@ -562,7 +600,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle open config folder
-    window.webContents.ipc.on('settings-open-folder', async () => {
+    ipcMain.once('settings-open-folder', async () => {
       try {
         await shell.openPath(getConfigDir());
       } catch (error) {
@@ -571,7 +609,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle merchant history config save
-    window.webContents.ipc.on('settings-save-merchant-history-config', (event, data: { autoFetch: boolean; interval: number }) => {
+    ipcMain.on('settings-save-merchant-history-config', (event, data: { autoFetch: boolean; interval: number }) => {
       try {
         let sanitizedInterval = 0; // 0 = smart auto
         if (data.interval > 0) {
@@ -599,7 +637,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle My Mods enabled toggle
-    window.webContents.ipc.on('settings-save-my-mods-enabled', (event, enabled: boolean) => {
+    ipcMain.on('settings-save-my-mods-enabled', (event, enabled: boolean) => {
       try {
         settingsService.set('myModsEnabled', enabled);
         
@@ -615,7 +653,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
     
     // Handle auto-update toggle
-    window.webContents.ipc.on('settings-save-auto-update', async (event, enabled: boolean) => {
+    ipcMain.on('settings-save-auto-update', (event, enabled: boolean) => {
       try {
         // Save to both PoE1 and PoE2 settings for consistency
         const poe1Settings = settingsService.get('levelingWindowPoe1') || {};
@@ -628,21 +666,21 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
         console.log('[Settings] NOTE: Restart required for auto-update changes to take effect');
         
         // Show confirmation to user
-        await withOverlayDialog(() => dialog.showMessageBox(window, {
+        dialog.showMessageBox(window, {
           type: 'info',
           title: 'Auto-Update Setting Saved',
           message: `Auto-update has been ${enabled ? 'enabled' : 'disabled'}.`,
           detail: 'This change will take effect the next time you restart XileHUD.',
           buttons: ['OK']
-        }));
+        });
       } catch (error) {
         console.error('Failed to save auto-update setting:', error);
       }
     });
 
     // Handle tree preview from settings
-    let previewWindow: BrowserWindow | undefined;
-    window.webContents.ipc.on('settings-open-tree-preview', (event) => {
+    let treeOpenedFromSettings = false;
+    ipcMain.on('settings-open-tree-preview', (event) => {
       const gameVer: 'poe1' | 'poe2' = currentOverlayVersion === 'poe1' ? 'poe1' : 'poe2';
       const treeVer = gameVer === 'poe1' ? '3_28' : '3_28'; // poe2 ignores this
       const previewSpec = {
@@ -651,32 +689,65 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
         allocatedNodes: [],
         parsedUrl: { nodes: [], version: 5, treeVersion: treeVer },
       };
-      const wasOpen = isTreeWindowOpen();
-      const tree = createPassiveTreeWindow(() => {
-        if (window.isDestroyed()) return;
+      const dispatchPreview = () => {
         sendTreeData([previewSpec], gameVer, 1, 1, false, 0, treeVer);
+      };
+      if (!isTreeWindowOpen()) {
+        treeOpenedFromSettings = true;
+        const treeWin = createPassiveTreeWindow();
+        const onReady = () => {
+          dispatchPreview();
+          event.reply('settings-tree-preview-opened');
+        };
+        ipcMain.once('tree-window-ready', onReady);
+        if (!treeWin.webContents.isLoading()) {
+          ipcMain.removeListener('tree-window-ready', onReady);
+          dispatchPreview();
+          event.reply('settings-tree-preview-opened');
+        }
+      } else {
+        // Tree is already open - just update its data
+        dispatchPreview();
         event.reply('settings-tree-preview-opened');
-      });
-      if (!wasOpen) previewWindow = tree;
+      }
     });
 
     // Handle tree diff request (3.27 -> 3.28) — static precomputed diff
-    window.webContents.ipc.on('settings-open-tree-diff', (event) => {
+    ipcMain.on('settings-open-tree-diff', (event) => {
       event.reply('settings-tree-diff-result', passiveTreeDiff327to328);
     });
 
     // Handle atlas diff request (3.27 -> 3.28) — static precomputed diff
-    window.webContents.ipc.on('settings-open-atlas-diff', (event) => {
+    ipcMain.on('settings-open-atlas-diff', (event) => {
       event.reply('settings-atlas-diff-result', atlasTreeDiff327to328);
     });
 
     window.on('closed', () => {
       // Close tree window if it was opened by settings preview
-      if (previewWindow && !previewWindow.isDestroyed()) previewWindow.close();
+      if (treeOpenedFromSettings && isTreeWindowOpen()) {
+        closeTreeWindow();
+      }
 
       // Clear the active settings window reference
       activeSettingsWindow = null;
       
+      // Unregister from window manager to prevent stale window references
+      unregisterOverlayWindow('settings');
+      
+      // Cleanup IPC handlers
+      ipcMain.removeAllListeners('settings-check-updates');
+      ipcMain.removeAllListeners('settings-font-size-preview');
+      ipcMain.removeAllListeners('settings-font-size-save');
+      ipcMain.removeAllListeners('settings-save-hotkey');
+      ipcMain.removeAllListeners('settings-show-overlay');
+      ipcMain.removeAllListeners('settings-save-overlay-version');
+      ipcMain.removeAllListeners('settings-save-league');
+      ipcMain.removeAllListeners('settings-save-merchant-history-config');
+      ipcMain.removeAllListeners('settings-save-my-mods-enabled');
+      ipcMain.removeAllListeners('settings-save-auto-update');
+      ipcMain.removeAllListeners('settings-open-tree-preview');
+      ipcMain.removeAllListeners('settings-open-tree-diff');
+      ipcMain.removeAllListeners('settings-open-atlas-diff');
       resolve();
     });
   });
@@ -1757,9 +1828,9 @@ function buildSettingsSplashHtml(
     <div class="setting-item">
       <div class="setting-label">
         <span class="setting-label-text">Reload Data</span>
-        <span class="setting-label-desc">Refresh JSON data from disk</span>
+        <span class="setting-label-desc">Refresh item and modifier lists from your local files.</span>
       </div>
-      <button class="btn btn-orange" id="reloadDataBtn">Reload JSON</button>
+      <button class="btn btn-orange" id="reloadDataBtn">Reload Data</button>
     </div>
     <div id="dataReloadStatus" class="data-reload-status"></div>
   </div>
@@ -1977,7 +2048,7 @@ function buildSettingsSplashHtml(
         const installNowBtn = document.getElementById('installNowBtn');
         
         if (result.version && latestVersionDisplay) {
-          latestVersionDisplay.textContent = 'Latest: v' + result.version;
+          latestVersionDisplay.textContent = 'Latest: v' + String(result.version).replace(/^v/i, '');
           latestVersionDisplay.style.color = result.available ? 'var(--accent-orange)' : 'var(--accent-green)';
         }
         
@@ -2323,7 +2394,7 @@ function buildSettingsSplashHtml(
       
       ipcRenderer.on('settings-data-reloaded', (event, result) => {
         reloadDataBtn.disabled = false;
-        reloadDataBtn.textContent = 'Reload JSON';
+        reloadDataBtn.textContent = 'Reload Data';
         
         dataReloadStatus.className = 'data-reload-status';
         

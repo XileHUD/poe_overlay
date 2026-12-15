@@ -10,6 +10,8 @@ import * as path from 'path';
 import { shell } from 'electron';
 
 export interface HistoryEntry {
+  item_id?: string;
+  itemId?: string;
   time?: number | string;
   listedAt?: number | string;
   date?: number | string;
@@ -75,10 +77,10 @@ export class MerchantHistoryCleanupService {
   /**
    * Helper: Generate unique key using item_id + time (same as historyFetch.ts)
    */
-  private static getEntryKey(entry: any): string {
-    const itemId = entry.item_id || entry.itemId || '';
-    const time = entry.time || entry.ts || '';
-    return `${itemId}##${time}`;
+  private static getEntryKey(entry: HistoryEntry): string | undefined {
+    const id = entry.item_id || entry.itemId || entry.item?.id || entry.data?.item?.id;
+    const time = entry.time || entry.ts;
+    return id && time ? `${id}##${time}` : undefined;
   }
 
   /**
@@ -132,61 +134,26 @@ export class MerchantHistoryCleanupService {
 
       const totalBefore = store.entries.length;
 
-      // Build map of entries by unique key (item_id + time)
-      const entryMap = new Map<string, any[]>();
-      
+      // A missing ID or time is not evidence of a duplicate. Keep those sales in place.
+      const positions = new Map<string, number>();
+      const deduplicated: HistoryEntry[] = [];
+      const merged = new Set<number>();
       for (const entry of store.entries) {
         const key = this.getEntryKey(entry);
-        if (!key || key === '##') {
-          // Skip entries without proper ID/time (very old format)
+        const index = key ? positions.get(key) : undefined;
+        if (index === undefined) {
+          if (key) positions.set(key, deduplicated.length);
+          deduplicated.push(entry);
           continue;
         }
-        
-        if (!entryMap.has(key)) {
-          entryMap.set(key, []);
+        if (!this.isValidEntry(deduplicated[index]) && this.isValidEntry(entry)) {
+          deduplicated[index] = entry;
         }
-        entryMap.get(key)!.push(entry);
+        if (this.isValidEntry(deduplicated[index])) merged.add(index);
       }
-
-      // Process duplicates: Keep complete version, remove incomplete
-      const deduplicated: any[] = [];
-      let mergedCount = 0;
-      let removedCount = 0;
-
-      for (const [key, entries] of entryMap) {
-        if (entries.length === 1) {
-          // No duplicate - keep as is
-          deduplicated.push(entries[0]);
-        } else {
-          // Duplicates found - apply smart merge logic
-          console.log(`[HistoryCleanup] Found ${entries.length} duplicates for key: ${key}`);
-          
-          // Separate complete and incomplete entries
-          const completeEntries = entries.filter(e => this.isValidEntry(e));
-          const incompleteEntries = entries.filter(e => !this.isValidEntry(e));
-          
-          if (completeEntries.length > 0) {
-            // Keep first complete entry
-            deduplicated.push(completeEntries[0]);
-            mergedCount++;
-            removedCount += entries.length - 1;
-            
-            if (incompleteEntries.length > 0) {
-              console.log(`[HistoryCleanup]   → Keeping complete, removing ${incompleteEntries.length} incomplete`);
-            }
-            if (completeEntries.length > 1) {
-              console.log(`[HistoryCleanup]   → Multiple complete entries, keeping first`);
-            }
-          } else {
-            // All incomplete - keep first one
-            deduplicated.push(incompleteEntries[0]);
-            removedCount += entries.length - 1;
-            console.log(`[HistoryCleanup]   → All incomplete, keeping first`);
-          }
-        }
-      }
-
+      const mergedCount = merged.size;
       const totalAfter = deduplicated.length;
+      const removedCount = totalBefore - totalAfter;
 
       // If nothing changed, return early
       if (removedCount === 0) {
@@ -299,26 +266,16 @@ export class MerchantHistoryCleanupService {
    * Find all merchant history files in the config directory
    */
   private static findAllHistoryFiles(configDir: string): string[] {
-    try {
-      if (!fs.existsSync(configDir)) {
-        return [];
-      }
-
-      const files = fs.readdirSync(configDir);
-      return files
-        .filter(file => file.startsWith('merchant-history-') && file.endsWith('.json'))
-        .filter(file => !file.includes('-backup-')) // Exclude backup files
-        .map(file => path.join(configDir, file));
-    } catch (error) {
-      console.error('[HistoryCleanup] Failed to find history files:', error);
-      return [];
-    }
+    if (!fs.existsSync(configDir)) return [];
+    return fs.readdirSync(configDir)
+      .filter(file => /^merchant-history-poe[12]-.+\.json$/.test(file) && !file.includes('-backup-'))
+      .map(file => path.join(configDir, file));
   }
 
   /**
-   * Clean all league history files (creates backup for each)
+   * Preview or clean all league files using identical matching rules.
    */
-  static async cleanupAllLeagues(configDir: string): Promise<{
+  static async cleanupAllLeagues(configDir: string, dryRun = false): Promise<{
     success: boolean;
     results: Array<{ file: string; result: CleanupResult }>;
     totalRemoved: number;
@@ -328,19 +285,10 @@ export class MerchantHistoryCleanupService {
     try {
       const historyFiles = this.findAllHistoryFiles(configDir);
 
-      if (historyFiles.length === 0) {
-        return {
-          success: true,
-          results: [],
-          totalRemoved: 0,
-          totalMerged: 0,
-          error: 'No history files found'
-        };
-      }
-
       const results: Array<{ file: string; result: CleanupResult }> = [];
       let totalRemoved = 0;
       let totalMerged = 0;
+      let failed = false;
 
       for (const historyFile of historyFiles) {
         const fileName = path.basename(historyFile);
@@ -352,7 +300,8 @@ export class MerchantHistoryCleanupService {
         console.log(`[HistoryCleanup] Processing ${fileName}...`);
 
         // Use the main cleanupHistory function
-        const result = await this.cleanupHistory(configDir, league, false);
+        const result = await this.cleanupHistory(configDir, league, dryRun);
+        if (!result.success) failed = true;
         
         if (result.removedCount > 0 || result.mergedCount > 0) {
           results.push({ file: fileName, result });
@@ -362,7 +311,7 @@ export class MerchantHistoryCleanupService {
       }
 
       return {
-        success: true,
+        success: !failed,
         results,
         totalRemoved,
         totalMerged
@@ -376,59 +325,6 @@ export class MerchantHistoryCleanupService {
         totalMerged: 0,
         error: error instanceof Error ? error.message : String(error)
       };
-    }
-  }
-
-  /**
-   * Scan all league history files for invalid entries
-   */
-  static async scanAllLeagues(configDir: string): Promise<{
-    files: Array<{
-      fileName: string;
-      totalEntries: number;
-      invalidEntries: number;
-      validEntries: number;
-    }>;
-    totalInvalid: number;
-  }> {
-    try {
-      const historyFiles = this.findAllHistoryFiles(configDir);
-      const files: Array<{
-        fileName: string;
-        totalEntries: number;
-        invalidEntries: number;
-        validEntries: number;
-      }> = [];
-      let totalInvalid = 0;
-
-      for (const historyFile of historyFiles) {
-        const fileName = path.basename(historyFile);
-
-        try {
-          const fileContent = fs.readFileSync(historyFile, 'utf8');
-          const store: HistoryStore = JSON.parse(fileContent);
-
-          if (!store.entries || store.entries.length === 0) {
-            continue;
-          }
-
-          const totalEntries = store.entries.length;
-          const validEntries = store.entries.filter(entry => this.isValidEntry(entry)).length;
-          const invalidEntries = totalEntries - validEntries;
-
-          if (invalidEntries > 0) {
-            files.push({ fileName, totalEntries, invalidEntries, validEntries });
-            totalInvalid += invalidEntries;
-          }
-        } catch (error) {
-          console.error(`[HistoryCleanup] Failed to scan ${fileName}:`, error);
-        }
-      }
-
-      return { files, totalInvalid };
-    } catch (error) {
-      console.error('[HistoryCleanup] Failed to scan all leagues:', error);
-      return { files: [], totalInvalid: 0 };
     }
   }
 

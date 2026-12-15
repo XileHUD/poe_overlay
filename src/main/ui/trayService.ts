@@ -1,6 +1,7 @@
 import { app, Tray, Menu, nativeImage, shell } from 'electron';
 import * as path from 'path';
 import * as fs from 'fs';
+import { trayMenuDelay } from './windowsOverlay.js';
 
 export interface CreateTrayParams {
   onToggleOverlay: () => void;
@@ -163,62 +164,23 @@ export function createTray(params: CreateTrayParams): Tray | null {
     try { tray.setContextMenu(contextMenu); } catch {}
     log('Using GNOME/AppIndicator mode with setContextMenu');
   } else {
-    // Standard behavior for Windows/macOS and other Linux DEs
-    // Improved double-click detection for tray icon
-    // Use a shorter delay and track click count to distinguish single vs double clicks
-    let clickTimer: NodeJS.Timeout | null = null;
-    let clickCount = 0;
-    let lastClickTime = 0;
-    
-    const clearClickTimer = () => {
-      if (clickTimer) {
-        clearTimeout(clickTimer);
-        clickTimer = null;
-      }
+    // Electron reports the first press as a click even for native double-clicks.
+    // Defer only the single-click menu. Opening the overlay stays immediate.
+    let clickTimer: NodeJS.Timeout | undefined;
+    const showMenu = () => {
+      clearTimeout(clickTimer);
+      if (!tray.isDestroyed()) tray.popUpContextMenu(contextMenu);
     };
-
-    try {
-      tray.on('click', () => {
-        const now = Date.now();
-        const timeSinceLastClick = now - lastClickTime;
-        lastClickTime = now;
-        
-        // If clicks are within double-click window, increment count, otherwise reset
-        // Increased to 600ms for more comfortable double-clicking
-        if (timeSinceLastClick < 600) {
-          clickCount++;
-        } else {
-          clickCount = 1;
-        }
-        
-        clearClickTimer();
-        
-        // Wait to see if another click comes (double-click)
-        clickTimer = setTimeout(() => {
-          clickTimer = null;
-          // If only single click, show context menu
-          if (clickCount === 1) {
-            try { tray?.popUpContextMenu(contextMenu); } catch {}
-          }
-          clickCount = 0;
-        }, 300); // Increased delay for smoother double-click detection
-      });
-      
-      tray.on('right-click', () => {
-        clearClickTimer();
-        clickCount = 0;
-        try { tray?.popUpContextMenu(contextMenu); } catch {}
-      });
-    } catch {}
-    
-    try {
-      tray.on('double-click', () => {
-        clearClickTimer();
-        clickCount = 0; // Reset count after double-click
-        if (onShowOverlay) onShowOverlay();
-        else onToggleOverlay();
-      });
-    } catch {}
+    tray.on('click', () => {
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(showMenu, trayMenuDelay());
+    });
+    tray.on('right-click', showMenu);
+    tray.on('double-click', () => {
+      clearTimeout(clickTimer);
+      if (onShowOverlay) onShowOverlay();
+      else onToggleOverlay();
+    });
   }
 
   return tray;

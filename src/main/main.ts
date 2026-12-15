@@ -3,14 +3,13 @@ import * as os from 'os';
 // Optional updater (will be active in packaged builds)
 let autoUpdater: any = null;
 try { autoUpdater = require('electron-updater').autoUpdater; } catch {}
-import * as cp from 'child_process';
+import { clipboardSequence, disableWindowTransitions, foregroundGame, trackGameReturn } from './ui/windowsOverlay.js';
 import * as path from 'path';
 import * as fs from 'fs';
 import * as https from 'https';
 import { isDeepStrictEqual } from 'util';
 import { pathToFileURL } from 'url';
 // Heavy modules will be lazy-imported after splash is visible
-import type { ClipboardMonitor } from './clipboard-monitor';
 import type { ItemParser } from './item-parser';
 import type { ModifierDatabase } from './modifier-database';
 import type { KeyboardMonitor } from './keyboard-monitor';
@@ -24,7 +23,7 @@ import { initializeUiohookTrigger, registerGlobalMouseDown, shutdownUiohookTrigg
 import { fitToWorkArea, popoutBounds, rememberWindowBounds } from './ui/windowBounds.js';
 import { bringToFront, hasOpenOverlayDialog, showOverlayMessageBox, trackOverlayWindow } from './ui/windowZManager.js';
 import { FloatingButton } from './ui/floatingButton';
-import { LevelingWindow } from './ui/levelingWindow';
+import type { LevelingWindow } from './ui/levelingWindow';
 import { HotkeyConfigurator } from './ui/hotkeyConfigurator';
 import { SettingsService, type UserSettings } from './services/settingsService.js';
 import { FeatureService } from './services/featureService.js';
@@ -46,9 +45,6 @@ import { resolveLocalImage, resolveByNameOrSlug, getImageIndexMeta } from './ser
 import { rateLimiter } from './services/rateLimiter.js';
 import { isOverlayVersion, type OverlayVersion } from '../types/overlayVersion.js';
 
-// History popout debug log path (moved logging helpers into historyPopoutHandlers)
-const historyPopoutDebugLogPath = path.join(app.getPath('userData'), 'history-popout-debug.log');
-
 const OVERLAY_RELEASE_URL = 'https://github.com/XileHUD/poe_overlay/releases/latest';
 
 interface GithubReleaseInfo {
@@ -64,10 +60,13 @@ export interface OverlayUpdateCheckResult {
     error?: boolean;
 }
 
+const CATALOG_CATEGORIES = new Set([
+    'Currency', 'Stackable_Currency', 'Essences', 'Catalysts', 'Augments', 'Liquid_Emotions',
+    'Omens', 'Divination_Cards', 'Embers', 'Scarabs', 'Runegrafts', 'Fossils', 'Tattoos', 'Annoints', 'Horticrafting', 'Bestiary'
+]);
+
 type OverlaySnapshot =
-    | { kind: 'item'; sourceText?: string | null; payload: { item: any; modifiers: any[]; category: string } }
-    | { kind: 'unique'; sourceText?: string | null; payload: { item: any } }
-    | { kind: 'gems'; sourceText?: string | null; payload: { tab: string; action?: string; gemName?: string; delay?: number } }
+    | { kind: 'item' | 'unique' | 'gems'; sourceText?: string | null; payload: { item: any; modifiers?: any[]; isUnique?: boolean } }
     | { kind: 'default'; sourceText?: string | null; payload?: Record<string, unknown> };
 
 function normalizeVersionString(version: string | null | undefined): string | null {
@@ -188,6 +187,13 @@ async function checkOverlayUpdateStatus(currentVersion: string): Promise<Overlay
     }
 }
 
+// Chromium scales and fades translucent windows independently of Windows DWM.
+// Disable Aura's visibility animation before creating any windows. Both show()
+// and showInactive() can then present the existing frame at its actual size.
+if (process.platform === 'win32') {
+    app.commandLine.appendSwitch('wm-window-animations-disabled');
+}
+
 // Configure Electron userData and Chromium caches to a writable directory before app is ready
 try {
     const userDataDir = path.join(app.getPath('appData'), 'XileHUD');
@@ -241,26 +247,10 @@ class OverlayApp {
         '物品種類: ',
         '物品类别: '
     ];
-    private static readonly FOREGROUND_WINDOW_PS_SCRIPT = `
-Add-Type @"
-using System;
-using System.Runtime.InteropServices;
-public static class ForegroundWindowHelper {
-    [DllImport("user32.dll")]
-    public static extern IntPtr GetForegroundWindow();
-}
-"@
-$hwnd = [ForegroundWindowHelper]::GetForegroundWindow()
-if ($hwnd -eq [System.IntPtr]::Zero) {
-    ""
-} else {
-    $hwnd.ToInt64()
-}`;
     private mainWindow: BrowserWindow | null = null;
     private overlayWindow: BrowserWindow | null = null;
     private splashWindow: BrowserWindow | null = null;
     private pendingSplashMessage?: string;
-    private clipboardMonitor!: ClipboardMonitor;
     private itemParser!: ItemParser;
     private modifierDatabase!: ModifierDatabase;
     private poeAccountName: string | null = null;
@@ -270,11 +260,9 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private tray: Tray | null = null;
     private pinned = true; // Default to pinned
     private overlayLoaded = false;
-    private pendingItemData: any | null = null;
-    private lastCopyTimestamp: number = 0;
+    private readonly pendingOverlayMessages = new Map<string, any[]>();
     private keyboardMonitor: KeyboardMonitor | null = null;
-    private armedCaptureUntil: number = 0; // time window (ms epoch) during which clipboard events are accepted
-    private dataDirCache: string | null = null;
+    private dataDirCache: Partial<Record<OverlayVersion, string>> = {};
     private imageCache = new ImageCacheService();
     private poeSession = new PoeSessionHelper(
         () => this.poeAccountName,
@@ -282,9 +270,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         () => this.overlayVersion,
         () => this.overlayWindow
     );
-    private shortcutAwaitingCapture = false; // tracks if current Ctrl+Q press is still waiting for an item
-    private pendingCategory: string | null = null; // category queued before overlay loads
-    private pendingTab: string | null = null; // tab to activate after load (e.g. 'modifiers')
+    private activeCapture?: AbortController;
     private modPopoutWindows: Set<BrowserWindow> = new Set();
     private historyPopoutWindow: BrowserWindow | null = null;
     private lastProcessedItemText: string = ''; // track last processed item to avoid duplicate handling
@@ -292,7 +278,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private lastHistoryFetchAt: number = 0; // global merchant history fetch timestamp (ms)
     private merchantHistoryLeague: string = ''; // Will be set during initialization based on version
     private merchantHistoryLeagueSource: 'auto' | 'manual' = 'auto';
-    private pendingDefaultView = false; // request renderer to show last/default view when no item provided
     private readonly HISTORY_FETCH_MIN_INTERVAL = 5 * 60 * 1000; // 5 minutes
     private floatingButton: FloatingButton | null = null;
     private levelingWindow: LevelingWindow | null = null;
@@ -303,9 +288,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private clickOutsideCheckInterval: NodeJS.Timeout | null = null; // Polling interval for click-outside detection
     private lastMousePosition: { x: number; y: number } | null = null; // Track mouse position for click detection
     private overlayUpdateCache: { timestamp: number; result: OverlayUpdateCheckResult } | null = null;
-    private lastForegroundWindowHandle: { handle: string; capturedAt: number } | null = null;
-    private uiohookInitialized = false;
-    private lastTriggerUsedUiohook: boolean | null = null;
+    private endGameReturn?: (restore: boolean) => void;
     private targetIndicatorWindow: BrowserWindow | null = null;
     private removeUiohookMouseDown: (() => void) | null = null;
     private overlayVersion: OverlayVersion = 'poe2';
@@ -314,7 +297,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         this.hideTargetIndicator();
         // A passive lookup leaves focus in the game, so there's no blur event
         // when the user clicks outside. Ignore clicks on our own windows.
-        if (this.pinned || !this.isOverlayVisible || this.shortcutAwaitingCapture || hasOpenOverlayDialog()) return;
+        if (this.pinned || !this.isOverlayVisible || this.activeCapture || hasOpenOverlayDialog()) return;
         const { x, y } = screen.getCursorScreenPoint();
         const inside = BrowserWindow.getAllWindows().some(win => {
             if (win.isDestroyed() || !win.isVisible() || win === this.targetIndicatorWindow) return false;
@@ -573,15 +556,14 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             this.levelingOnlyMode = this.computeLevelingOnlyMode();
 
             // Lazy load heavy modules after splash is visible
-            const [ { ModifierDatabase }, { ItemParser }, { ClipboardMonitor }, { KeyboardMonitor } ] = await Promise.all([
+            const [ { ModifierDatabase }, { ItemParser }, { KeyboardMonitor } ] = await Promise.all([
                 import('./modifier-database.js'),
                 import('./item-parser.js'),
-                import('./clipboard-monitor.js'),
                 import('./keyboard-monitor.js')
             ]);
 
             this.updateSplash('Resolving data path');
-            const initialDataPath = this.resolveInitialDataPath();
+            const initialDataPath = this.getDataDir();
 
             if (this.overlayVersion === 'poe1') {
                 const modifiersPath = this.getModifiersDir();
@@ -615,12 +597,10 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             }
 
             this.itemParser = new ItemParser(this.overlayVersion as 'poe1' | 'poe2');
-            this.clipboardMonitor = new ClipboardMonitor();
             this.keyboardMonitor = new KeyboardMonitor();
 
             if (this.levelingOnlyMode) {
                 this.updateSplash('Leveling overlay mode - skipping capture services');
-                this.uiohookInitialized = false;
                 this.removeUiohookMouseDown = null;
             } else {
                 this.updateSplash('Starting parsers');
@@ -643,10 +623,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                     }
                 } else {
                     console.warn('[Overlay] uIOhook trigger unavailable; global mouse-down listener disabled');
-                }
-                this.uiohookInitialized = hookReady;
-                if (!hookReady) {
-                    console.warn('[Hotkey] uIOhook unavailable, falling back to RobotJS/SendKeys');
                 }
             }
 
@@ -677,10 +653,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             this.registerShortcuts();
             this.updateSplash('Setting up services');
             this.setupIPC();
-            if (!this.levelingOnlyMode) {
-                this.setupClipboardMonitoring();
-                try { (this.clipboardMonitor as any).start?.(); } catch {}
-            }
             this.imageCache.init();
 
             // Auto-update configuration
@@ -756,7 +728,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                             const updateAvailableInfo = {
                                 available: true,
                                 version: info.version,
-                                message: `Update ${info.version} is downloading...`
+                                message: `v${normalizeVersionString(info.version) ?? info.version}`
                             };
                             this.overlayWindow?.webContents.send('auto-update-downloading', updateAvailableInfo);
                             if (this.levelingWindow) {
@@ -853,7 +825,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             // Auto clean on quit
             app.on('will-quit', () => {
                 try { globalShortcut.unregisterAll(); } catch {}
-                try { (this.clipboardMonitor as any).stop?.(); } catch {}
                 try { this.keyboardMonitor?.removeListener?.('mouse-down', this.handleGlobalMouseDown); } catch {}
                 try { this.keyboardMonitor?.stop(); } catch {}
                 try { this.removeUiohookMouseDown?.(); } catch {}
@@ -867,34 +838,35 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 }); } catch {}
             });
 
-            // Finalize splash
-            this.updateSplash('Loaded and ready (running in background)');
-            
-            // Restore floating button state if it was enabled
             const floatingButtonSettings = this.settingsService.get('floatingButton');
             if (floatingButtonSettings?.enabled) {
                 this.floatingButton?.show();
             }
-            
-            // Keep the final ready message visible a bit longer so users notice
-            setTimeout(() => {
-                const focused = BrowserWindow.getFocusedWindow();
-                const splash = this.splashWindow;
-                this.closeSplash();
 
-                // A shortcut or tray action during startup already chose a window.
-                if (this.startupWindowChosen || this.levelingWindow || (focused && focused !== splash)) return;
-                // In leveling-only mode, show the leveling window to prevent app from quitting
-                if (this.levelingOnlyMode) {
-                    console.log('[Init] Leveling-only mode - creating and showing leveling window');
-                    this.ensureLevelingWindow().show();
-                } else {
-                    // Show overlay on startup to help users see the window
-                    // Use focus: true to ensure it appears in front and users can see it
-                    console.log('[Init] Showing overlay on startup to help users find the window');
-                    this.showDefaultOverlay({ focus: true });
+            // The renderer signals after installing its controls and applying feature settings.
+            // Keep the previous deadline as a fallback if that signal never arrives.
+            const readyEvents = this.overlayWindow?.webContents.ipc;
+            let fallback: NodeJS.Timeout | undefined;
+            const finishStartup = () => {
+                clearTimeout(fallback);
+                readyEvents?.removeListener('overlay-ready', finishStartup);
+                const focused = BrowserWindow.getFocusedWindow();
+                // A shortcut or tray action during startup may already have chosen a window.
+                if (!this.startupWindowChosen && !this.activeCapture && !this.levelingWindow && (!focused || focused === this.splashWindow)) {
+                    if (this.levelingOnlyMode) {
+                        this.ensureLevelingWindow().show();
+                    } else {
+                        this.showDefaultOverlay({ focus: true });
+                    }
                 }
-            }, 3000);
+                this.closeSplash();
+            };
+            if (readyEvents && !this.overlayLoaded) {
+                readyEvents.once('overlay-ready', finishStartup);
+                fallback = setTimeout(finishStartup, 3000);
+            } else {
+                finishStartup();
+            }
         });
     }
 
@@ -965,13 +937,12 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
 
     private closeSplash() {
         this.pendingSplashMessage = undefined;
-        try {
-            if (!this.splashWindow || this.splashWindow.isDestroyed()) return;
-            this.splashWindow.webContents.executeJavaScript(`(function(){ const sp=document.getElementById('sp'); if(sp) sp.remove(); const st=document.getElementById('st'); if(st){ st.classList.add('ready'); } })();`).catch(()=>{});
-            const ref = this.splashWindow;
-            this.splashWindow = null;
-            setTimeout(()=> { try { ref.close(); } catch {} }, 380);
-        } catch {}
+        const splash = this.splashWindow;
+        this.splashWindow = null;
+        if (!splash || splash.isDestroyed()) return;
+        splash.hide();
+        // Give a first-launch prompt a chance to create its window before closing the last one.
+        setImmediate(() => { if (!splash.isDestroyed()) splash.close(); });
     }
 
     private validateDataDirCandidate(candidate: string | null | undefined, version: OverlayVersion): { valid: boolean; reason?: string } {
@@ -1130,8 +1101,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     // (Legacy image cache methods removed; handled by ImageCacheService)
 
     private getDataDir(): string {
-        // Always resolve based on current overlayVersion to ensure version-aware path
-        return this.resolveInitialDataPath();
+        return this.dataDirCache[this.overlayVersion] ??= this.resolveInitialDataPath();
     }
 
     private getModifiersDir(): string {
@@ -1188,6 +1158,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 throw new Error('Cannot create leveling window: settingsService is not initialized');
             }
             console.log(`[Main] Creating LevelingWindow instance on-demand for ${this.overlayVersion.toUpperCase()}...`);
+            const { LevelingWindow } = require('./ui/levelingWindow') as typeof import('./ui/levelingWindow');
             this.levelingWindow = new LevelingWindow({
                 settingsService: this.settingsService,
                 overlayVersion: this.overlayVersion
@@ -1482,29 +1453,13 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         }
     }
 
-    // Safely send IPC to overlay renderer if loaded; else queue minimal (category + item)
     private safeSendToOverlay(channel: string, ...args: any[]) {
-        try {
-            if (this.overlayWindow && !this.overlayWindow.isDestroyed() && this.overlayLoaded) {
-                this.overlayWindow.webContents.send(channel, ...args);
-            } else {
-                if (channel === 'item-data') this.pendingItemData = args[0];
-                if (channel === 'set-active-category' && typeof args[0] === 'string') this.pendingCategory = args[0];
-                if (channel === 'set-active-tab' && typeof args[0] === 'string') this.pendingTab = args[0];
-            }
-        } catch {}
-    }
-
-    // Retry helper for early sends (used previously; keep for compatibility)
-    private sendToOverlayWithRetry(channel: string, args: any[], attempts = 5, delayMs = 120) {
-        const trySend = (left: number) => {
-            if (this.overlayWindow && this.overlayLoaded) {
-                try { this.overlayWindow.webContents.send(channel, ...args); } catch {}
-            } else if (left > 0) {
-                setTimeout(()=> trySend(left-1), delayMs);
-            }
-        };
-        trySend(attempts);
+        if (!this.overlayLoaded) {
+            this.pendingOverlayMessages.set(channel, args);
+            return;
+        }
+        const win = this.overlayWindow;
+        if (win && !win.isDestroyed()) win.webContents.send(channel, ...args);
     }
     
     // Return directory used for persisting lightweight JSON configs
@@ -1536,103 +1491,59 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             const safeLeagueName = activeLeague.replace(/[^a-zA-Z0-9_-]/g, '_');
             const cleanupKey = `${this.overlayVersion}-${safeLeagueName}`;
 
-            // Scan all leagues to see what needs cleaning
-            const allLeaguesScan = await MerchantHistoryCleanupService.scanAllLeagues(configDir);
-            
-            if (allLeaguesScan.totalInvalid === 0) {
+            const preview = await MerchantHistoryCleanupService.cleanupAllLeagues(configDir, true);
+            if (!preview.success) {
+                showToast(this.overlayWindow, 'Could not read every league history. No changes made.', 'error');
+                return;
+            }
+
+            const count = preview.totalRemoved;
+            if (!count) {
                 await showOverlayMessageBox({
                     type: 'info',
-                    title: 'History Clean',
-                    message: 'Your history is already clean!',
-                    detail: 'No duplicate entries found. The new smart deduplication system will prevent future duplicates automatically.',
+                    title: 'Merchant History',
+                    message: 'No duplicate sales found',
+                    detail: 'Sales count as duplicates only when both the item ID and sale time match.',
                     buttons: ['OK']
                 });
                 return;
             }
 
-            // Build detail message showing all affected leagues
-            let detailMessage = '🔍 **What we found:**\n\n';
-            for (const file of allLeaguesScan.files) {
-                detailMessage += `• ${file.fileName}\n`;
-                detailMessage += `  ${file.invalidEntries} duplicates (${file.validEntries} valid)\n\n`;
-            }
-            detailMessage += `**Total duplicates:** ${allLeaguesScan.totalInvalid}\n\n`;
-            detailMessage += `🔧 **What cleanup does:**\n`;
-            detailMessage += `• Finds entries with same item_id + timestamp\n`;
-            detailMessage += `• Keeps complete version (with item details)\n`;
-            detailMessage += `• Removes incomplete version (item: null)\n`;
-            detailMessage += `• Fixes inflated totals\n\n`;
-            detailMessage += `✅ **Going forward:**\n`;
-            detailMessage += `The new smart system prevents duplicates automatically!\n\n`;
-            detailMessage += `💾 **Safety:** Backup created before any changes.`;
-
-            // Show choice dialog: Clean all or just current league
-            const choiceResult = await showOverlayMessageBox({
-                type: 'question',
-                title: 'Clean Duplicate History Entries',
-                message: `Found ${allLeaguesScan.totalInvalid} duplicate ${allLeaguesScan.totalInvalid === 1 ? 'entry' : 'entries'} from old data`,
-                detail: detailMessage,
-                buttons: ['Clean All Leagues', 'Clean Current League Only', 'Cancel'],
-                defaultId: 0,
-                cancelId: 2,
-                noLink: true
+            const duplicateLabel = (n: number) => n === 1 ? '1 duplicate' : `${n} duplicates`;
+            const summary = preview.results.map(({file, result}) => {
+                const league = file.replace(/^merchant-history-poe([12])-/, 'PoE $1 · ').replace(/\.json$/, '').replace(/_/g, ' ');
+                return `${league}    ${duplicateLabel(result.removedCount)}`;
             });
+            const current = preview.results.some(row => row.file === `merchant-history-${cleanupKey}.json`);
+            const buttons = current && summary.length > 1
+                ? ['Clean All Leagues', 'Clean Current League Only', 'Cancel']
+                : [current ? 'Clean Current League' : 'Clean Listed Leagues', 'Cancel'];
+            const cancelId = buttons.length - 1;
+            const { response } = await showOverlayMessageBox({
+                type: 'question',
+                title: 'Merchant History',
+                message: `Remove ${duplicateLabel(count)} from Merchant History?`,
+                detail: summary.join('\n') + '\n\nXileHUD keeps one sale per item ID and sale time, preferring the copy with item details. Each file is backed up before it changes.',
+                buttons, defaultId: cancelId, cancelId, noLink: true
+            });
+            if (response === cancelId) return;
 
-            if (choiceResult.response === 2) {
-                return; // Cancelled
+            const onlyCurrent = current && (response === 1 || summary.length === 1);
+            const result = onlyCurrent
+                ? await MerchantHistoryCleanupService.cleanupHistory(configDir, cleanupKey)
+                : await MerchantHistoryCleanupService.cleanupAllLeagues(configDir);
+            const removed = 'totalRemoved' in result ? result.totalRemoved : result.removedCount;
+            if (removed && this.overlayWindow && !this.overlayWindow.isDestroyed()) {
+                this.overlayWindow.webContents.send('history-cleaned', result);
             }
-
-            if (choiceResult.response === 0) {
-                // Clean all leagues
-                const cleanupResult = await MerchantHistoryCleanupService.cleanupAllLeagues(configDir);
-
-                if (cleanupResult.success && (cleanupResult.totalRemoved > 0 || cleanupResult.totalMerged > 0)) {
-                    let successMessage = `✅ Cleaned ${cleanupResult.results.length} league ${cleanupResult.results.length === 1 ? 'file' : 'files'}:\n\n`;
-                    for (const { file, result } of cleanupResult.results) {
-                        if (result.success && (result.removedCount > 0 || result.mergedCount > 0)) {
-                            successMessage += `• ${file}:\n`;
-                            if (result.mergedCount > 0) successMessage += `  ${result.mergedCount} duplicates merged\n`;
-                            if (result.removedCount > 0) successMessage += `  ${result.removedCount} entries removed\n`;
-                        }
-                    }
-                    successMessage += `\nTotal: ${cleanupResult.totalMerged} merged, ${cleanupResult.totalRemoved} removed\nBackups saved. Refresh history to see changes.`;
-                    
-                    showToast(this.overlayWindow, successMessage, 'success');
-
-                    // Notify renderer to refresh history
-                    if (this.overlayWindow && !this.overlayWindow.isDestroyed()) {
-                        this.overlayWindow.webContents.send('history-cleaned', cleanupResult);
-                    }
-                } else if (cleanupResult.error) {
-                    showToast(this.overlayWindow, cleanupResult.error, 'error');
-                } else {
-                    showToast(this.overlayWindow, 'No changes needed - history is already clean!', 'info');
-                }
+            if (!result.success) {
+                showToast(this.overlayWindow, 'Could not clean every history file. Check that XileHUD can write to its data folder.', 'error');
             } else {
-                // Clean current league only
-                const cleanupResult = await MerchantHistoryCleanupService.cleanupHistory(configDir, cleanupKey);
-
-                if (cleanupResult.success && (cleanupResult.removedCount > 0 || cleanupResult.mergedCount > 0)) {
-                    let message = '✅ Cleanup complete:\n';
-                    if (cleanupResult.mergedCount > 0) message += `${cleanupResult.mergedCount} duplicates merged\n`;
-                    if (cleanupResult.removedCount > 0) message += `${cleanupResult.removedCount} entries removed\n`;
-                    message += '\nBackup saved. Refresh history to see changes.';
-                    
-                    showToast(this.overlayWindow, message, 'success');
-
-                    // Notify renderer to refresh history
-                    if (this.overlayWindow && !this.overlayWindow.isDestroyed()) {
-                        this.overlayWindow.webContents.send('history-cleaned', cleanupResult);
-                    }
-                } else if (cleanupResult.error) {
-                    showToast(this.overlayWindow, cleanupResult.error, 'error');
-                } else {
-                    showToast(this.overlayWindow, 'No duplicates found in current league!', 'info');
-                }
+                showToast(this.overlayWindow, removed ? `Removed ${duplicateLabel(removed)}. Backups saved.` : 'No duplicate sales found.', 'success');
             }
         } catch (e) {
-            console.error('[Main] Failed to cleanup merchant history:', e);
-            showToast(this.overlayWindow, e instanceof Error ? e.message : String(e), 'error');
+            console.error('[Main] Failed to clean up merchant history:', e);
+            showToast(this.overlayWindow, 'Could not clean up Merchant History. Please try again.', 'error');
         }
     }
 
@@ -1693,7 +1604,8 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 // Keep renderer timers running even when the overlay is not focused.
                 // Without this, Chromium may heavily throttle setTimeout/setInterval in the overlay,
                 // which breaks the merchant-history auto-refresh until the user interacts.
-                backgroundThrottling: false
+                backgroundThrottling: !this.featureService?.getConfig().merchant ||
+                    this.settingsService?.get('merchantHistoryAutoFetch') === false
             },
             frame: false,
             alwaysOnTop: true,
@@ -1706,6 +1618,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             type: process.platform === 'win32' ? 'toolbar' : undefined
         });
 
+        disableWindowTransitions(this.overlayWindow);
         this.overlayWindow.setAlwaysOnTop(true, 'screen-saver');
         trackOverlayWindow('main', this.overlayWindow);
 
@@ -1899,23 +1812,19 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             }
         });
 
-        // Track load state to queue events safely
-        this.overlayWindow.webContents.on('did-finish-load', () => {
+        // The HTML can finish loading before the renderer has installed its
+        // item handlers. Even if the splash times out, wait for those handlers.
+        this.overlayWindow.webContents.on('did-start-navigation', (_e, _url, inPlace, mainFrame) => {
+            if (mainFrame && !inPlace) this.overlayLoaded = false;
+        });
+        this.overlayWindow.webContents.ipc.on('overlay-ready', () => {
             this.overlayLoaded = true;
-            
-            if (this.pendingTab) { try { this.overlayWindow?.webContents.send('set-active-tab', this.pendingTab); } catch {} }
-            if (this.pendingCategory) { try { this.overlayWindow?.webContents.send('set-active-category', this.pendingCategory); } catch {} }
-            if (this.pendingItemData) {
-                try { this.overlayWindow?.webContents.send('clear-filters'); } catch {}
-                try { this.overlayWindow?.webContents.send('item-data', this.pendingItemData); } catch {}
+            this.safeSendToOverlay('pinned-changed', this.pinned);
+            this.safeSendToOverlay('overlay-version-mode', this.overlayVersion);
+            for (const [channel, args] of this.pendingOverlayMessages) {
+                this.safeSendToOverlay(channel, ...args);
             }
-            this.pendingItemData = null;
-            this.pendingCategory = null;
-            this.pendingTab = null;
-            if (this.pendingDefaultView) {
-                try { this.overlayWindow?.webContents.send('show-default-view'); } catch {}
-                this.pendingDefaultView = false;
-            }
+            this.pendingOverlayMessages.clear();
         });
 
         const win = this.overlayWindow;
@@ -1924,10 +1833,17 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         // A non-focusable guide can receive the native activation event
         // while BrowserWindow.getFocusedWindow() still returns null.
         app.on('browser-window-focus', cancelBlur);
-        win.on('show', cancelBlur);
-        win.on('hide', cancelBlur);
+        win.on('show', () => {
+            cancelBlur();
+            if (this.overlayLoaded) win.webContents.send('history-prices-visible');
+        });
+        win.on('hide', () => {
+            cancelBlur();
+            this.finishGameReturn(false);
+        });
         win.once('closed', () => {
             cancelBlur();
+            this.finishGameReturn(false);
             app.removeListener('browser-window-focus', cancelBlur);
         });
         win.on('blur', () => {
@@ -1937,7 +1853,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             cancelBlur();
             if (hasOpenOverlayDialog()) return;
             pendingBlur = setTimeout(() => {
-                if (this.pinned || !this.isOverlayVisible || this.shortcutAwaitingCapture || hasOpenOverlayDialog()) return;
+                if (this.pinned || !this.isOverlayVisible || this.activeCapture || hasOpenOverlayDialog()) return;
                 if (!BrowserWindow.getFocusedWindow()) this.hideOverlay(false);
             }, 75);
         });
@@ -1958,22 +1874,18 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private async downloadImageToCache(url: string): Promise<string | null> { return this.imageCache.download(url); }
 
     // Attempt to capture the currently hovered item from the game by issuing a copy and parsing clipboard
-    private async captureItemFromGame(): Promise<boolean> {
+    private async captureItemFromGame(signal: AbortSignal): Promise<boolean> {
         if (this.levelingOnlyMode) {
             console.log('[Hotkey] Leveling-only mode - skipping item capture');
             return false;
         }
 
-        const now = Date.now();
-        this.armedCaptureUntil = now + 1200;
-        this.lastCopyTimestamp = now;
-        try { this.clipboardMonitor.resetLastSeen(); } catch {}
-
         const copyShortcutLabel = process.platform === 'darwin' ? 'Cmd+Alt+C' : 'Ctrl+Alt+C';
         console.log(`[Hotkey] Starting item capture: simulating ${copyShortcutLabel}`);
 
         let previousClipboardRaw = '';
-        let clipboardHasNewItem = false;
+        let clearedPreviousItem = false;
+        let keysReleased: Promise<boolean> | undefined;
 
         try {
             try {
@@ -1982,31 +1894,47 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 this.showTargetIndicator(cursor);
             } catch {}
 
-            previousClipboardRaw = clipboard.readText?.() ?? '';
-            const previousClipboardTrimmed = previousClipboardRaw.trim();
-
-            if (this.isLikelyItemClipboardText(previousClipboardTrimmed)) {
-                try { clipboard.writeText(''); } catch (err) {
-                    console.warn('[Hotkey] Failed to clear clipboard before copy', err);
+            const sequence = clipboardSequence();
+            if (!sequence) {
+                // Without a Windows sequence counter we can distinguish a repeat
+                // copy only by temporarily clearing a previous plain-text item.
+                previousClipboardRaw = clipboard.readText() || '';
+                if (this.isLikelyItemClipboardText(previousClipboardRaw)) {
+                    try {
+                        if (clipboard.availableFormats().every(format => format.startsWith('text/plain'))) {
+                            clipboard.writeText('');
+                            clearedPreviousItem = true;
+                        }
+                    } catch (err) {
+                        console.warn('[Hotkey] Failed to clear clipboard before copy', err);
+                    }
                 }
             }
 
-            const copyTriggered = await this.trySimulateCopyShortcut();
+            // Ctrl+Alt+C must stay down long enough for a game frame, but a
+            // fast copy can be parsed and displayed before the keys come up.
+            const copyTriggered = await new Promise<boolean>(resolve => {
+                keysReleased = this.trySimulateCopyShortcut(() => resolve(true));
+                keysReleased.then(resolve, () => resolve(false));
+            });
+            if (signal.aborted) return false;
             if (!copyTriggered) {
                 console.warn('[Hotkey] Copy shortcut trigger unavailable (uIOhook failed)');
                 this.hideTargetIndicator();
                 return false;
             }
 
-            const { interval: clipboardPollInterval, timeout: clipboardPollTimeout } = this.getClipboardPollConfig();
-            const clipboardResult = await this.waitForClipboardItem(clipboardPollInterval, clipboardPollTimeout);
+            const clipboardResult = await this.waitForClipboardItem(
+                sequence, clearedPreviousItem ? '' : previousClipboardRaw, signal
+            );
+            if (signal.aborted) return false;
             if (!clipboardResult) {
                 console.log('[Hotkey] Clipboard did not update with item text within timeout window');
                 this.hideTargetIndicator();
                 return false;
             }
 
-            clipboardHasNewItem = true;
+            clearedPreviousItem = false;
             const { rawText, trimmedText } = clipboardResult;
 
             if (trimmedText === this.lastProcessedItemText) {
@@ -2024,7 +1952,13 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             }
 
             try {
-                const parsed = await this.itemParser.parse(trimmedText);
+                // Clipboard work is finished. Dismissing the lookup can now free
+                // the hotkey immediately, even during a slow first catalog read.
+                const cancelled = new Promise<null>(resolve => {
+                    signal.addEventListener('abort', () => resolve(null), { once: true });
+                });
+                const parsed = await Promise.race([this.itemParser.parse(trimmedText), cancelled]);
+                if (signal.aborted) return false;
 
                 if (parsed && parsed.category && parsed.category !== 'unknown') {
                     console.log('[Hotkey] ✓ Parsed item. Category:', parsed.category, 'Rarity:', parsed.rarity);
@@ -2035,38 +1969,22 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                         return false;
                     }
 
-                    if ((parsed.rarity || '').toLowerCase() === 'unique') {
-                        this.showUniqueItem(parsed, { focus: false }, rawText);
-                        return true;
+                    // One message per lookup. The renderer routes gems, uniques
+                    // and crafting items directly to their own catalogs.
+                    const unique = (parsed.rarity || '').toLowerCase() === 'unique';
+                    const kind = unique ? 'unique' : parsed.category === 'Gems' ? 'gems' : 'item';
+                    const payload: { item: typeof parsed; isUnique?: boolean; modifiers?: any[] } = { item: parsed };
+                    if (unique) payload.isUnique = true;
+                    else if (kind === 'item' && !CATALOG_CATEGORIES.has(parsed.category)) {
+                        try {
+                            payload.modifiers = await Promise.race([this.modifierDatabase.getModifiersForCategory(parsed.category), cancelled]) ?? [];
+                        } catch {
+                            payload.modifiers = [];
+                        }
                     }
-
-                    if (parsed.category === 'Gems') {
-                        const gemName = parsed.name || parsed.baseType || '';
-                        this.rememberOverlaySnapshot({
-                            kind: 'gems',
-                            sourceText: rawText,
-                            payload: { tab: 'characterTab', action: 'gems', gemName, delay: 140 }
-                        });
-                        this.showOverlay(undefined, { focus: false });
-                        setTimeout(() => {
-                            this.safeSendToOverlay('set-active-tab', 'characterTab');
-                            this.safeSendToOverlay('invoke-action', 'gems');
-                            if (gemName && this.overlayVersion === 'poe1') {
-                                this.safeSendToOverlay('show-poe1-gem-detail', { gemName });
-                            }
-                        }, 140);
-                        return true;
-                    }
-
-                    let modifiers: any[] = [];
-                    try { modifiers = await this.modifierDatabase.getModifiersForCategory(parsed.category); } catch {}
-                    this.safeSendToOverlay('set-active-category', parsed.category);
-                    this.rememberOverlaySnapshot({
-                        kind: 'item',
-                        sourceText: rawText,
-                        payload: { item: parsed, modifiers, category: parsed.category }
-                    });
-                    this.showOverlay({ item: parsed, modifiers }, { focus: false });
+                    if (signal.aborted) return false;
+                    this.rememberOverlaySnapshot({ kind, sourceText: rawText, payload });
+                    this.showOverlay(payload, { focus: false });
                     return true;
                 }
 
@@ -2085,31 +2003,41 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             this.hideTargetIndicator();
             return false;
         } finally {
-            this.armedCaptureUntil = 0;
-            if (!clipboardHasNewItem) {
-                try { clipboard.writeText(previousClipboardRaw); } catch {}
+            // Serialize subsequent hotkeys until all synthetic keys are up.
+            await keysReleased;
+            if (clearedPreviousItem) {
+                try {
+                    if (!clipboard.readText() && clipboard.availableFormats().every(format => format.startsWith('text/plain'))) {
+                        clipboard.writeText(previousClipboardRaw);
+                    }
+                } catch {}
             }
         }
     }
 
-    private async waitForClipboardItem(interval: number, timeout: number): Promise<{ rawText: string; trimmedText: string } | null> {
-        const deadline = Date.now() + timeout;
-        while (Date.now() < deadline) {
-            await new Promise<void>(resolve => setTimeout(resolve, interval));
-            let raw = '';
-            try {
-                raw = clipboard.readText() || '';
-            } catch {
-                continue;
+    private async waitForClipboardItem(
+        sequence: number, previousText: string, signal: AbortSignal
+    ): Promise<{ rawText: string; trimmedText: string } | null> {
+        const configured = this.settingsService?.get('clipboardDelay');
+        const extra = typeof configured === 'number' && configured > 0 ? configured : 0;
+        const start = Date.now();
+        const deadline = start + 650 + extra;
+        while (!signal.aborted) {
+            // A sequence check doesn't open the clipboard or read other content.
+            const changed = !sequence || clipboardSequence() !== sequence;
+            if (changed) {
+                try {
+                    const rawText = clipboard.readText();
+                    if (rawText && (sequence || rawText !== previousText) && this.isLikelyItemClipboardText(rawText)) {
+                        return { rawText, trimmedText: rawText.trim() };
+                    }
+                } catch { /* The writer may still have the clipboard open. */ }
             }
-
-            const trimmed = raw.trim();
-            if (!trimmed) continue;
-            if (!this.isLikelyItemClipboardText(trimmed)) continue;
-
-            return { rawText: raw, trimmedText: trimmed };
+            const now = Date.now();
+            if (now >= deadline) break;
+            const delay = now - start < 100 ? 8 : 40;
+            await new Promise<void>(resolve => setTimeout(resolve, Math.min(delay, deadline - now)));
         }
-
         return null;
     }
 
@@ -2132,7 +2060,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
 
 
     // Best-effort copy trigger: send real Ctrl/Command+C sequence to force a copy in PoE
-    private async trySimulateCopyShortcut(): Promise<boolean> {
+    private async trySimulateCopyShortcut(onCopySent: () => void): Promise<boolean> {
         const logger = (message: string, details?: unknown) => {
             if (details) {
                 console.debug(message, details);
@@ -2141,8 +2069,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             }
         };
 
-        const hookSuccess = await triggerCopyShortcut({ includeAlt: true, logger });
-        this.lastTriggerUsedUiohook = hookSuccess;
+        const hookSuccess = await triggerCopyShortcut({ includeAlt: true, logger, onCopySent });
         if (!hookSuccess) {
             console.warn('[Hotkey] uIOhook trigger failed to simulate copy');
         }
@@ -2151,26 +2078,11 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
 
     private showOverlay(data?: any, opts?: { silent?: boolean; focus?: boolean }) {
         if (!this.overlayWindow) return;
-        
         if (data) {
-            if (this.overlayLoaded) {
-                this.safeSendToOverlay('clear-filters');
-                this.safeSendToOverlay('item-data', data);
-            } else {
-                this.pendingItemData = data;
-            }
+            this.safeSendToOverlay('item-data', data);
         }
         this.bringOverlayToFront(opts);
-        if (!data) {
-            if (this.overlayLoaded && this.overlayWindow && !this.overlayWindow.isDestroyed()) {
-                try { this.overlayWindow.webContents.send('show-default-view'); } catch {}
-                this.pendingDefaultView = false;
-            } else {
-                this.pendingDefaultView = true;
-            }
-        } else {
-            this.pendingDefaultView = false;
-        }
+        if (!data) this.safeSendToOverlay('show-default-view');
 
         try {
             if (this.overlayWindow && typeof this.overlayWindow.isFocused === 'function' && this.overlayWindow.isFocused()) {
@@ -2179,33 +2091,27 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         } catch {}
     }
 
+    private finishGameReturn(restore: boolean) {
+        const end = this.endGameReturn;
+        this.endGameReturn = undefined;
+        end?.(restore);
+    }
+
     private hideOverlay(restoreFocus = true) {
         const win = this.overlayWindow;
         if (!win || win.isDestroyed() || !this.isOverlayVisible) return;
+        this.activeCapture?.abort();
         this.hideTargetIndicator();
-        const restore = restoreFocus && win.isFocused() && process.platform === 'win32';
         this.isOverlayVisible = false;
+        // SetForegroundWindow is more reliable while XileHUD owns the foreground.
+        this.finishGameReturn(restoreFocus);
         win.hide();
-
-        // Clear last processed item to allow re-processing the same item after overlay is closed
         this.lastProcessedItemText = '';
-        
-        // Do not clear clipboard if a capture is in progress
-        const captureInProgress = this.shortcutAwaitingCapture || Date.now() <= this.armedCaptureUntil;
-        console.log('[hideOverlay] captureInProgress=', captureInProgress, 'shortcutAwaitingCapture=', this.shortcutAwaitingCapture, 'armedCaptureUntil=', this.armedCaptureUntil, 'now=', Date.now());
-        if (!captureInProgress) {
-            console.log('[hideOverlay] Leaving clipboard contents intact');
-            try { this.clipboardMonitor.resetLastSeen(); } catch {}
-        } else {
-            console.log('[hideOverlay] Skipping clipboard clear - capture in progress');
-        }
-        console.log('Overlay hidden');
-
-        if (restore && !BrowserWindow.getFocusedWindow()) this.restoreForegroundWindowFocus();
-        else this.lastForegroundWindowHandle = null;
     }
 
     private rememberOverlaySnapshot(snapshot: OverlaySnapshot, manualSourceText?: string | null) {
+        // A newer selection supersedes any navigation still waiting for startup.
+        this.pendingOverlayMessages.clear();
         const manual = typeof manualSourceText === 'string' ? manualSourceText.trim() : '';
         const existing = typeof snapshot.sourceText === 'string' ? snapshot.sourceText.trim() : '';
         const normalized = manual.length > 0 ? manual : existing;
@@ -2226,19 +2132,20 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         if (!win || win.isDestroyed()) return;
         this.startupWindowChosen = true;
         const focus = opts.focus !== false;
-        if (!win.isVisible()) {
-            // An item lookup should leave the keyboard with the game. A click
-            // in the overlay can still focus search and other text fields.
-            if (focus) {
-                this.captureForegroundWindowHandle();
-                win.show();
-            } else {
-                win.showInactive();
-            }
+        const wasVisible = win.isVisible();
+        if (!wasVisible) {
+            // A passive lookup can take focus later when the player clicks X.
+            // Do not re-arm a cancelled return while the overlay stays open.
+            const game = !this.activeCapture && foregroundGame();
+            if (game) this.endGameReturn = trackGameReturn(win, game);
+            if (focus) win.show();
+            else win.showInactive();
         }
         this.isOverlayVisible = true;
-        if (focus) win.focus();
-        bringToFront('main');
+        // show() activates the window and the show listener handles stacking.
+        // A visible overlay still needs an explicit raise above other panels.
+        if (focus && !win.isFocused()) win.focus();
+        if (wasVisible || win.isMinimized()) bringToFront('main');
     }
 
     private ensureTargetIndicatorWindow(): BrowserWindow | null {
@@ -2358,184 +2265,17 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         }
         console.log('[Overlay] restoreLastOverlayView', { kind: snapshot.kind, focus: opts.focus, hasSource: Boolean(snapshot.sourceText) });
 
-    const kind = snapshot.kind;
-
-    switch (kind) {
-            case 'item': {
-                const { item, modifiers, category } = snapshot.payload;
-                if (!item || !modifiers) return false;
-                this.rememberOverlaySnapshot(snapshot);
-                if (category) {
-                    this.safeSendToOverlay('set-active-category', category);
-                }
-                // Resend item data to ensure whittling info and other data is displayed
-                this.safeSendToOverlay('item-data', { item, modifiers });
-                this.bringOverlayToFront(opts);
-                console.log('[Overlay] restoreLastOverlayView -> item restored');
-                return true;
-            }
-            case 'unique': {
-                const { item } = snapshot.payload;
-                if (!item) return false;
-                this.rememberOverlaySnapshot(snapshot, snapshot.sourceText ?? undefined);
-                // Resend unique item data to ensure all information is displayed
-                this.safeSendToOverlay('item-data', { item, isUnique: true });
-                // Send version-specific event based on current overlay version
-                if (this.overlayVersion === 'poe1') {
-                    this.safeSendToOverlay('show-poe1-unique-item', { name: item.name, baseType: item.baseType });
-                } else {
-                    this.safeSendToOverlay('show-unique-item', { name: item.name, baseType: item.baseType });
-                }
-                this.bringOverlayToFront(opts);
-                console.log('[Overlay] restoreLastOverlayView -> unique restored');
-                return true;
-            }
-            case 'gems': {
-                const { tab, action, gemName, delay = 140 } = snapshot.payload;
-                this.rememberOverlaySnapshot(snapshot);
-                this.bringOverlayToFront(opts);
-                setTimeout(() => {
-                    if (tab) this.safeSendToOverlay('set-active-tab', tab);
-                    if (action) this.safeSendToOverlay('invoke-action', action);
-                    if (gemName && this.overlayVersion === 'poe1') {
-                        this.safeSendToOverlay('show-poe1-gem-detail', { gemName });
-                    }
-                }, delay);
-                console.log('[Overlay] restoreLastOverlayView -> gems restored');
-                return true;
-            }
-            case 'default': {
-                this.rememberOverlaySnapshot(snapshot);
-                this.bringOverlayToFront(opts);
-                console.log('[Overlay] restoreLastOverlayView -> default restored');
-                return true;
-            }
-            default:
-                console.log('[Overlay] restoreLastOverlayView -> unsupported kind', kind);
-                return false;
+        this.rememberOverlaySnapshot(snapshot);
+        if (snapshot.kind !== 'default') {
+            this.safeSendToOverlay('item-data', snapshot.payload);
         }
+        this.bringOverlayToFront(opts);
+        return true;
     }
 
     private showDefaultOverlay(opts: { silent?: boolean; focus?: boolean } = {}) {
         this.rememberOverlaySnapshot({ kind: 'default' });
         this.showOverlay(undefined, opts);
-    }
-
-    private getOverlayWindowHandleString(): string | null {
-        if (process.platform !== 'win32') return null;
-        if (!this.overlayWindow || typeof this.overlayWindow.getNativeWindowHandle !== 'function') return null;
-        try {
-            const handleBuffer: Buffer = this.overlayWindow.getNativeWindowHandle();
-            if (!handleBuffer) return null;
-
-            if (handleBuffer.length >= 8 && typeof handleBuffer.readBigUInt64LE === 'function') {
-                const handleValue = handleBuffer.readBigUInt64LE(0);
-                return BigInt.asUintN(64, handleValue).toString();
-            }
-
-            if (handleBuffer.length >= 4) {
-                return handleBuffer.readUInt32LE(0).toString();
-            }
-        } catch (err) {
-            console.warn('[Overlay] Failed to read overlay window handle', err);
-        }
-        return null;
-    }
-
-    private captureForegroundWindowHandle() {
-        if (process.platform !== 'win32') return;
-        if (this.lastForegroundWindowHandle && (Date.now() - this.lastForegroundWindowHandle.capturedAt) < 200) {
-            return;
-        }
-        try {
-            const handle = cp.execFileSync('powershell.exe', [
-                '-NoProfile',
-                '-Command',
-                OverlayApp.FOREGROUND_WINDOW_PS_SCRIPT
-            ], { encoding: 'utf8', windowsHide: true }).trim();
-            if (handle && /^\d+$/.test(handle)) {
-                const overlayHandle = this.getOverlayWindowHandleString();
-                if (overlayHandle && overlayHandle === handle) {
-                    console.log('[Overlay] captureForegroundWindowHandle -> ignoring overlay handle', handle);
-                    return;
-                }
-                console.log('[Overlay] captureForegroundWindowHandle -> stored handle', handle);
-                this.lastForegroundWindowHandle = { handle, capturedAt: Date.now() };
-            }
-        } catch (err) {
-            console.warn('[Overlay] Failed to capture foreground window handle', err);
-        }
-    }
-
-    private restoreForegroundWindowFocus(): boolean {
-        if (process.platform !== 'win32') return false;
-        const entry = this.lastForegroundWindowHandle;
-        this.lastForegroundWindowHandle = null;
-        if (!entry || !entry.handle || !/^\d+$/.test(entry.handle)) return false;
-        try {
-            const handleValue = entry.handle.trim();
-            console.log('[Overlay] restoreForegroundWindowFocus -> attempting handle', handleValue, 'capturedAt', entry.capturedAt);
-            const script = `
-$handleRaw = '${handleValue}'
-if ([string]::IsNullOrWhiteSpace($handleRaw)) { return }
-[long]$handleValue = 0
-if (-not [long]::TryParse($handleRaw, [ref]$handleValue)) { return }
-if ($handleValue -eq 0) { return }
-Add-Type @"
-using System;
-using System.Runtime.InteropServices;
-public static class ForegroundWindowHelper {
-    [DllImport("user32.dll")]
-    public static extern bool SetForegroundWindow(IntPtr hWnd);
-    [DllImport("user32.dll")]
-    public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
-    [DllImport("user32.dll")]
-    public static extern bool IsIconic(IntPtr hWnd);
-}
-"@
-$ptr = [System.IntPtr]$handleValue
-if ($ptr -eq [System.IntPtr]::Zero) { return }
-if ([ForegroundWindowHelper]::IsIconic($ptr)) {
-    [ForegroundWindowHelper]::ShowWindow($ptr, 9) | Out-Null
-}
-[ForegroundWindowHelper]::SetForegroundWindow($ptr) | Out-Null
-`;
-            const ps = cp.spawn('powershell.exe', [
-                '-NoProfile',
-                '-WindowStyle', 'Hidden',
-                '-Command',
-                script
-            ], { windowsHide: true, stdio: 'ignore' });
-            ps.unref?.();
-            return true;
-        } catch (err) {
-            console.warn('[Overlay] Failed to refocus captured window', err);
-            return false;
-        }
-    }
-
-    private getAdaptiveClipboardDelay(): number {
-        const configured = this.settingsService?.get('clipboardDelay');
-        if (typeof configured === 'number' && Number.isFinite(configured)) {
-            return Math.max(0, configured);
-        }
-
-        const preferFast = this.lastTriggerUsedUiohook ?? this.uiohookInitialized;
-        return preferFast ? 0 : 150;
-    }
-
-    private getClipboardPollConfig(): { interval: number; timeout: number } {
-        const configured = this.settingsService?.get('clipboardDelay');
-        const customDelay = typeof configured === 'number' && configured > 0 ? configured : 0;
-        const usingUiohook = this.lastTriggerUsedUiohook ?? this.uiohookInitialized;
-
-        const interval = usingUiohook ? 48 : 70;
-        const baseTimeout = usingUiohook ? 650 : 950;
-
-        return {
-            interval,
-            timeout: baseTimeout + customDelay
-        };
     }
 
     private migrateClipboardDelaySetting(): void {
@@ -2586,37 +2326,19 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
 
         const rarity = typeof parsed.rarity === 'string' ? parsed.rarity.toLowerCase() : '';
         if (rarity === 'unique') {
-            return this.featureService.isCategoryEnabled('Uniques');
+            return this.featureService.isCategoryEnabled(this.overlayVersion === 'poe1' ? 'Poe1_Uniques' : 'Uniques');
         }
 
         const category = typeof parsed.category === 'string' ? parsed.category : '';
         if (!category || category === 'unknown') return false;
+        if (this.overlayVersion === 'poe1' && category === 'Annoints') return this.featureService.isCategoryEnabled('Anointments');
+        if (category === 'Currency' || category === 'Stackable_Currency') {
+            const config = this.featureService.getConfig();
+            const crafting = this.overlayVersion === 'poe1' ? config.poe1Crafting : config.crafting;
+            return !!(crafting?.enabled && crafting.subcategories?.currency);
+        }
 
         return this.featureService.isCategoryEnabled(category);
-    }
-
-    private showUniqueItem(parsed: any, opts: { silent?: boolean; focus?: boolean } = {}, sourceText?: string | null) {
-        if (this.featureService && !this.featureService.isCategoryEnabled('Uniques')) {
-            console.log('[Unique] Feature disabled - skipping unique overlay.');
-            return;
-        }
-        const silent = opts.silent ?? false;
-        const focus = opts.focus ?? true;
-        const normalizedSource = typeof sourceText === 'string' && sourceText.trim().length > 0 ? sourceText.trim() : undefined;
-        this.rememberOverlaySnapshot({
-            kind: 'unique',
-            sourceText: normalizedSource,
-            payload: { item: parsed }
-        });
-        this.showOverlay({ item: parsed, isUnique: true }, { silent, focus });
-        if (!silent) {
-            // Send version-specific event based on current overlay version
-            if (this.overlayVersion === 'poe1') {
-                this.safeSendToOverlay('show-poe1-unique-item', { name: parsed.name, baseType: parsed.baseType });
-            } else {
-                this.safeSendToOverlay('show-unique-item', { name: parsed.name, baseType: parsed.baseType });
-            }
-        }
     }
 
     private toggleOverlayWithAllCategory() {
@@ -2712,14 +2434,18 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
     }
 
     private showConfiguredOverlay() {
+        this.activeCapture?.abort();
         if (this.levelingOnlyMode) this.ensureLevelingWindow().show();
-        else if (this.isOverlayVisible) this.bringOverlayToFront();
+        // Closing hides this renderer. A tray reopen can keep its selection,
+        // filters and scroll position without replaying the original tab action.
+        else if (this.isOverlayVisible || this.lastOverlaySnapshot) this.bringOverlayToFront();
         else this.showDefaultOverlay({ focus: true });
     }
 
     private openTrayTab(tab: 'modifiers' | 'history') {
         if (this.levelingOnlyMode) return;
-        this.pendingDefaultView = false;
+        this.activeCapture?.abort();
+        this.pendingOverlayMessages.clear();
         this.bringOverlayToFront();
         this.safeSendToOverlay('set-active-tab', tab);
     }
@@ -2839,37 +2565,36 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
         
         // Define handlers
         const captureHandler = async () => {
-            // Simple debounce - ignore if already processing
-            if (this.shortcutAwaitingCapture) return;
+            if (this.activeCapture) return;
+            if (this.shouldRouteHotkeyToLeveling()) {
+                this.handleLevelingOnlyHotkey();
+                return;
+            }
+            if (this.isOverlayVisible && !this.pinned) {
+                this.hideOverlay();
+                return;
+            }
 
-            this.shortcutAwaitingCapture = true;
-
+            // Only send the copy shortcut to the game when Windows can tell
+            // us what is active. Outside PoE, Ctrl+Q opens the saved view directly.
+            const game = foregroundGame();
+            if (game && !this.isOverlayVisible && this.overlayWindow) {
+                this.endGameReturn = trackGameReturn(this.overlayWindow, game);
+            }
+            const capture = new AbortController();
+            this.activeCapture = capture;
             try {
-                if (this.shouldRouteHotkeyToLeveling()) {
-                    console.log('[Hotkey] Leveling-only mode active - toggling leveling overlay');
-                    this.handleLevelingOnlyHotkey();
-                    return;
-                }
-
-                if (this.isOverlayVisible && !this.pinned) {
-                    this.hideOverlay();
-                    return;
-                }
-
-                // CAPTURE FIRST, then show overlay with results
-                // Don't show overlay before capture - it steals focus from game
-                const itemCaptured = await this.captureItemFromGame();
-                console.log('[Hotkey] captureHandler done. itemCaptured=', itemCaptured);
-                
-                // If we didn't capture anything, show empty overlay WITH focus
-                // (so click-outside works immediately)
-                if (!itemCaptured && !this.isOverlayVisible) {
+                const itemCaptured = game !== null && await this.captureItemFromGame(capture.signal);
+                if (!capture.signal.aborted && !itemCaptured && !this.isOverlayVisible) {
+                    if (game && foregroundGame()?.hwnd !== game.hwnd) return;
                     if (!this.restoreLastOverlayView({ focus: true })) {
                         this.showDefaultOverlay({ focus: true });
                     }
                 }
             } finally {
-                this.shortcutAwaitingCapture = false;
+                if (!this.isOverlayVisible) this.finishGameReturn(false);
+                if (capture.signal.aborted) this.hideTargetIndicator();
+                this.activeCapture = undefined;
             }
         };
         const floatingButtonHandler = () => {
@@ -2887,69 +2612,6 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             console.error(`[Hotkey] Failed to register ${accelerator}:`, e);
             this.currentRegisteredHotkey = null;
         }
-    }
-
-    // Monitors clipboard for external (manual) copies while armed
-    private setupClipboardMonitoring() {
-        if (this.levelingOnlyMode) return;
-        try {
-            if (!this.clipboardMonitor) return;
-            this.clipboardMonitor.on('text-changed', async (text: string) => {
-                if (!text || typeof text !== 'string') return;
-                const trimmed = text.trim();
-                if (!trimmed || trimmed.length < 15) return;
-                // Only accept during armed window
-                if (Date.now() > this.armedCaptureUntil) return;
-                // Avoid duplicates
-                if (trimmed === this.lastProcessedItemText) {
-                    if (!this.isOverlayVisible) {
-                        if (!this.restoreLastOverlayView({ focus: false })) {
-                            this.showDefaultOverlay({ focus: false });
-                        }
-                    }
-                    return;
-                }
-                try {
-                    const parsed = await this.itemParser.parse(trimmed);
-                    if (parsed && parsed.category && parsed.category !== 'unknown') {
-                        if (!this.isParsedItemAllowed(parsed)) {
-                            console.log('[Clipboard] Feature disabled for parsed item.', { category: parsed.category, rarity: parsed.rarity });
-                            return;
-                        }
-
-                        if ((parsed.rarity || '').toLowerCase() === 'unique') {
-                            this.showUniqueItem(parsed, { silent: true, focus: false }, trimmed);
-                        } else if (parsed.category === 'Gems') {
-                            const gemName = parsed.name || parsed.baseType || '';
-                            this.rememberOverlaySnapshot({
-                                kind: 'gems',
-                                sourceText: trimmed,
-                                payload: { tab: 'characterTab', action: 'gems', gemName, delay: 140 }
-                            });
-                            // Gem handling - switch to character tab and show gems panel
-                            this.showOverlay(undefined, { silent: true, focus: false });
-                            setTimeout(() => {
-                                this.safeSendToOverlay('set-active-tab', 'characterTab');
-                                this.safeSendToOverlay('invoke-action', 'gems');
-                                if (gemName && this.overlayVersion === 'poe1') {
-                                    this.safeSendToOverlay('show-poe1-gem-detail', { gemName });
-                                }
-                            }, 140);
-                        } else {
-                            let modifiers: any[] = [];
-                            try { modifiers = await this.modifierDatabase.getModifiersForCategory(parsed.category); } catch {}
-                            this.safeSendToOverlay('set-active-category', parsed.category);
-                            this.rememberOverlaySnapshot({
-                                kind: 'item',
-                                sourceText: trimmed,
-                                payload: { item: parsed, modifiers, category: parsed.category }
-                            });
-                            this.showOverlay({ item: parsed, modifiers }, { silent: true, focus: false });
-                        }
-                    }
-                } catch {}
-            });
-        } catch {}
     }
 
     // IPC handlers
@@ -2982,6 +2644,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
         registerDataIpc({
             modifierDatabase: this.modifierDatabase,
             getDataDir: () => this.getDataDir(),
+            invalidateDataDir: () => { this.dataDirCache = {}; },
             getUserConfigDir: () => this.getUserConfigDir(),
             getOverlayVersion: () => this.overlayVersion,
             validateDataDir: (dirPath) => this.validateDataDirCandidate(dirPath, this.overlayVersion)
@@ -3134,9 +2797,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
         // History popout handlers extracted
         registerHistoryPopoutIpc({
             historyPopoutWindowRef: { current: this.historyPopoutWindow },
-            overlayWindow: () => this.overlayWindow,
-            getUserConfigDir: () => this.getUserConfigDir(),
-            logPath: historyPopoutDebugLogPath
+            overlayWindow: () => this.overlayWindow
         });
 
         // Floating button IPC handlers
@@ -3159,23 +2820,6 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             this.hideOverlay();
         });
 
-        ipcMain.on('overlay-ready', () => {
-            console.log('Overlay renderer ready');
-            this.overlayLoaded = true;
-            
-            // Send initial pinned state to renderer
-            if (this.overlayWindow && !this.overlayWindow.isDestroyed()) {
-                this.overlayWindow.webContents.send('pinned-changed', this.pinned);
-                this.overlayWindow.webContents.send('overlay-version-mode', this.overlayVersion);
-            }
-            
-            if (this.pendingItemData) {
-                this.safeSendToOverlay('clear-filters');
-                this.safeSendToOverlay('item-data', this.pendingItemData);
-                this.pendingItemData = null;
-            }
-        });
-        
         // Show gem details in main overlay
         ipcMain.on('show-gem-details', (_event, gemName: string) => {
             console.log('[IPC] Request to show gem details:', gemName);

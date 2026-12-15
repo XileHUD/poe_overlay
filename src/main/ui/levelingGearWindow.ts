@@ -1,6 +1,5 @@
-import { BrowserWindow } from 'electron';
-import { fitToWorkArea, rememberWindowBounds } from './windowBounds.js';
-import { registerOverlayWindow, bringToFront, updateOverlayWindowPinned } from './windowZManager.js';
+import { BrowserWindow, ipcMain } from 'electron';
+import { registerOverlayWindow, updateOverlayWindowPinned } from './windowZManager.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 import type { SettingsService } from '../services/settingsService.js';
 import type { ItemSet } from '../../shared/pob/types.js';
@@ -19,7 +18,7 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
 
   // If window already exists, focus it
   if (gearWindow && !gearWindow.isDestroyed()) {
-    bringToFront('gear');
+    gearWindow.focus();
     return gearWindow;
   }
 
@@ -30,13 +29,15 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   const { x = 200, y = 200, width = 650, height = 700, ultraMinimal = false, hideInfo = false, pinned = true } = gearWindowSettings;
 
   gearWindow = new BrowserWindow({
-    ...fitToWorkArea({ x, y, width, height }),
+    width,
+    height,
+    x,
+    y,
     frame: false,
     transparent: true,
     resizable: true,
     skipTaskbar: true,
     alwaysOnTop: pinned,
-    show: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
@@ -46,9 +47,11 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
     // Owned windows on Windows are grouped above their owner and cannot freely reorder across groups.
   });
 
-  const win = gearWindow;
-  win.once('ready-to-show', () => win.showInactive());
   gearWindow.setIgnoreMouseEvents(false);
+  // Debounce timers for position/size saves
+  let _moveTimer = null as any;
+  let _resizeTimer = null as any;
+
   // Register and participate in managed z-order
   try { registerOverlayWindow('gear', gearWindow, pinned); } catch {}
 
@@ -64,19 +67,48 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   const html = buildLevelingGearWindowHtml(itemSets, overlayVersion, ultraMinimal, pobBuild, savedGearIndex, hideInfo, autoDetectEnabled, pinned);
   gearWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
 
-  rememberWindowBounds(gearWindow, bounds => {
-    settingsService.update(settingsKey, (current: any) => ({
-      ...current,
-      gearWindow: { ...current.gearWindow, ...bounds }
-    }));
+  // Save position on move
+  gearWindow.on('move', () => {
+    if (!gearWindow || gearWindow.isDestroyed()) return;
+    if (_moveTimer) clearTimeout(_moveTimer);
+    _moveTimer = setTimeout(() => {
+      if (!gearWindow || gearWindow.isDestroyed()) return;
+      const [newX, newY] = gearWindow.getPosition();
+      settingsService.update(settingsKey, (current: any) => ({
+        ...current,
+        gearWindow: {
+          ...(current.gearWindow || {}),
+          x: newX,
+          y: newY,
+        },
+      }));
+    }, 150);
   });
 
-  win.on('closed', () => {
-    if (gearWindow === win) gearWindow = null;
+  // Save size on resize
+  gearWindow.on('resize', () => {
+    if (!gearWindow || gearWindow.isDestroyed()) return;
+    if (_resizeTimer) clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(() => {
+      if (!gearWindow || gearWindow.isDestroyed()) return;
+      const [newWidth, newHeight] = gearWindow.getSize();
+      settingsService.update(settingsKey, (current: any) => ({
+        ...current,
+        gearWindow: {
+          ...(current.gearWindow || {}),
+          width: newWidth,
+          height: newHeight,
+        },
+      }));
+    }, 150);
+  });
+
+  gearWindow.on('closed', () => {
+    gearWindow = null;
   });
   
   // Handle ultra minimal mode toggle
-  gearWindow.webContents.ipc.on('gear-window-toggle-minimal', (event, isMinimal) => {
+  ipcMain.on('gear-window-toggle-minimal', (event, isMinimal) => {
     if (!gearWindow || gearWindow.isDestroyed()) return;
     
     // Save minimal mode state
@@ -90,8 +122,10 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   });
   
   // Handle pinned toggle
-  gearWindow.webContents.ipc.on('gear-window-toggle-pinned', (event, isPinned) => {
+  ipcMain.on('gear-window-toggle-pinned', (event, isPinned) => {
     if (!gearWindow || gearWindow.isDestroyed()) return;
+    
+    gearWindow.setAlwaysOnTop(isPinned);
     
     // Update the window manager's pinned state
     try { updateOverlayWindowPinned('gear', isPinned); } catch {}
@@ -107,7 +141,7 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   });
 
   // Handle set selection
-  gearWindow.webContents.ipc.on('gear-window-set-selected', (event, setIndex) => {
+  ipcMain.on('gear-window-set-selected', (event, setIndex) => {
     if (!gearWindow || gearWindow.isDestroyed()) return;
     
     // Save selected set index at root level (for persistent user selection)
@@ -123,7 +157,7 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   });
 
   // Handle dismissing info banner (persist hide)
-  gearWindow.webContents.ipc.on('gear-window-dismiss-info', () => {
+  ipcMain.on('gear-window-dismiss-info', () => {
     if (!gearWindow || gearWindow.isDestroyed()) return;
     settingsService.update(settingsKey, (current: any) => ({
       ...current,
@@ -715,6 +749,12 @@ function buildLevelingGearWindowHtml(itemSets: ItemSet[], overlayVersion: Overla
   
   <script>
     const { ipcRenderer } = require('electron');
+    // Ensure clicking this window brings it to front above other overlays
+    try {
+      document.addEventListener('mousedown', () => {
+        try { ipcRenderer.send('overlay-window-focus', 'gear'); } catch {}
+      }, { capture: true });
+    } catch {}
     
     let isUltraMinimal = ${ultraMinimal};
     let isPinned = ${pinned};

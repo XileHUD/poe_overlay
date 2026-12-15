@@ -3,16 +3,15 @@
  * Separate window for leveling overlay settings
  */
 
-import { BrowserWindow, screen } from 'electron';
-import { fitToWorkArea, rememberWindowBounds } from './windowBounds.js';
-import { registerOverlayWindow, bringToFront } from './windowZManager.js';
+import { BrowserWindow, ipcMain, screen } from 'electron';
+import { registerOverlayWindow, unregisterOverlayWindow } from './windowZManager.js';
 import type { SettingsService } from '../services/settingsService.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 
 interface LevelingSettingsSplashParams {
   settingsService: SettingsService;
   overlayVersion: OverlayVersion;
-  overlayWindow?: BrowserWindow | null;
+  overlayWindow?: any; // Reference to main overlay window if needed
   initialTab?: string; // Optional tab to open initially (e.g., 'pob', 'display', etc.)
 }
 
@@ -21,7 +20,6 @@ let activeSettingsWindow: BrowserWindow | null = null;
 export function openLevelingSettingsSplash(params: LevelingSettingsSplashParams): void {
   // If already open, just focus it (and optionally switch tab)
   if (activeSettingsWindow && !activeSettingsWindow.isDestroyed()) {
-    bringToFront('levelingSettings');
     activeSettingsWindow.focus();
     // If initialTab is specified, send message to switch to that tab
     if (params.initialTab) {
@@ -46,21 +44,31 @@ export function openLevelingSettingsSplash(params: LevelingSettingsSplashParams)
   const settingsWindowKey = overlayVersion === 'poe1' ? 'levelingSettingsWindowPoe1' : 'levelingSettingsWindowPoe2';
   const savedWindowState = settingsService.get(settingsWindowKey) || {};
   
-  const guide = params.overlayWindow;
-  const area = guide && !guide.isDestroyed()
-    ? screen.getDisplayMatching(guide.getBounds()).workArea
-    : screen.getPrimaryDisplay().workArea;
-  const width = savedWindowState.size?.width || 675;
-  const height = savedWindowState.size?.height || 475;
-  const position = savedWindowState.position ?? {
-    x: area.x + Math.floor((area.width - width) / 2),
-    y: area.y + Math.floor((area.height - height) / 2)
-  };
+  // Window dimensions with defaults
+  const defaultWidth = 675;
+  const defaultHeight = 475;
+  const savedWidth = savedWindowState.size?.width || defaultWidth;
+  const savedHeight = savedWindowState.size?.height || defaultHeight;
+  
+  // Position: use saved position or center on screen
+  let initialX: number;
+  let initialY: number;
+  
+  if (savedWindowState.position) {
+    initialX = savedWindowState.position.x;
+    initialY = savedWindowState.position.y;
+  } else {
+    initialX = Math.floor((screen.getPrimaryDisplay().workAreaSize.width - savedWidth) / 2);
+    initialY = Math.floor((screen.getPrimaryDisplay().workAreaSize.height - savedHeight) / 2);
+  }
 
   const window = new BrowserWindow({
-    ...fitToWorkArea({ ...position, width, height }),
-    minWidth: Math.min(600, area.width),
-    minHeight: Math.min(400, area.height),
+    width: savedWidth,
+    height: savedHeight,
+    minWidth: 600,
+    minHeight: 400,
+    x: initialX,
+    y: initialY,
     frame: false,
     transparent: true,
     resizable: true,
@@ -81,11 +89,28 @@ export function openLevelingSettingsSplash(params: LevelingSettingsSplashParams)
   // Allow focus for this window so text inputs work
   try { registerOverlayWindow('levelingSettings', window, true, true); } catch {}
 
-  rememberWindowBounds(window, ({ x, y, width, height }) => {
+  // Save position and size when moved or resized
+  let saveTimeout: NodeJS.Timeout | null = null;
+  
+  const saveWindowState = () => {
+    if (window.isDestroyed()) return;
+    
+    const [x, y] = window.getPosition();
+    const [width, height] = window.getSize();
+    
     settingsService.update(settingsWindowKey, () => ({
-      position: { x, y }, size: { width, height }
+      position: { x, y },
+      size: { width, height }
     }));
-  });
+  };
+  
+  const debouncedSave = () => {
+    if (saveTimeout) clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(saveWindowState, 500);
+  };
+  
+  window.on('move', debouncedSave);
+  window.on('resize', debouncedSave);
 
   // Build HTML
   const html = buildLevelingSettingsSplashHtml(currentSettings, overlayVersion, clientTxtPath, initialTab);
@@ -96,9 +121,19 @@ export function openLevelingSettingsSplash(params: LevelingSettingsSplashParams)
     window.show();
   });
 
-  window.webContents.ipc.once('leveling-settings-close', () => window.close());
+  // Handle close button
+  ipcMain.once('leveling-settings-close', () => {
+    if (!window.isDestroyed()) {
+      saveWindowState(); // Final save before closing
+      window.close();
+    }
+  });
+
   window.on('closed', () => {
+    if (saveTimeout) clearTimeout(saveTimeout);
     activeSettingsWindow = null;
+    // Unregister from window manager to prevent stale window references
+    unregisterOverlayWindow('levelingSettings');
   });
 }
 
@@ -1329,6 +1364,12 @@ function buildLevelingSettingsSplashHtml(
   
   <script>
     const { ipcRenderer } = require('electron');
+    // Ensure clicking this window brings it to front above other overlays
+    try {
+      document.addEventListener('mousedown', () => {
+        try { ipcRenderer.send('overlay-window-focus', 'levelingSettings'); } catch {}
+      }, { capture: true });
+    } catch {}
     
     function switchTab(tabName) {
       // Update buttons
@@ -1963,9 +2004,7 @@ function buildLevelingSettingsSplashHtml(
     }
     
     
-    window.addEventListener('beforeunload', _flushPending);
     function closeSettings() {
-      _flushPending();
       ipcRenderer.send('leveling-settings-close');
     }
     
@@ -1987,6 +2026,27 @@ function buildLevelingSettingsSplashHtml(
         }
       }
     });
+    
+    // Initialize: Load existing PoB build if any
+    (function initializePobDisplay() {
+      ipcRenderer.invoke('get-pob-build').then(pobBuild => {
+        const infoEl = document.getElementById('pobBuildInfo');
+        const clearBtn = document.getElementById('clearPobBtn');
+        
+        if (pobBuild && pobBuild.className) {
+          infoEl.innerHTML = \`
+            <div style="color: var(--accent-green); font-weight: 600; margin-bottom: 8px;">✅ Build Loaded</div>
+            <div><strong>\${pobBuild.className}</strong> \${pobBuild.ascendancyName ? '(' + pobBuild.ascendancyName + ')' : ''}</div>
+            <div style="margin-top: 4px;">Level \${pobBuild.level} | \${pobBuild.totalNodes || 0} passive nodes | \${pobBuild.gemsFound || 0} gems</div>
+          \`;
+          clearBtn.disabled = false;
+        } else {
+          infoEl.textContent = 'No build imported';
+          infoEl.style.color = 'var(--text-secondary)';
+          clearBtn.disabled = true;
+        }
+      });
+    })();
     
     // Handle initial tab if specified
     const initialTab = '${initialTab || ''}';

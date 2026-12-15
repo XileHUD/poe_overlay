@@ -24,14 +24,14 @@ function raise(win: BrowserWindow) {
   win.moveTop();
 }
 
-function activate(entry: Overlay) {
+function activate(entry: Overlay, alreadyRaised = false) {
   if (!canRaise(entry)) return;
   const index = stack.indexOf(entry);
   if (index !== -1) stack.splice(index, 1);
   stack.push(entry);
   // relativeLevel in setAlwaysOnTop is macOS-only. Raise without taking
   // keyboard focus away from the game or an input in another window.
-  raise(entry.win);
+  if (!alreadyRaised) raise(entry.win);
 }
 
 function removeFromStack(entry: Overlay) {
@@ -47,13 +47,14 @@ function removeFromStack(entry: Overlay) {
 // event fires. Only restore the same target if the user hasn't moved on.
 let pendingRaise: NodeJS.Timeout | undefined;
 let openDialogs = 0;
-function settleOrder() {
+function settleOrder(alreadyRaised = false) {
   clearTimeout(pendingRaise);
   const target = stack.at(-1);
   if (!target || openDialogs) return;
   pendingRaise = setTimeout(() => {
     if (stack.at(-1) !== target || !canRaise(target)) return;
     const focused = BrowserWindow.getFocusedWindow();
+    if (alreadyRaised && focused === target.win && target.win.isAlwaysOnTop()) return;
     if (focused && !stack.some(entry => entry.win === focused)) return;
     raise(target.win);
   }, 50);
@@ -83,6 +84,14 @@ export function showOverlayMessageBox(options: Electron.MessageBoxOptions) {
   return withOverlayDialog(() => owner ? dialog.showMessageBox(owner, options) : dialog.showMessageBox(options));
 }
 
+// An old window can finish closing after its replacement has been registered.
+export function unregisterOverlayWindow(name: string, win?: BrowserWindow) {
+  const entry = windows.get(name);
+  if (!entry || (win && win !== entry.win)) return;
+  removeFromStack(entry);
+  windows.delete(name);
+}
+
 /** Track windows that already manage their own taskbar and focus behavior. */
 export function trackOverlayWindow(name: string, win: BrowserWindow, pinned = true) {
   const existing = windows.get(name);
@@ -102,13 +111,26 @@ export function trackOverlayWindow(name: string, win: BrowserWindow, pinned = tr
   win.webContents.on('input-event', (_event, input) => {
     if (input.type === 'mouseDown' || input.type === 'touchStart') activate(entry);
   });
+  // A draggable header is a native caption on Windows. A stationary press
+  // there sends neither a webContents mouseDown nor a will-move event.
+  if (process.platform === 'win32') {
+    const WM_NCLBUTTONDOWN = 0x00a1;
+    if (!win.isWindowMessageHooked(WM_NCLBUTTONDOWN)) {
+      win.hookWindowMessage(WM_NCLBUTTONDOWN, () => activate(entry));
+    }
+  }
   win.on('will-move', () => {
     if (stack.at(-1) !== entry) activate(entry);
   });
   const onShow = () => {
     if (!entry.pinned) return;
-    activate(entry);
-    settleOrder();
+    // Electron 28 uses SWP_SHOWWINDOW for moveTop() on Windows. A focused
+    // show already raised the main window. Only repeat it if focus or the
+    // topmost flag changes while the native window order settles.
+    const alreadyRaised = process.platform === 'win32' && name === 'main' &&
+      win.isFocused() && win.isAlwaysOnTop();
+    activate(entry, alreadyRaised);
+    settleOrder(alreadyRaised);
   };
   win.on('show', onShow);
   win.on('hide', () => removeFromStack(entry));
@@ -117,10 +139,7 @@ export function trackOverlayWindow(name: string, win: BrowserWindow, pinned = tr
     keepWindowReachable(win);
     onShow();
   });
-  win.once('closed', () => {
-    removeFromStack(entry);
-    if (windows.get(name) === entry) windows.delete(name);
-  });
+  win.once('closed', () => unregisterOverlayWindow(name, win));
   if (win.isVisible()) onShow();
 }
 

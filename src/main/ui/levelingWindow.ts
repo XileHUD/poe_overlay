@@ -1,8 +1,7 @@
 import { BrowserWindow, screen, ipcMain, globalShortcut } from 'electron';
 import { SettingsService, type CustomHotkey } from '../services/settingsService.js';
 import { buildLevelingPopoutHtml } from '../popouts/levelingPopoutTemplate.js';
-import { fitToWorkArea, keepWindowReachable, rememberWindowBounds } from './windowBounds.js';
-import { registerOverlayWindow, bringToFront, showOverlayMessageBox, withOverlayDialog } from './windowZManager.js';
+import { registerOverlayWindow, unregisterOverlayWindow, bringToFront } from './windowZManager.js';
 import { openLevelingSettingsSplash } from './levelingSettingsSplash.js';
 import { openPobInfoBar, closePobInfoBar, updatePobInfoBar, isPobInfoBarOpen } from './pobInfoBar.js';
 import { openLevelingGemsWindow, updateLevelingGemsWindow, updateLevelingGemsWindowBuild, updateLevelingGemsWindowCharacterLevel, closeLevelingGemsWindow, isGemsWindowOpen } from './levelingGemsWindow.js';
@@ -65,8 +64,11 @@ export class LevelingWindow {
   private registeredHotkeys: string[] = [];
   // Ultra-mode hover tracker
   private ultraHoverInterval: NodeJS.Timeout | null = null;
-  private ultraHeaderHeight = 0;
-  private lastIgnoreMouseState = false;
+  private ultraHoverActive: boolean = false;
+  private ultraModeEnabled: boolean = false;
+  private lastIgnoreMouseState: boolean = false;
+  private setIgnoreMouseEventsListener?: (event: Electron.IpcMainEvent, ignore: boolean, options?: { forward: boolean }) => void;
+  private ultraModeChangeListener?: (event: Electron.IpcMainEvent, payload: { enabled: boolean }) => void;
 
   constructor(params: LevelingWindowParams) {
     this.settingsService = params.settingsService;
@@ -111,48 +113,75 @@ export class LevelingWindow {
   }
 
   show(): void {
-    if (!this.window || this.window.isDestroyed()) {
-      this.createWindow();
-      this.startClientTxtWatcher();
-    }
-    if (!this.window || this.window.isDestroyed()) return;
-    if (!this.window.isVisible()) {
-      this.window.showInactive();
-      if (!this.clientTxtPath && this.settingsService.get(this.getClientTxtDetectionAttemptedKey())) {
-        this.showClientTxtNotFoundNotification();
+    // If window exists and is just hidden, show it
+    if (this.window && !this.window.isDestroyed()) {
+      if (!this.window.isVisible()) {
+        this.window.show();
+        // Always reset interactivity when re-showing; tracker will reassert if needed
+        this.applyIgnoreMouseEvents(false, 'show-existing');
+        try { bringToFront('leveling'); } catch {}
       }
-      this.applyIgnoreMouseEvents(false);
-      if (this.ultraHeaderHeight) this.startUltraHoverTracker();
-      this.settingsService.update(this.getLevelingWindowKey(), c => ({ ...c, enabled: true }));
-    } else {
-      bringToFront('leveling');
+      return;
     }
+    
+    // Create new window and show it
+    this.createWindow();
+    if (this.window && !this.window.isDestroyed()) {
+      this.window.show();
+    }
+    this.startClientTxtWatcher();
+    this.settingsService.update(this.getLevelingWindowKey(), (c) => ({ ...c, enabled: true }));
   }
 
   close(): void {
     if (this.window && !this.window.isDestroyed()) {
+      this.savePosition();
+      this.saveSize();
+      // Clean up ultra hover tracker
+      this.stopUltraHoverTracker();
+      // Unregister from overlay manager
+      unregisterOverlayWindow('leveling');
+      // Stop client.txt watcher
+      this.stopClientTxtWatcher();
+      // Close window (this will trigger 'closed' event which cleans up remaining listeners)
       this.window.close();
+      this.window = null;
     }
+    this.settingsService.update(this.getLevelingWindowKey(), (c) => ({ ...c, enabled: false }));
   }
 
-  // A visibility toggle should preserve the current act timer and zone tracking.
-  // The close button still releases the window and its watcher.
+  // Keep hide() for backwards compatibility but make it call close()
   hide(): void {
-    if (!this.window || this.window.isDestroyed() || !this.window.isVisible()) return;
-    this.stopUltraHoverTracker();
-    this.window.hide();
-    this.settingsService.update(this.getLevelingWindowKey(), c => ({ ...c, enabled: false }));
+    this.close();
   }
 
-  private applyIgnoreMouseEvents(enabled: boolean): void {
-    if (!this.window || this.window.isDestroyed() || this.lastIgnoreMouseState === enabled) return;
-    if (enabled && (!this.ultraHeaderHeight || !this.isVisible())) return;
-    this.window.setIgnoreMouseEvents(enabled, { forward: enabled });
+  private applyIgnoreMouseEvents(enabled: boolean, source: string, options?: { forward: boolean }): void {
+    if (!this.window || this.window.isDestroyed()) return;
+
+    if (enabled && !this.ultraModeEnabled) {
+      if (this.lastIgnoreMouseState) {
+        this.window.setIgnoreMouseEvents(false);
+        this.lastIgnoreMouseState = false;
+      }
+      console.log(`[LevelingWindow] Prevented clickthrough enable from ${source} (ultra mode inactive)`);
+      return;
+    }
+
+    if (this.lastIgnoreMouseState === enabled) {
+      return;
+    }
+
+    if (enabled) {
+      this.window.setIgnoreMouseEvents(true, options ?? { forward: true });
+    } else {
+      this.window.setIgnoreMouseEvents(false);
+    }
     this.lastIgnoreMouseState = enabled;
+    console.log(`[LevelingWindow] setIgnoreMouseEvents(${enabled ? 'ENABLED' : 'DISABLED'}) via ${source} (ultraMode=${this.ultraModeEnabled}, trackerActive=${this.ultraHoverActive})`);
   }
 
   toggle(): void {
-    this.isVisible() ? this.hide() : this.show();
+    this.isVisible() ? this.close() : this.show();
   }
 
   forceToPrimaryMonitor(): void {
@@ -161,13 +190,24 @@ export class LevelingWindow {
       return;
     }
     
-    const area = screen.getPrimaryDisplay().workArea;
-    const { width, height } = this.window.getBounds();
-    this.window.setBounds(fitToWorkArea({
-      x: area.x + area.width - width - 20, y: area.y + 20, width, height
-    }, area));
-    this.savePosition();
-    this.show();
+    const primaryDisplay = screen.getPrimaryDisplay();
+    const { width, height } = primaryDisplay.workAreaSize;
+    const primaryBounds = primaryDisplay.bounds;
+    const { w, h } = this.getTargetSize();
+    
+    // Position on primary monitor (top-right corner with margin)
+    const x = Math.round(primaryBounds.x + width - w - 20);
+    const y = primaryBounds.y + 20;
+    
+    this.window.setPosition(x, y);
+    
+    // Save the new position
+    this.settingsService.update(this.getLevelingWindowKey(), (c) => ({
+      ...c,
+      position: { x, y }
+    }));
+    
+    console.log(`[LevelingWindow] Forced window to primary monitor at (${x}, ${y})`);
   }
 
   isVisible(): boolean {
@@ -184,7 +224,6 @@ export class LevelingWindow {
     if (this.window && !this.window.isDestroyed()) {
       const { w, h } = this.getTargetSize();
       this.window.setSize(w, h);
-      keepWindowReachable(this.window);
       this.window.webContents.send('leveling-layout-mode', this.isWideMode ? 'wide' : 'tall');
     }
   }
@@ -192,11 +231,63 @@ export class LevelingWindow {
   private createWindow(): void {
     const saved = this.settingsService.get(this.getLevelingWindowKey());
     
-    const area = screen.getPrimaryDisplay().workArea;
+    const primaryDisplay = screen.getPrimaryDisplay();
+    const { width, height } = primaryDisplay.workAreaSize;
+    const primaryBounds = primaryDisplay.bounds;
+    
+    // Get all displays to check if saved position is off-screen
+    const allDisplays = screen.getAllDisplays();
+
     const { w, h } = this.getTargetSize();
-    const position = saved?.position ?? { x: area.x + area.width - w - 20, y: area.y + 20 };
+    let x = saved?.position?.x ?? Math.round(width - w - 20);
+    let y = saved?.position?.y ?? 20;
+    let positionReset = false;
+    
+    // Check if the saved position is visible on any current display
+    if (saved?.position) {
+      const savedX = saved.position.x;
+      const savedY = saved.position.y;
+      
+      // Check if ANY part of the window would be visible on ANY display
+      const isOnScreen = allDisplays.some(display => {
+        const bounds = display.bounds;
+        // Window is visible if it overlaps with the display bounds
+        const windowRight = savedX + w;
+        const windowBottom = savedY + h;
+        const displayRight = bounds.x + bounds.width;
+        const displayBottom = bounds.y + bounds.height;
+        
+        const horizontalOverlap = savedX < displayRight && windowRight > bounds.x;
+        const verticalOverlap = savedY < displayBottom && windowBottom > bounds.y;
+        
+        return horizontalOverlap && verticalOverlap;
+      });
+      
+      if (!isOnScreen) {
+        console.warn(`[LevelingWindow] Saved position is off-screen (monitor disconnected?), moving to primary display`);
+        // Use primary display bounds to ensure window is within the primary screen
+        x = Math.round(primaryBounds.x + width - w - 20);
+        y = primaryBounds.y + 20;
+        positionReset = true;
+      }
+    }
+    
+    // Only reset position if it's completely off-screen (already handled above)
+    // Do NOT clamp to primary display - allow positioning on secondary monitors
+    
+    // Save the corrected position immediately if we reset it
+    if (positionReset) {
+      this.settingsService.update(this.getLevelingWindowKey(), (c) => ({
+        ...c,
+        position: { x, y }
+      }));
+    }
+
     this.window = new BrowserWindow({
-      ...fitToWorkArea({ ...position, width: w, height: h }),
+      width: w,
+      height: h,
+      x,
+      y,
       frame: false,
       transparent: true,
       alwaysOnTop: true,
@@ -213,75 +304,98 @@ export class LevelingWindow {
       },
     });
 
-    // The guide cannot take keyboard focus. Only reserve its DevTools
-    // shortcut while visible, and only release it if registration succeeded.
-    let ownsShortcut = false;
-    const accelerator = 'CommandOrControl+Shift+I';
-    const releaseShortcut = () => {
-      if (ownsShortcut) globalShortcut.unregister(accelerator);
-      ownsShortcut = false;
-    };
-    this.window.on('show', () => {
-      if (ownsShortcut) return;
-      try {
-        ownsShortcut = globalShortcut.register(accelerator, () => {
-          if (!this.isVisible() || !this.window) return;
-          const contents = this.window.webContents;
-          if (contents.isDevToolsOpened()) contents.closeDevTools();
-          else contents.openDevTools({ mode: 'detach' });
-        });
-      } catch (error) {
-        console.warn('[LevelingWindow] Could not register DevTools shortcut', error);
+    // Enable Ctrl+Shift+I to toggle DevTools (global shortcut since window doesn't have focus)
+    try {
+      globalShortcut.register('CommandOrControl+Shift+I', () => {
+        if (this.window && !this.window.isDestroyed()) {
+          if (this.window.webContents.isDevToolsOpened()) {
+            this.window.webContents.closeDevTools();
+          } else {
+            this.window.webContents.openDevTools({ mode: 'detach' });
+          }
+        }
+      });
+      console.log('[LevelingWindow] Registered Ctrl+Shift+I for DevTools');
+    } catch (e) {
+      console.warn('[LevelingWindow] Failed to register DevTools hotkey:', e);
+    }
+
+  this.applyIgnoreMouseEvents(false, 'createWindow-init');
+
+      // Register with overlay z-order manager for consistent behavior
+      // This will handle setAlwaysOnTop and setFocusable for us
+      console.log(`[LevelingWindow] Registering window with overlay z-order manager...`);
+      try { 
+        registerOverlayWindow('leveling', this.window, true, false);
+        console.log(`[LevelingWindow] ✓ Registered with overlay manager (pinned, no focus)`);
+      } catch (e) {
+        console.warn(`[LevelingWindow] ⚠ Failed to register with overlay manager:`, e);
       }
-    });
-    this.window.on('hide', releaseShortcut);
-    this.window.once('closed', releaseShortcut);
 
-    registerOverlayWindow('leveling', this.window);
+      // Load inline HTML (like floating button does)
+      console.log(`[LevelingWindow] Loading window HTML via data URL...`);
+      const dataUrl = this.buildDataUrl();
+      this.window.loadURL(dataUrl);
+      console.log(`[LevelingWindow] ✓ Window HTML loaded`);
 
-    // Load inline HTML (like floating button does)
-    console.log(`[LevelingWindow] Loading window HTML via data URL...`);
-    const dataUrl = this.buildDataUrl();
-    this.window.loadURL(dataUrl);
-    console.log(`[LevelingWindow] ✓ Window HTML loaded`);
+      // Check if there's a saved PoB build and auto-open the info bar
+      this.window.webContents.once('did-finish-load', () => {
+        const saved = this.settingsService.get(this.getLevelingWindowKey());
+        const pobBuild = this.getActivePobBuild();
+        if (pobBuild) {
+          const currentActIndex = (saved as any)?.currentActIndex ?? 0;
+          openPobInfoBar({
+            settingsService: this.settingsService,
+            overlayVersion: this.overlayVersion,
+            pobBuild: pobBuild,
+            currentAct: currentActIndex + 1
+          });
+        }
+      });
 
-    // Check if there's a saved PoB build and auto-open the info bar
-    this.window.webContents.once('did-finish-load', () => {
-      const saved = this.settingsService.get(this.getLevelingWindowKey());
-      const pobBuild = this.getActivePobBuild();
-      if (pobBuild) {
-        const currentActIndex = (saved as any)?.currentActIndex ?? 0;
-        openPobInfoBar({
-          settingsService: this.settingsService,
-          overlayVersion: this.overlayVersion,
-          pobBuild: pobBuild,
-          currentAct: currentActIndex + 1
-        });
-      }
-    });
+      this.window.on('moved', () => {
+        this.savePosition();
+      });
 
-    rememberWindowBounds(this.window, ({ x, y, width, height }) => {
-      this.settingsService.update(this.getLevelingWindowKey(), current => ({
-        ...current, position: { x, y }, size: { width, height }
-      }));
-    });
-    this.window.on('closed', () => {
-      this.settingsService.update(this.getLevelingWindowKey(), c => ({ ...c, enabled: false }));
-      console.log(`[LevelingWindow] Window 'closed' event fired`);
-      // Clean up everything
-      this.stopClientTxtWatcher();
-      this.stopUltraHoverTracker();
+      this.window.on('resize', () => {
+        this.saveSize();
+      });
 
-      this.ultraHeaderHeight = 0;
-      this.lastIgnoreMouseState = false;
-      this.window = null;
-    });
+      this.window.on('closed', () => {
+        console.log(`[LevelingWindow] Window 'closed' event fired`);
+        // Clean up everything
+        unregisterOverlayWindow('leveling');
+        this.stopClientTxtWatcher();
+        this.stopUltraHoverTracker();
+        
+        // Unregister global shortcuts
+        try {
+          globalShortcut.unregister('CommandOrControl+Shift+I');
+        } catch (e) {
+          console.warn('[LevelingWindow] Failed to unregister DevTools hotkey:', e);
+        }
+        
+        // Remove IPC listeners
+        if (this.setIgnoreMouseEventsListener) {
+          ipcMain.removeListener('set-ignore-mouse-events', this.setIgnoreMouseEventsListener);
+          this.setIgnoreMouseEventsListener = undefined;
+        }
+        if (this.ultraModeChangeListener) {
+          ipcMain.removeListener('ultra-mode-change', this.ultraModeChangeListener);
+          this.ultraModeChangeListener = undefined;
+        }
+        
+        // Reset state
+        this.ultraModeEnabled = false;
+        this.lastIgnoreMouseState = false;
+        this.window = null;
+      });
 
-    // Setup IPC handlers
-    this.setupIpcHandlers(this.window);
+      // Setup IPC handlers
+      this.setupIpcHandlers();
   }
 
-  private setupIpcHandlers(win: BrowserWindow): void {
+  private setupIpcHandlers(): void {
     ipcMain.removeHandler('leveling-toggle-wide');
     ipcMain.handle('leveling-toggle-wide', () => {
       this.toggleWideMode();
@@ -293,14 +407,33 @@ export class LevelingWindow {
       this.close();
     });
 
-    win.webContents.ipc.on('set-ignore-mouse-events', (_event, ignore: boolean) => {
-      this.applyIgnoreMouseEvents(ignore);
-    });
-    win.webContents.ipc.on('ultra-mode-change', (_event, headerHeight: number) => {
-      this.ultraHeaderHeight = headerHeight;
-      if (headerHeight > 0) this.startUltraHoverTracker();
-      else this.stopUltraHoverTracker();
-    });
+    if (this.setIgnoreMouseEventsListener) {
+      ipcMain.removeListener('set-ignore-mouse-events', this.setIgnoreMouseEventsListener);
+    }
+    this.setIgnoreMouseEventsListener = (_event, ignore: boolean, options?: { forward: boolean }) => {
+      if (ignore) {
+        this.applyIgnoreMouseEvents(true, 'renderer-request', options);
+      } else {
+        this.applyIgnoreMouseEvents(false, 'renderer-request');
+      }
+    };
+    ipcMain.on('set-ignore-mouse-events', this.setIgnoreMouseEventsListener);
+
+    if (this.ultraModeChangeListener) {
+      ipcMain.removeListener('ultra-mode-change', this.ultraModeChangeListener);
+    }
+    this.ultraModeChangeListener = (_event, payload: { enabled: boolean }) => {
+      const enabled = !!(payload && payload.enabled);
+      console.log(`[LevelingWindow] ultra-mode-change -> ${enabled ? 'ENABLED' : 'DISABLED'}`);
+      this.ultraModeEnabled = enabled;
+      if (enabled) {
+        this.startUltraHoverTracker();
+      } else {
+        this.stopUltraHoverTracker();
+        this.applyIgnoreMouseEvents(false, 'ultra-mode-change-disable');
+      }
+    };
+    ipcMain.on('ultra-mode-change', this.ultraModeChangeListener);
   }
 
   private getTargetSize(): { w: number; h: number } {
@@ -322,6 +455,15 @@ export class LevelingWindow {
     this.settingsService.update(this.getLevelingWindowKey(), (c) => ({
       ...(c || {}),
       position: { x: b.x, y: b.y },
+    }));
+  }
+
+  private saveSize(): void {
+    if (!this.window || this.window.isDestroyed()) return;
+    const b = this.window.getBounds();
+    this.settingsService.update(this.getLevelingWindowKey(), (c) => ({
+      ...(c || {}),
+      size: { width: b.width, height: b.height },
     }));
   }
 
@@ -841,13 +983,11 @@ export class LevelingWindow {
     ipcMain.on('leveling-resize-preset', (event, size: { width: number; height: number }) => {
       if (this.window && !this.window.isDestroyed()) {
         this.window.setSize(size.width, size.height, true);
-        keepWindowReachable(this.window);
       }
     });
 
     // Open leveling settings splash
     ipcMain.handle('open-leveling-settings', async (event, tabName?: string) => {
-      bringToFront('leveling');
       openLevelingSettingsSplash({
         settingsService: this.settingsService,
         overlayVersion: this.overlayVersion,
@@ -963,6 +1103,8 @@ export class LevelingWindow {
       
       if (isGemsWindowOpen()) {
         closeLevelingGemsWindow();
+        // Reassert leveling overlay order without stealing focus
+        try { bringToFront('leveling'); } catch {}
         console.log('[LevelingWindow] Gems window closed (toggle)');
       } else {
         console.log('[LevelingWindow] Opening gems window for Act', currentAct);
@@ -997,7 +1139,13 @@ export class LevelingWindow {
           console.log('[LevelingWindow] Tree window reported ready, sending data');
           sendTreeData(pobBuild.treeSpecs, this.overlayVersion, currentActIndex + 1, characterLevel, autoDetectEnabled, savedTreeIndex, pobBuild.treeVersion, pobBuild.buildSource);
         };
-        createPassiveTreeWindow(onTreeWindowReady);
+        ipcMain.once('tree-window-ready', onTreeWindowReady);
+        const treeWindow = createPassiveTreeWindow();
+        if (!treeWindow.webContents.isLoading()) {
+          ipcMain.removeListener('tree-window-ready', onTreeWindowReady);
+          console.log('[LevelingWindow] Tree window already loaded, sending data immediately');
+          sendTreeData(pobBuild.treeSpecs, this.overlayVersion, currentActIndex + 1, characterLevel, autoDetectEnabled, savedTreeIndex, pobBuild.treeVersion, pobBuild.buildSource);
+        }
       }
     });
 
@@ -1007,6 +1155,8 @@ export class LevelingWindow {
       
       if (isNotesWindowOpen()) {
         closeNotesWindow();
+        // Reassert leveling overlay order without stealing focus
+        try { bringToFront('leveling'); } catch {}
         console.log('[LevelingWindow] Notes window closed (toggle)');
       } else {
         console.log('[LevelingWindow] Opening notes window');
@@ -1024,6 +1174,8 @@ export class LevelingWindow {
       
       if (isGearWindowOpen()) {
         closeGearWindow();
+        // Reassert leveling overlay order without stealing focus
+        try { bringToFront('leveling'); } catch {}
         console.log('[LevelingWindow] Gear window closed (toggle)');
       } else {
         console.log('[LevelingWindow] Opening gear window');
@@ -1120,7 +1272,24 @@ export class LevelingWindow {
         return { success: false, message: 'Window not open' };
       }
       
-      this.forceToPrimaryMonitor();
+      const primaryDisplay = screen.getPrimaryDisplay();
+      const { width, height } = primaryDisplay.workAreaSize;
+      const primaryBounds = primaryDisplay.bounds;
+      const { w, h } = this.getTargetSize();
+      
+      // Position on primary monitor (top-right corner with margin)
+      const x = Math.round(primaryBounds.x + width - w - 20);
+      const y = primaryBounds.y + 20;
+      
+      this.window.setPosition(x, y);
+      
+      // Save the new position
+      this.settingsService.update(this.getLevelingWindowKey(), (c) => ({
+        ...c,
+        position: { x, y }
+      }));
+      
+      console.log(`[LevelingWindow] Moved window to primary monitor at (${x}, ${y})`);
       return { success: true };
     });
 
@@ -1362,11 +1531,9 @@ export class LevelingWindow {
     });
 
     // Manual select client.txt path (shared logic)
-    const selectClientTxt = async (event: Electron.IpcMainInvokeEvent) => {
+    const selectClientTxt = async () => {
       const { dialog } = await import('electron');
-      const owner = BrowserWindow.fromWebContents(event.sender);
-      if (!owner || owner.isDestroyed()) return { success: false, path: null };
-      const result = await withOverlayDialog(() => dialog.showOpenDialog(owner, {
+      const result = await dialog.showOpenDialog({
         title: `Select ${this.overlayVersion.toUpperCase()} Client.txt`,
         defaultPath: 'C:\\Program Files (x86)',
         filters: [
@@ -1374,7 +1541,7 @@ export class LevelingWindow {
           { name: 'All Files', extensions: ['*'] }
         ],
         properties: ['openFile']
-      }));
+      });
 
       if (!result.canceled && result.filePaths.length > 0) {
         const selectedPath = result.filePaths[0];
@@ -1460,6 +1627,9 @@ export class LevelingWindow {
     ipcMain.handle('get-pob-build', async () => {
       return this.getActivePobBuild();
     });
+
+    // Note: Client.txt watcher is started/stopped via show()/hide() methods
+    // to ensure it only runs when the leveling window is actually open
   }
 
   private clientTxtWatcher: fs.FSWatcher | null = null;
@@ -1634,19 +1804,24 @@ export class LevelingWindow {
 
     // If we get here, we couldn't find Client.txt
     console.log(`[LevelingWindow] Could not auto-detect ${this.overlayVersion.toUpperCase()} Client.txt`);
+    
+    // Show notification if not already shown
+    const notificationShown = this.settingsService.get(this.getClientTxtNotificationShownKey());
+    if (!notificationShown) {
+      this.showClientTxtNotFoundNotification();
+      this.settingsService.set(this.getClientTxtNotificationShownKey(), true);
+    }
   }
 
   /**
    * Show a notification when Client.txt cannot be found
    */
   private showClientTxtNotFoundNotification(): void {
-    // If the guide closes during startup, defer this until the next show.
-    const key = this.getClientTxtNotificationShownKey();
-    if (this.settingsService.get(key)) return;
+    const { dialog } = require('electron');
+    
+    // Use setTimeout to avoid blocking startup
     setTimeout(() => {
-      if (!this.isVisible() || this.clientTxtPath || this.settingsService.get(key)) return;
-      this.settingsService.set(key, true);
-      showOverlayMessageBox({
+      dialog.showMessageBox({
         type: 'info',
         title: `${this.overlayVersion.toUpperCase()} Client.txt Not Found`,
         message: 'Auto Zone Detection',
@@ -1859,25 +2034,54 @@ export class LevelingWindow {
     }
   }
 
-  // Mouse events need a fallback while the OS sends clicks to the game.
+  // Toggle window click-through based on cursor hovering the ultra header area
   private startUltraHoverTracker() {
-    if (!this.isVisible()) return;
-    const checkHeader = () => {
+    // Safety: don't start if already running
+    if (this.ultraHoverInterval) return;
+    
+    this.ultraHoverActive = true;
+    const headerHeight = 72; // px, matches ultra header stack
+    const pollIntervalMs = 40;
+    console.log('[LevelingWindow] startUltraHoverTracker (ultra mode hover interval active)');
+
+    this.ultraHoverInterval = setInterval(() => {
+      // Safety: stop tracker if flag was cleared (shouldn't happen, but defensive)
+      if (!this.ultraHoverActive) {
+        this.stopUltraHoverTracker();
+        this.applyIgnoreMouseEvents(false, 'ultra-hover-stop-flag');
+        return;
+      }
+      
       if (!this.window || this.window.isDestroyed()) return;
-      const bounds = this.window.getBounds();
-      const pt = screen.getCursorScreenPoint();
-      const overHeader = pt.x >= bounds.x && pt.x < bounds.x + bounds.width &&
-        pt.y >= bounds.y && pt.y < bounds.y + this.ultraHeaderHeight;
-      this.applyIgnoreMouseEvents(!overHeader);
-    };
-    checkHeader();
-    if (!this.ultraHoverInterval) this.ultraHoverInterval = setInterval(checkHeader, 40);
+      try {
+        const bounds = this.window.getBounds();
+        const pt = screen.getCursorScreenPoint();
+        const withinX = pt.x >= bounds.x && pt.x <= bounds.x + bounds.width;
+        const withinY = pt.y >= bounds.y && pt.y <= bounds.y + headerHeight;
+        const overHeader = withinX && withinY;
+
+        if (overHeader) {
+          this.applyIgnoreMouseEvents(false, 'ultra-hover-header');
+        } else {
+          this.applyIgnoreMouseEvents(true, 'ultra-hover-body');
+        }
+      } catch (e) {
+        // Fail-safe: keep window interactive and stop tracker
+        this.stopUltraHoverTracker();
+        this.applyIgnoreMouseEvents(false, 'ultra-hover-error');
+      }
+    }, pollIntervalMs);
   }
 
   private stopUltraHoverTracker() {
-    if (this.ultraHoverInterval) clearInterval(this.ultraHoverInterval);
-    this.ultraHoverInterval = null;
-    this.applyIgnoreMouseEvents(false);
+    this.ultraHoverActive = false;
+    if (this.ultraHoverInterval) {
+      clearInterval(this.ultraHoverInterval);
+      this.ultraHoverInterval = null;
+    }
+    // Always reset clickthrough when stopping tracker
+    this.applyIgnoreMouseEvents(false, 'stopUltraHoverTracker');
+    console.log('[LevelingWindow] stopUltraHoverTracker (hover interval cleared)');
   }
 
   /**
@@ -2401,7 +2605,7 @@ export class LevelingWindow {
     // Register prev hotkey
     if (hotkeys.prev) {
       const success = levelingHotkeyManager.register('prev', hotkeys.prev, () => {
-        if (this.window && !this.window.isDestroyed() && this.window.isVisible()) {
+        if (this.window && !this.window.isDestroyed()) {
           this.window.webContents.send('hotkey-action', 'prev');
         }
       });
@@ -2413,7 +2617,7 @@ export class LevelingWindow {
     // Register next hotkey
     if (hotkeys.next) {
       const success = levelingHotkeyManager.register('next', hotkeys.next, () => {
-        if (this.window && !this.window.isDestroyed() && this.window.isVisible()) {
+        if (this.window && !this.window.isDestroyed()) {
           this.window.webContents.send('hotkey-action', 'next');
         }
       });
@@ -2441,7 +2645,12 @@ export class LevelingWindow {
             const onTreeWindowReady = () => {
               sendTreeData(pobBuild.treeSpecs, this.overlayVersion, currentActIndex + 1, characterLevel, autoDetectEnabled, savedTreeIndex, pobBuild.treeVersion, pobBuild.buildSource);
             };
-            createPassiveTreeWindow(onTreeWindowReady);
+            ipcMain.once('tree-window-ready', onTreeWindowReady);
+            const treeWindow = createPassiveTreeWindow();
+            if (!treeWindow.webContents.isLoading()) {
+              ipcMain.removeListener('tree-window-ready', onTreeWindowReady);
+              sendTreeData(pobBuild.treeSpecs, this.overlayVersion, currentActIndex + 1, characterLevel, autoDetectEnabled, savedTreeIndex, pobBuild.treeVersion, pobBuild.buildSource);
+            }
           }
         }
       });
@@ -2456,6 +2665,8 @@ export class LevelingWindow {
         // Toggle gems window (close if open, open if closed)
         if (isGemsWindowOpen()) {
           closeLevelingGemsWindow();
+          // Reassert leveling overlay order without stealing focus
+          try { bringToFront('leveling'); } catch {}
         } else {
           const pobBuild = this.getActivePobBuild();
           
@@ -2478,6 +2689,8 @@ export class LevelingWindow {
       const success = levelingHotkeyManager.register('gear', hotkeys.gear, () => {
         if (isGearWindowOpen()) {
           closeGearWindow();
+          // Reassert leveling overlay order without stealing focus
+          try { bringToFront('leveling'); } catch {}
         } else {
           const pobBuild = this.getActivePobBuild();
           if (pobBuild && pobBuild.itemSets && pobBuild.itemSets.length > 0) {
@@ -2499,6 +2712,8 @@ export class LevelingWindow {
       const success = levelingHotkeyManager.register('notes', hotkeys.notes, () => {
         if (isNotesWindowOpen()) {
           closeNotesWindow();
+          // Reassert leveling overlay order without stealing focus
+          try { bringToFront('leveling'); } catch {}
         } else {
           const pobBuild = this.getActivePobBuild();
           if (pobBuild) {
@@ -2531,6 +2746,13 @@ export class LevelingWindow {
           setTimeout(() => { if (isTreeWindowOpen()) closeTreeWindow(); }, 50);
           setTimeout(() => { if (isGearWindowOpen()) closeGearWindow(); }, 100);
           setTimeout(() => { if (isNotesWindowOpen()) closeNotesWindow(); }, 150);
+          // Reassert leveling overlay order and ensure it's interactive
+          setTimeout(() => { 
+            try { 
+              bringToFront('leveling');
+              this.applyIgnoreMouseEvents(false, 'toggle-all-close');
+            } catch {} 
+          }, 200);
         } else {
           // Open all windows with small delays to prevent taskbar flicker
           const currentSettings = this.settingsService.get(this.getLevelingWindowKey()) || {};
@@ -2552,7 +2774,12 @@ export class LevelingWindow {
               const onTreeWindowReady = () => {
                 sendTreeData(pobBuild.treeSpecs, this.overlayVersion, currentActIndex + 1, characterLevel, autoDetectEnabled, savedTreeIndex, pobBuild.treeVersion, pobBuild.buildSource);
               };
-              createPassiveTreeWindow(onTreeWindowReady);
+              ipcMain.once('tree-window-ready', onTreeWindowReady);
+              const treeWindow = createPassiveTreeWindow();
+              if (!treeWindow.webContents.isLoading()) {
+                ipcMain.removeListener('tree-window-ready', onTreeWindowReady);
+                sendTreeData(pobBuild.treeSpecs, this.overlayVersion, currentActIndex + 1, characterLevel, autoDetectEnabled, savedTreeIndex, pobBuild.treeVersion, pobBuild.buildSource);
+              }
             }
           }, 50);
           
@@ -2575,6 +2802,14 @@ export class LevelingWindow {
               parentWindow: this.window || undefined
             });
           }, 150);
+          
+          // After all windows are opened, bring leveling guide back to ensure it's clickable
+          setTimeout(() => {
+            try { 
+              bringToFront('leveling');
+              this.applyIgnoreMouseEvents(false, 'toggle-all-open');
+            } catch {}
+          }, 250);
         }
       });
       if (success) {
@@ -2590,6 +2825,8 @@ export class LevelingWindow {
         const pobBuild = this.getActivePobBuild();
         if (isPobInfoBarOpen()) {
           closePobInfoBar();
+          // Reassert leveling overlay order without stealing focus
+          try { bringToFront('leveling'); } catch {}
         } else if (pobBuild) {
           const currentActIndex = (currentSettings as any)?.currentActIndex ?? 0;
           openPobInfoBar({
@@ -2632,7 +2869,7 @@ export class LevelingWindow {
     if ((hotkeys as any).autoGemRegex) {
       const accel = (hotkeys as any).autoGemRegex as string;
       const success = levelingHotkeyManager.register('autoGemRegex', accel, () => {
-        if (this.window && !this.window.isDestroyed() && this.window.isVisible()) {
+        if (this.window && !this.window.isDestroyed()) {
           this.window.webContents.send('hotkey-action', 'autoGemRegex');
         }
       });

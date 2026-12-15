@@ -43,8 +43,8 @@
     "clipboardy": "^4.0.0",
     "electron-forge": "^5.2.4",
     "electron-updater": "^6.3.5",
-    "uiohook-napi": "^1.5.4",
-    "xmldom": "^0.6.0"
+    "koffi": "2.16.4",
+    "uiohook-napi": "^1.5.4"
   },
   "build": {
     "appId": "com.xilehud.overlay",
@@ -56,8 +56,20 @@
     },
     "files": [
       "dist/**",
+      "!dist/packed/**",
+      "!dist/**/*.map",
+      "!dist/**/*.d.ts",
+      "!node_modules/**/*.map",
+      "!node_modules/koffi/{src,lib,doc,vendor}/**",
+      "!node_modules/koffi/{CHANGELOG.md,index.d.ts,indirect.js}",
+      "!node_modules/koffi/build/koffi/!(win32_${arch})/**",
+      "!node_modules/koffi/build/koffi/*/!(*.node)",
+      "!node_modules/uiohook-napi/{libuiohook,src}/**",
+      "!node_modules/js-yaml/dist/**",
+      "!node_modules/uiohook-napi/prebuilds/!(*-${arch})/**",
       "xile512.ico"
     ],
+    "asarUnpack": ["node_modules/uiohook-napi/prebuilds/**/*.node", "node_modules/koffi/build/koffi/**/*.node"],
     "extraResources": [
       {
         "from": "data/poe1",

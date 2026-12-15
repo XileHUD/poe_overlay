@@ -1,5 +1,4 @@
-import { BrowserWindow } from 'electron';
-import { fitToWorkArea, rememberWindowBounds } from './windowBounds.js';
+import { BrowserWindow, ipcMain } from 'electron';
 import { registerOverlayWindow, bringToFront, updateOverlayWindowPinned } from './windowZManager.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 import type { SettingsService } from '../services/settingsService.js';
@@ -21,7 +20,7 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
 
   // If window already exists, focus it
   if (gemsWindow && !gemsWindow.isDestroyed()) {
-    bringToFront('gems');
+    gemsWindow.focus();
     return gemsWindow;
   }
 
@@ -32,13 +31,15 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
   const { x = 100, y = 100, width = 450, height = 600, ultraMinimal = false, pinned = true } = gemsWindowSettings;
 
   gemsWindow = new BrowserWindow({
-    ...fitToWorkArea({ x, y, width, height }),
+    width,
+    height,
+    x,
+    y,
     frame: false,
     transparent: true,
     resizable: true,
     skipTaskbar: true,
     alwaysOnTop: pinned,
-    show: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
@@ -49,9 +50,11 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
     // which breaks click-to-front across sibling overlays. We intentionally do NOT set `parent` here.
   });
 
-  const win = gemsWindow;
-  win.once('ready-to-show', () => win.showInactive());
   gemsWindow.setIgnoreMouseEvents(false);
+  // Debounce timers for position/size saves
+  let _moveTimer = null as any;
+  let _resizeTimer = null as any;
+
   // Register and elevate when shown/focused
   try { registerOverlayWindow('gems', gemsWindow, pinned); } catch {}
 
@@ -77,19 +80,48 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
   const html = buildLevelingGemsWindowHtml(pobBuild, initialAct, characterLevel, overlayVersion, ultraMinimal, autoDetectEnabled, savedGemsIndex, pinned);
   gemsWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
 
-  rememberWindowBounds(gemsWindow, bounds => {
-    settingsService.update(settingsKey, (current: any) => ({
-      ...current,
-      gemsWindow: { ...current.gemsWindow, ...bounds }
-    }));
+  // Save position on move
+  gemsWindow.on('move', () => {
+    if (!gemsWindow || gemsWindow.isDestroyed()) return;
+    if (_moveTimer) clearTimeout(_moveTimer);
+    _moveTimer = setTimeout(() => {
+      if (!gemsWindow || gemsWindow.isDestroyed()) return;
+      const [newX, newY] = gemsWindow.getPosition();
+      settingsService.update(settingsKey, (current: any) => ({
+        ...current,
+        gemsWindow: {
+          ...(current.gemsWindow || {}),
+          x: newX,
+          y: newY,
+        },
+      }));
+    }, 150);
   });
 
-  win.on('closed', () => {
-    if (gemsWindow === win) gemsWindow = null;
+  // Save size on resize
+  gemsWindow.on('resize', () => {
+    if (!gemsWindow || gemsWindow.isDestroyed()) return;
+    if (_resizeTimer) clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(() => {
+      if (!gemsWindow || gemsWindow.isDestroyed()) return;
+      const [newWidth, newHeight] = gemsWindow.getSize();
+      settingsService.update(settingsKey, (current: any) => ({
+        ...current,
+        gemsWindow: {
+          ...(current.gemsWindow || {}),
+          width: newWidth,
+          height: newHeight,
+        },
+      }));
+    }, 150);
+  });
+
+  gemsWindow.on('closed', () => {
+    gemsWindow = null;
   });
   
   // Handle ultra minimal mode toggle
-  gemsWindow.webContents.ipc.on('gems-window-toggle-minimal', (event, isMinimal) => {
+  ipcMain.on('gems-window-toggle-minimal', (event, isMinimal) => {
     if (!gemsWindow || gemsWindow.isDestroyed()) return;
     
     // Don't use click-through at all - we need buttons to work
@@ -106,8 +138,9 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
   });
   
   // Handle pin toggle
-  gemsWindow.webContents.ipc.on('gems-window-toggle-pinned', (event, isPinned) => {
+  ipcMain.on('gems-window-toggle-pinned', (event, isPinned) => {
     if (!gemsWindow || gemsWindow.isDestroyed()) return;
+    gemsWindow.setAlwaysOnTop(isPinned);
     
     // Update the window manager's pinned state
     try { updateOverlayWindowPinned('gems', isPinned); } catch {}
@@ -988,6 +1021,12 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
     const { ipcRenderer } = require('electron');
     const path = require('path');
     const fs = require('fs');
+    // Ensure clicking this window brings it to front above other overlays
+    try {
+      document.addEventListener('mousedown', () => {
+        try { ipcRenderer.send('overlay-window-focus', 'gems'); } catch {}
+      }, { capture: true });
+    } catch {}
     
     // Initial build data injected from main process
     let currentBuild = ${pobBuildJSON};

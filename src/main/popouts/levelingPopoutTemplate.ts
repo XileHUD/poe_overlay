@@ -1409,32 +1409,100 @@ function formatTime(ms) {
   }
 }
 
-// Share the same mouse behavior when restoring a saved mode and when
-// switching modes from the header. The guide body is click-through only in Ultra.
+// Optimized view mode update - only updates classes and mouse events WITHOUT re-rendering content
 function updateViewMode() {
   const mainWindow = document.getElementById('mainWindow');
   const windowFrame = document.getElementById('windowFrame');
   const minimalBtn = document.getElementById('minimalBtn');
-  const minimal = state.minimalMode === 'minimal';
-  const ultra = state.minimalMode === 'ultra';
-  mainWindow.classList.toggle('minimal-mode', minimal);
-  mainWindow.classList.toggle('ultra-minimal-mode', ultra);
-  minimalBtn.classList.toggle('active', minimal);
-  minimalBtn.classList.toggle('ultra', ultra);
-  windowFrame.classList.toggle('frame-minimal', minimal);
-  windowFrame.classList.toggle('frame-ultra', ultra);
-  applyBasicUiTuning({ opacity: state.opacity });
-  adjustListPadding();
-}
+  const dragHandle = document.getElementById('dragHandle');
+  
+  if (!mainWindow || !minimalBtn) return;
+  
+  // Remove all mode classes
+  mainWindow.classList.remove('minimal-mode', 'ultra-minimal-mode');
+  minimalBtn.classList.remove('active', 'ultra');
+  if (windowFrame) windowFrame.classList.remove('frame-minimal','frame-ultra');
+  
+  // Update background based on mode
+  if (state.minimalMode === 'normal') {
+    const opacityDecimal = (state.opacity / 100).toFixed(2);
+    mainWindow.style.background = \`linear-gradient(135deg,rgba(20,20,28,\${opacityDecimal}),rgba(15,15,22,\${opacityDecimal}))\`;
+    // Clear inline padding when switching to normal mode
+    setTimeout(() => adjustListPadding(), 50);
+  } else {
+    mainWindow.style.background = 'transparent';
+  }
+  
+  // Apply mode-specific settings
+  if (state.minimalMode === 'minimal') {
+    mainWindow.classList.add('minimal-mode');
+    minimalBtn.classList.add('active');
+    if (windowFrame) windowFrame.classList.add('frame-minimal');
+  // Minimal mode is NOT click-through - window is fully interactable
+    ipcRenderer.send('set-ignore-mouse-events', false);
+  ipcRenderer.send('ultra-mode-change', { enabled: false });
+    
+    // Dynamically adjust list padding based on drag-handle height
+    setTimeout(() => adjustListPadding(), 50);
+    
+    // Clean up ultra handlers if switching from ultra
+    if (dragHandle && dragHandle._ultraMouseHandlers) {
+      dragHandle.removeEventListener('mouseenter', dragHandle._ultraMouseHandlers.mouseEnterHandler);
+      dragHandle.removeEventListener('mouseleave', dragHandle._ultraMouseHandlers.mouseLeaveHandler);
+      delete dragHandle._ultraMouseHandlers;
+      delete dragHandle.dataset.ultraHandlersSet;
+    }
+  } else if (state.minimalMode === 'ultra') {
+  ipcRenderer.send('ultra-mode-change', { enabled: true });
+    mainWindow.classList.add('ultra-minimal-mode');
+    minimalBtn.classList.add('ultra');
+    if (windowFrame) windowFrame.classList.add('frame-ultra');
+    // In ultra mode we keep the window click-through by default and only enable input
+    // while hovering the header so it can be dragged and buttons clicked.
+    const enableWindowInput = () => ipcRenderer.send('set-ignore-mouse-events', false);
+    const disableWindowInput = () => ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
 
-const ultraHeader = document.getElementById('dragHandle');
-ultraHeader.addEventListener('mouseenter', () => {
-  if (state.minimalMode === 'ultra') ipcRenderer.send('set-ignore-mouse-events', false);
-});
-ultraHeader.addEventListener('mouseleave', () => {
-  if (state.minimalMode === 'ultra') ipcRenderer.send('set-ignore-mouse-events', true);
-});
-window.addEventListener('resize', adjustListPadding);
+    // Setup mouse handlers only once
+    if (dragHandle && !dragHandle.dataset.ultraHandlersSet) {
+      dragHandle.dataset.ultraHandlersSet = 'true';
+      let isOverHeader = false;
+      const mouseEnterHandler = () => {
+        isOverHeader = true;
+        if (state.minimalMode === 'ultra') enableWindowInput();
+      };
+
+      const mouseLeaveHandler = () => {
+        isOverHeader = false;
+        setTimeout(() => {
+          if (!isOverHeader && state.minimalMode === 'ultra') disableWindowInput();
+        }, 50);
+      };
+
+      dragHandle.addEventListener('mouseenter', mouseEnterHandler);
+      dragHandle.addEventListener('mouseleave', mouseLeaveHandler);
+      // @ts-ignore - store handlers for cleanup
+      dragHandle._ultraMouseHandlers = { mouseEnterHandler, mouseLeaveHandler };
+    }
+
+    // Default to click-through when switching into ultra (main also enforces)
+    ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+    
+    // Dynamically adjust list padding based on drag-handle height
+    setTimeout(() => adjustListPadding(), 50);
+  } else {
+    // Normal mode
+    ipcRenderer.send('set-ignore-mouse-events', false);
+    ipcRenderer.send('ultra-mode-change', { enabled: false });
+    if (windowFrame) windowFrame.classList.remove('frame-minimal','frame-ultra');
+    
+    if (dragHandle && dragHandle._ultraMouseHandlers) {
+      dragHandle.removeEventListener('mouseenter', dragHandle._ultraMouseHandlers.mouseEnterHandler);
+      dragHandle.removeEventListener('mouseleave', dragHandle._ultraMouseHandlers.mouseLeaveHandler);
+      delete dragHandle._ultraMouseHandlers;
+      delete dragHandle.dataset.ultraHandlersSet;
+    }
+  }
+}
 
 function formatTime(ms) {
   const totalSeconds = Math.floor(ms / 1000);
@@ -1683,15 +1751,101 @@ function render() {
   // Don't clear shownGems here - it's populated once on PoB import and persists
   
   const list = document.getElementById('stepsList');
+  const minimalBtn = document.getElementById('minimalBtn');
   const headerSubtitle = document.getElementById('headerSubtitle');
   const progressFill = document.getElementById('progressFill');
   const progressText = document.getElementById('progressText');
   const progressFillFooter = document.getElementById('progressFillFooter');
   const progressTextFooter = document.getElementById('progressTextFooter');
+  const mainWindow = document.getElementById('mainWindow');
+  const windowFrame = document.getElementById('windowFrame');
+  
+  // Apply opacity - fix CSS gradient syntax (only if NOT in minimal mode)
+  if (state.minimalMode === 'normal') {
+    const opacityDecimal = (state.opacity / 100).toFixed(2);
+    mainWindow.style.background = \`linear-gradient(135deg,rgba(20,20,28,\${opacityDecimal}),rgba(15,15,22,\${opacityDecimal}))\`;
+  } else {
+    mainWindow.style.background = 'transparent';
+  }
+  
+  // Apply font size
   document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
-  document.getElementById('mainWindow').style.zoom = (state.zoom / 100).toFixed(2);
-  updateViewMode();
+  
+  // Apply zoom level
+  const zoomDecimal = (state.zoom / 100).toFixed(2);
+  mainWindow.style.zoom = zoomDecimal;
+  
+  // Apply minimal mode classes
+  mainWindow.classList.remove('minimal-mode', 'ultra-minimal-mode');
+  minimalBtn.classList.remove('active', 'ultra');
+  if (windowFrame) windowFrame.classList.remove('frame-minimal','frame-ultra');
+  
+  const dragHandle = document.getElementById('dragHandle');
 
+  if (state.minimalMode === 'minimal') {
+    mainWindow.classList.add('minimal-mode');
+    minimalBtn.classList.add('active');
+    if (windowFrame) windowFrame.classList.add('frame-minimal');
+    // Immediately disable click-through
+    ipcRenderer.send('set-ignore-mouse-events', false);
+  } else if (state.minimalMode === 'ultra') {
+    mainWindow.classList.add('ultra-minimal-mode');
+    minimalBtn.classList.add('ultra');
+    if (windowFrame) windowFrame.classList.add('frame-ultra');
+    
+    // Setup mouse handlers only once (check if not already set)
+    if (dragHandle && !dragHandle.dataset.ultraHandlersSet) {
+      dragHandle.dataset.ultraHandlersSet = 'true';
+      let isOverHeader = false;
+      
+      const mouseEnterHandler = () => {
+        isOverHeader = true;
+        if (state.minimalMode === 'ultra') {
+          ipcRenderer.send('set-ignore-mouse-events', false);
+        }
+      };
+      
+      const mouseLeaveHandler = () => {
+        isOverHeader = false;
+        // Small delay to prevent flicker when clicking buttons
+        setTimeout(() => {
+          if (!isOverHeader && state.minimalMode === 'ultra') {
+            ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+          }
+        }, 50);
+      };
+      
+      dragHandle.addEventListener('mouseenter', mouseEnterHandler);
+      dragHandle.addEventListener('mouseleave', mouseLeaveHandler);
+      
+      // Store handlers for cleanup
+      dragHandle._ultraMouseHandlers = { mouseEnterHandler, mouseLeaveHandler };
+      
+      // Start with click-through enabled, but with a small delay to ensure handlers are active
+      // This fixes the issue where dragging doesn't work on initial launch in ultra mode
+      setTimeout(() => {
+        ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+      }, 100);
+    } else {
+      // Handlers already exist, just ensure click-through is enabled
+      ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+    }
+  } else {
+    // Normal mode - immediately disable click-through and clean up handlers
+    ipcRenderer.send('set-ignore-mouse-events', false);
+    if (windowFrame) windowFrame.classList.remove('frame-minimal','frame-ultra');
+    
+    if (dragHandle) {
+      // Remove event listeners if they exist
+      if (dragHandle._ultraMouseHandlers) {
+        dragHandle.removeEventListener('mouseenter', dragHandle._ultraMouseHandlers.mouseEnterHandler);
+        dragHandle.removeEventListener('mouseleave', dragHandle._ultraMouseHandlers.mouseLeaveHandler);
+        delete dragHandle._ultraMouseHandlers;
+      }
+      delete dragHandle.dataset.ultraHandlersSet;
+    }
+  }
+  
   // Apply layout mode
   list.className = 'list ' + (state.mode === 'wide' ? 'wide' : '');
   
@@ -2027,7 +2181,6 @@ function applyBasicUiTuning(updates) {
   if (updates.zoomLevel !== undefined) {
     const zoomDecimal = (updates.zoomLevel / 100).toFixed(2);
     mainWindow.style.zoom = zoomDecimal;
-    adjustListPadding();
   }
   if (updates.visibleSteps !== undefined) {
     applyVisibleStepsLimit(updates.visibleSteps);
@@ -2910,22 +3063,11 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
 
 
 // Function to dynamically adjust list padding based on drag-handle height
-let lastUltraHeight = 0;
 function adjustListPadding() {
   const dragHandle = document.getElementById('dragHandle');
   const list = document.getElementById('stepsList');
   if (!dragHandle || !list) return;
   
-  // Electron 28 reports this rectangle in unzoomed CSS pixels. The main
-  // process compares it with cursor coordinates in window pixels.
-  const height = state.minimalMode === 'ultra'
-    ? Math.round(dragHandle.getBoundingClientRect().bottom * state.zoom / 100)
-    : 0;
-  if (height !== lastUltraHeight) {
-    lastUltraHeight = height;
-    ipcRenderer.send('ultra-mode-change', height);
-  }
-
   // In normal mode, clear inline padding to let CSS take over
   if (state.minimalMode === 'normal') {
     list.style.paddingTop = '';

@@ -5,9 +5,8 @@
  * Shows delta between tree specs (active/added/removed nodes).
  */
 
-import { BrowserWindow } from 'electron';
-import { fitToWorkArea, rememberWindowBounds } from '../ui/windowBounds.js';
-import { registerOverlayWindow, updateOverlayWindowPinned, bringToFront } from '../ui/windowZManager.js';
+import { BrowserWindow, screen, ipcMain } from 'electron';
+import { registerOverlayWindow, unregisterOverlayWindow, bringToFront } from '../ui/windowZManager.js';
 import * as fs from 'fs';
 import * as path from 'path';
 import { app } from 'electron';
@@ -47,8 +46,17 @@ function loadTreeWindowBounds(): TreeWindowState | null {
   try {
     if (fs.existsSync(TREE_WINDOW_BOUNDS_FILE)) {
       const data = fs.readFileSync(TREE_WINDOW_BOUNDS_FILE, 'utf-8');
-      const state: TreeWindowState = JSON.parse(data);
-      if ([state.x, state.y, state.width, state.height].every(Number.isFinite)) return state;
+      const state = JSON.parse(data);
+      
+      // Validate bounds are on screen
+      const displays = screen.getAllDisplays();
+      const isOnScreen = displays.some(display => {
+        const area = display.workArea;
+        return state.x >= area.x && state.x < area.x + area.width &&
+               state.y >= area.y && state.y < area.y + area.height;
+      });
+      
+      return isOnScreen ? state : null;
     }
   } catch (err) {
     console.error('[Tree Window] Failed to load bounds:', err);
@@ -597,6 +605,12 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
 
   <script>
     const { ipcRenderer } = require('electron');
+    // Ensure clicking this window brings it to front above other overlays
+    try {
+      document.addEventListener('mousedown', () => {
+        try { ipcRenderer.send('overlay-window-focus', 'tree'); } catch {}
+      }, { capture: true });
+    } catch {}
     
     // Auto-hide controls when mouse leaves window
     let hideControlsTimer = null;
@@ -2128,14 +2142,9 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
 </html>`;
 }
 
-export function createPassiveTreeWindow(onReady?: () => void): BrowserWindow {
+export function createPassiveTreeWindow(): BrowserWindow {
   if (treeWindow && !treeWindow.isDestroyed()) {
-    bringToFront('tree');
     treeWindow.focus();
-    if (onReady) {
-      if (treeWindow.webContents.isLoading()) treeWindow.webContents.ipc.once('tree-window-ready', onReady);
-      else onReady();
-    }
     return treeWindow;
   }
 
@@ -2149,27 +2158,27 @@ export function createPassiveTreeWindow(onReady?: () => void): BrowserWindow {
   currentPinned = pinned;
 
   treeWindow = new BrowserWindow({
-    ...fitToWorkArea(bounds),
+    width: bounds.width,
+    height: bounds.height,
+    x: bounds.x,
+    y: bounds.y,
     frame: false,
     transparent: true,
     resizable: true,
     skipTaskbar: true,
     alwaysOnTop: pinned,
-    show: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
     },
   });
 
-  const win = treeWindow;
-  win.once('ready-to-show', () => win.show());
   treeWindow.setIgnoreMouseEvents(false);
 
   // Register with overlay z-order manager.
+  // Keep non-focusable by default; temporarily enabled only while search input is focused.
   try { registerOverlayWindow('tree', treeWindow, pinned, true); } catch {}
 
-  if (onReady) treeWindow.webContents.ipc.once('tree-window-ready', onReady);
   const html = buildTreeWindowHtml(ultraMinimal, pinned, simplifiedView);
   const base64Html = Buffer.from(html, 'utf-8').toString('base64');
   treeWindow.loadURL(`data:text/html;charset=utf-8;base64,${base64Html}`);
@@ -2193,17 +2202,23 @@ export function createPassiveTreeWindow(onReady?: () => void): BrowserWindow {
     }
   });
 
-  rememberWindowBounds(treeWindow, bounds => {
-    const saved = loadTreeWindowBounds();
-    saveTreeWindowBounds(bounds, currentUltraMinimal, saved?.viewBox, currentPinned, saved?.simplifiedView);
-  });
+  // Save bounds on move or resize
+  const saveBounds = () => {
+    if (!treeWindow || treeWindow.isDestroyed()) return;
+    const bounds = treeWindow.getBounds();
+    saveTreeWindowBounds(bounds, currentUltraMinimal, undefined, currentPinned);
+  };
 
-  win.on('closed', () => {
-    if (treeWindow === win) treeWindow = null;
+  treeWindow.on('moved', saveBounds);
+  treeWindow.on('resized', saveBounds);
+
+  treeWindow.on('closed', () => {
+    unregisterOverlayWindow('tree');
+    treeWindow = null;
   });
   
   // Handle ultra minimal mode toggle
-  treeWindow.webContents.ipc.on('tree-window-toggle-minimal', (event, isMinimal) => {
+  ipcMain.on('tree-window-toggle-minimal', (event, isMinimal) => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     currentUltraMinimal = isMinimal;
     // Save the state immediately
@@ -2213,12 +2228,12 @@ export function createPassiveTreeWindow(onReady?: () => void): BrowserWindow {
   });
   
   // Handle pin toggle
-  treeWindow.webContents.ipc.on('tree-window-toggle-pinned', (event, isPinned) => {
+  ipcMain.on('tree-window-toggle-pinned', (event, isPinned) => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     currentPinned = isPinned;
     
     // Update via windowZManager instead of setting directly
-    try { updateOverlayWindowPinned('tree', isPinned); } catch {}
+    try { registerOverlayWindow('tree', treeWindow, isPinned, true); } catch {}
     
     // Save the state immediately
     const bounds = treeWindow.getBounds();
@@ -2227,7 +2242,7 @@ export function createPassiveTreeWindow(onReady?: () => void): BrowserWindow {
   });
 
   // Handle viewBox state changes (zoom/pan)
-  treeWindow.webContents.ipc.on('tree-window-viewbox-changed', (event, viewBox: { x: number; y: number; width: number; height: number }) => {
+  ipcMain.on('tree-window-viewbox-changed', (event, viewBox: { x: number; y: number; width: number; height: number }) => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     // Save the viewBox state along with bounds
     const bounds = treeWindow.getBounds();
@@ -2236,7 +2251,7 @@ export function createPassiveTreeWindow(onReady?: () => void): BrowserWindow {
   });
 
   // Handle simplified view toggle
-  treeWindow.webContents.ipc.on('tree-window-simplified-view-changed', (event, isSimplified: boolean) => {
+  ipcMain.on('tree-window-simplified-view-changed', (event, isSimplified: boolean) => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     // Save the simplified view state along with bounds
     const bounds = treeWindow.getBounds();
@@ -2245,12 +2260,15 @@ export function createPassiveTreeWindow(onReady?: () => void): BrowserWindow {
   });
 
   // Explicit focus request from renderer (e.g., when clicking the node input)
-  treeWindow.webContents.ipc.on('tree-window-request-focus', () => {
+  ipcMain.on('tree-window-request-focus', () => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     try { bringToFront('tree'); } catch {}
     treeWindow.focus();
     treeWindow.webContents.focus();
   });
+
+  // Bring window to front when first opened
+  bringToFront('tree');
 
   return treeWindow;
 }

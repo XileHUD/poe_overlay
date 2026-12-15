@@ -407,7 +407,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
       <div class="header-title">
         <h1>🎯 Feature Selection</h1>
       </div>
-      <div class="header-subtitle">Choose which features you want to use. You can change this later from the tray menu.</div>
+      <div class="header-subtitle">Choose your features. You can change them in Settings → General → Configure Features.</div>
     </div>
     <button class="close-btn" onclick="closeWindow()" title="Close">×</button>
   </div>
@@ -925,7 +925,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
         config.poe1Character.enabled || config.items.enabled || config.poe1Items.enabled || config.tools.enabled;
       
       if (!hasAny) {
-        alert('Please enable at least one feature!');
+        alert('Select at least one feature to continue.');
         return;
       }
       
@@ -934,13 +934,13 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
       try {
         if (!window.electronAPI) {
           console.error('[FeatureSplash] ERROR: window.electronAPI is not defined!');
-          alert('ERROR: electronAPI not available. Check console.');
+          alert('Could not save feature settings. Please restart XileHUD and try again.');
           return;
         }
         
         if (!window.electronAPI.saveFeatureConfig) {
           console.error('[FeatureSplash] ERROR: saveFeatureConfig method not found!');
-          alert('ERROR: saveFeatureConfig not available. Check console.');
+          alert('Could not save feature settings. Please restart XileHUD and try again.');
           return;
         }
         
@@ -948,7 +948,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
         console.log('[FeatureSplash] Config sent via IPC');
       } catch (error) {
         console.error('[FeatureSplash] Exception:', error);
-        alert('ERROR sending config: ' + error.message);
+        alert('Could not save feature settings. Please restart XileHUD and try again.');
       }
     }
   </script>
