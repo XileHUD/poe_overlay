@@ -8,10 +8,8 @@
  * - Display trade count
  */
 
-import { historyState } from './historyData';
-import { historyVisible } from './historyView';
-import { normalizeCurrency, escapeHtml } from '../utils';
-import { renderVirtualHistoryList } from './historyVirtualScroll';
+import { canonicalTs, historyState } from './historyData';
+import { renderVirtualHistoryList, resetVirtualHistoryList } from './historyVirtualScroll';
 
 declare global {
   interface Window {
@@ -28,7 +26,8 @@ declare global {
  */
 export function toRelativeTime(ts: number | string): string {
   try {
-    const t = typeof ts === "number" ? (ts > 1e12 ? ts : (ts as number) * 1000) : Date.parse(ts as string);
+    const t = canonicalTs({ time: ts });
+    if (!Number.isFinite(t) || t <= 0) return "";
     const s = Math.max(0, Math.floor((Date.now() - t) / 1000));
     if (s < 60) return `${s}s ago`;
     const m = Math.floor(s / 60);
@@ -54,20 +53,22 @@ export function toRelativeTime(ts: number | string): string {
 export function renderHistoryList(renderDetailCallback: (idx: number) => void): void {
   const histList = document.getElementById("historyList");
   if (!histList) return;
-  if (!histList.hasAttribute('tabindex')) {
-    histList.setAttribute('tabindex', '0');
-  }
-  
-  // Update trade count
+  // Update trade count (match filtered view count used by historyTotals)
   const cntEl = document.getElementById("historyTradeCount");
   if (cntEl) {
-    const totalCount = (historyState.store?.entries || []).length;
-    (cntEl as HTMLElement).textContent = totalCount ? `${totalCount} ${totalCount === 1 ? "trade" : "trades"}` : "";
+    const visibleCount = (historyState.items || []).length;
+    const nextText = visibleCount ? `${visibleCount} ${visibleCount === 1 ? "trade" : "trades"}` : "";
+    if ((cntEl as HTMLElement).textContent !== nextText) {
+      (cntEl as HTMLElement).textContent = nextText;
+    }
   }
   
   // Show empty state if no items
   if (!historyState.items || historyState.items.length === 0) {
-    (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">No history found.</div>';
+    resetVirtualHistoryList();
+    const hasStoredTrades = (historyState.store?.entries || []).length > 0;
+    const emptyMsg = hasStoredTrades ? "No trades match the current filters." : "No trade history yet.";
+    (histList as HTMLElement).innerHTML = `<div class="no-mods" style="padding:8px;">${emptyMsg}</div>`;
     return;
   }
   

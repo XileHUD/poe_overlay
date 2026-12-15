@@ -85,7 +85,7 @@ body.view-history #historyHeaderMain {
     display: flex !important;
 }
 body.view-history #historyActiveFilters {
-    display: initial !important;
+    display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
     pointer-events: auto !important;
@@ -1645,12 +1645,35 @@ body.crafting-mode #controlPanel { display: none !important; }
 .chart-cur .sw { width:12px; height:6px; border-radius:999px; display:inline-block; }
 .chart-cur:hover { opacity:1; border-color: var(--border-color); }
 .chart-cur.active { opacity:1; border-color: var(--border-color); background: var(--bg-tertiary); }
-.chart-cur.legend-condensed { display:none !important; }
+.chart-legend { display:flex; align-items:center; gap:4px 8px; font-size:11px; flex-wrap:wrap; justify-content:flex-end; min-width:0; }
+.chart-legend button.chart-cur { color:inherit; font:inherit; }
+.chart-legend button.chart-cur:not(.active) { background:transparent; }
+#historyChartWrap { container-type:inline-size; }
+#historyCombinedInfo { color:var(--text-secondary); font-size:11px; margin:-2px 0 0 3px; line-height:1.25; }
+.chart-collapsed #historyCombinedInfo { display:none; }
 
-.chart-legend { display:flex; align-items:center; gap:8px; font-size:11px; flex-wrap:nowrap; overflow:hidden; justify-content:flex-end; flex:1 1 auto; min-width:0; }
-.chart-legend-more { padding:2px 8px; border-radius:6px; background:var(--bg-tertiary); border:1px solid var(--border-color); color:var(--text-secondary); cursor:pointer; font-size:11px; white-space:nowrap; }
-.chart-legend-more:hover { color:var(--text-primary); border-color:var(--text-secondary); }
-.chart-legend-more[hidden] { display:none !important; }
+/* Keep every currency reachable, including on the narrow right pane. */
+@container (max-width: 725px) {
+  #historyChartHeader { gap:6px; }
+  #chartLegend, #chartTimeControls { gap:3px; }
+  #chartLegend .chart-cur { padding:3px 5px; gap:4px; }
+  #chartLegend .sw { width:9px; }
+}
+@container (max-width: 628px) {
+  .history-chart-title { display:none; }
+  #chartTimeControls { flex-wrap:wrap; justify-content:flex-end; }
+  #chartTimeControls button { padding:3px 5px; }
+}
+@container (max-width: 492px) {
+  #chartLegend .chart-cur { padding:3px; }
+  #chartLegend .chart-time-btn { padding:3px 4px; }
+  #chartLegend .chart-mode-separator, #chartTimeControls .chart-mode-separator { display:none; }
+  #chartLegend .sw { width:6px; }
+}
+@container (max-width: 415px) {
+  #historyChartHeader { align-items:flex-start; }
+  #chartLegend .chart-cur:not(.active) .sw { display:none; }
+}
 
 /* Time analytics button */
 .chart-mode-separator { width:1px; height:20px; background:var(--border-color); margin:0 4px; }
@@ -1687,7 +1710,8 @@ body.crafting-mode #controlPanel { display: none !important; }
 .chart-inline-btn:hover { color:var(--text-primary); border-color:var(--text-secondary); }
 
 #historyChartWrap { flex: 1 1 auto; border-top:1px solid var(--border-color); padding:8px; background: var(--bg-card); height: auto; min-height:120px; transition: all 0.2s ease; display:flex; flex-direction:column; gap:6px; }
-#historyChartWrap.chart-collapsed { min-height:0; padding-bottom:4px; }
+#historyRight:not(.history-chart-expanded) #historyDetail:has(+ #historyChartWrap:not(.chart-collapsed)) { margin-bottom:8px; }
+#historyRight #historyChartWrap.chart-collapsed { flex:0 0 auto; min-height:0; padding-bottom:4px; }
 #historyChartWrap.chart-collapsed .history-chart-body { display:none !important; }
 #historyChartWrap.chart-collapsed .history-chart-controls { margin-bottom:0; }
 .history-chart-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:4px; flex:0 0 auto; flex-wrap:nowrap; min-width:0; }
@@ -1695,7 +1719,20 @@ body.crafting-mode #controlPanel { display: none !important; }
 .history-chart-title { font-weight:600; color:var(--text-secondary); letter-spacing:0.4px; text-transform:uppercase; font-size:11px; }
 .history-chart-body { flex:1 1 auto; min-height:0; display:flex; }
 
-#historyTotals { display:flex; gap:6px; align-items:center; flex-wrap:nowrap; overflow:hidden; min-width:0; }
+#historyHeaderMain { flex-wrap:wrap; }
+.history-sales { display:flex; gap:6px 8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; margin-left:auto; min-width:0; }
+#historyTotals { display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; min-width:0; }
+#historyTotals:empty { display:none; }
+.history-sum {
+    width:1em; height:1em; flex:none;
+    fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; stroke-linecap:round;
+}
+#historyCombinedTotal .history-sum { filter:drop-shadow(1px 1px 0 rgba(0,0,0,.6)); }
+#chartCur-combined .history-sum { width:1.1em; height:1.1em; }
+#historyCombinedTotal { gap:4px; color:#ccfff5; border-color:#45998f; background:#173b38; font-family:inherit; font-variant-numeric:tabular-nums; }
+#chartCur-combined.active { background:#173b38; border-color:#45998f; color:#ccfff5; }
+#historyCombinedTotal[hidden] { display:none; }
+#historyTradeCount { white-space:nowrap; }
 #historyTotals .price-badge.totals-condensed { display:none !important; }
 #historyTotals .price-badge.totals-more { background:var(--bg-tertiary); color:var(--text-secondary); cursor:pointer; }
 #historyTotals .price-badge.totals-more:hover { color:var(--text-primary); border-color:var(--text-secondary); }
@@ -1804,6 +1841,8 @@ body.crafting-mode #controlPanel { display: none !important; }
 #historyHeaderRow2 .fgrp select,#historyHeaderRow2 .fgrp input { background:transparent !important; border:none !important; padding:2px 2px !important; box-shadow:none; }
 #historyHeaderRow2 .fgrp label { margin:0; }
 /* Order groups */
+#histCurrency { max-width: 145px; }
+#histSort { max-width: 180px; }
 #historyHeaderRow2 .grp-currency { order:1; }
 #historyHeaderRow2 .grp-min { order:2; }
 #historyHeaderRow2 .grp-time { order:3; }

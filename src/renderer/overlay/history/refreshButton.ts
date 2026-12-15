@@ -74,8 +74,7 @@ export async function confirmManualRefresh(): Promise<boolean> {
   dialog.innerHTML = `
     <h3 style="margin: 0 0 16px 0; color: #ff9800;">⚠ Manual Refresh Warning</h3>
     <p style="margin: 0 0 12px 0; line-height: 1.5;">
-      You have a limited request budget enforced by GGG.<br>
-      The overlay auto-refreshes every <strong>15 minutes</strong> to conserve it.
+      The trade site limits how often you can refresh. Manual and automatic refreshes count toward the same limit.
     </p>
   ${lastRefreshHtml}
   ${budgetHtml || '<p style="margin:0 0 12px 0; font-size:12px; color:#bbb;">Budget information will appear after first successful fetch.</p>'}
@@ -162,9 +161,9 @@ export function updateRefreshButtonUI(
   // Build rate limit display from actual headers
   let rateLimitText = '';
   if (rateLimitInfo) {
-    rateLimitText = `\n\n📊 Current Rate Limits:\n${rateLimitInfo.limits || 'Unknown'}\n\n📈 Usage:\n${rateLimitInfo.state || 'Unknown'}\n\n💰 Budget: ${rateLimitInfo.budget || 'Unknown'}`;
+    rateLimitText = `\n\n📊 Current Rate Limits:\n${rateLimitInfo.limits || 'Unknown'}\n\n📈 Usage:\n${rateLimitInfo.state || 'Unknown'}\n\nRequests remaining:\n${rateLimitInfo.budget || 'Unknown'}`;
   } else {
-    rateLimitText = '\n\n⚠ GGG API limits: 15 requests per 3 hours';
+    rateLimitText = '\n\nThe trade site limits how often you can refresh.';
   }
 
   // League ended - disable refresh entirely
@@ -288,8 +287,7 @@ function showRateLimitToast(retryAfter: number): void {
     <strong style="display: block; margin-bottom: 8px;">⏱ Rate Limited</strong>
     <div>Next refresh available in: <strong>${mins}m ${secs}s</strong></div>
     <div style="margin-top: 8px; font-size: 12px; opacity: 0.9;">
-      GGG API limits: 15 requests per 3 hours<br>
-      Auto-refresh runs every 15 minutes
+      The trade site has paused requests. Please wait for the countdown.
     </div>
   `;
   

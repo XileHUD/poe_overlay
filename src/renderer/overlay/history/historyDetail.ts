@@ -8,14 +8,13 @@
  * - Image scaling and fallbacks
  */
 
+import { modText } from '../shared/gameText';
 import { historyState, deleteHistoryEntry } from './historyData';
-import { historyVisible } from './historyView';
+import { refreshResults } from './historyResults';
 import { normalizeCurrency, escapeHtml } from '../utils';
-import { applyFilters, applySort, renderHistoryActiveFilters } from './historyFilters';
-import { recomputeTotalsFromEntries, renderHistoryTotals } from './historyTotals';
+import { recomputeTotalsFromEntries } from './historyTotals';
 import { renderHistoryList } from './historyList';
-import { recomputeChartSeriesFromStore, drawHistoryChart, updateHistoryChartFromTotals } from './historyChart';
-import { sendHistoryToPopout } from './historyPopout';
+import { baseLabel, cleanItemText, formatCurrencyLabel, itemLabel, modifierGroups, resolveItemRarity } from './historyFormat';
 
 function isLikelyItem(value: any): boolean {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -27,11 +26,14 @@ function isLikelyItem(value: any): boolean {
     value.itemLevel ||
     value.icon ||
     value.iconUrl ||
+    value.runeMods ||
+    value.bondedMods ||
     value.explicitMods ||
     value.implicitMods ||
     value.properties ||
     value.sockets ||
     value.frameType != null ||
+    value.frameTypeId ||
     value.rarity ||
     value.flags ||
     value.extended ||
@@ -82,61 +84,6 @@ function resolveItemPayload(entry: any): any {
 }
 
 /**
- * Normalize mod text from either a string or an object payload.
- * Some trade responses return mods as objects like { description: '...' }.
- */
-function normalizeModText(value: any): string {
-  if (value == null) return '';
-  if (typeof value === 'string') return value;
-  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      const text = normalizeModText(item);
-      if (text) return text;
-    }
-    return '';
-  }
-  if (typeof value === 'object') {
-    const candidates = [
-      value.description,
-      value.text,
-      value.line,
-      value.mod,
-      value.name,
-      value.value,
-    ];
-    for (const candidate of candidates) {
-      const text = normalizeModText(candidate);
-      if (text) return text;
-    }
-  }
-  return '';
-}
-
-/**
- * Collapse bracketed alternates in mod text.
- * Example: "[10|20|30]" -> "10"
- */
-function collapseBracketAlternates(str: any): string {
-  const text = normalizeModText(str);
-  if (!text) return '';
-  return text.replace(/\[([^\]]+?)\]/g, (_m: string, inner: string) => {
-    if (!inner) return "";
-    const parts = inner.split("|").map((s: string) => s.trim()).filter(Boolean);
-    if (!parts.length) return "";
-    if (parts.length === 1) return parts[0];
-    const ranked = parts.slice().sort((a, b) => {
-      const lenDiff = b.length - a.length;
-      if (lenDiff !== 0) return lenDiff;
-      const spaceDiff = (b.includes(' ') ? 1 : 0) - (a.includes(' ') ? 1 : 0);
-      if (spaceDiff !== 0) return spaceDiff;
-      return b.localeCompare(a);
-    });
-    return ranked[0] || parts[0];
-  });
-}
-
-/**
  * Normalize tier format.
  * Converts "P1", "S1" -> "T1", or uses level "L5" as fallback.
  */
@@ -174,28 +121,30 @@ export function renderHistoryDetail(idx: number): void {
   const fallbackEntry = displayItem?.entry || displayItem || null;
   const it: any = historyState.items?.[safeIdx] || fallbackEntry || historyState.items?.[0] || null;
   if (!it) {
-    (det as HTMLElement).innerHTML = '<div class="no-mods">No selection</div>';
+    (det as HTMLElement).innerHTML = '<div class="no-mods">Select a trade to see item details</div>';
     return;
   }
 
-  const fallbackName = it?.item?.name || it?.item?.typeLine || it?.item?.baseType || it?.name || it?.typeLine || it?.baseType || 'Item';
-  const fallbackBase = it?.item?.baseType || it?.item?.typeLine || it?.baseType || it?.typeLine || '';
+  const fallbackItem = it.item ?? it.data?.item;
+  const fallbackName = itemLabel(fallbackItem) || itemLabel(it) || 'Item';
+  const fallbackBase = baseLabel(fallbackItem) || baseLabel(it);
   const fallbackAmount = it?.price?.amount ?? it?.amount ?? '';
   const fallbackCurrency = normalizeCurrency(it?.price?.currency ?? it?.currency ?? '');
   const renderFallbackCard = () => {
-    const currencyLabel = fallbackCurrency ? fallbackCurrency.charAt(0).toUpperCase() + fallbackCurrency.slice(1) : '';
+    const currencyLabel = formatCurrencyLabel(fallbackCurrency);
+    const hasFallbackPrice = fallbackAmount !== '' && fallbackAmount != null && !!currencyLabel;
     (det as HTMLElement).innerHTML = `
       <div style="width:100%; max-width:820px;">
         <div class="history-detail-card">
           <div class="card-header">
             <div class="card-title">${escapeHtml(fallbackName)}</div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="price-badge large" title="Sold price"><span class="amount">${fallbackAmount}</span> ${currencyLabel}</span>
+              ${hasFallbackPrice ? `<span class="price-badge large" title="Sold price"><span class="amount">${escapeHtml(fallbackAmount)}</span> ${escapeHtml(currencyLabel)}</span>` : ''}
             </div>
           </div>
           <div class="grid">
             <div>
-              <div class="no-mods" style="padding:8px 0;">Unable to parse item details for this trade. The entry is still available in history.</div>
+              <div class="no-mods" style="padding:8px 0;">Item details are unavailable for this trade. The entry is still saved in history.</div>
             </div>
             <div>
               <div class="card-sub">${escapeHtml(fallbackBase || fallbackName)}</div>
@@ -216,65 +165,43 @@ export function renderHistoryDetail(idx: number): void {
   const desecratedDetails: any[] = Array.isArray(item?.extended?.mods?.desecrated) ? item.extended.mods.desecrated : [];
   
   const icon = item?.icon || item?.iconUrl || "";
-  const name = item?.name || item?.typeLine || item?.baseType || it?.name || it?.typeLine || it?.baseType || "Item";
-  const base = item?.baseType || item?.typeLine || it?.baseType || it?.typeLine || "";
+  const name = itemLabel(item) || fallbackName;
+  const base = baseLabel(item) || fallbackBase;
   const ilvl = item?.ilvl || item?.itemLevel || it?.ilvl || it?.itemLevel || "";
   const corrupted = !!(item?.corrupted || (item?.flags && item.flags.corrupted) || (it?.flags && it.flags.corrupted));
   
   // Check if this is an incomplete "ITEM" entry
   const isIncompleteItem = name === "Item" || name === "ITEM";
   
-  // Rarity (prefer explicit rarity field, fallback via frameType mapping)
-  const frameMap: Record<number, string> = { 0: 'Normal', 1: 'Magic', 2: 'Rare', 3: 'Unique' };
-  const rarityRaw: string | undefined = (item?.rarity && String(item.rarity)) || (item?.frameType != null ? frameMap[item.frameType] : undefined);
-  const rarity = rarityRaw ? String(rarityRaw) : 'Normal';
-  const rarityClass = `rarity-${rarity.toLowerCase()}`;
+  // Rarity (prefer explicit rarity field, fallback via frameTypeId / frameType mapping)
+  const { label: rarity, token: rarityToken } = resolveItemRarity(item);
+  const rarityClass = `rarity-${rarityToken}`;
   
   const note = it?.note || it?.price?.raw || (it?.price ? `~b/o ${it.price.amount} ${it.price.currency}` : "");
-  const fallbackSummary = [
+  const fallbackSummary = Array.from(new Set([
     item?.baseType,
     item?.typeLine,
     it?.baseType,
     it?.typeLine,
     item?.name,
     it?.name,
-  ].filter(Boolean).join(' • ');
+  ].map(cleanItemText).filter(Boolean))).join(' • ');
   
-  // Mods
-  const explicits = Array.isArray(item?.explicitMods)
-    ? item.explicitMods.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : Array.isArray(item?.mods?.explicit)
-    ? item.mods.explicit.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : [];
-  const fractured = Array.isArray(item?.fracturedMods)
-    ? item.fracturedMods.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : [];
-  const desecrated = Array.isArray(item?.desecratedMods)
-    ? item.desecratedMods.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : [];
-  const mutated = Array.isArray(item?.mutatedMods)
-    ? item.mutatedMods.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : [];
-  const implicits = Array.isArray(item?.implicitMods)
-    ? item.implicitMods.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : Array.isArray(item?.mods?.implicit)
-    ? item.mods.implicit.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : [];
-  const enchantMods = Array.isArray(item?.enchantMods)
-    ? item.enchantMods.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : [];
-  const corruptedMods = Array.isArray(item?.corruptedMods)
-    ? item.corruptedMods.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : [];
-  
+  const {
+    explicitMods: explicits = [], implicitMods: implicits = [], fracturedMods: fractured = [],
+    desecratedMods: desecrated = [], mutatedMods: mutated = [], craftedMods: crafted = [],
+    enchantMods = [], corruptedMods = [], veiledMods = [], utilityMods = [],
+    scourgeMods = [], crucibleMods = [], bondedMods = [], runeMods = []
+  } = modifierGroups(item);
+
   // Notable properties (e.g. Megalomaniac style jewels)
   const notablePropsRaw: any[] = Array.isArray(item?.notableProperties) ? item.notableProperties : [];
   const notableLines: string[] = [];
   try {
     notablePropsRaw.forEach(np => {
-      const nName = (np?.name || '').toString();
+      const nName = modText(np?.name);
       const vals: any[] = Array.isArray(np?.values) ? np.values : [];
-      const mods = vals.map(v => Array.isArray(v) ? (v[0]||'') : '').filter(Boolean).map(s=>collapseBracketAlternates(s));
+      const mods = vals.map(v => Array.isArray(v) ? (v[0]||'') : '').filter(Boolean).map(modText);
       if(nName && mods.length){
         mods.forEach(m => notableLines.push(`${nName}: ${m}`));
       } else if(nName){
@@ -283,11 +210,6 @@ export function renderHistoryDetail(idx: number): void {
     });
   } catch {}
   
-  // Rune mods (from socketed runes / talismans / tablets)
-  const runeMods = Array.isArray(item?.runeMods)
-    ? item.runeMods.map((entry: any) => normalizeModText(entry)).filter(Boolean)
-    : [];
-
   const defenseTags: string[] = [];
   const parseNumeric = (val: any): number | undefined => {
     if (val === null || val === undefined) return undefined;
@@ -302,7 +224,7 @@ export function renderHistoryDetail(idx: number): void {
   };
   const findPropertyValue = (candidates: string[]): number | undefined => {
     for (const prop of properties) {
-      const name = (prop?.name || '').toString().toLowerCase();
+      const name = cleanItemText(prop?.name).toLowerCase();
       if (!name) continue;
       // Use exact word matching to avoid false positives (e.g., 'ar' matching 'rarity')
       // Check if the property name matches any candidate exactly or starts with it followed by a space
@@ -360,7 +282,7 @@ export function renderHistoryDetail(idx: number): void {
     ];
     mapStats.forEach(stat => {
       for (const prop of properties) {
-        const propName = (prop?.name || '').toString();
+        const propName = cleanItemText(prop?.name);
         if (propName === stat.name) {
           const vals: any[] = Array.isArray(prop?.values) ? prop.values : [];
           if (vals.length) {
@@ -379,15 +301,16 @@ export function renderHistoryDetail(idx: number): void {
   
   // Price
   const cur = normalizeCurrency(it?.price?.currency ?? it?.currency ?? "");
-  const curDisplay = cur ? cur.charAt(0).toUpperCase() + cur.slice(1) : "";
+  const curDisplay = formatCurrencyLabel(cur);
   const amt = it?.price?.amount ?? it?.amount ?? "";
-  const curClass = cur ? `currency-${cur}` : "";
+  const hasPrice = amt !== "" && amt != null && !!curDisplay;
+  const curClass = cur ? `currency-${cur.replace(/[^a-z0-9_-]+/gi, '-')}` : "";
   
   // Quality (look for property named/containing Quality or type 6)
   let qualityValue = '';
   try {
     for (const p of properties) {
-      const n = (p?.name||'').toString().toLowerCase();
+      const n = cleanItemText(p?.name).toLowerCase();
       if (n.includes('quality') || p?.type === 6) {
         // Values shape: [["+20%",1]] or similar
         if (Array.isArray(p?.values) && p.values.length) {
@@ -454,8 +377,7 @@ export function renderHistoryDetail(idx: number): void {
   function renderExplicitLike(mods: string[], kind: 'explicit' | 'fractured' | 'desecrated'): string {
     if (!mods.length) return '';
     const isUnique = rarity.toLowerCase() === 'unique';
-    return mods.map((raw: string, i:number) => {
-      const clean = collapseBracketAlternates(raw);
+    return mods.map((clean: string, i:number) => {
       const tierBadges: string[] = [];
       if (!isUnique) {
         if (kind === 'explicit') {
@@ -480,16 +402,14 @@ export function renderHistoryDetail(idx: number): void {
    */
   function renderMutated(mods: string[]): string {
     if (!mods.length) return '';
-    return mods.map((raw: string) => {
-      const clean = collapseBracketAlternates(raw);
+    return mods.map((clean: string) => {
       return `<div class=\"mod-line mutated\" data-field=\"mutated\"><span class=\"mod-text\">${escapeHtml(clean)}</span><span class=\"mod-label-mutated\">mutated</span></div>`;
     }).join('');
   }
 
   function renderSimpleSection(mods: string[], title: string, lineClass: string, field: string): string {
     if (!mods.length) return '';
-    const lines = mods.map((raw: string) => {
-      const clean = collapseBracketAlternates(raw);
+    const lines = mods.map((clean: string) => {
       return `<div class="mod-line ${lineClass}" data-field="${field}"><span class="mod-text">${escapeHtml(clean)}</span></div>`;
     }).join('');
     return `<div class="mod-section"><div class="mod-section-title">${escapeHtml(title)}</div><div class="mod-lines ${lineClass}-mods">${lines}</div></div>`;
@@ -537,24 +457,45 @@ export function renderHistoryDetail(idx: number): void {
           
           if (rItem) {
             const rIcon = rItem.icon || '';
-            const title = (rItem.name || rItem.typeLine || '').trim();
-            return `<div class=\"socket rune\" title=\"${escapeHtml(title)}\">${rIcon ? `<img src='${rIcon}' loading='lazy'/>` : '<span class=\"rune-placeholder\">R</span>'}</div>`;
+            const title = itemLabel(rItem);
+            const placeholderChar = isPoe1 ? 'G' : 'R';
+            return `<div class=\"socket rune\" title=\"${escapeHtml(title)}\">${rIcon ? `<img src='${rIcon}' loading='lazy'/>` : `<span class=\"rune-placeholder\">${placeholderChar}</span>`}</div>`;
           }
           return `<div class=\"socket empty${colorClass}\"></div>`;
         }).join(arr.length > 1 ? '<div class=\"socket-link socket-link-connected\"></div>' : '');
         return `<div class=\"socket-group\">${cells}</div>`;
       }).join('<div class=\"socket-link socket-link-gap\"></div>');
       
-      socketsHtml = `<div class=\"sockets-row\" title=\"Sockets & Runes\">${groupHtml}${linkBadge}</div>`;
+      const socketsTitle = isPoe1 ? 'Sockets' : 'Sockets & Runes';
+      socketsHtml = `<div class=\"sockets-row\" title=\"${socketsTitle}\">${groupHtml}${linkBadge}</div>`;
     }
   } catch {}
 
-  const runeModsHtml = runeMods.length ? `<div class=\"rune-mods\">${runeMods.map((m: string) => `<div class=\"rune-mod\">${escapeHtml(collapseBracketAlternates(m))}</div>`).join('')}</div>` : '';
+  const runeModsHtml = runeMods.length ? `<div class=\"rune-mods\">${runeMods.map((m: string) => `<div class=\"rune-mod\">${escapeHtml(m)}</div>`).join('')}</div>` : '';
   const defenseTagsHtml = defenseTags.length ? `<div class=\"item-meta-tags\">${defenseTags.join('')}</div>` : '';
   const metaStackPieces = [defenseTagsHtml, socketsHtml, runeModsHtml].filter(Boolean);
   const metaStackHtml = metaStackPieces.length ? `<div class=\"item-meta-stack\">${metaStackPieces.join('')}</div>` : '';
   const enchantSectionHtml = renderSimpleSection(enchantMods, 'Enchant', 'enchant', 'enchant');
   const corruptedSectionHtml = renderSimpleSection(corruptedMods, 'Corrupted', 'corrupted', 'corrupted');
+  const craftedSectionHtml = renderSimpleSection(crafted, 'Crafted', 'crafted', 'crafted');
+  const veiledSectionHtml = renderSimpleSection(veiledMods, 'Veiled', 'veiled', 'veiled');
+  const utilitySectionHtml = renderSimpleSection(utilityMods, 'Utility', 'utility', 'utility');
+  const scourgeSectionHtml = renderSimpleSection(scourgeMods, 'Scourged', 'corrupted', 'scourge');
+  const crucibleSectionHtml = renderSimpleSection(crucibleMods, 'Crucible', 'enchant', 'crucible');
+  const bondedSectionHtml = renderSimpleSection(bondedMods, 'Bonded', 'bonded', 'bonded');
+  const hasExplicitGroup = (explicits.length + fractured.length + desecrated.length + mutated.length) > 0;
+  const hasAnyMods = hasExplicitGroup ||
+    notableLines.length > 0 ||
+    corruptedMods.length > 0 ||
+    enchantMods.length > 0 ||
+    implicits.length > 0 ||
+    crafted.length > 0 ||
+    veiledMods.length > 0 ||
+    utilityMods.length > 0 ||
+    scourgeMods.length > 0 ||
+    crucibleMods.length > 0 ||
+    runeMods.length > 0 ||
+    bondedMods.length > 0;
 
   // ========== Render HTML ==========
   (det as HTMLElement).innerHTML = `
@@ -563,7 +504,7 @@ export function renderHistoryDetail(idx: number): void {
         <div class="card-header">
           <div class="card-title">${escapeHtml(name)}${qualityValue ? ` <span class=\"quality-badge\" title=\"Quality\">${escapeHtml(qualityValue.replace(/^\+/, ''))}</span>` : ''}</div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span class="price-badge large ${curClass}" title="Sold price"><span class="amount">${amt}x</span> ${curDisplay}</span>
+            ${hasPrice ? `<span class="price-badge large ${curClass}" title="Sold price"><span class="amount">${escapeHtml(amt)}x</span> ${escapeHtml(curDisplay)}</span>` : ''}
             <button class="history-delete-btn" data-idx="${safeIdx}" title="Delete this entry" aria-label="Delete entry">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -587,15 +528,22 @@ export function renderHistoryDetail(idx: number): void {
             ${
               Array.isArray(implicits) && implicits.length > 0
                 ? `<div class="mod-section"><div class="mod-section-title">Implicit</div><div class="mod-lines implicit-mods">${(implicits as any[])
-                    .map((m: any) => `<div class=\"mod-line implicit\" data-field=\"implicit\">${escapeHtml(collapseBracketAlternates(m))}</div>`)
+                    .map((m: any) => `<div class=\"mod-line implicit\" data-field=\"implicit\">${escapeHtml(m)}</div>`)
                     .join("")}</div></div>`
                 : ""
             }
             ${
-              (explicits.length + fractured.length + desecrated.length + mutated.length) > 0
-? `<div class=\"mod-section\"><div class=\"mod-section-title\">Explicit</div><div class=\"mod-lines explicit-mods\">${renderExplicitLike(fractured,'fractured')}${renderExplicitLike(explicits,'explicit')}${renderExplicitLike(desecrated,'desecrated')}${renderMutated(mutated)}</div></div>`
-                : '<div class="no-mods">No explicit / fractured / desecrated mods</div>'
+              hasExplicitGroup
+                ? `<div class=\"mod-section\"><div class=\"mod-section-title\">Explicit</div><div class=\"mod-lines explicit-mods\">${renderExplicitLike(fractured,'fractured')}${renderExplicitLike(explicits,'explicit')}${renderExplicitLike(desecrated,'desecrated')}${renderMutated(mutated)}</div></div>`
+                : ''
             }
+            ${craftedSectionHtml}
+            ${veiledSectionHtml}
+            ${utilitySectionHtml}
+            ${scourgeSectionHtml}
+            ${crucibleSectionHtml}
+            ${bondedSectionHtml}
+            ${!hasAnyMods ? '<div class="no-mods">No modifiers</div>' : ''}
           </div>
         </div>
       </div>
@@ -694,7 +642,7 @@ export function renderHistoryDetail(idx: number): void {
       
       // Show confirmation dialog
       const item = historyState.items?.[btnIdx];
-      const itemName = item?.item?.name || item?.item?.typeLine || item?.item?.baseType || "this item";
+      const itemName = itemLabel(item?.item ?? item?.data?.item) || itemLabel(item) || "this item";
       
       // Use a simple confirm dialog (can be enhanced with custom modal later)
       const confirmed = window.confirm(`Are you sure you want to delete "${itemName}" from your merchant history?\n\nThis action cannot be undone.`);
@@ -702,48 +650,15 @@ export function renderHistoryDetail(idx: number): void {
       if (!confirmed) return;
       
       // Delete the entry
+      const nextRow = historyState.displayItems[historyState.selectedIndex]?.parentGroupIndex ?? historyState.selectedIndex;
       const success = await deleteHistoryEntry(btnIdx);
       
       if (success) {
         // Recompute totals
         recomputeTotalsFromEntries(historyState.store);
         
-        // Update filtered/sorted items
-        const all = (historyState.store.entries || []).slice().reverse();
-        historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-        
-        // Adjust selected index if needed
-        if (historyState.selectedIndex >= historyState.items.length) {
-          historyState.selectedIndex = Math.max(0, historyState.items.length - 1);
-        }
-        
-        // Re-render everything
-        renderHistoryList((idx: number) => renderHistoryDetail(idx));
-        renderHistoryDetail(historyState.selectedIndex);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals: any) => {
-          try { 
-            updateHistoryChartFromTotals(totals); 
-          } catch {}
-        }, { entries: historyState.items });
-        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-          renderHistoryList((idx: number) => renderHistoryDetail(idx));
-          renderHistoryTotals(historyState.store, () => historyVisible(), (totals: any) => {
-            try { 
-              updateHistoryChartFromTotals(totals); 
-            } catch {}
-          }, { entries: historyState.items });
-        });
-        
-        // Update chart
-        try {
-          recomputeChartSeriesFromStore();
-          drawHistoryChart();
-        } catch {}
-        
-        // Send update to popout
-        try {
-          sendHistoryToPopout(historyState);
-        } catch {}
+        refreshResults(renderHistoryList, renderHistoryDetail, nextRow);
+
         
         console.log('[HistoryDetail] Entry deleted successfully');
       } else {

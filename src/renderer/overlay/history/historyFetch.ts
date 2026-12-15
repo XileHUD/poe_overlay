@@ -10,17 +10,13 @@
  */
 
 import { historyState, keyForRow, canonicalTs } from './historyData';
-import { historyVisible } from './historyView';
-import { addToTotals, recomputeTotalsFromEntries, renderHistoryTotals } from './historyTotals';
-import { applyFilters, renderHistoryActiveFilters } from './historyFilters';
-import { applySort } from './historyFilters';
+import { refreshResults } from './historyResults';
+import { addToTotals, recomputeTotalsFromEntries } from './historyTotals';
 import { nextAllowedRefreshAt, updateHistoryRefreshButton, setRateLimitInfo, parseRateLimitHeaders } from './historyRateLimit';
 import { currentLogin, setHistoryAccess, updateSessionUI } from './sessionManager';
-import { sendHistoryToPopout } from './historyPopout';
-import { recomputeChartSeriesFromStore, drawHistoryChart, updateHistoryChartFromTotals } from './historyChart';
 import { formatLeagueLabel } from './historyLeague';
+import { escapeHtml, normalizeCurrency } from '../utils';
 import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED, LEAGUE_ENDED_MESSAGE, LEAGUE_ENDED_TOOLTIP } from '../../../shared/leagueStatus';
-import { groupHistoryEntries, expandGroupsForDisplay } from './historyGrouping';
 
 // Tab activation, manual refresh and the timer can all overlap. Each league
 // selection has its own store. A new sign-in supersedes any in-flight fetch.
@@ -100,27 +96,7 @@ async function handleRateLimitedResponse(
   if (!historyState.store.entries?.length) {
     histList.innerHTML = '<div class="no-mods" style="padding:8px;">Trade history is rate limited. Wait for the countdown before refreshing.</div>';
   } else {
-    const all = (historyState.store.entries || []).slice().reverse();
-    historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-    
-    // Apply grouping to sync left list
-    historyState.groupedItems = groupHistoryEntries(historyState.items);
-    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
-    
-    historyState.selectedIndex = 0;
-    historyState.selectedOriginalIndex = 0;
-    renderListCallback(renderDetailCallback);
-    renderDetailCallback(0);
-    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-      try { updateHistoryChartFromTotals(totals); } catch {}
-    }, { entries: historyState.items });
-    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-      renderListCallback(renderDetailCallback);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-    });
-    try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+    refreshResults(renderListCallback, renderDetailCallback);
   }
 }
 
@@ -181,21 +157,7 @@ export async function refreshHistory(
     
     // Show cached data if available
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      const all = (historyState.store.entries || []).slice().reverse();
-      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-      historyState.selectedIndex = 0;
-      renderListCallback(renderDetailCallback);
-      renderDetailCallback(0);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-        renderListCallback(renderDetailCallback);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-      });
-      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+      refreshResults(renderListCallback, renderDetailCallback);
     } else {
       (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
     }
@@ -218,21 +180,7 @@ export async function refreshHistory(
     
     // Show cached data if available
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      const all = (historyState.store.entries || []).slice().reverse();
-      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-      historyState.selectedIndex = 0;
-      renderListCallback(renderDetailCallback);
-      renderDetailCallback(0);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-        renderListCallback(renderDetailCallback);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-      });
-      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+      refreshResults(renderListCallback, renderDetailCallback);
     } else {
       (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
     }
@@ -251,8 +199,8 @@ export async function refreshHistory(
   
   const login = currentLogin();
   if (login === null || pendingRefreshes.get(historyState.store) === login) return;
-  // Show loading state only if we don't already have items displayed
-  if (!historyState.items || historyState.items.length === 0) {
+  // Show loading state only if we don't already have cached entries in the store
+  if (!historyState.store.entries || historyState.store.entries.length === 0) {
     (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Loading…</div>';
   }
   
@@ -297,21 +245,7 @@ export async function refreshHistory(
       // Show cached data if available
       if (historyState.store.entries && historyState.store.entries.length > 0) {
         // Re-render from cache
-        const all = (historyState.store.entries || []).slice().reverse();
-        historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-        historyState.selectedIndex = 0;
-        renderListCallback(renderDetailCallback);
-        renderDetailCallback(0);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-          renderListCallback(renderDetailCallback);
-          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-            try { updateHistoryChartFromTotals(totals); } catch {}
-          }, { entries: historyState.items });
-        });
-        try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+        refreshResults(renderListCallback, renderDetailCallback);
       } else {
         // No cached data
         (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
@@ -339,7 +273,7 @@ export async function refreshHistory(
       if (res?.status === 401) {
         setHistoryAccess(false);
       } else {
-        showInfoBadge('Fetch failed');
+        showInfoBadge('Could not refresh history');
         if (!historyState.store.entries.length) {
           histList.innerHTML = '<div class="no-mods" style="padding:8px;">Could not load Merchant History. Try refreshing later.</div>';
         }
@@ -347,21 +281,7 @@ export async function refreshHistory(
 
       if (historyState.store.entries.length) {
         // Re-render from cache
-        const all = (historyState.store.entries || []).slice().reverse();
-        historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-        historyState.selectedIndex = 0;
-        renderListCallback(renderDetailCallback);
-        renderDetailCallback(0);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-          renderListCallback(renderDetailCallback);
-          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-            try { updateHistoryChartFromTotals(totals); } catch {}
-          }, { entries: historyState.items });
-        });
-        try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+        refreshResults(renderListCallback, renderDetailCallback);
       }
 
       try { updateHistoryRefreshButton(); } catch {}
@@ -409,9 +329,9 @@ export async function refreshHistory(
 
       if (!isCurrent()) return;
       if (!hasExistingEntries) {
-        histList.innerHTML = `<div class="no-mods" style="padding:8px;">No merchant trades yet in ${leagueLabel}. Use the league button above to change leagues.</div>`;
+        histList.innerHTML = `<div class="no-mods" style="padding:8px;">No merchant trades yet in ${escapeHtml(leagueLabel)}. Use the league button above to change leagues.</div>`;
       } else {
-        renderListCallback(renderDetailCallback);
+        refreshResults(renderListCallback, renderDetailCallback, historyState.selectedIndex, true);
         showInfoBadge('No new trades. Showing saved history.');
       }
 
@@ -523,7 +443,7 @@ export async function refreshHistory(
       if (!existingEntry) {
         // New entry (complete or incomplete) - add it
         historyState.store.entries.push(entry);
-        addToTotals(entry.price);
+        addToTotals(historyState.store, entry.price);
         newCount++;
         needsPersist = true;
       } else {
@@ -537,7 +457,7 @@ export async function refreshHistory(
           // Remove old totals
           const oldPrice = existingEntry.price || (existingEntry.amount ? { amount: existingEntry.amount, currency: existingEntry.currency } : undefined);
           if (oldPrice && oldPrice.currency && oldPrice.amount) {
-            const cur = oldPrice.currency.toLowerCase();
+            const cur = normalizeCurrency(oldPrice.currency);
             historyState.store.totals[cur] = Math.max(0, (historyState.store.totals[cur] || 0) - oldPrice.amount);
           }
           
@@ -548,7 +468,7 @@ export async function refreshHistory(
           }
           
           // Add new totals
-          addToTotals(entry.price);
+          addToTotals(historyState.store, entry.price);
           
           replacedCount++;
           needsPersist = true;
@@ -583,37 +503,10 @@ export async function refreshHistory(
       needsPersist = true;
     }
     
-    // ========== Update UI ==========
-    historyState.items = (historyState.store.entries || []).slice().reverse();
-    historyState.items = applySort(applyFilters(historyState.items, historyState.filters), historyState.sort);
-    
-    // Apply grouping to sync left list with grouped/expanded state
-    historyState.groupedItems = groupHistoryEntries(historyState.items);
-    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
-    
-    historyState.selectedIndex = 0;
-    historyState.selectedOriginalIndex = 0;
-    
-    renderListCallback(renderDetailCallback);
-    renderDetailCallback(0);
-    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-      try { updateHistoryChartFromTotals(totals); } catch {}
-    }, { entries: historyState.items });
-    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-      renderListCallback(renderDetailCallback);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-    });
-    
-    try {
-      recomputeChartSeriesFromStore();
-      drawHistoryChart();
-    } catch {}
-    
     const refreshTs = historyState.store.lastFetchAt || historyState.remoteLastFetchAt || Date.now();
     historyState.lastRefreshAt = refreshTs;
     historyState.store.lastFetchAt = refreshTs;
+    refreshResults(renderListCallback, renderDetailCallback);
 
     if (needsPersist) {
       try {
@@ -626,10 +519,6 @@ export async function refreshHistory(
     } catch {}
     
     if (!isCurrent()) return;
-    // Send updated data to popout if it exists
-    try {
-      sendHistoryToPopout(historyState);
-    } catch {}
 
     return true;
   } catch (e) {
@@ -638,25 +527,11 @@ export async function refreshHistory(
     
     // Re-render from cache if we have it
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      const all = (historyState.store.entries || []).slice().reverse();
-      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-      historyState.selectedIndex = 0;
-      renderListCallback(renderDetailCallback);
-      renderDetailCallback(0);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-        renderListCallback(renderDetailCallback);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-      });
-      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+      refreshResults(renderListCallback, renderDetailCallback);
     } else {
       // No cache - show error message
       (histList as HTMLElement).innerHTML =
-        '<div class="no-mods" style="padding:8px;">Error loading history (timeout or network).<br/><br/>Tip: Click "View in browser", verify the page shows, then Refresh.</div>';
+        '<div class="no-mods" style="padding:8px;">Could not load Merchant History (timeout or network error).<br/><br/>Check your connection, verify you are signed in to pathofexile.com, and click Refresh to try again.</div>';
     }
     
     try { updateHistoryRefreshButton(); } catch {}
@@ -690,26 +565,8 @@ export async function refreshHistoryIfAllowed(
   
   if (now < nextAt) {
     // Rate limited - just re-render from cache
-    const all = (historyState.store.entries || []).slice().reverse();
-    historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-    
-    // Apply grouping to sync left list with grouped/expanded state
-    historyState.groupedItems = groupHistoryEntries(historyState.items);
-    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
-    
-    historyState.selectedIndex = 0;
-    historyState.selectedOriginalIndex = 0;
-    renderListCallback(renderDetailCallback);
-    renderDetailCallback(0);
-    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-      try { updateHistoryChartFromTotals(totals); } catch {}
-    }, { entries: historyState.items });
-    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-      renderListCallback(renderDetailCallback);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-    });
+    // Navigation already rendered this snapshot in onEnterView.
+    if (origin !== 'nav') refreshResults(renderListCallback, renderDetailCallback);
     updateHistoryRefreshButton();
     return false;
   }

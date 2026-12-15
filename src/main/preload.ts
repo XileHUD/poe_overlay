@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
+import type { PriceQuery, PriceResult } from '../shared/historyPrices.js';
 
 // Expose protected methods that allow the renderer process to use
 // the ipcRenderer without exposing the entire object
@@ -122,6 +123,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     },
 
     // Local merchant history store (per-league)
+    onHistoryPricesVisible: (callback: () => void) => ipcRenderer.on('history-prices-visible', () => callback()),
+    historyHourlyPrices: (league: string, query: PriceQuery, online: boolean): Promise<PriceResult> =>
+        ipcRenderer.invoke('history-hourly-prices', league, query, online),
     historyLoad: (league?: string) => ipcRenderer.invoke('history-load', league),
     historySave: (store: any, league?: string) => ipcRenderer.invoke('history-save', store, league),
     // Mod section popouts

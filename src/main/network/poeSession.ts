@@ -2,6 +2,7 @@ import { BrowserWindow, session } from 'electron';
 import { httpGetRaw } from './http';
 import { rateLimiter } from '../services/rateLimiter';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
+import { isEndedPoe1League } from '../../shared/poe1Leagues.js';
 import { isEndedPoe2League } from '../../shared/poe2Leagues.js';
 import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED } from '../../shared/leagueStatus.js';
 
@@ -34,37 +35,14 @@ export class PoeSessionHelper {
     } catch { return false; }
   }
 
-  /**
-   * Maps display league names to API league names.
-   * PoE1 API uses shorter league names (e.g., "Keepers" instead of "Keepers of the Flame")
-   */
-  private mapLeagueNameForApi(league: string, overlayVersion: OverlayVersion): string {
-    if (overlayVersion !== 'poe1') {
-      // PoE2 leagues use full names in API
-      return league;
-    }
-
-    // PoE1 league name mapping (display name -> API name)
-    const poe1LeagueMap: Record<string, string> = {
-      'Mirage': 'Mirage',
-      'Hardcore Mirage': 'Hardcore Mirage',
-      'Keepers of the Flame': 'Keepers',
-      'Hardcore Keepers of the Flame': 'Hardcore Keepers',
-      'HC Keepers of the Flame': 'Hardcore Keepers',
-      'Standard': 'Standard',
-      'Hardcore': 'Hardcore'
-    };
-
-    return poe1LeagueMap[league] || league;
-  }
-
   async fetchHistory(league: string): Promise<PoeHistoryResponse> {
     // Check global league ended flag (but allow permanent leagues like Standard/Hardcore)
     const isPermanentLeague = /^(standard|hardcore)$/i.test(league.trim());
     const overlayVersion = this.safeOverlayVersion();
     const leagueEnded = (overlayVersion === 'poe1' ? POE1_LEAGUE_ENDED : POE2_LEAGUE_ENDED) && !isPermanentLeague;
     
-    if (leagueEnded || (overlayVersion === 'poe2' && isEndedPoe2League(league))) {
+    const retired = overlayVersion === 'poe1' ? isEndedPoe1League(league) : isEndedPoe2League(league);
+    if (leagueEnded || retired) {
       console.log(`[PoeSession] Blocking fetch for ended league "${league}"`);
       return {
         ok: false,
@@ -74,7 +52,7 @@ export class PoeSessionHelper {
       };
     }
     const tradeRoot = overlayVersion === 'poe1' ? 'trade' : 'trade2';
-    const apiLeagueName = this.mapLeagueNameForApi(league, overlayVersion);
+    const apiLeagueName = league;
     const url = `https://www.pathofexile.com/api/${tradeRoot}/history/${encodeURIComponent(apiLeagueName)}`;
     
     console.log(`[PoeSession] Fetching history for ${overlayVersion} league: "${league}" -> API: "${apiLeagueName}"`);

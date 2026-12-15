@@ -5,6 +5,7 @@
 
 import { normalizeCurrency } from "../utils";
 import type { HistoryEntryRaw } from "./historyData";
+import { formatCurrencyLabel } from "./historyFormat";
 
 export interface HistoryStore {
   entries: any[];
@@ -283,11 +284,12 @@ export function renderHistoryTotals(
     const isMain = main.includes(entry.currency);
     const chip = document.createElement("span");
     const classSuffix = entry.currency.replace(/[^a-z0-9-]+/gi, "-");
+    const currencyDisplay = formatCurrencyLabel(entry.currency);
     chip.className = `price-badge currency-${classSuffix}`;
     chip.dataset.currency = entry.currency;
     chip.dataset.amount = String(entry.amount);
     chip.dataset.priority = String(entry.priority);
-    chip.dataset.label = entry.currency;
+    chip.dataset.label = currencyDisplay || entry.currency;
     if (entry.priority <= 2) {
       chip.dataset.lock = "1";
     }
@@ -299,7 +301,6 @@ export function renderHistoryTotals(
     amountEl.className = "amount";
     amountEl.textContent = String(entry.amount);
     chip.appendChild(amountEl);
-    const currencyDisplay = entry.currency.charAt(0).toUpperCase() + entry.currency.slice(1);
     chip.appendChild(document.createTextNode(` ${currencyDisplay}`));
     items.push(chip);
   }
@@ -346,7 +347,7 @@ export function renderHistoryTotals(
   const cntEl = document.getElementById("historyTradeCount");
   if (cntEl) {
     const totalTrades = options?.totalCount ?? (sourceEntries ? sourceEntries.length : (store?.entries || []).length);
-    (cntEl as HTMLElement).textContent = totalTrades ? `${totalTrades} trades` : "";
+    (cntEl as HTMLElement).textContent = totalTrades === 1 ? "1 trade" : totalTrades ? `${totalTrades} trades` : "";
   }
   
   // Update chart with new totals

@@ -12,6 +12,7 @@ import { join } from 'path';
 import * as https from 'https';
 import { registerOverlayWindow, unregisterOverlayWindow } from './windowZManager.js';
 import type { SettingsService } from '../services/settingsService.js';
+import { POE1_SOFTCORE_LEAGUE, POE1_TRADE_LEAGUES, resolvePoe1Preference } from '../../shared/poe1Leagues.js';
 import { POE2_SOFTCORE_LEAGUE, POE2_TRADE_LEAGUES, resolvePoe2Preference } from '../../shared/poe2Leagues.js';
 import { isOverlayVersion, type OverlayVersion } from '../../types/overlayVersion.js';
 
@@ -29,12 +30,10 @@ const POE2_LEAGUES: LeagueOption[] = POE2_TRADE_LEAGUES.map(value => ({
   label: value === POE2_SOFTCORE_LEAGUE ? `${value} (Softcore)` : value
 }));
 
-const POE1_LEAGUES: LeagueOption[] = [
-  { value: 'Allflame', label: 'Allflame (Softcore)' },
-  { value: 'Hardcore Allflame', label: 'Hardcore Allflame' },
-  { value: 'Standard', label: 'Standard' },
-  { value: 'Hardcore', label: 'Hardcore' }
-];
+const POE1_LEAGUES: LeagueOption[] = POE1_TRADE_LEAGUES.map(value => ({
+  value,
+  label: value === POE1_SOFTCORE_LEAGUE ? value + ' (Softcore)' : value
+}));
 
 // Get version from package.json
 function getAppVersion(): string {
@@ -298,7 +297,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
 
   let merchantHistoryLeague = currentOverlayVersion === 'poe2'
     ? resolvePoe2Preference(trimmedStoredLeague) || defaultLeague
-    : trimmedStoredLeague || defaultLeague;
+    : resolvePoe1Preference(trimmedStoredLeague) || defaultLeague;
   const displayLeagueOptions: LeagueOption[] = [...leagueOptions];
 
   if (merchantHistoryLeague && !displayLeagueOptions.some((option) => option.value === merchantHistoryLeague)) {
@@ -1698,8 +1697,8 @@ function buildSettingsSplashHtml(
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
         <div>
-          <strong style="color: var(--text-primary); font-size: 12px;">About Incomplete Item Data</strong><br>
-          <span style="margin-top: 4px; display: block;">When items appear as "ITEM" without images or statistics, the trade API is returning incomplete data. This limitation also affects the official trade site. XileHUD automatically tracks these placeholder entries and updates them with complete information once the API provides proper data. These entries are preserved to maintain accurate profit totals and chart continuity.</span>
+          <strong style="color: var(--text-primary); font-size: 12px;">Missing Item Details</strong><br>
+          <span style="margin-top: 4px; display: block;">If the trade site leaves out item details, XileHUD still counts the sale in your totals and charts. A later refresh fills in any details that become available.</span>
         </div>
       </div>
     </div>
@@ -1708,18 +1707,18 @@ function buildSettingsSplashHtml(
   <!-- Merchant History Automation -->
   <div class="section">
     <div class="section-title">🗓 Merchant History Automation</div>
-    <div class="section-desc">Control how often the overlay polls merchant history in the background</div>
+    <div class="section-desc">Choose how often to check for new sales in the background.</div>
     
     <!-- Two Column Grid for Auto-Fetch Settings -->
     <div class="grid-2">
       
       <!-- Enable Auto-Fetch -->
       <div style="padding: 16px; background: rgba(255, 193, 7, 0.08); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 8px;">
-        <div style="font-weight: 600; font-size: 14px; margin-bottom: 12px; color: var(--text-primary);">⚙️ Enable Auto-Fetch</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 12px; color: var(--text-primary);">⚙️ Automatic Refresh</div>
         <div class="setting-item" style="border: none; padding: 0;">
           <div class="setting-label">
-            <span class="setting-label-text">Auto-Fetch Toggle</span>
-            <span class="setting-label-desc">Automatically fetch merchant history from trade site (smart interval based on rate limit headers)</span>
+            <span class="setting-label-text">Check for new sales</span>
+            <span class="setting-label-desc">Refresh Merchant History automatically.</span>
           </div>
           <label class="switch">
             <input type="checkbox" id="merchantHistoryAutoFetchToggle" ${merchantHistoryAutoFetch !== false ? 'checked' : ''}>
@@ -1730,15 +1729,15 @@ function buildSettingsSplashHtml(
 
       <!-- Override Interval -->
       <div style="padding: 16px; background: rgba(255, 193, 7, 0.08); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 8px;">
-        <div style="font-weight: 600; font-size: 14px; margin-bottom: 12px; color: var(--text-primary);">⏱️ Override Interval</div>
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 12px; color: var(--text-primary);">⏱️ Refresh Interval</div>
         <div class="setting-item" style="border: none; padding: 0;">
           <div class="setting-label">
-            <span class="setting-label-text">Fixed Interval (optional)</span>
-            <span class="setting-label-desc">Force a fixed interval instead of smart fetching. Leave empty for automatic. Min 15 min.</span>
+            <span class="setting-label-text">Minutes between checks</span>
+            <span class="setting-label-desc">Enter 15 to 240 minutes, or leave blank for automatic timing.</span>
           </div>
           <div style="display: flex; align-items: center; gap: 12px;">
             <input type="number" min="15" max="240" step="5" value="${merchantHistoryRefreshInterval || ''}" placeholder="Auto" class="text-input" id="merchantHistoryIntervalInput" style="width: 100px; padding: 6px 8px; font-size: 13px;">
-            <span class="slider-value" id="merchantHistoryIntervalDisplay" style="font-size: 12px;">${merchantHistoryRefreshInterval ? merchantHistoryRefreshInterval + ' min' : 'Smart Auto'}</span>
+            <span class="slider-value" id="merchantHistoryIntervalDisplay" style="font-size: 12px;">${merchantHistoryRefreshInterval ? merchantHistoryRefreshInterval + ' min' : 'Automatic'}</span>
           </div>
         </div>
       </div>
@@ -1749,11 +1748,8 @@ function buildSettingsSplashHtml(
       <button class="btn btn-green" id="saveMerchantHistorySettingsBtn" style="display: none;">Save Settings</button>
     </div>
 
-    <div style="margin-top: 12px; padding: 10px; background: rgba(244, 67, 54, 0.1); border: 1px solid rgba(244, 67, 54, 0.3); border-radius: 6px; font-size: 11px; line-height: 1.5; color: var(--text-secondary);">
-      <strong style="color: var(--accent-red);">⚠️ WARNING:</strong> Do not change these settings unless you know what you're doing!<br>
-      By default, the overlay uses <strong>smart fetching</strong> based on rate limit headers from the trade site for optimal performance.<br>
-      Only set a manual interval if you experience issues or heavily use the trade history in your browser.<br>
-      <strong>Going below 15 minutes will almost certainly get you rate-limited by the history site.</strong>
+    <div class="section-desc" style="margin-top:12px;">
+      Automatic timing follows the trade site's request limits. If you also check sales in your browser, a longer interval can help prevent refresh delays.
     </div>
   </div>
       
@@ -2583,7 +2579,7 @@ function buildSettingsSplashHtml(
       
       const updateIntervalDisplay = (value) => {
         if (!value || value === 0) {
-          merchantHistoryIntervalDisplay.textContent = 'Smart Auto';
+          merchantHistoryIntervalDisplay.textContent = 'Automatic';
         } else {
           merchantHistoryIntervalDisplay.textContent = value + ' min';
         }

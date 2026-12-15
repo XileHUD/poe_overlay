@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell } from 'electron';
+import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell, net, protocol } from 'electron';
 import * as os from 'os';
 // Optional updater (will be active in packaged builds)
 let autoUpdater: any = null;
@@ -31,6 +31,8 @@ import type { FeatureConfig } from './features/featureTypes.js';
 import { showFeatureSplash } from './ui/featureSplash.js';
 import { showSettingsSplash } from './ui/settingsSplash.js';
 import { showOverlayVersionPrompt } from './ui/overlayVersionPrompt.js';
+import { HistoryPrices } from './services/historyPrices.js';
+import type { PriceQuery } from '../shared/historyPrices.js';
 import { MerchantHistoryExportService } from './services/merchantHistoryExport.js';
 import { MerchantHistoryCleanupService } from './services/merchantHistoryCleanup.js';
 import { backupMerchantHistories } from './services/merchantHistoryBackup.js';
@@ -42,6 +44,7 @@ import { PoeSessionHelper } from './network/poeSession.js';
 import { ImageCacheService } from './services/imageCache.js';
 import { resolveLocalImage, resolveByNameOrSlug, getImageIndexMeta } from './services/imageResolver.js';
 import { rateLimiter } from './services/rateLimiter.js';
+import { POE1_SOFTCORE_LEAGUE, resolvePoe1Preference } from '../shared/poe1Leagues.js';
 import { POE2_SOFTCORE_LEAGUE, resolvePoe2Preference } from '../shared/poe2Leagues.js';
 import { isOverlayVersion, type OverlayVersion } from '../types/overlayVersion.js';
 
@@ -331,7 +334,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     }
 
     private getDefaultLeague(): string {
-        return this.overlayVersion === 'poe1' ? 'Allflame' : POE2_SOFTCORE_LEAGUE;
+        return this.overlayVersion === 'poe1' ? POE1_SOFTCORE_LEAGUE : POE2_SOFTCORE_LEAGUE;
     }
 
     constructor() {
@@ -464,31 +467,26 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 const sourceKey = this.getLeagueSourceSettingKey();
                 const storedLeagueRaw = this.settingsService.get(leagueKey);
                 const storedSource = this.settingsService.get(sourceKey);
-                let trimmedLeague = typeof storedLeagueRaw === 'string' ? storedLeagueRaw.trim() : '';
+                const trimmedLeague = typeof storedLeagueRaw === 'string' ? storedLeagueRaw.trim() : '';
                 const hasManualPreference = storedSource === 'manual' && trimmedLeague.length > 0;
 
                 const defaultLeague = this.getDefaultLeague();
-                let leagueIsValid = false;
-                if (this.overlayVersion === 'poe2') {
-                    const resolved = resolvePoe2Preference(trimmedLeague);
-                    leagueIsValid = !!resolved;
-                    if (resolved && resolved !== trimmedLeague) {
-                        trimmedLeague = resolved;
+                const resolved = this.overlayVersion === 'poe1'
+                    ? resolvePoe1Preference(trimmedLeague)
+                    : resolvePoe2Preference(trimmedLeague);
+
+                if (hasManualPreference && resolved) {
+                    if (resolved !== trimmedLeague) {
                         try { this.settingsService.set(leagueKey, resolved); } catch {}
                     }
-                } else {
-                    leagueIsValid = /Allflame|Hardcore Allflame|Keepers of the Flame|Hardcore Keepers of the Flame|Standard|Hardcore/i.test(trimmedLeague);
-                }
-
-                if (hasManualPreference && leagueIsValid) {
-                    this.merchantHistoryLeague = trimmedLeague;
+                    this.merchantHistoryLeague = resolved;
                     this.merchantHistoryLeagueSource = 'manual';
                 } else {
                     // Use default league for this version
                     this.merchantHistoryLeague = defaultLeague;
                     this.merchantHistoryLeagueSource = 'auto';
                     // Clear invalid stored preference
-                    if (trimmedLeague && !leagueIsValid) {
+                    if (trimmedLeague && !resolved) {
                         console.log(`[Init] Cleared invalid league "${trimmedLeague}" for ${this.overlayVersion}, using default: ${defaultLeague}`);
                         try {
                             this.settingsService.clear(leagueKey);
@@ -3582,7 +3580,8 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             });
             this.historyWindow = win;
             win.on('closed', () => { this.historyWindow = null; });
-            win.loadURL('https://www.pathofexile.com/trade2/history');
+            const tradeRoot = this.overlayVersion === 'poe1' ? 'trade' : 'trade2';
+            win.loadURL('https://www.pathofexile.com/' + tradeRoot + '/history');
             // Optional: uncomment to help debug
             // win.webContents.openDevTools({ mode: 'detach' });
             return true;
@@ -3634,6 +3633,21 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                 league: this.merchantHistoryLeague,
                 source: this.merchantHistoryLeagueSource
             };
+        });
+
+        // Public prices only. Price requests carry no account or individual sale data.
+        const prices = new HistoryPrices(this.getUserConfigDir(), url => net.fetch(url, {
+            credentials: 'omit', redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(12_000),
+            headers: { Accept: 'application/json', 'User-Agent': 'XileHUD/' + app.getVersion() }
+        }));
+        ipcMain.handle('history-hourly-prices', (event, league: string, query: PriceQuery, online: boolean) => {
+            if (event.sender !== this.overlayWindow?.webContents || league !== (this.merchantHistoryLeague || this.getDefaultLeague())) {
+                return { prices: {}, more: false };
+            }
+            if (online && !this.overlayWindow.isVisible()) {
+                return { prices: {}, more: true, paused: true };
+            }
+            return prices.read(this.overlayVersion, league, query, online === true);
         });
 
         // Local merchant history persistence (per-league)
@@ -3769,14 +3783,14 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                 const trimmedLegacy = legacyLeague.trim();
                 
                 // Determine which version this league belongs to based on league name
-                const isPoe1League = /^(?:(?:Hardcore )?(?:Allflame|Mirage|Keepers of the Flame)|Standard|Hardcore)$/i.test(trimmedLegacy);
+                const poe1League = resolvePoe1Preference(trimmedLegacy);
                 const poe2League = resolvePoe2Preference(trimmedLegacy);
                 
                 // If it's the current version's league, migrate it
-                if (isPoe1League && (this.overlayVersion === 'poe1' || !poe2League)) {
+                if (poe1League && (this.overlayVersion === 'poe1' || !poe2League)) {
                     const existingPoe1 = this.settingsService.get('merchantHistoryLeaguePoe1');
                     if (!existingPoe1) {
-                        this.settingsService.set('merchantHistoryLeaguePoe1', trimmedLegacy);
+                        this.settingsService.set('merchantHistoryLeaguePoe1', poe1League);
                         this.settingsService.set('merchantHistoryLeagueSourcePoe1', legacySource || 'auto');
                         console.log('[Migration] Migrated PoE1 league from legacy setting:', trimmedLegacy);
                     }
@@ -3825,7 +3839,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                     
                     // Determine which game version this league belongs to
                     let gameVersion: 'poe1' | 'poe2';
-                    if (/Allflame|Hardcore_Allflame|Mirage|Hardcore_Mirage|Keepers_of_the_Flame|HC_Keepers_of_the_Flame/i.test(leaguePart)) {
+                    if (resolvePoe1Preference(leaguePart.replace(/_/g, ' ')) && !/^(standard|hardcore)$/i.test(leaguePart)) {
                         gameVersion = 'poe1';
                     } else {
                         // Keep the original league name when moving older PoE2 files.
@@ -3859,8 +3873,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                 fs.writeFileSync(backupFile, raw);
                 
                 const recordedLeague = typeof json?.league === 'string' ? json.league.trim() : '';
-                const targetLeague = recordedLeague || (this.overlayVersion === 'poe2'
-                    ? 'Legacy' : this.merchantHistoryLeague || this.getDefaultLeague());
+                const targetLeague = recordedLeague || 'Legacy';
                 const safeLeagueName = targetLeague.replace(/[^a-zA-Z0-9_-]/g, '_');
                 const gameVersion = this.overlayVersion;
                 const newFile = path.join(cfgDir, `merchant-history-${gameVersion}-${safeLeagueName}.json`);

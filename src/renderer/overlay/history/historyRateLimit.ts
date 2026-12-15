@@ -19,10 +19,12 @@ import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED } from '../../../shared/leagueStat
  * - Last fetch timestamp (local or remote)
  * - Rate limit enforcement timestamp
  */
-export function nextAllowedRefreshAt(): number {
-  const minInterval = historyState.globalMinInterval || 300_000;
-  const base = historyState.remoteLastFetchAt || historyState.lastRefreshAt || 0;
-  return Math.max(base + minInterval, historyState.rateLimitUntil || 0);
+export function nextAllowedRefreshAt(
+  state: Pick<typeof historyState, 'globalMinInterval' | 'remoteLastFetchAt' | 'lastRefreshAt' | 'rateLimitUntil'> = historyState
+): number {
+  const minInterval = state.globalMinInterval || 300_000;
+  const base = state.remoteLastFetchAt || state.lastRefreshAt || 0;
+  return Math.max(base + minInterval, state.rateLimitUntil || 0);
 }
 
 let _refreshBtnTimer: any = null;

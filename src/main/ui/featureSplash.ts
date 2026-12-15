@@ -659,7 +659,6 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
         <div class="simple-checkbox merchant-option">
           <input type="checkbox" id="feat-merchant" ${checked(config.merchant)}/>
           <label for="feat-merchant">Merchant History</label>
-          <span class="feature-note poe1-only">PoE1 mode keeps the tab read-only with refresh disabled until the new league launches and the API is online.</span>
         </div>
       </div>
     </div>

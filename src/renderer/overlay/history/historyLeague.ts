@@ -1,4 +1,10 @@
+import {
+  POE1_SOFTCORE_LEAGUE, POE1_HARDCORE_LEAGUE, POE1_ENDED_LEAGUES, resolvePoe1Preference
+} from '../../../shared/poe1Leagues';
 import { historyState } from './historyData';
+import { recomputeChartSeriesFromStore, drawHistoryChart } from './historyChart';
+import { sendHistoryToPopout } from './historyPopout';
+import { resetVirtualHistoryList } from './historyVirtualScroll';
 import {
   POE2_SOFTCORE_LEAGUE, POE2_HARDCORE_LEAGUE, POE2_STANDARD_LEAGUE,
   POE2_LEGACY_HARDCORE_LEAGUE, POE2_ENDED_LEAGUES, resolvePoe2Preference
@@ -28,8 +34,7 @@ export interface LeagueOption {
 export type LeaguePromptReason = 'manual-open' | 'auto-hardcore' | 'empty-data';
 
 // PoE1 leagues
-export const POE1_SOFTCORE_LEAGUE = 'Allflame';
-export const POE1_HARDCORE_LEAGUE = 'Hardcore Allflame';
+export { POE1_SOFTCORE_LEAGUE, POE1_HARDCORE_LEAGUE };
 export const POE1_KEEPERS_LEAGUE = 'Keepers of the Flame';
 export const POE1_HARDCORE_KEEPERS_LEAGUE = 'Hardcore Keepers of the Flame';
 export const POE1_STANDARD_LEAGUE = 'Standard';
@@ -42,13 +47,7 @@ export const STANDARD_LEAGUE = POE2_STANDARD_LEAGUE;
 export const LEGACY_HARDCORE_LEAGUE = POE2_LEGACY_HARDCORE_LEAGUE;
 
 // Leagues that have ended and should no longer be fetched from API
-export const ENDED_LEAGUES = [
-  ...POE2_ENDED_LEAGUES,
-  'Keepers of the Flame',
-  'Hardcore Keepers of the Flame',
-  'Phrecia 2.0',
-  'Hardcore Phrecia 2.0'
-];
+export const ENDED_LEAGUES = [...new Set([...POE2_ENDED_LEAGUES, ...POE1_ENDED_LEAGUES])];
 
 /**
  * Check if a league has ended and should not be fetched from the API
@@ -60,10 +59,10 @@ export function isLeagueEnded(league: string): boolean {
 }
 
 const POE1_LEAGUE_OPTIONS: LeagueOption[] = [
-  { id: POE1_SOFTCORE_LEAGUE, label: 'Allflame', tag: 'Softcore', hint: 'Default trade league' },
-  { id: POE1_HARDCORE_LEAGUE, label: 'Hardcore Allflame', tag: 'Hardcore', hint: 'Deletes characters on death' },
+  { id: POE1_SOFTCORE_LEAGUE, label: POE1_SOFTCORE_LEAGUE, tag: 'Softcore', hint: 'Default trade league' },
+  { id: POE1_HARDCORE_LEAGUE, label: POE1_HARDCORE_LEAGUE, tag: 'Hardcore', hint: 'Current hardcore trade league' },
   { id: POE1_STANDARD_LEAGUE, label: 'Standard', tag: 'Standard', hint: 'Permanent league' },
-  { id: POE1_LEGACY_HARDCORE_LEAGUE, label: 'Hardcore', tag: 'Hardcore', hint: 'Legacy hardcore league' }
+  { id: POE1_LEGACY_HARDCORE_LEAGUE, label: 'Hardcore', tag: 'Hardcore', hint: 'Permanent league' }
 ];
 
 const POE2_LEAGUE_OPTIONS: LeagueOption[] = [
@@ -132,9 +131,9 @@ function ensureLeagueValidForMode(mode: 'poe1' | 'poe2'): boolean {
 }
 
 const LEAGUE_LABELS: Record<string, string> = {
-  [normalizeLeagueId(POE1_SOFTCORE_LEAGUE)]: 'Softcore • Allflame',
+  [normalizeLeagueId(POE1_SOFTCORE_LEAGUE)]: 'Softcore • ' + POE1_SOFTCORE_LEAGUE,
   [normalizeLeagueId(POE2_SOFTCORE_LEAGUE)]: `Softcore • ${POE2_SOFTCORE_LEAGUE}`,
-  [normalizeLeagueId(POE1_HARDCORE_LEAGUE)]: 'Hardcore • Allflame',
+  [normalizeLeagueId(POE1_HARDCORE_LEAGUE)]: 'Hardcore • ' + POE1_SOFTCORE_LEAGUE,
   [normalizeLeagueId(POE2_HARDCORE_LEAGUE)]: `Hardcore • ${POE2_SOFTCORE_LEAGUE}`,
   [normalizeLeagueId(POE1_KEEPERS_LEAGUE)]: 'Legacy • Keepers of the Flame',
   [normalizeLeagueId(POE1_HARDCORE_KEEPERS_LEAGUE)]: 'Legacy HC • Keepers of the Flame',
@@ -213,6 +212,20 @@ function resetHistoryStoreForLeagueChange(): void {
   historyState.lastResponseStatus = undefined;
   historyState.lastRefreshAt = 0;
   historyState.remoteLastFetchAt = 0;
+  resetVirtualHistoryList();
+  try {
+    const list = document.getElementById('historyList');
+    if (list) list.innerHTML = '';
+    const detail = document.getElementById('historyDetail');
+    if (detail) detail.innerHTML = '<div class="no-mods">Select a trade to see item details</div>';
+    const totals = document.getElementById('historyTotals');
+    if (totals) totals.innerHTML = '';
+    const tradeCount = document.getElementById('historyTradeCount');
+    if (tradeCount) tradeCount.textContent = '';
+  } catch {}
+  recomputeChartSeriesFromStore();
+  drawHistoryChart();
+  void sendHistoryToPopout(historyState);
 }
 
 function buildPromptMessage(reason: LeaguePromptReason, opts?: { previousLeague?: string; newLeague?: string; message?: string }): string {
@@ -405,7 +418,7 @@ export async function initializeHistoryLeagueState(): Promise<void> {
     if (hasStoredPreference) {
       const rawLeague = typeof pref?.league === 'string' ? pref.league.trim() : '';
       const resolved = mode === 'poe2' ? resolvePoe2Preference(rawLeague)
-        : (isLeagueValidForMode(mode, rawLeague) ? rawLeague : undefined);
+        : resolvePoe1Preference(rawLeague);
       const source: LeagueSource = resolved && pref.source === 'manual' ? 'manual' : 'auto';
       await setLeaguePreference(resolved ?? fallback, source, {
         persist: resolved !== rawLeague, resetStore: false, reason: 'init', skipButtonUpdate: true
@@ -460,6 +473,11 @@ export async function initializeHistoryLeagueControls(callbacks: { onManualLeagu
       currentOverlayMode = normalized;
 
       const leagueChanged = ensureLeagueValidForMode(normalized);
+      if (!leagueChanged) {
+        // PoE1 and PoE2 store separate files even for shared league names (e.g. Standard/Hardcore).
+        historyState.leagueExplicitlySet = false;
+        resetHistoryStoreForLeagueChange();
+      }
       updateLeagueButton();
 
       if (leagueChanged) {
@@ -468,11 +486,11 @@ export async function initializeHistoryLeagueControls(callbacks: { onManualLeagu
         } catch (err) {
           console.warn('[HistoryLeague] Failed to sync league after overlay version change', err);
         }
-        showLeaguePrompt('manual-open', {
-          message: 'Pick the trade league you want to track before refreshing history.',
-          highlight: historyState.league
-        });
       }
+      showLeaguePrompt('manual-open', {
+        message: 'Pick the trade league you want to track before refreshing history.',
+        highlight: historyState.league
+      });
     });
   } catch (err) {
     console.warn('[HistoryLeague] Failed to subscribe to overlay version changes', err);
