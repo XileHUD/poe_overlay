@@ -10,12 +10,17 @@
  */
 
 import { historyState, keyForRow, canonicalTs } from './historyData';
-import { refreshResults } from './historyResults';
-import { addToTotals, recomputeTotalsFromEntries } from './historyTotals';
+import { historyVisible } from './historyView';
+import { addToTotals, recomputeTotalsFromEntries, renderHistoryTotals } from './historyTotals';
+import { applyFilters, renderHistoryActiveFilters } from './historyFilters';
+import { applySort } from './historyFilters';
 import { nextAllowedRefreshAt, updateHistoryRefreshButton, setRateLimitInfo, parseRateLimitHeaders } from './historyRateLimit';
 import { updateSessionUI } from './sessionManager';
+import { sendHistoryToPopout } from './historyPopout';
+import { recomputeChartSeriesFromStore, drawHistoryChart, updateHistoryChartFromTotals } from './historyChart';
 import { getLeaguePreference, setLeaguePreference, showLeaguePrompt, formatLeagueLabel } from './historyLeague';
 import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED, LEAGUE_ENDED_MESSAGE, LEAGUE_ENDED_TOOLTIP } from '../../../shared/leagueStatus';
+import { groupHistoryEntries, expandGroupsForDisplay } from './historyGrouping';
 
 function isPoe1Mode(): boolean {
   try {
@@ -85,8 +90,28 @@ async function handleRateLimitedResponse(
 
   try { updateHistoryRefreshButton(); } catch {}
 
-  if (historyState.store.entries?.length) {
-    refreshResults(renderListCallback, renderDetailCallback);
+  if (historyState.store.entries && historyState.store.entries.length > 0) {
+    const all = (historyState.store.entries || []).slice().reverse();
+    historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+    
+    // Apply grouping to sync left list
+    historyState.groupedItems = groupHistoryEntries(historyState.items);
+    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
+    
+    historyState.selectedIndex = 0;
+    historyState.selectedOriginalIndex = 0;
+    renderListCallback(renderDetailCallback);
+    renderDetailCallback(0);
+    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+      try { updateHistoryChartFromTotals(totals); } catch {}
+    }, { entries: historyState.items });
+    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+      renderListCallback(renderDetailCallback);
+      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+        try { updateHistoryChartFromTotals(totals); } catch {}
+      }, { entries: historyState.items });
+    });
+    try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
   }
 }
 
@@ -154,7 +179,21 @@ export async function refreshHistory(
     
     // Show cached data if available
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      refreshResults(renderListCallback, renderDetailCallback);
+      const all = (historyState.store.entries || []).slice().reverse();
+      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+      historyState.selectedIndex = 0;
+      renderListCallback(renderDetailCallback);
+      renderDetailCallback(0);
+      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+        try { updateHistoryChartFromTotals(totals); } catch {}
+      }, { entries: historyState.items });
+      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+        renderListCallback(renderDetailCallback);
+        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+          try { updateHistoryChartFromTotals(totals); } catch {}
+        }, { entries: historyState.items });
+      });
+      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
     } else {
       (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
     }
@@ -177,7 +216,21 @@ export async function refreshHistory(
     
     // Show cached data if available
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      refreshResults(renderListCallback, renderDetailCallback);
+      const all = (historyState.store.entries || []).slice().reverse();
+      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+      historyState.selectedIndex = 0;
+      renderListCallback(renderDetailCallback);
+      renderDetailCallback(0);
+      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+        try { updateHistoryChartFromTotals(totals); } catch {}
+      }, { entries: historyState.items });
+      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+        renderListCallback(renderDetailCallback);
+        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+          try { updateHistoryChartFromTotals(totals); } catch {}
+        }, { entries: historyState.items });
+      });
+      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
     } else {
       (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
     }
@@ -230,7 +283,21 @@ export async function refreshHistory(
       // Show cached data if available
       if (historyState.store.entries && historyState.store.entries.length > 0) {
         // Re-render from cache
-        refreshResults(renderListCallback, renderDetailCallback);
+        const all = (historyState.store.entries || []).slice().reverse();
+        historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+        historyState.selectedIndex = 0;
+        renderListCallback(renderDetailCallback);
+        renderDetailCallback(0);
+        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+          try { updateHistoryChartFromTotals(totals); } catch {}
+        }, { entries: historyState.items });
+        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+          renderListCallback(renderDetailCallback);
+          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+            try { updateHistoryChartFromTotals(totals); } catch {}
+          }, { entries: historyState.items });
+        });
+        try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
       } else {
         // No cached data
         (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
@@ -271,7 +338,21 @@ export async function refreshHistory(
         // Show clear message about expired session
         if (historyState.store.entries && historyState.store.entries.length > 0) {
           // Re-render from cache
-          refreshResults(renderListCallback, renderDetailCallback);
+          const all = (historyState.store.entries || []).slice().reverse();
+          historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+          historyState.selectedIndex = 0;
+          renderListCallback(renderDetailCallback);
+          renderDetailCallback(0);
+          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+            try { updateHistoryChartFromTotals(totals); } catch {}
+          }, { entries: historyState.items });
+          renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+            renderListCallback(renderDetailCallback);
+            renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+              try { updateHistoryChartFromTotals(totals); } catch {}
+            }, { entries: historyState.items });
+          });
+          try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
         } else {
           // No cached data, show login prompt
           (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Your session has expired. Please log in again to pathofexile.com.</div>';
@@ -296,7 +377,21 @@ export async function refreshHistory(
           (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Please log in to pathofexile.com to view history.</div>';
         } else if (historyState.store.entries && historyState.store.entries.length > 0) {
           // Re-render from cache
-          refreshResults(renderListCallback, renderDetailCallback);
+          const all = (historyState.store.entries || []).slice().reverse();
+          historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+          historyState.selectedIndex = 0;
+          renderListCallback(renderDetailCallback);
+          renderDetailCallback(0);
+          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+            try { updateHistoryChartFromTotals(totals); } catch {}
+          }, { entries: historyState.items });
+          renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+            renderListCallback(renderDetailCallback);
+            renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+              try { updateHistoryChartFromTotals(totals); } catch {}
+            }, { entries: historyState.items });
+          });
+          try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
         }
         
         // Show error badge
@@ -542,10 +637,37 @@ export async function refreshHistory(
       needsPersist = true;
     }
     
+    // ========== Update UI ==========
+    historyState.items = (historyState.store.entries || []).slice().reverse();
+    historyState.items = applySort(applyFilters(historyState.items, historyState.filters), historyState.sort);
+    
+    // Apply grouping to sync left list with grouped/expanded state
+    historyState.groupedItems = groupHistoryEntries(historyState.items);
+    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
+    
+    historyState.selectedIndex = 0;
+    historyState.selectedOriginalIndex = 0;
+    
+    renderListCallback(renderDetailCallback);
+    renderDetailCallback(0);
+    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+      try { updateHistoryChartFromTotals(totals); } catch {}
+    }, { entries: historyState.items });
+    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+      renderListCallback(renderDetailCallback);
+      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+        try { updateHistoryChartFromTotals(totals); } catch {}
+      }, { entries: historyState.items });
+    });
+    
+    try {
+      recomputeChartSeriesFromStore();
+      drawHistoryChart();
+    } catch {}
+    
     const refreshTs = historyState.store.lastFetchAt || historyState.remoteLastFetchAt || Date.now();
     historyState.lastRefreshAt = refreshTs;
     historyState.store.lastFetchAt = refreshTs;
-    refreshResults(renderListCallback, renderDetailCallback);
 
     if (needsPersist) {
       try {
@@ -557,6 +679,10 @@ export async function refreshHistory(
       updateHistoryRefreshButton();
     } catch {}
     
+    // Send updated data to popout if it exists
+    try {
+      sendHistoryToPopout(historyState);
+    } catch {}
 
     return true;
   } catch (e) {
@@ -564,7 +690,21 @@ export async function refreshHistory(
     
     // Re-render from cache if we have it
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      refreshResults(renderListCallback, renderDetailCallback);
+      const all = (historyState.store.entries || []).slice().reverse();
+      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+      historyState.selectedIndex = 0;
+      renderListCallback(renderDetailCallback);
+      renderDetailCallback(0);
+      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+        try { updateHistoryChartFromTotals(totals); } catch {}
+      }, { entries: historyState.items });
+      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+        renderListCallback(renderDetailCallback);
+        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+          try { updateHistoryChartFromTotals(totals); } catch {}
+        }, { entries: historyState.items });
+      });
+      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
     } else {
       // No cache - show error message
       (histList as HTMLElement).innerHTML =
@@ -601,8 +741,26 @@ export async function refreshHistoryIfAllowed(
   
   if (!isAutoRefresh && now < nextAt) {
     // Rate limited - just re-render from cache
-    // Navigation already rendered this snapshot in onEnterView.
-    if (origin !== 'nav') refreshResults(renderListCallback, renderDetailCallback);
+    const all = (historyState.store.entries || []).slice().reverse();
+    historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+    
+    // Apply grouping to sync left list with grouped/expanded state
+    historyState.groupedItems = groupHistoryEntries(historyState.items);
+    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
+    
+    historyState.selectedIndex = 0;
+    historyState.selectedOriginalIndex = 0;
+    renderListCallback(renderDetailCallback);
+    renderDetailCallback(0);
+    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+      try { updateHistoryChartFromTotals(totals); } catch {}
+    }, { entries: historyState.items });
+    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+      renderListCallback(renderDetailCallback);
+      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+        try { updateHistoryChartFromTotals(totals); } catch {}
+      }, { entries: historyState.items });
+    });
     updateHistoryRefreshButton();
     return false;
   }

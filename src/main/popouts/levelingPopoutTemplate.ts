@@ -557,141 +557,6 @@ let state = {
 };
 
 let timerInterval = null;
-let actCompletionTimeout = null;
-let paddingAdjustTimeout = null;
-let layoutTooltipTimeout = null;
-let settingsTransitionFrame = null;
-let timerTooltipRequestSeq = 0;
-let weaponBaseTooltipHtml = '';
-let pendingRender = false;
-let pendingCharacterUpdate = false;
-let pendingPaddingAdjust = false;
-let pendingTooltipRefresh = false;
-let pendingStartupUpdateCheck = false;
-let triggerStartupUpdateCheckFn = null;
-
-function isDocumentHidden() {
-  return Boolean(document.hidden || document.visibilityState === 'hidden');
-}
-
-function getCurrentTimerElapsed() {
-  if (state.timer.isRunning) {
-    return Math.max(0, Date.now() - state.timer.startTime);
-  }
-  return state.timer.elapsed;
-}
-
-function syncTimerElapsed() {
-  state.timer.elapsed = getCurrentTimerElapsed();
-  return state.timer.elapsed;
-}
-
-function stopTimerTick() {
-  if (timerInterval !== null) {
-    clearTimeout(timerInterval);
-    timerInterval = null;
-  }
-}
-
-function handleTimerTick() {
-  timerInterval = null;
-  if (!state.timer.isRunning || isDocumentHidden()) {
-    return;
-  }
-  updateTimerDisplay();
-  scheduleTimerTick();
-}
-
-function scheduleTimerTick() {
-  stopTimerTick();
-  if (!state.timer.isRunning || isDocumentHidden()) {
-    return;
-  }
-  const elapsed = syncTimerElapsed();
-  const delay = 1000 - (Math.floor(elapsed) % 1000);
-  timerInterval = setTimeout(handleTimerTick, delay);
-}
-
-function syncTimerSchedule() {
-  if (!state.timer.isRunning || isDocumentHidden()) {
-    stopTimerTick();
-    return;
-  }
-  scheduleTimerTick();
-}
-
-function scheduleActCompletionCheck(delay, fallbackRender = false) {
-  clearTimeout(actCompletionTimeout);
-  actCompletionTimeout = setTimeout(() => {
-    actCompletionTimeout = null;
-    if (fallbackRender) {
-      try { checkActCompletionAndAdvance(); } catch { render(); }
-    } else {
-      checkActCompletionAndAdvance();
-    }
-  }, delay);
-}
-
-function scheduleAdjustListPadding(delay) {
-  clearTimeout(paddingAdjustTimeout);
-  paddingAdjustTimeout = null;
-
-  if (isDocumentHidden()) {
-    pendingPaddingAdjust = true;
-    return;
-  }
-  paddingAdjustTimeout = setTimeout(() => {
-    paddingAdjustTimeout = null;
-    adjustListPadding();
-  }, delay);
-}
-
-function handleVisibilityChange() {
-
-  if (isDocumentHidden()) {
-    stopTimerTick();
-    if (paddingAdjustTimeout !== null) {
-      clearTimeout(paddingAdjustTimeout);
-      paddingAdjustTimeout = null;
-      pendingPaddingAdjust = true;
-    }
-    if (layoutTooltipTimeout !== null) {
-      clearTimeout(layoutTooltipTimeout);
-      layoutTooltipTimeout = null;
-    }
-    if (settingsTransitionFrame !== null) {
-      cancelAnimationFrame(settingsTransitionFrame);
-      settingsTransitionFrame = null;
-      document.body.classList.remove('no-transitions');
-    }
-    hideWeaponBaseTooltip();
-    return;
-  }
-
-  if (pendingCharacterUpdate) {
-    updateCharacterDisplay();
-  }
-  if (pendingRender) {
-    render();
-  } else if (pendingPaddingAdjust) {
-    adjustListPadding();
-  }
-  if (pendingTooltipRefresh) {
-    pendingTooltipRefresh = false;
-    const currentAct = state.levelingData && state.levelingData.acts[state.currentActIndex];
-    if (currentAct) {
-      buildTimerTooltip(currentAct);
-    }
-  }
-  if (pendingStartupUpdateCheck) {
-    pendingStartupUpdateCheck = false;
-    if (typeof triggerStartupUpdateCheckFn === 'function') {
-      try { triggerStartupUpdateCheckFn(); } catch {}
-    }
-  }
-  updateTimerDisplay();
-  syncTimerSchedule();
-}
 
 // Recommended levels for POE2 zones (based on speedrun data)
 const POE2_ZONE_LEVELS = {
@@ -1370,7 +1235,10 @@ function buildAutoGemRegex() {
   const act = state.levelingData.acts[state.currentActIndex];
   if (!act) return null;
 
-  const allSteps = visibleActSteps(act);
+  let allSteps = act.steps;
+  if (!state.showOptional) {
+    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
+  }
 
   // Find the first unchecked step index
   let startIndex = -1;
@@ -1408,10 +1276,6 @@ function buildAutoGemRegex() {
   }
 
   return null;
-}
-
-function visibleActSteps(act) {
-  return state.showOptional ? act.steps : act.steps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
 }
 
 function groupStepsByZone(steps) {
@@ -1479,7 +1343,10 @@ function checkActCompletionAndAdvance() {
   
   // Check if ALL required/visible steps in current act are completed
   // Apply same filtering as render: exclude optional and hidden steps when showOptional is false
-  const allSteps = visibleActSteps(currentAct);
+  let allSteps = currentAct.steps;
+  if (!state.showOptional) {
+    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
+  }
   
   const completedCount = allSteps.filter(s => state.completedSteps.has(s.id)).length;
   const allCompleted = allSteps.length > 0 && completedCount === allSteps.length;
@@ -1489,20 +1356,18 @@ function checkActCompletionAndAdvance() {
   if (allCompleted) {
     // Save completion time for this act
     const actNum = currentAct.actNumber;
-    const completedElapsed = syncTimerElapsed();
     if (!state.actTimers[actNum]) {
-      state.actTimers[actNum] = completedElapsed;
+      state.actTimers[actNum] = state.timer.elapsed;
       
       // Save this run to history database
-      ipcRenderer.invoke('save-run', actNum, completedElapsed).then(() => {
-
-        console.log('Act ' + actNum + ' run saved to history: ' + formatTime(completedElapsed));
+      ipcRenderer.invoke('save-run', actNum, state.timer.elapsed).then(() => {
+        console.log('Act ' + actNum + ' run saved to history: ' + formatTime(state.timer.elapsed));
         // Rebuild tooltip after saving to show updated comparison
         buildTimerTooltip(currentAct);
       });
       
       saveState();
-      console.log('Act ' + actNum + ' completed in ' + formatTime(completedElapsed));
+      console.log('Act ' + actNum + ' completed in ' + formatTime(state.timer.elapsed));
     }
     
     // Auto-advance to next act if available
@@ -1516,7 +1381,6 @@ function checkActCompletionAndAdvance() {
       // Reset timer for next act (start fresh)
       state.timer.startTime = Date.now();
       state.timer.elapsed = 0;
-      syncTimerSchedule();
       
       saveState();
       render(); // Re-render to show new act
@@ -1545,37 +1409,115 @@ function formatTime(ms) {
   }
 }
 
-// All modes use the same header elements, even when the steps are rebuilt.
-let lastUltraMode = false;
+// Optimized view mode update - only updates classes and mouse events WITHOUT re-rendering content
 function updateViewMode() {
   const mainWindow = document.getElementById('mainWindow');
   const windowFrame = document.getElementById('windowFrame');
   const minimalBtn = document.getElementById('minimalBtn');
-  const minimal = state.minimalMode === 'minimal';
-  const ultra = state.minimalMode === 'ultra';
-  mainWindow.classList.toggle('minimal-mode', minimal);
-  mainWindow.classList.toggle('ultra-minimal-mode', ultra);
-  minimalBtn.classList.toggle('active', minimal);
-  minimalBtn.classList.toggle('ultra', ultra);
-  windowFrame.classList.toggle('frame-minimal', minimal);
-  windowFrame.classList.toggle('frame-ultra', ultra);
-  applyBasicUiTuning({ opacity: state.opacity });
-  if (lastUltraMode !== ultra) {
-    lastUltraMode = ultra;
-    ipcRenderer.send('ultra-mode-change', { enabled: ultra });
+  const dragHandle = document.getElementById('dragHandle');
+  
+  if (!mainWindow || !minimalBtn) return;
+  
+  // Remove all mode classes
+  mainWindow.classList.remove('minimal-mode', 'ultra-minimal-mode');
+  minimalBtn.classList.remove('active', 'ultra');
+  if (windowFrame) windowFrame.classList.remove('frame-minimal','frame-ultra');
+  
+  // Update background based on mode
+  if (state.minimalMode === 'normal') {
+    const opacityDecimal = (state.opacity / 100).toFixed(2);
+    mainWindow.style.background = \`linear-gradient(135deg,rgba(20,20,28,\${opacityDecimal}),rgba(15,15,22,\${opacityDecimal}))\`;
+    // Clear inline padding when switching to normal mode
+    setTimeout(() => adjustListPadding(), 50);
+  } else {
+    mainWindow.style.background = 'transparent';
   }
-  adjustListPadding();
+  
+  // Apply mode-specific settings
+  if (state.minimalMode === 'minimal') {
+    mainWindow.classList.add('minimal-mode');
+    minimalBtn.classList.add('active');
+    if (windowFrame) windowFrame.classList.add('frame-minimal');
+  // Minimal mode is NOT click-through - window is fully interactable
+    ipcRenderer.send('set-ignore-mouse-events', false);
+  ipcRenderer.send('ultra-mode-change', { enabled: false });
+    
+    // Dynamically adjust list padding based on drag-handle height
+    setTimeout(() => adjustListPadding(), 50);
+    
+    // Clean up ultra handlers if switching from ultra
+    if (dragHandle && dragHandle._ultraMouseHandlers) {
+      dragHandle.removeEventListener('mouseenter', dragHandle._ultraMouseHandlers.mouseEnterHandler);
+      dragHandle.removeEventListener('mouseleave', dragHandle._ultraMouseHandlers.mouseLeaveHandler);
+      delete dragHandle._ultraMouseHandlers;
+      delete dragHandle.dataset.ultraHandlersSet;
+    }
+  } else if (state.minimalMode === 'ultra') {
+  ipcRenderer.send('ultra-mode-change', { enabled: true });
+    mainWindow.classList.add('ultra-minimal-mode');
+    minimalBtn.classList.add('ultra');
+    if (windowFrame) windowFrame.classList.add('frame-ultra');
+    // In ultra mode we keep the window click-through by default and only enable input
+    // while hovering the header so it can be dragged and buttons clicked.
+    const enableWindowInput = () => ipcRenderer.send('set-ignore-mouse-events', false);
+    const disableWindowInput = () => ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+
+    // Setup mouse handlers only once
+    if (dragHandle && !dragHandle.dataset.ultraHandlersSet) {
+      dragHandle.dataset.ultraHandlersSet = 'true';
+      let isOverHeader = false;
+      const mouseEnterHandler = () => {
+        isOverHeader = true;
+        if (state.minimalMode === 'ultra') enableWindowInput();
+      };
+
+      const mouseLeaveHandler = () => {
+        isOverHeader = false;
+        setTimeout(() => {
+          if (!isOverHeader && state.minimalMode === 'ultra') disableWindowInput();
+        }, 50);
+      };
+
+      dragHandle.addEventListener('mouseenter', mouseEnterHandler);
+      dragHandle.addEventListener('mouseleave', mouseLeaveHandler);
+      // @ts-ignore - store handlers for cleanup
+      dragHandle._ultraMouseHandlers = { mouseEnterHandler, mouseLeaveHandler };
+    }
+
+    // Default to click-through when switching into ultra (main also enforces)
+    ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+    
+    // Dynamically adjust list padding based on drag-handle height
+    setTimeout(() => adjustListPadding(), 50);
+  } else {
+    // Normal mode
+    ipcRenderer.send('set-ignore-mouse-events', false);
+    ipcRenderer.send('ultra-mode-change', { enabled: false });
+    if (windowFrame) windowFrame.classList.remove('frame-minimal','frame-ultra');
+    
+    if (dragHandle && dragHandle._ultraMouseHandlers) {
+      dragHandle.removeEventListener('mouseenter', dragHandle._ultraMouseHandlers.mouseEnterHandler);
+      dragHandle.removeEventListener('mouseleave', dragHandle._ultraMouseHandlers.mouseLeaveHandler);
+      delete dragHandle._ultraMouseHandlers;
+      delete dragHandle.dataset.ultraHandlersSet;
+    }
+  }
 }
 
-const ultraHeader = document.getElementById('dragHandle');
-ultraHeader?.addEventListener('mouseenter', () => {
-  if (!isDocumentHidden() && state.minimalMode === 'ultra') ipcRenderer.send('set-ignore-mouse-events', false);
-});
-ultraHeader?.addEventListener('mouseleave', () => {
-  if (!isDocumentHidden() && state.minimalMode === 'ultra') ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
-});
-window.addEventListener('resize', () => scheduleAdjustListPadding(50));
-document.addEventListener('visibilitychange', handleVisibilityChange);
+function formatTime(ms) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  
+  if (hours > 0) {
+    return \`\${hours}h \${minutes}m \${seconds}s\`;
+  } else if (minutes > 0) {
+    return \`\${minutes}m \${seconds}s\`;
+  } else {
+    return \`\${seconds}s\`;
+  }
+}
 
 function renderActSwitcher() {
   if (!state.levelingData) return;
@@ -1639,85 +1581,59 @@ function renderActSwitcher() {
   }).join('');
   
   actDropdown.innerHTML = dropdownItems;
-}
-
-const actSelectorBtnEl = document.getElementById('actSelectorBtn');
-const actDropdownEl = document.getElementById('actDropdown');
-const actSelectorWrapperEl = document.getElementById('actSelectorWrapper');
-
-actSelectorBtnEl?.addEventListener('click', (e) => {
-  e.stopPropagation();
-  if (!actDropdownEl || !actSelectorBtnEl) return;
-  const isOpen = actDropdownEl.classList.contains('open');
-  if (isOpen) {
-    actDropdownEl.classList.remove('open');
-    actSelectorBtnEl.classList.remove('open');
-  } else {
-    actDropdownEl.classList.add('open');
-    actSelectorBtnEl.classList.add('open');
-  }
-});
-
-document.addEventListener('click', (e) => {
-  if (actSelectorWrapperEl && actDropdownEl && actSelectorBtnEl && !actSelectorWrapperEl.contains(e.target)) {
-    actDropdownEl.classList.remove('open');
-    actSelectorBtnEl.classList.remove('open');
-  }
-});
-
-actDropdownEl?.addEventListener('click', (e) => {
-  const item = e.target && e.target.closest ? e.target.closest('.act-dropdown-item') : null;
-  if (!item) return;
-  e.stopPropagation();
-  const actIndex = parseInt(item.getAttribute('data-act-index'), 10);
-  if (!isNaN(actIndex) && actIndex !== state.currentActIndex) {
-    state.currentActIndex = actIndex;
-    state.timer.currentAct = actIndex + 1;
-    saveState();
-    if (actDropdownEl) actDropdownEl.classList.remove('open');
-    if (actSelectorBtnEl) actSelectorBtnEl.classList.remove('open');
-
-    // Notify gems window of act change
-    ipcRenderer.send('leveling-act-changed', actIndex + 1);
-
-    render();
-  }
-});
-
-function positionTimerTooltip() {
-  const timerDisplay = document.getElementById('timerDisplay');
-  if (!timerDisplay) return;
-  const tooltip = timerDisplay.querySelector('.timer-tooltip');
-  if (!tooltip) return;
-  const rect = timerDisplay.getBoundingClientRect();
-  const tooltipRect = tooltip.getBoundingClientRect();
   
-  // Position above the timer, centered
-  const left = rect.left + (rect.width / 2) - (tooltipRect.width / 2);
-  const bottom = window.innerHeight - rect.top + 10;
+  // Toggle dropdown on button click
+  actSelectorBtn.onclick = (e) => {
+    e.stopPropagation();
+    const isOpen = actDropdown.classList.contains('open');
+    if (isOpen) {
+      actDropdown.classList.remove('open');
+      actSelectorBtn.classList.remove('open');
+    } else {
+      actDropdown.classList.add('open');
+      actSelectorBtn.classList.add('open');
+    }
+  };
   
-  tooltip.style.left = Math.max(10, left) + 'px';
-  tooltip.style.bottom = bottom + 'px';
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (actSelectorWrapper && !actSelectorWrapper.contains(e.target)) {
+      actDropdown.classList.remove('open');
+      actSelectorBtn.classList.remove('open');
+    }
+  });
+  
+  // Add click handlers to dropdown items
+  actDropdown.querySelectorAll('.act-dropdown-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const actIndex = parseInt(item.getAttribute('data-act-index'), 10);
+      if (!isNaN(actIndex) && actIndex !== state.currentActIndex) {
+        state.currentActIndex = actIndex;
+        state.timer.currentAct = actIndex + 1;
+        saveState();
+        actDropdown.classList.remove('open');
+        actSelectorBtn.classList.remove('open');
+        
+        // Notify gems window of act change
+        ipcRenderer.send('leveling-act-changed', actIndex + 1);
+        
+        render();
+      }
+    });
+  });
 }
-
-document.getElementById('timerDisplay')?.addEventListener('mouseenter', positionTimerTooltip);
 
 // Build timer tooltip with run comparison data
 async function buildTimerTooltip(act) {
-  if (!act) return;
-  if (isDocumentHidden()) {
-    pendingTooltipRefresh = true;
-    return;
-  }
   const timerDisplay = document.getElementById('timerDisplay');
   if (!timerDisplay) return;
   
-  const requestSeq = ++timerTooltipRequestSeq;
   const currentActNum = act.actNumber;
   const currentActTime = state.actTimers[currentActNum];
   
   // Get current elapsed time for live comparison
-  const currentElapsed = getCurrentTimerElapsed();
+  const currentElapsed = state.timer.elapsed;
   const isCurrentActRunning = state.timer.currentAct === currentActNum;
   
   // Use completed time if available, otherwise use current elapsed if this is the active act
@@ -1726,11 +1642,6 @@ async function buildTimerTooltip(act) {
   
   // Fetch comparison data from run history
   const comparison = await ipcRenderer.invoke('get-run-comparison', currentActNum);
-  if (requestSeq !== timerTooltipRequestSeq) return;
-  if (isDocumentHidden()) {
-    pendingTooltipRefresh = true;
-    return;
-  }
   
   // Calculate total time
   const totalTime = Object.values(state.actTimers).reduce((sum, t) => sum + t, 0);
@@ -1814,29 +1725,127 @@ async function buildTimerTooltip(act) {
   
   // Add new tooltip
   timerDisplay.insertAdjacentHTML('beforeend', tooltipHTML);
+  
+  // Position tooltip dynamically on hover
+  const tooltip = timerDisplay.querySelector('.timer-tooltip');
+  if (tooltip) {
+    timerDisplay.addEventListener('mouseenter', function positionTooltip() {
+      const rect = timerDisplay.getBoundingClientRect();
+      const tooltipRect = tooltip.getBoundingClientRect();
+      
+      // Position above the timer, centered
+      const left = rect.left + (rect.width / 2) - (tooltipRect.width / 2);
+      const bottom = window.innerHeight - rect.top + 10;
+      
+      tooltip.style.left = Math.max(10, left) + 'px';
+      tooltip.style.bottom = bottom + 'px';
+    });
+  }
 }
 
 function render() {
   if (!state.levelingData) return;
-  if (isDocumentHidden()) {
-    pendingRender = true;
-    return;
-  }
-  pendingRender = false;
   
   console.log('[render] Starting render, pobBuild:', !!state.pobBuild, 'gems:', state.pobBuild?.gems?.length || 0, 'shownGems size:', shownGems.size);
   
   // Don't clear shownGems here - it's populated once on PoB import and persists
   
   const list = document.getElementById('stepsList');
+  const minimalBtn = document.getElementById('minimalBtn');
   const headerSubtitle = document.getElementById('headerSubtitle');
   const progressFill = document.getElementById('progressFill');
   const progressText = document.getElementById('progressText');
   const progressFillFooter = document.getElementById('progressFillFooter');
   const progressTextFooter = document.getElementById('progressTextFooter');
-  applyBasicUiTuning({ fontSize: state.fontSize, zoomLevel: state.zoom });
-  updateViewMode();
+  const mainWindow = document.getElementById('mainWindow');
+  const windowFrame = document.getElementById('windowFrame');
+  
+  // Apply opacity - fix CSS gradient syntax (only if NOT in minimal mode)
+  if (state.minimalMode === 'normal') {
+    const opacityDecimal = (state.opacity / 100).toFixed(2);
+    mainWindow.style.background = \`linear-gradient(135deg,rgba(20,20,28,\${opacityDecimal}),rgba(15,15,22,\${opacityDecimal}))\`;
+  } else {
+    mainWindow.style.background = 'transparent';
+  }
+  
+  // Apply font size
+  document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+  
+  // Apply zoom level
+  const zoomDecimal = (state.zoom / 100).toFixed(2);
+  mainWindow.style.zoom = zoomDecimal;
+  
+  // Apply minimal mode classes
+  mainWindow.classList.remove('minimal-mode', 'ultra-minimal-mode');
+  minimalBtn.classList.remove('active', 'ultra');
+  if (windowFrame) windowFrame.classList.remove('frame-minimal','frame-ultra');
+  
+  const dragHandle = document.getElementById('dragHandle');
 
+  if (state.minimalMode === 'minimal') {
+    mainWindow.classList.add('minimal-mode');
+    minimalBtn.classList.add('active');
+    if (windowFrame) windowFrame.classList.add('frame-minimal');
+    // Immediately disable click-through
+    ipcRenderer.send('set-ignore-mouse-events', false);
+  } else if (state.minimalMode === 'ultra') {
+    mainWindow.classList.add('ultra-minimal-mode');
+    minimalBtn.classList.add('ultra');
+    if (windowFrame) windowFrame.classList.add('frame-ultra');
+    
+    // Setup mouse handlers only once (check if not already set)
+    if (dragHandle && !dragHandle.dataset.ultraHandlersSet) {
+      dragHandle.dataset.ultraHandlersSet = 'true';
+      let isOverHeader = false;
+      
+      const mouseEnterHandler = () => {
+        isOverHeader = true;
+        if (state.minimalMode === 'ultra') {
+          ipcRenderer.send('set-ignore-mouse-events', false);
+        }
+      };
+      
+      const mouseLeaveHandler = () => {
+        isOverHeader = false;
+        // Small delay to prevent flicker when clicking buttons
+        setTimeout(() => {
+          if (!isOverHeader && state.minimalMode === 'ultra') {
+            ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+          }
+        }, 50);
+      };
+      
+      dragHandle.addEventListener('mouseenter', mouseEnterHandler);
+      dragHandle.addEventListener('mouseleave', mouseLeaveHandler);
+      
+      // Store handlers for cleanup
+      dragHandle._ultraMouseHandlers = { mouseEnterHandler, mouseLeaveHandler };
+      
+      // Start with click-through enabled, but with a small delay to ensure handlers are active
+      // This fixes the issue where dragging doesn't work on initial launch in ultra mode
+      setTimeout(() => {
+        ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+      }, 100);
+    } else {
+      // Handlers already exist, just ensure click-through is enabled
+      ipcRenderer.send('set-ignore-mouse-events', true, { forward: true });
+    }
+  } else {
+    // Normal mode - immediately disable click-through and clean up handlers
+    ipcRenderer.send('set-ignore-mouse-events', false);
+    if (windowFrame) windowFrame.classList.remove('frame-minimal','frame-ultra');
+    
+    if (dragHandle) {
+      // Remove event listeners if they exist
+      if (dragHandle._ultraMouseHandlers) {
+        dragHandle.removeEventListener('mouseenter', dragHandle._ultraMouseHandlers.mouseEnterHandler);
+        dragHandle.removeEventListener('mouseleave', dragHandle._ultraMouseHandlers.mouseLeaveHandler);
+        delete dragHandle._ultraMouseHandlers;
+      }
+      delete dragHandle.dataset.ultraHandlersSet;
+    }
+  }
+  
   // Apply layout mode
   list.className = 'list ' + (state.mode === 'wide' ? 'wide' : '');
   
@@ -1847,7 +1856,12 @@ function render() {
   const act = state.levelingData.acts[state.currentActIndex];
   if (!act) return;
   
-  const allSteps = visibleActSteps(act);
+  let allSteps = act.steps;
+  
+  // Filter optional
+  if (!state.showOptional) {
+    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
+  }
   
   // Calculate progress
   const totalSteps = allSteps.length;
@@ -1863,12 +1877,19 @@ function render() {
   }
   if (progressTextFooter) progressTextFooter.textContent = progressPct + '%';
   
-  // Update drag-handle progress (for ultra minimal mode; timer text updated by updateTimerDisplay)
+  // Update drag-handle progress and timer (for ultra minimal mode)
   const dragHandleProgressFill = document.getElementById('dragHandleProgressFill');
   const dragHandleProgressText = document.getElementById('dragHandleProgressText');
+  const dragHandleTimer = document.getElementById('dragHandleTimer');
   
   if (dragHandleProgressFill) dragHandleProgressFill.style.width = progressPct + '%';
   if (dragHandleProgressText) dragHandleProgressText.textContent = progressPct + '%';
+  if (dragHandleTimer) {
+    const currentActNum = act.actNumber;
+    const currentActTime = state.actTimers[currentActNum] || 0;
+    const timeStr = currentActTime > 0 ? formatTime(currentActTime) : '00:00';
+    dragHandleTimer.textContent = 'Act' + currentActNum + ' ' + timeStr;
+  }
   
   // Group steps
   const grouped = groupStepsByZone(allSteps);
@@ -1931,7 +1952,7 @@ function render() {
       const firstStepId = group.steps[0]?.id || '';
       // Hide skip-to button on the first incomplete zone
       const skipToBtn = isCurrent ? '' : '<button class="skip-to-btn" data-action="skip-to" data-first-step-id="'+firstStepId+'" title="Skip to this zone (auto-complete all previous steps)">⏭️</button>';
-  return '<div class="leveling-group'+currentClass+'" data-incomplete-index="'+currentIndex+'" data-visible="'+(withinLimit?'true':'false')+'" style="'+baseDisplay+'opacity:'+groupOpacity+';"><div class="zone-header" data-zone="'+escapeHtml(group.zone)+'"><input type="checkbox" class="zone-checkbox" data-action="toggle-zone" data-first-step-id="'+firstStepId+'" data-zone="'+escapeHtml(group.zone)+'" '+(group.allChecked?'checked':'')+' /><div class="zone-name">📍 '+escapeHtml(group.zone)+' ('+group.steps.length+' tasks)'+'</div>'+skipToBtn+'</div><div class="task-list">'+group.steps.map(step => {
+  return '<div class="leveling-group'+currentClass+'" data-incomplete-index="'+currentIndex+'" data-visible="'+(withinLimit?'true':'false')+'" style="'+baseDisplay+'opacity:'+groupOpacity+';"><div class="zone-header" data-zone="'+escapeHtml(group.zone)+'"><input type="checkbox" class="zone-checkbox" data-action="toggle-zone" data-zone="'+escapeHtml(group.zone)+'" '+(group.allChecked?'checked':'')+' /><div class="zone-name">📍 '+escapeHtml(group.zone)+' ('+group.steps.length+' tasks)'+'</div>'+skipToBtn+'</div><div class="task-list">'+group.steps.map(step => {
         const stepIndex = act.steps.findIndex(s => s.id === step.id);
         const checked = state.completedSteps.has(step.id);
     const stepType = STEP_TYPES[step.type] || STEP_TYPES.navigation;
@@ -1992,161 +2013,154 @@ function render() {
   // Resolve gem images for VISIBLE groups only
   resolveGemImagesIn(list);
   
+  // Event listeners
+  document.querySelectorAll('[data-action="toggle-step"]').forEach(el => {
+    el.addEventListener('change', (e) => {
+      e.stopPropagation(); // Prevent event bubbling
+      const stepId = el.getAttribute('data-step-id');
+      if (state.completedSteps.has(stepId)) {
+        state.completedSteps.delete(stepId);
+      } else {
+        state.completedSteps.add(stepId);
+      }
+      ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
+      
+      // Immediately re-render to update focused zone
+      render();
+      
+      // Check for act completion after rendering
+      setTimeout(() => {
+        checkActCompletionAndAdvance();
+      }, 100);
+    });
+  });
+  
+  document.querySelectorAll('[data-action="toggle-zone"]').forEach(el => {
+    el.addEventListener('change', (e) => {
+      e.stopPropagation(); // Prevent event bubbling
+      const zoneName = el.getAttribute('data-zone');
+      const group = grouped.find(g => g.zone === zoneName);
+      if (!group) return;
+      
+      const allChecked = group.steps.every(s => state.completedSteps.has(s.id));
+      group.steps.forEach(step => {
+        if (allChecked) {
+          state.completedSteps.delete(step.id);
+        } else {
+          state.completedSteps.add(step.id);
+        }
+      });
+      
+      ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
+      
+      // Immediately re-render to update focused zone
+      render();
+      
+      // Check for act completion after rendering
+      setTimeout(() => {
+        checkActCompletionAndAdvance();
+      }, 100);
+    });
+  });
+  
+  // Skip-to button handlers
+  document.querySelectorAll('[data-action="skip-to"]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation(); // Prevent triggering zone header click
+      const firstStepId = el.getAttribute('data-first-step-id');
+      
+      if (!firstStepId) {
+        console.warn('[Skip To] No first step ID found');
+        return;
+      }
+      
+      // Find the index of this step in allSteps
+      const targetIndex = allSteps.findIndex(s => s.id === firstStepId);
+      
+      if (targetIndex === -1) {
+        console.warn('[Skip To] Target step not found:', firstStepId);
+        return;
+      }
+      
+      // Complete all steps BEFORE the target step
+      let completedCount = 0;
+      for (let i = 0; i < targetIndex; i++) {
+        if (!state.completedSteps.has(allSteps[i].id)) {
+          state.completedSteps.add(allSteps[i].id);
+          completedCount++;
+        }
+      }
+      
+      console.log('[Skip To] Auto-completed ' + completedCount + ' steps before step: ' + firstStepId);
+      ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
+      render();
+    });
+  });
+  
+  // Minimal mode button listeners (drag-handle buttons are always in DOM)
+  const minimalPrevBtn = document.getElementById('minimalPrevBtn');
+  const minimalNextBtn = document.getElementById('minimalNextBtn');
+  const goToUltraBtn = document.getElementById('goToUltraBtn');
+  const backToNormalBtn = document.getElementById('backToNormalBtn');
+  
+  if (minimalPrevBtn) minimalPrevBtn.addEventListener('click', handlePrevBtn);
+  if (minimalNextBtn) minimalNextBtn.addEventListener('click', handleNextBtn);
+  if (goToUltraBtn) goToUltraBtn.addEventListener('click', () => {
+    state.minimalMode = 'ultra';
+    updateViewMode(); // Use optimized update instead of full render
+    saveState();
+  });
+  if (backToNormalBtn) backToNormalBtn.addEventListener('click', () => {
+    state.minimalMode = 'normal';
+    updateViewMode(); // Use optimized update instead of full render
+    saveState();
+  });
+  
+  // Position tooltips dynamically to prevent cutoff
+  document.querySelectorAll('.layout-tip-icon').forEach(icon => {
+    const tooltip = icon.querySelector('.tooltip');
+    if (tooltip) {
+      icon.addEventListener('mouseenter', () => {
+        const iconRect = icon.getBoundingClientRect();
+        const tooltipRect = tooltip.getBoundingClientRect();
+        
+        // Center horizontally on the icon
+        const centerX = iconRect.left + (iconRect.width / 2);
+        tooltip.style.left = centerX + 'px';
+        tooltip.style.transform = 'translateX(-50%)';
+        
+        // Position vertically - above the icon by default
+        const spaceAbove = iconRect.top;
+        const spaceBelow = window.innerHeight - iconRect.bottom;
+        
+        if (spaceAbove > tooltipRect.height + 10 || spaceAbove > spaceBelow) {
+          // Show above
+          tooltip.style.top = (iconRect.top - 8) + 'px';
+          tooltip.style.transform = 'translateX(-50%) translateY(-100%)';
+        } else {
+          // Show below
+          tooltip.style.top = (iconRect.bottom + 8) + 'px';
+          tooltip.style.transform = 'translateX(-50%)';
+        }
+        
+        // Ensure it doesn't go off-screen horizontally
+        setTimeout(() => {
+          const finalRect = tooltip.getBoundingClientRect();
+          if (finalRect.left < 10) {
+            tooltip.style.left = '10px';
+            tooltip.style.transform = 'translateX(0)';
+          } else if (finalRect.right > window.innerWidth - 10) {
+            tooltip.style.left = (window.innerWidth - 10) + 'px';
+            tooltip.style.transform = 'translateX(-100%)';
+          }
+        }, 0);
+      });
+    }
+  });
+  
   // Update timer display to reflect current act selection
   updateTimerDisplay();
 }
-
-// Delegated step/zone/skip-to/layout-tip listeners on static #stepsList
-const stepsListEl = document.getElementById('stepsList');
-stepsListEl?.addEventListener('change', (e) => {
-  const stepEl = e.target && e.target.closest ? e.target.closest('[data-action="toggle-step"]') : null;
-  if (stepEl) {
-    e.stopPropagation(); // Prevent event bubbling
-    const stepId = stepEl.getAttribute('data-step-id');
-    if (state.completedSteps.has(stepId)) {
-      state.completedSteps.delete(stepId);
-    } else {
-      state.completedSteps.add(stepId);
-    }
-    ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
-
-    // Immediately re-render to update focused zone
-    render();
-
-    // Check for act completion after rendering
-    scheduleActCompletionCheck(100);
-    return;
-  }
-
-  const zoneEl = e.target && e.target.closest ? e.target.closest('[data-action="toggle-zone"]') : null;
-  if (zoneEl) {
-    e.stopPropagation(); // Prevent event bubbling
-    if (!state.levelingData) return;
-    const act = state.levelingData.acts[state.currentActIndex];
-    if (!act) return;
-    const grouped = groupStepsByZone(visibleActSteps(act));
-    const firstStepId = zoneEl.getAttribute('data-first-step-id');
-    const group = grouped.find(g => g.steps[0]?.id === firstStepId);
-    if (!group) return;
-
-    const allChecked = group.steps.every(s => state.completedSteps.has(s.id));
-    group.steps.forEach(step => {
-      if (allChecked) {
-        state.completedSteps.delete(step.id);
-      } else {
-        state.completedSteps.add(step.id);
-      }
-    });
-
-    ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
-
-    // Immediately re-render to update focused zone
-    render();
-
-    // Check for act completion after rendering
-    scheduleActCompletionCheck(100);
-  }
-});
-
-stepsListEl?.addEventListener('click', (e) => {
-  const skipEl = e.target && e.target.closest ? e.target.closest('[data-action="skip-to"]') : null;
-  if (!skipEl) return;
-  e.stopPropagation(); // Prevent triggering zone header click
-  const firstStepId = skipEl.getAttribute('data-first-step-id');
-  
-  if (!firstStepId) {
-    console.warn('[Skip To] No first step ID found');
-    return;
-  }
-  if (!state.levelingData) return;
-  const act = state.levelingData.acts[state.currentActIndex];
-  if (!act) return;
-  const allSteps = visibleActSteps(act);
-  
-  // Find the index of this step in allSteps
-  const targetIndex = allSteps.findIndex(s => s.id === firstStepId);
-  
-  if (targetIndex === -1) {
-    console.warn('[Skip To] Target step not found:', firstStepId);
-    return;
-  }
-  
-  // Complete all steps BEFORE the target step
-  let completedCount = 0;
-  for (let i = 0; i < targetIndex; i++) {
-    if (!state.completedSteps.has(allSteps[i].id)) {
-      state.completedSteps.add(allSteps[i].id);
-      completedCount++;
-    }
-  }
-  
-  console.log('[Skip To] Auto-completed ' + completedCount + ' steps before step: ' + firstStepId);
-  ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
-  render();
-});
-
-// Position layout-tip tooltips dynamically to prevent cutoff (capture phase for non-bubbling mouseenter)
-stepsListEl?.addEventListener('mouseenter', (e) => {
-  const icon = e.target;
-  if (!icon || !icon.classList || !icon.classList.contains('layout-tip-icon')) return;
-  const tooltip = icon.querySelector('.tooltip');
-  if (!tooltip) return;
-  const iconRect = icon.getBoundingClientRect();
-  const tooltipRect = tooltip.getBoundingClientRect();
-
-  // Center horizontally on the icon
-  const centerX = iconRect.left + (iconRect.width / 2);
-  tooltip.style.left = centerX + 'px';
-  tooltip.style.transform = 'translateX(-50%)';
-
-  // Position vertically - above the icon by default
-  const spaceAbove = iconRect.top;
-  const spaceBelow = window.innerHeight - iconRect.bottom;
-
-  if (spaceAbove > tooltipRect.height + 10 || spaceAbove > spaceBelow) {
-    // Show above
-    tooltip.style.top = (iconRect.top - 8) + 'px';
-    tooltip.style.transform = 'translateX(-50%) translateY(-100%)';
-  } else {
-    // Show below
-    tooltip.style.top = (iconRect.bottom + 8) + 'px';
-    tooltip.style.transform = 'translateX(-50%)';
-  }
-
-  // Ensure it doesn't go off-screen horizontally
-  clearTimeout(layoutTooltipTimeout);
-  layoutTooltipTimeout = setTimeout(() => {
-    layoutTooltipTimeout = null;
-    if (!tooltip.isConnected || isDocumentHidden()) return;
-    const finalRect = tooltip.getBoundingClientRect();
-    if (finalRect.left < 10) {
-      tooltip.style.left = '10px';
-      tooltip.style.transform = 'translateX(0)';
-    } else if (finalRect.right > window.innerWidth - 10) {
-      tooltip.style.left = (window.innerWidth - 10) + 'px';
-      tooltip.style.transform = 'translateX(-100%)';
-    }
-  }, 0);
-}, true);
-
-// Minimal mode button listeners (drag-handle buttons are always in DOM; bound once)
-const minimalPrevBtn = document.getElementById('minimalPrevBtn');
-const minimalNextBtn = document.getElementById('minimalNextBtn');
-const goToUltraBtn = document.getElementById('goToUltraBtn');
-const backToNormalBtn = document.getElementById('backToNormalBtn');
-
-minimalPrevBtn?.addEventListener('click', handlePrevBtn);
-minimalNextBtn?.addEventListener('click', handleNextBtn);
-goToUltraBtn?.addEventListener('click', () => {
-  state.minimalMode = 'ultra';
-  updateViewMode(); // Use optimized update instead of full render
-  saveState();
-});
-backToNormalBtn?.addEventListener('click', () => {
-  state.minimalMode = 'normal';
-  updateViewMode(); // Use optimized update instead of full render
-  saveState();
-});
 
 // Lightweight style updates for smooth slider drags (no full render)
 function applyBasicUiTuning(updates) {
@@ -2214,7 +2228,6 @@ function resolveGemImagesIn(root) {
     if (localPath && !img.getAttribute('data-img-resolved')) {
       try {
         const resolvedPath = await resolveGemImageIpc(localPath);
-        if (!img.isConnected) return;
         if (resolvedPath) {
           img.src = resolvedPath;
           img.style.display = '';
@@ -2241,7 +2254,6 @@ function resolveGemImagesIn(root) {
 
 // Load data and saved progress
 ipcRenderer.invoke('get-leveling-data').then(async (result) => {
-
   state.levelingData = result.data;
   
   // Debug: Log loaded acts
@@ -2299,81 +2311,66 @@ ipcRenderer.invoke('get-leveling-data').then(async (result) => {
   
   // Load PoB build after data is loaded (await it so weapon base progression is loaded)
   await loadPobBuild();
-
   
   // Update character display
   updateCharacterDisplay();
   
   // Weapon base display is now handled inside loadPobBuild() after the build loads
   
-  render();
-
-}).catch(err => {
-
-  console.error('Failed to load:', err);
-  document.getElementById('stepsList').innerHTML = '<div style="padding:20px;text-align:center;color:#ff6b6b;">Failed to load data</div>';
-});
-
-// Listen for settings changes from the settings splash
-ipcRenderer.on('leveling-settings-changed', (event, updates) => {
-
-  console.log('Settings updated from splash:', updates);
-
-  // Update state with new settings
-  if (updates.opacity !== undefined) state.opacity = updates.opacity;
-  if (updates.fontSize !== undefined) state.fontSize = updates.fontSize;
-  if (updates.zoomLevel !== undefined) state.zoom = updates.zoomLevel;
-  if (updates.visibleSteps !== undefined) state.visibleSteps = updates.visibleSteps;
-  if (updates.showHints !== undefined) state.showHints = updates.showHints;
-  if (updates.showOptional !== undefined) state.showOptional = updates.showOptional;
-  if (updates.groupByZone !== undefined) state.groupByZone = updates.groupByZone;
-  if (updates.showTreeNodeDetails !== undefined) state.showTreeNodeDetails = updates.showTreeNodeDetails;
-  if (updates.autoDetectLevelingSets !== undefined) state.autoDetectLevelingSets = updates.autoDetectLevelingSets;
-  if (updates.autoDetectZones !== undefined) state.autoDetectZones = updates.autoDetectZones;
-  if (updates.autoDetectMode !== undefined) state.autoDetectMode = updates.autoDetectMode;
-  if (updates.wideMode !== undefined) {
-    state.mode = updates.wideMode ? 'wide' : 'tall';
-    ipcRenderer.send('leveling-set-layout', state.mode);
-
-    // Request preset window size
-    if (state.mode === 'wide') {
-      ipcRenderer.send('leveling-resize-preset', { width: 1200, height: 400 });
-    } else {
-      ipcRenderer.send('leveling-resize-preset', { width: 400, height: 800 });
+  // Listen for settings changes from the settings splash
+  ipcRenderer.on('leveling-settings-changed', (event, updates) => {
+    console.log('Settings updated from splash:', updates);
+    
+    // Update state with new settings
+    if (updates.opacity !== undefined) state.opacity = updates.opacity;
+    if (updates.fontSize !== undefined) state.fontSize = updates.fontSize;
+    if (updates.zoomLevel !== undefined) state.zoom = updates.zoomLevel;
+    if (updates.visibleSteps !== undefined) state.visibleSteps = updates.visibleSteps;
+    if (updates.showHints !== undefined) state.showHints = updates.showHints;
+    if (updates.showOptional !== undefined) state.showOptional = updates.showOptional;
+    if (updates.groupByZone !== undefined) state.groupByZone = updates.groupByZone;
+    if (updates.showTreeNodeDetails !== undefined) state.showTreeNodeDetails = updates.showTreeNodeDetails;
+    if (updates.autoDetectLevelingSets !== undefined) state.autoDetectLevelingSets = updates.autoDetectLevelingSets;
+    if (updates.autoDetectZones !== undefined) state.autoDetectZones = updates.autoDetectZones;
+    if (updates.autoDetectMode !== undefined) state.autoDetectMode = updates.autoDetectMode;
+    if (updates.wideMode !== undefined) {
+      state.mode = updates.wideMode ? 'wide' : 'tall';
+      ipcRenderer.send('leveling-set-layout', state.mode);
+      
+      // Request preset window size
+      if (state.mode === 'wide') {
+        ipcRenderer.send('leveling-resize-preset', { width: 1200, height: 400 });
+      } else {
+        ipcRenderer.send('leveling-resize-preset', { width: 400, height: 800 });
+      }
     }
-  }
 
-  // Fast path: only lightweight UI changes (opacity/fontSize/zoom/visibleSteps)
-  const onlyLightweight = Object.keys(updates).every(k => (
-    k === 'opacity' || k === 'fontSize' || k === 'zoomLevel' || k === 'visibleSteps'
-  ));
-  if (onlyLightweight) {
-    if (isDocumentHidden()) {
-      pendingRender = true;
-    } else {
+    // Fast path: only lightweight UI changes (opacity/fontSize/zoom/visibleSteps)
+    const onlyLightweight = Object.keys(updates).every(k => (
+      k === 'opacity' || k === 'fontSize' || k === 'zoomLevel' || k === 'visibleSteps'
+    ));
+    if (onlyLightweight) {
       applyBasicUiTuning(updates);
+      // Intentionally skip saveState here to avoid disk churn during slider drags
+      return;
     }
-    // Intentionally skip saveState here to avoid disk churn during slider drags
-    return;
-  }
-
-  if (isDocumentHidden()) {
-    pendingRender = true;
-  } else {
+    
     // Disable transitions during settings-triggered render for instant feedback
     document.body.classList.add('no-transitions');
     render();
     // Re-enable transitions after render completes (next frame)
-    if (settingsTransitionFrame !== null) {
-      cancelAnimationFrame(settingsTransitionFrame);
-    }
-    settingsTransitionFrame = requestAnimationFrame(() => {
-      settingsTransitionFrame = null;
+    requestAnimationFrame(() => {
       document.body.classList.remove('no-transitions');
     });
-  }
+    
+    saveState();
+  });
   
-  saveState();
+  render();
+
+}).catch(err => {
+  console.error('Failed to load:', err);
+  document.getElementById('stepsList').innerHTML = '<div style="padding:20px;text-align:center;color:#ff6b6b;">Failed to load data</div>';
 });
 
 // Function to open settings with PoB Import tab (global for onclick handler)
@@ -2391,14 +2388,14 @@ window.hidePobImportCard = function() {
 // Button handlers
 const settingsBtn = document.getElementById('settingsBtn');
 if (settingsBtn) {
-  settingsBtn?.addEventListener('click', () => {
+  settingsBtn.addEventListener('click', () => {
     ipcRenderer.invoke('open-leveling-settings');
   });
 }
 
 // Attach event listener to all minimal buttons (header only)
 document.querySelectorAll('#minimalBtn').forEach(btn => {
-  btn?.addEventListener('click', () => {
+  btn.addEventListener('click', () => {
     // Header button: only works in normal mode (button is hidden in minimal/ultra)
     // Cycle: normal -> minimal
     if (state.minimalMode === 'normal') {
@@ -2409,20 +2406,11 @@ document.querySelectorAll('#minimalBtn').forEach(btn => {
   });
 });
 
-// Delegated expand/collapse handler for run history modal sections
-const historyModalContentEl = document.getElementById('historyModalContent');
-historyModalContentEl?.addEventListener('click', (e) => {
-  if (e.target && e.target.closest && e.target.closest('.history-run-item')) return;
-  const section = e.target && e.target.closest ? e.target.closest('.history-act-section') : null;
-  if (section) section.classList.toggle('expanded');
-});
-
 // View run history button handler
 const viewHistoryBtn = document.getElementById('viewHistoryBtn');
 if (viewHistoryBtn) {
-  viewHistoryBtn?.addEventListener('click', async () => {
+  viewHistoryBtn.addEventListener('click', async () => {
   const allHistories = await ipcRenderer.invoke('get-all-run-histories');
-
   const modal = document.getElementById('historyModal');
   const content = document.getElementById('historyModalContent');
   
@@ -2503,6 +2491,15 @@ if (viewHistoryBtn) {
   html += '</div>';
   content.innerHTML = html;
   
+  // Add click handlers for expand/collapse
+  content.querySelectorAll('.history-act-section').forEach(section => {
+    section.addEventListener('click', (e) => {
+      // Don't toggle if clicking on a run item
+      if (e.target.closest('.history-run-item')) return;
+      section.classList.toggle('expanded');
+    });
+  });
+  
   modal.classList.add('visible');
   });
 }
@@ -2510,7 +2507,7 @@ if (viewHistoryBtn) {
 // Close history modal
 const closeHistoryModal = document.getElementById('closeHistoryModal');
 if (closeHistoryModal) {
-  closeHistoryModal?.addEventListener('click', () => {
+  closeHistoryModal.addEventListener('click', () => {
     const modal = document.getElementById('historyModal');
     modal.classList.remove('visible');
   });
@@ -2519,7 +2516,7 @@ if (closeHistoryModal) {
 // Close modal when clicking overlay
 const historyModal = document.getElementById('historyModal');
 if (historyModal) {
-  historyModal?.addEventListener('click', (e) => {
+  historyModal.addEventListener('click', (e) => {
     if (e.target.id === 'historyModal') {
       e.target.classList.remove('visible');
     }
@@ -2528,12 +2525,11 @@ if (historyModal) {
 // Reset run history button handler
 const resetHistoryBtn = document.getElementById('resetHistoryBtn');
 if (resetHistoryBtn) {
-  resetHistoryBtn?.addEventListener('click', async () => {
+  resetHistoryBtn.addEventListener('click', async () => {
     const confirmed = confirm('⚠️ WARNING: This will delete ALL run history for ALL acts!\\n\\nAre you sure you want to continue?');
     if (!confirmed) return;
     
     const result = await ipcRenderer.invoke('clear-all-run-history');
-
     if (result) {
       alert('✅ All run history has been cleared successfully!');
       // Rebuild tooltip to reflect cleared history
@@ -2551,7 +2547,7 @@ if (resetHistoryBtn) {
 // Reset progress button handler
 const resetProgressBtn = document.getElementById('resetProgressBtn');
 if (resetProgressBtn) {
-  resetProgressBtn?.addEventListener('click', async () => {
+  resetProgressBtn.addEventListener('click', async () => {
   const confirmed = confirm('⚠️ WARNING: This will reset ALL act progress, completed steps, and timers!\\n\\nAre you sure you want to continue?');
   if (!confirmed) return;
   
@@ -2559,11 +2555,9 @@ if (resetProgressBtn) {
   pauseTimer();
   
   const result = await ipcRenderer.invoke('reset-leveling-progress');
-
   if (result) {
     // Reload all data from backend to get the fresh reset state
     const freshData = await ipcRenderer.invoke('get-leveling-data');
-
     
     // Reset frontend state with fresh backend data
     state.completedSteps.clear();
@@ -2622,7 +2616,7 @@ if (resetProgressBtn) {
 // PoB Import handler
 const importPobBtn = document.getElementById('importPobBtn');
 if (importPobBtn) {
-  importPobBtn?.addEventListener('click', async () => {
+  importPobBtn.addEventListener('click', async () => {
   const input = document.getElementById('pobCodeInput');
   const status = document.getElementById('pobStatus');
   const buildInfo = document.getElementById('pobBuildInfo');
@@ -2641,7 +2635,6 @@ if (importPobBtn) {
   buildInfo.style.display = 'none';
   
   const result = await ipcRenderer.invoke('import-pob-code', code);
-
   
   if (result.success) {
     status.textContent = '✅ Build imported successfully!';
@@ -2682,10 +2675,8 @@ if (importPobBtn) {
 }
 
 async function loadPobBuild() {
-
   console.log('[LOAD POB BUILD] Starting loadPobBuild...');
   const build = await ipcRenderer.invoke('get-pob-build');
-
   console.log('[LOAD POB BUILD] get-pob-build returned:', build ? 'BUILD EXISTS' : 'NO BUILD');
   state.pobBuild = build;
   state.globalTakenGems.clear();
@@ -2720,6 +2711,13 @@ async function loadPobBuild() {
       updateCharacterDisplay();
     }
     
+    // Show tree icon
+    const treeIcon = document.getElementById('treeIcon');
+    if (treeIcon) {
+      treeIcon.classList.add('visible');
+      updateTreeTooltip();
+    }
+    
     // Update build info display if visible
     const buildInfo = document.getElementById('pobBuildInfo');
     if (buildInfo && buildInfo.style.display !== 'none') {
@@ -2743,24 +2741,27 @@ async function loadPobBuild() {
 
 // Listen for PoB import events
 ipcRenderer.on('pob-build-imported', (event, build) => {
-
   console.log('PoB build imported:', build);
   loadPobBuild();
 });
 
 // Listen for PoB build updates (activate)
 ipcRenderer.on('pob-build-updated', (event, build) => {
-
   console.log('PoB build updated/activated:', build);
   loadPobBuild();
 });
 
 // Listen for PoB build removal
 ipcRenderer.on('pob-build-removed', () => {
-
   console.log('[levelingPopout] PoB build removed - clearing gem recommendations');
   state.pobBuild = null;
   state.globalTakenGems.clear(); // Reset taken gems tracker
+  
+  // Hide tree icon
+  const treeIcon = document.getElementById('treeIcon');
+  if (treeIcon) {
+    treeIcon.classList.remove('visible');
+  }
   
   // Re-render to clear gem recommendations from tasks
   render();
@@ -2768,7 +2769,6 @@ ipcRenderer.on('pob-build-removed', () => {
 
 // Listen for character level-up events
 ipcRenderer.on('character-level-up', (event, data) => {
-
   console.log('Character level up:', data);
   
   // Update state with new character info (handle reset with null values)
@@ -2798,7 +2798,6 @@ ipcRenderer.on('character-level-up', (event, data) => {
     state.timer.startTime = 0;
     state.timer.elapsed = 0;
     state.timer.currentAct = 1;
-    updateTimerDisplay();
 
     // Persist and re-render
     saveState();
@@ -2808,8 +2807,7 @@ ipcRenderer.on('character-level-up', (event, data) => {
 
 // Timer functions
 function updateTimerDisplay() {
-  const elapsed = syncTimerElapsed();
-  const totalSeconds = Math.floor(elapsed / 1000);
+  const totalSeconds = Math.floor(state.timer.elapsed / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   const timeStr = minutes.toString().padStart(2, '0') + ':' + seconds.toString().padStart(2, '0');
@@ -2820,24 +2818,14 @@ function updateTimerDisplay() {
   
   // Update main timer display text only (not the entire element to preserve tooltip)
   const mainDisplayText = document.getElementById('timerText');
-  if (mainDisplayText && mainDisplayText.textContent !== displayText) {
-    mainDisplayText.textContent = displayText;
-  }
+  if (mainDisplayText) mainDisplayText.textContent = displayText;
   
   // Update drag handle timer display (minimal/ultra modes)
   const dragDisplay = document.getElementById('dragHandleTimer');
-  if (dragDisplay && dragDisplay.textContent !== displayText) {
-    dragDisplay.textContent = displayText;
-  }
+  if (dragDisplay) dragDisplay.textContent = displayText;
 }
 
 function updateCharacterDisplay() {
-
-  if (isDocumentHidden()) {
-    pendingCharacterUpdate = true;
-    return;
-  }
-  pendingCharacterUpdate = false;
   // Format: "Name (Class) Lv.XX" or just level if no name
   let displayText = '';
   
@@ -2897,54 +2885,7 @@ function updateCharacterDisplay() {
   }
 }
 
-function positionWeaponBaseTooltip(event) {
-  const tooltipEl = document.getElementById('weaponBaseTooltip');
-  if (!tooltipEl) return;
-  const windowWidth = window.innerWidth;
-  const windowHeight = window.innerHeight;
-  const tooltipRect = tooltipEl.getBoundingClientRect();
-
-  // Center horizontally
-  const left = (windowWidth - tooltipRect.width) / 2;
-
-  // Position vertically near the hovered element
-  let top = event.pageY + 20; // 20px below cursor
-
-  // If tooltip would go off-screen at bottom, position it above cursor
-  if (top + tooltipRect.height > windowHeight) {
-    top = event.pageY - tooltipRect.height - 10;
-  }
-
-  tooltipEl.style.left = left + 'px';
-  tooltipEl.style.top = top + 'px';
-}
-
-function showWeaponBaseTooltip(event) {
-  const tooltipEl = document.getElementById('weaponBaseTooltip');
-  if (!tooltipEl || !weaponBaseTooltipHtml) return;
-  tooltipEl.innerHTML = weaponBaseTooltipHtml;
-  tooltipEl.style.display = 'block';
-  positionWeaponBaseTooltip(event);
-}
-
-function hideWeaponBaseTooltip() {
-  const tooltipEl = document.getElementById('weaponBaseTooltip');
-  if (tooltipEl) tooltipEl.style.display = 'none';
-}
-
-const weaponBaseInfoStaticEl = document.getElementById('weaponBaseInfo');
-const weaponBaseInfoNormalStaticEl = document.getElementById('weaponBaseInfoNormal');
-weaponBaseInfoStaticEl?.addEventListener('mouseenter', showWeaponBaseTooltip);
-weaponBaseInfoStaticEl?.addEventListener('mouseleave', hideWeaponBaseTooltip);
-weaponBaseInfoNormalStaticEl?.addEventListener('mouseenter', showWeaponBaseTooltip);
-weaponBaseInfoNormalStaticEl?.addEventListener('mouseleave', hideWeaponBaseTooltip);
-
 function updateWeaponBaseDisplay(zoneId, zoneName) {
-
-  if (isDocumentHidden()) {
-    pendingCharacterUpdate = true;
-    return;
-  }
   const weaponBaseInfoEl = document.getElementById('weaponBaseInfo');
   const weaponBaseInfoNormalEl = document.getElementById('weaponBaseInfoNormal');
   if (!weaponBaseInfoEl || !weaponBaseInfoNormalEl) {
@@ -2957,8 +2898,6 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
   // Only show for PoE2
   if (overlayVersion !== 'poe2') {
     console.log('[Weapon Base Display] Not PoE2, hiding');
-    weaponBaseTooltipHtml = '';
-    hideWeaponBaseTooltip();
     weaponBaseInfoEl.style.display = 'none';
     weaponBaseInfoNormalEl.style.display = 'none';
     return;
@@ -2970,12 +2909,10 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
   
   if (!isTown) {
     console.log('[Weapon Base Display] NOT a town, hiding weapon base display');
-    weaponBaseTooltipHtml = '';
-    hideWeaponBaseTooltip();
     weaponBaseInfoEl.style.display = 'none';
     weaponBaseInfoNormalEl.style.display = 'none';
     // Force list padding adjustment to remove gap
-    scheduleAdjustListPadding(10);
+    setTimeout(() => adjustListPadding(), 10);
     return;
   }
 
@@ -2987,8 +2924,6 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
 
   // Check if we have a PoB build with weapon base progression
   if (!state.pobBuild || !state.pobBuild.weaponBaseProgression) {
-    weaponBaseTooltipHtml = '';
-    hideWeaponBaseTooltip();
     weaponBaseInfoEl.style.display = 'none';
     weaponBaseInfoNormalEl.style.display = 'none';
     return;
@@ -2998,8 +2933,6 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
 
   // Check if we have character level
   if (state.characterLevel === null || state.characterLevel === undefined) {
-    weaponBaseTooltipHtml = '';
-    hideWeaponBaseTooltip();
     weaponBaseInfoEl.style.display = 'none';
     weaponBaseInfoNormalEl.style.display = 'none';
     return;
@@ -3031,8 +2964,6 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
   }
 
   if (currentBases.length === 0) {
-    weaponBaseTooltipHtml = '';
-    hideWeaponBaseTooltip();
     weaponBaseInfoEl.style.display = 'none';
     weaponBaseInfoNormalEl.style.display = 'none';
     return;
@@ -3062,8 +2993,60 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
     }
   });
 
-  // Update tooltip HTML consumed by the managed hover listeners
-  weaponBaseTooltipHtml = tooltipHTML;
+  // Setup tooltip for both elements
+  const tooltipEl = document.getElementById('weaponBaseTooltip');
+  
+  if (tooltipEl) {
+    function showTooltip(event) {
+      tooltipEl.innerHTML = tooltipHTML;
+      tooltipEl.style.display = 'block';
+      positionTooltip(event);
+    }
+    
+    function hideTooltip() {
+      tooltipEl.style.display = 'none';
+    }
+    
+    function positionTooltip(event) {
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+      const tooltipRect = tooltipEl.getBoundingClientRect();
+      
+      // Center horizontally
+      const left = (windowWidth - tooltipRect.width) / 2;
+      
+      // Position vertically near the hovered element
+      let top = event.pageY + 20; // 20px below cursor
+      
+      // If tooltip would go off-screen at bottom, position it above cursor
+      if (top + tooltipRect.height > windowHeight) {
+        top = event.pageY - tooltipRect.height - 10;
+      }
+      
+      tooltipEl.style.left = left + 'px';
+      tooltipEl.style.top = top + 'px';
+    }
+    
+    function moveTooltip(event) {
+      // Don't reposition on move to avoid jitter
+    }
+
+    // Remove old event listeners if any
+    weaponBaseInfoEl.onmouseenter = null;
+    weaponBaseInfoEl.onmouseleave = null;
+    weaponBaseInfoEl.onmousemove = null;
+    weaponBaseInfoNormalEl.onmouseenter = null;
+    weaponBaseInfoNormalEl.onmouseleave = null;
+    weaponBaseInfoNormalEl.onmousemove = null;
+    
+    // Add new event listeners
+    weaponBaseInfoEl.addEventListener('mouseenter', showTooltip);
+    weaponBaseInfoEl.addEventListener('mouseleave', hideTooltip);
+    weaponBaseInfoEl.addEventListener('mousemove', moveTooltip);
+    weaponBaseInfoNormalEl.addEventListener('mouseenter', showTooltip);
+    weaponBaseInfoNormalEl.addEventListener('mouseleave', hideTooltip);
+    weaponBaseInfoNormalEl.addEventListener('mousemove', moveTooltip);
+  }
 
   weaponBaseInfoEl.textContent = displayText;
   weaponBaseInfoEl.style.display = 'block';
@@ -3072,19 +3055,15 @@ function updateWeaponBaseDisplay(zoneId, zoneName) {
   weaponBaseInfoNormalEl.style.display = 'block';
   
   // Ensure list padding is updated when weapon base info is shown
-  scheduleAdjustListPadding(50);
+  setTimeout(() => {
+    adjustListPadding();
+  }, 50);
 }
 
 
 
 // Function to dynamically adjust list padding based on drag-handle height
 function adjustListPadding() {
-
-  if (isDocumentHidden()) {
-    pendingPaddingAdjust = true;
-    return;
-  }
-  pendingPaddingAdjust = false;
   const dragHandle = document.getElementById('dragHandle');
   const list = document.getElementById('stepsList');
   if (!dragHandle || !list) return;
@@ -3117,18 +3096,19 @@ function startTimer() {
       dragBtn.classList.add('active');
     }
     
-    updateTimerDisplay();
-    scheduleTimerTick();
+    timerInterval = setInterval(() => {
+      state.timer.elapsed = Date.now() - state.timer.startTime;
+      updateTimerDisplay();
+    }, 100);
   } else {
     pauseTimer();
   }
 }
 
 function pauseTimer() {
-  stopTimerTick();
   if (state.timer.isRunning) {
-    syncTimerElapsed();
     state.timer.isRunning = false;
+    clearInterval(timerInterval);
     const mainBtn = document.getElementById('timerStartPause');
     const dragBtn = document.getElementById('dragTimerStartPause');
     if (mainBtn) {
@@ -3139,7 +3119,6 @@ function pauseTimer() {
       dragBtn.textContent = 'Start';
       dragBtn.classList.remove('active');
     }
-    updateTimerDisplay();
   }
 }
 
@@ -3152,21 +3131,24 @@ function resetTimer() {
 
 const timerStartPause = document.getElementById('timerStartPause');
 const timerReset = document.getElementById('timerReset');
-timerStartPause?.addEventListener('click', startTimer);
-timerReset?.addEventListener('click', resetTimer);
+if (timerStartPause) timerStartPause.addEventListener('click', startTimer);
+if (timerReset) timerReset.addEventListener('click', resetTimer);
 
 // Drag-handle timer buttons (same functionality as footer timer buttons)
 const dragTimerStartPause = document.getElementById('dragTimerStartPause');
 const dragTimerReset = document.getElementById('dragTimerReset');
-dragTimerStartPause?.addEventListener('click', startTimer);
-dragTimerReset?.addEventListener('click', resetTimer);
+if (dragTimerStartPause) dragTimerStartPause.addEventListener('click', startTimer);
+if (dragTimerReset) dragTimerReset.addEventListener('click', resetTimer);
 
 // Prev/Next button handlers
 function handlePrevBtn() {
   if (!state.levelingData) return;
   const act = state.levelingData.acts[state.currentActIndex];
   if (!act) return;
-  const allSteps = visibleActSteps(act);
+  let allSteps = act.steps;
+  if (!state.showOptional) {
+    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
+  }
   
   const grouped = groupStepsByZone(allSteps);
   
@@ -3192,6 +3174,7 @@ function handlePrevBtn() {
     if (state.currentActIndex > 0) {
       console.log('[PREV] No completed zones, jumping to previous act');
       state.currentActIndex--;
+      ipcRenderer.invoke('set-current-act', state.currentActIndex);
       saveState();
       render();
     } else {
@@ -3205,7 +3188,10 @@ function handleNextBtn() {
   
   const act = state.levelingData.acts[state.currentActIndex];
   if (!act) return;
-  const allSteps = visibleActSteps(act);
+  let allSteps = act.steps;
+  if (!state.showOptional) {
+    allSteps = allSteps.filter(s => s.type !== 'optional' && s.hidden !== 'optional');
+  }
   
   const grouped = groupStepsByZone(allSteps);
   
@@ -3226,21 +3212,20 @@ function handleNextBtn() {
     console.log('[NEXT] Auto-checked first incomplete zone: ' + firstIncompleteZone.zone);
     ipcRenderer.invoke('save-leveling-progress', Array.from(state.completedSteps));
     // After updating progress, check if the act is now complete and advance if so
-    scheduleActCompletionCheck(50, true);
+    setTimeout(() => { try { checkActCompletionAndAdvance(); } catch { render(); } }, 50);
   } else {
     console.log('[NEXT] All zones completed');
     // Nothing left to check in this act; trigger act completion handler to auto-advance
-    scheduleActCompletionCheck(50, true);
+    setTimeout(() => { try { checkActCompletionAndAdvance(); } catch { render(); } }, 50);
   }
 }
 
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
-prevBtn?.addEventListener('click', handlePrevBtn);
-nextBtn?.addEventListener('click', handleNextBtn);
+if (prevBtn) prevBtn.addEventListener('click', handlePrevBtn);
+if (nextBtn) nextBtn.addEventListener('click', handleNextBtn);
 
 ipcRenderer.on('leveling-layout-mode', (event, mode) => {
-
   state.mode = mode;
   render();
 });
@@ -3486,7 +3471,7 @@ ipcRenderer.on('zone-entered', (event, data) => {
     
     render();
     // Adjust padding after render in case mode changed
-    scheduleAdjustListPadding(100);
+    setTimeout(() => adjustListPadding(), 100);
   } else {
     console.log('[Auto-Detect] Entered zone "' + zoneId + '" does NOT match expected next zone "' + firstUncompletedStep.nextZoneId + '". Ignoring.');
   }
@@ -3494,7 +3479,6 @@ ipcRenderer.on('zone-entered', (event, data) => {
 
 // Listen for hotkey actions
 ipcRenderer.on('hotkey-action', (event, action) => {
-
   console.log('[Hotkey] Action triggered:', action);
   
   if (action === 'prev') {
@@ -3553,15 +3537,9 @@ try {
 
   async function triggerStartupUpdateCheck() {
     if (startupUpdateCheckTriggered) return;
-    if (isDocumentHidden()) {
-      pendingStartupUpdateCheck = true;
-      return;
-    }
-    pendingStartupUpdateCheck = false;
     startupUpdateCheckTriggered = true;
     try {
       const result = await ipcRenderer.invoke('check-updates');
-
       if (result && typeof result === 'object' && result.available) {
         showUpdateBadge(result);
       } else {
@@ -3571,10 +3549,9 @@ try {
       hideUpdateBadge();
     }
   }
-  triggerStartupUpdateCheckFn = triggerStartupUpdateCheck;
 
   if (updateBadgeBtn) {
-    updateBadgeBtn?.addEventListener('click', () => {
+    updateBadgeBtn.addEventListener('click', () => {
       try {
         ipcRenderer.send('settings-install-update-now');
       } catch (err) {
@@ -3586,7 +3563,6 @@ try {
   // Listen for auto-update ready notification from electron-updater
   try {
     ipcRenderer.on('auto-update-downloading', (_event, info) => {
-
       console.log('[Leveling] Auto-update downloading:', info);
       // Show small notification
       const notif = document.createElement('div');
@@ -3597,7 +3573,6 @@ try {
     });
 
     ipcRenderer.on('auto-update-progress', (_event, info) => {
-
       console.log('[Leveling] Auto-update progress:', info.percent);
       // Update or create progress notification
       let progressNotif = document.getElementById('auto-update-progress-notif');
@@ -3614,7 +3589,6 @@ try {
     });
 
     ipcRenderer.on('auto-update-ready', (_event, info) => {
-
       console.log('[Leveling] Auto-update ready:', info);
       showUpdateBadge(info);
       // Show persistent notification

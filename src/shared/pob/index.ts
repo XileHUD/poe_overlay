@@ -7,13 +7,7 @@ export { parsePobCode } from './parser.js';
 export { extractUniqueGems, matchGemsToQuestSteps } from './gemMatcher.js';
 export { findGemQuest, matchPobGemsToQuests, getGemsForQuest, formatGemQuestInfo, matchGemsForStep } from './gemQuestMatcher.js';
 export { calculateTreeProgressionByAct, calculateTreeProgressionFromHistory, getRecommendedActForLevel } from './treeProgression.js';
-export {
-  getNodeLookup,
-  getSkillTree,
-  getTreeTemplate,
-  resolvePoe1TreeVersion,
-  resolvePoe2TreeVersion,
-} from './treeLoader.js';
+export { nodeLookup326, nodeLookup327, nodeLookupPoe2 } from './treeLoader.js';
 export {
   extractWeaponType,
   getCategoryForWeaponType,
@@ -46,10 +40,4 @@ export type {
   PobBuildEntry,
   PobBuildsList
 } from './types.js';
-export type {
-  TreeVersionKey,
-  Poe1TreeVersion,
-  Poe2TreeVersion,
-  TreeTemplate,
-} from './treeLoader.js';
 

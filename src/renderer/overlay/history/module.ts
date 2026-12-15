@@ -17,6 +17,7 @@ import {
 } from './historyData';
 import { 
   historyVisible, 
+  isActiveGeneration, 
   onEnterView as viewOnEnter, 
   onLeaveView as viewOnLeave 
 } from './historyView';
@@ -62,8 +63,7 @@ import { autoRefreshManager } from './autoRefresh';
 import { updateSessionUI, attachLoginButtonLogic } from './sessionManager';
 import { attachRefreshButtonLogic } from './refreshButton';
 import { initializeHistoryLeagueControls, initializeHistoryLeagueState, formatLeagueLabel, setLeaguePreference } from './historyLeague';
-import { toggleGroupExpansion, expandGroupsForDisplay } from './historyGrouping';
-import { refreshResults } from './historyResults';
+import { groupHistoryEntries, getOriginalIndexFromGrouped, findGroupedIndexForOriginal, toggleGroupExpansion, expandGroupsForDisplay } from './historyGrouping';
 
 /**
  * Check if history is disabled for PoE1.
@@ -71,6 +71,27 @@ import { refreshResults } from './historyResults';
  */
 function isHistoryDisabledForPoe1(): boolean {
   return false; // PoE1 merchant history is now enabled!
+}
+
+/**
+ * Apply grouping to current items and update state
+ * Preserves selection by mapping original index to grouped index
+ */
+function applyGrouping(): void {
+  const prevOriginalIndex = historyState.selectedOriginalIndex;
+  
+  // Group the current filtered/sorted items
+  historyState.groupedItems = groupHistoryEntries(historyState.items);
+  
+  // Expand for display (respects isExpanded state)
+  historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
+  
+  // Try to maintain selection in grouped view
+  const newGroupedIndex = findGroupedIndexForOriginal(historyState.groupedItems, prevOriginalIndex);
+  historyState.selectedIndex = newGroupedIndex;
+  
+  // Update selectedOriginalIndex to point to the first item in selected group
+  historyState.selectedOriginalIndex = getOriginalIndexFromGrouped(historyState.groupedItems, newGroupedIndex);
 }
 
 /**
@@ -226,12 +247,53 @@ export { historyState };
 
 // Re-export view lifecycle
 export function onEnterView(): void {
-  viewOnEnter();
-  // Preserve login, league and rate-limit guidance when no trades are cached.
-  if (historyState.store.entries.length) {
-    refreshResults(renderHistoryList, renderHistoryDetail, historyState.selectedIndex);
+  // Re-sync historyState.items from store to pick up any background updates
+  // This ensures the list shows fresh data when returning to the view
+  if (historyState.store.entries && historyState.store.entries.length > 0) {
+    const all = (historyState.store.entries || []).slice().reverse();
+    historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+    
+    // Apply grouping to sync left list with grouped/expanded state
+    historyState.groupedItems = groupHistoryEntries(historyState.items);
+    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
+    
+    // Preserve selection if possible, otherwise reset to first item
+    if (historyState.selectedIndex >= historyState.displayItems.length) {
+      historyState.selectedIndex = 0;
+      historyState.selectedOriginalIndex = 0;
+    }
   }
-  updateHistoryRefreshButton();
+  
+  viewOnEnter(
+    {
+      renderTotals: () => {
+        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+          try { updateHistoryChartFromTotals(totals); } catch {}
+        }, { entries: historyState.items });
+      },
+      renderFilters: () => {
+        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+          renderHistoryList((idx) => renderHistoryDetail(idx));
+          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+            try { updateHistoryChartFromTotals(totals); } catch {}
+          }, { entries: historyState.items });
+        });
+      },
+      renderList: () => {
+        renderHistoryList((idx) => renderHistoryDetail(idx));
+      },
+      renderDetail: (idx: number) => {
+        renderHistoryDetail(idx);
+      },
+      drawChart: () => {
+        drawHistoryChart();
+      },
+      updateRefreshButton: () => {
+        updateHistoryRefreshButton();
+      }
+    },
+    () => historyState.store.entries.length > 0
+  );
 }
 
 export function onLeaveView(): void {
@@ -257,25 +319,10 @@ async function ensureHistoryAutoRefresh(): Promise<void> {
   }
 }
 
-async function loadLeagueHistory(): Promise<void> {
-  await initHistoryFromLocal(() => {
-    recomputeTotalsFromEntries(historyState.store);
-    refreshResults(renderHistoryList, renderHistoryDetail);
-  });
-}
-
 // Initialize on load
 (async function init() {
   console.log('[History] Module init starting - current overlayMode:', (window as any).__overlayVersionMode);
-
-  const api = (window as any).electronAPI;
-  try {
-    const features = await api?.getEnabledFeatures?.();
-    if (features?.merchant === false) return;
-  } catch (error) {
-    console.warn('[History] Could not read enabled features', error);
-  }
-
+  
   // Load saved rate limit headers for display (before any fetch)
   try {
     const savedHeaders = await (window as any).electronAPI.poeGetSavedRateLimitHeaders();
@@ -286,12 +333,41 @@ async function loadLeagueHistory(): Promise<void> {
   } catch (e) {
     console.warn('[History] Failed to load saved rate limit headers:', e);
   }
-
+  
   // Initialize league state BEFORE loading from disk
   await initializeHistoryLeagueState();
   console.log('[History] League state initialized, league is:', historyState.league);
 
-  await loadLeagueHistory();
+  // Load from disk
+  await initHistoryFromLocal(
+    () => recomputeTotalsFromEntries(historyState.store),
+    () => {
+      const all = (historyState.store.entries || []).slice().reverse();
+      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+      applyGrouping();
+      historyState.selectedIndex = 0;
+      historyState.selectedOriginalIndex = 0;
+    },
+    {
+      renderList: () => renderHistoryList((idx) => renderHistoryDetail(idx)),
+      renderDetail: (idx: number) => renderHistoryDetail(idx),
+      renderTotals: () => {
+        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+          try { updateHistoryChartFromTotals(totals); } catch {}
+        }, { entries: historyState.items });
+      },
+      renderFilters: () => {
+        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+          renderHistoryList((idx) => renderHistoryDetail(idx));
+          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+            try { updateHistoryChartFromTotals(totals); } catch {}
+          }, { entries: historyState.items });
+        });
+      },
+      recomputeChartSeries: () => recomputeChartSeriesFromStore(),
+      drawChart: () => drawHistoryChart()
+    }
+  );
 
   await initializeHistoryLeagueControls({
     onManualChangePrep: ({ league }) => {
@@ -357,7 +433,35 @@ async function loadLeagueHistory(): Promise<void> {
           }
           
           // Reload history after cleanup
-          await loadLeagueHistory();
+          await initHistoryFromLocal(
+            () => recomputeTotalsFromEntries(historyState.store),
+            () => {
+              const all = (historyState.store.entries || []).slice().reverse();
+              historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+              applyGrouping();
+              historyState.selectedIndex = 0;
+              historyState.selectedOriginalIndex = 0;
+            },
+            {
+              renderList: () => renderHistoryList((idx) => renderHistoryDetail(idx)),
+              renderDetail: (idx: number) => renderHistoryDetail(idx),
+              renderTotals: () => {
+                renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+                  try { updateHistoryChartFromTotals(totals); } catch {}
+                }, { entries: historyState.items });
+              },
+              renderFilters: () => {
+                renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+                  renderHistoryList((idx) => renderHistoryDetail(idx));
+                  renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+                    try { updateHistoryChartFromTotals(totals); } catch {}
+                  }, { entries: historyState.items });
+                });
+              },
+              recomputeChartSeries: () => recomputeChartSeriesFromStore(),
+              drawChart: () => drawHistoryChart()
+            }
+          );
         }
         
         // Mark as done
@@ -375,7 +479,35 @@ async function loadLeagueHistory(): Promise<void> {
       
       // Reload history from disk to get cleaned data
       (async () => {
-        await loadLeagueHistory();
+        await initHistoryFromLocal(
+          () => recomputeTotalsFromEntries(historyState.store),
+          () => {
+            const all = (historyState.store.entries || []).slice().reverse();
+            historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+            applyGrouping();
+            historyState.selectedIndex = 0;
+            historyState.selectedOriginalIndex = 0;
+          },
+          {
+            renderList: () => renderHistoryList((idx) => renderHistoryDetail(idx)),
+            renderDetail: (idx: number) => renderHistoryDetail(idx),
+            renderTotals: () => {
+              renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+                try { updateHistoryChartFromTotals(totals); } catch {}
+              }, { entries: historyState.items });
+            },
+            renderFilters: () => {
+              renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+                renderHistoryList((idx) => renderHistoryDetail(idx));
+                renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+                  try { updateHistoryChartFromTotals(totals); } catch {}
+                }, { entries: historyState.items });
+              });
+            },
+            recomputeChartSeries: () => recomputeChartSeriesFromStore(),
+            drawChart: () => drawHistoryChart()
+          }
+        );
         console.log('[History] Data reloaded after cleanup');
       })();
     });
@@ -386,16 +518,40 @@ async function loadLeagueHistory(): Promise<void> {
 
 // ========== Event Handlers ==========
 
+// Filter change handlers
 export function onFilterChange(): void {
   if (!historyVisible()) return;
-  document.getElementById('historyList')?.scrollTo(0, 0);
-  refreshResults(renderHistoryList, renderHistoryDetail);
+  const all = (historyState.store.entries || []).slice().reverse();
+  historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+  applyGrouping(); // Apply grouping after filtering/sorting
+  historyState.selectedIndex = 0;
+  historyState.selectedOriginalIndex = 0;
+  renderHistoryList((idx) => renderHistoryDetail(idx));
+  renderHistoryDetail(0);
+  renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+    try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+  }, { entries: historyState.items });
+  renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+    renderHistoryList((idx) => renderHistoryDetail(idx));
+    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+    }, { entries: historyState.items });
+  });
 }
 
+// Sort change handlers
 export function onSortChange(newSort: string): void {
   if (!historyVisible()) return;
   historyState.sort = newSort;
-  onFilterChange();
+  historyState.items = applySort(historyState.items, historyState.sort);
+  applyGrouping(); // Apply grouping after sorting
+  historyState.selectedIndex = 0;
+  historyState.selectedOriginalIndex = 0;
+  renderHistoryList((idx) => renderHistoryDetail(idx));
+  renderHistoryDetail(0);
+  renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+    try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+  }, { entries: historyState.items });
 }
 
 // Chart currency change
@@ -426,8 +582,80 @@ export async function onManualRefresh(): Promise<void> {
 // ========== HTML Compatibility Wrappers ==========
 // These wrapper functions are called from overlay.html inline scripts
 
-// Coalesce related control changes without delaying a single filter change.
-export const applyAndRender = debounce('apply-and-render', onFilterChange, 0);
+// Adaptive debouncing based on render performance
+let lastRenderTime = 0;
+let adaptiveDebounceDelay = 0;
+
+/**
+ * Internal function to apply filters and re-render
+ */
+function _applyAndRenderInternal(): void {
+  const startTime = performance.now();
+  
+  console.log('[applyAndRender] Called, historyVisible:', historyVisible());
+  console.log('[applyAndRender] Current filters:', JSON.stringify(historyState.filters));
+  console.log('[applyAndRender] Store entries count:', historyState.store.entries?.length || 0);
+  
+  if (!historyVisible()) {
+    console.warn('[applyAndRender] History not visible, aborting');
+    return;
+  }
+  
+  const all = (historyState.store.entries || []).slice().reverse();
+  console.log('[applyAndRender] All entries (reversed):', all.length);
+  
+  const filtered = applyFilters(all, historyState.filters);
+  console.log('[applyAndRender] After filters:', filtered.length);
+  
+  const sorted = applySort(filtered, historyState.sort);
+  console.log('[applyAndRender] After sort:', sorted.length);
+  
+  historyState.items = sorted;
+  applyGrouping(); // Apply grouping after filtering/sorting
+  historyState.selectedIndex = 0;
+  historyState.selectedOriginalIndex = 0;
+  
+  renderHistoryList((idx) => renderHistoryDetail(idx));
+  renderHistoryDetail(0);
+  renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+    renderHistoryList((idx) => renderHistoryDetail(idx));
+    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+    }, { entries: historyState.items });
+  });
+  renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+    try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+  }, { entries: historyState.items });
+  
+  const endTime = performance.now();
+  lastRenderTime = endTime - startTime;
+  
+  // Adaptive debounce: if render took >250ms, increase debounce to 150ms, otherwise keep it instant
+  if (lastRenderTime > 250) {
+    adaptiveDebounceDelay = 150;
+    console.log(`[applyAndRender] Slow render detected (${lastRenderTime.toFixed(2)}ms), enabling 150ms debounce`);
+  } else {
+    adaptiveDebounceDelay = 0;
+    console.log(`[applyAndRender] Fast render (${lastRenderTime.toFixed(2)}ms), debounce disabled`);
+  }
+  
+  console.log('[applyAndRender] Render complete');
+}
+
+// Create debounced version for filter inputs (adaptive delay)
+let debouncedApplyAndRender = debounce('apply-and-render', _applyAndRenderInternal, 0);
+
+/**
+ * Apply filters and re-render (called from HTML filter inputs)
+ * Uses adaptive debouncing based on render performance.
+ */
+export function applyAndRender(): void {
+  // Recreate debounced function if delay changed
+  if (debouncedApplyAndRender !== debounce('apply-and-render', _applyAndRenderInternal, adaptiveDebounceDelay)) {
+    debouncedApplyAndRender = debounce('apply-and-render', _applyAndRenderInternal, adaptiveDebounceDelay);
+  }
+  debouncedApplyAndRender();
+}
 
 /**
  * Render history list (called from HTML)
@@ -447,8 +675,15 @@ export function renderHistoryDetailWrapper(idx: number): void {
  * Render history active filters wrapper (called from HTML)
  */
 export function renderHistoryActiveFiltersWrapper(): void {
-  renderHistoryActiveFilters(historyState, historyVisible, onFilterChange);
-  renderHistoryTotalsWrapper();
+  renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+    renderHistoryList((idx) => renderHistoryDetail(idx));
+    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+    }, { entries: historyState.items });
+  });
+  renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
+    try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+  }, { entries: historyState.items });
 }
 
 /**

@@ -146,9 +146,9 @@
         </div>
         <div id="ilvlControls" style="display:flex; align-items:center; gap:4px; flex:0 0 auto; white-space:nowrap;">
             <label style="font-size:11px; color:var(--text-secondary);">iLvl</label>
-            <input id="ilvl-min" type="number" min="0" placeholder="min" style="width:50px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
+            <input id="ilvl-min" type="number" min="0" placeholder="Min" style="width:50px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
             <span style="color:var(--text-secondary); font-size:11px;">-</span>
-            <input id="ilvl-max" type="number" min="0" placeholder="max" style="width:50px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
+            <input id="ilvl-max" type="number" min="0" placeholder="Max" style="width:50px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
         </div>
         <div id="domainFilters" class="cp-filters" style="display:flex; align-items:center; gap:4px; flex:0 0 auto; white-space:nowrap;">
             <span class="cp-filters-label" style="font-size:11px; color:var(--text-secondary);">Show:</span>
@@ -253,7 +253,7 @@
             <!-- History body (list + details + chart) -->
             <div id="historyBody" style="display:flex; flex:1 1 auto; min-height:0;">
             <!-- Left list -->
-            <div id="historyList" tabindex="0" style="flex: 0 0 55%; border-right:1px solid var(--border-color); overflow-y:auto; min-height:0;">
+            <div id="historyList" style="flex: 0 0 55%; border-right:1px solid var(--border-color); overflow-y:auto; min-height:0;">
                 <!-- rows injected here -->
             </div>
             <!-- Right details -->
@@ -1075,6 +1075,31 @@
             const whittlingInfo = document.getElementById('whittlingInfo');
             if (whittlingInfo) whittlingInfo.style.display = 'none';
             
+            // DEBUG: Check what's actually happening
+            setTimeout(() => {
+                const container = document.getElementById('historyContainer');
+                const header = document.getElementById('historyHeader');
+                const headerMain = document.getElementById('historyHeaderMain');
+                console.log('=== HISTORY VIEW DEBUG ===');
+                console.log('Body classes:', document.body.className);
+                console.log('Container:', container ? {
+                    display: window.getComputedStyle(container).display,
+                    visibility: window.getComputedStyle(container).visibility,
+                    inlineStyle: container.style.display
+                } : 'NOT FOUND');
+                console.log('Header (filter bar):', header ? {
+                    display: window.getComputedStyle(header).display,
+                    visibility: window.getComputedStyle(header).visibility,
+                    inlineStyle: header.style.display,
+                    offsetHeight: header.offsetHeight,
+                    offsetWidth: header.offsetWidth
+                } : 'NOT FOUND');
+                console.log('HeaderMain:', headerMain ? {
+                    display: window.getComputedStyle(headerMain).display,
+                    inlineStyle: headerMain.style.display
+                } : 'NOT FOUND');
+            }, 100);
+            
             try { window.OverlayHistory?.onEnterView?.(); } catch {}
         }
         
@@ -1288,6 +1313,7 @@
                 setView('history');
                 setHeader('Merchant History');
                 recordHeaderAction('Merchant History');
+                try { window.OverlayHistory?.onEnterView?.(); } catch {}
                 return true;
             }
 
@@ -2948,7 +2974,7 @@
                 try {
                     if (!window.electronAPI) return;
 
-                    const fonts = new WeakMap();
+                    let fonts = new WeakMap();
                     let scale = 1;
 
                     // Read the original sizes in a batch before writing any styles.
@@ -2968,7 +2994,7 @@
                                     if (parent && Math.abs(px - (parent.applied ?? parent.measured)) < 0.5) px = parent.base;
                                 }
                                 const headline = px >= 14 || (px >= 13 && parseInt(style.fontWeight, 10) >= 600);
-                                font = { base: px, headline, measured };
+                                font = { base: px, headline, measured, inline: el.style.fontSize };
                                 fonts.set(el, font);
                             }
                             const factor = font.headline ? 1 + (scale - 1) * 0.6 : scale;
@@ -2988,12 +3014,6 @@
                         }
                     }
 
-                    function setFontScale(percent) {
-                        scale = Math.max(0.8, Math.min(1.5, (Number(percent) || 100) / 100));
-                        applyScale([document.body]);
-                    }
-
-                    setFontScale(await window.electronAPI.getFontSize());
                     const observer = new MutationObserver(records => {
                         const roots = new Set();
                         for (const record of records) {
@@ -3003,7 +3023,26 @@
                         }
                         if (roots.size) applyScale(roots);
                     });
-                    observer.observe(document.body, { childList: true, subtree: true });
+                    // At the default zoom the stylesheet already has the right sizes.
+                    // Leave new items alone and restore original inline sizes on reset.
+                    function setFontScale(percent) {
+                        const next = Math.max(0.8, Math.min(1.5, (Number(percent) || 100) / 100));
+                        if (next === scale) return;
+                        scale = next;
+                        if (scale === 1) {
+                            observer.disconnect();
+                            for (const el of document.body.querySelectorAll('*')) {
+                                const font = fonts.get(el);
+                                if (font) el.style.fontSize = font.inline;
+                            }
+                            fonts = new WeakMap();
+                            return;
+                        }
+                        applyScale([document.body]);
+                        observer.observe(document.body, { childList: true, subtree: true });
+                    }
+
+                    setFontScale(await window.electronAPI.getFontSize());
 
                     // Live changes from Settings window
                     window.electronAPI.onFontSizeChanged((size) => setFontScale(size));
@@ -3551,8 +3590,21 @@
                     chartExpandBtn.textContent = expanded ? '▼' : '▲';
                     chartExpandBtn.title = expanded ? 'Show item details panel' : 'Expand chart to take full space';
 
+                    // Trigger height adjustment and redraw
                     adjustHistoryChartHeight();
-                    drawHistoryChart();
+                    
+                    const refresh = () => {
+                        try { if (typeof drawHistoryChart === 'function') drawHistoryChart(); } catch {}
+                    };
+
+                    requestAnimationFrame(() => {
+                        adjustHistoryChartHeight();
+                        refresh();
+                        setTimeout(() => {
+                            adjustHistoryChartHeight();
+                            refresh();
+                        }, 120);
+                    });
                 });
             }
             
@@ -3570,9 +3622,28 @@
                     // Use strong view gate
                     setView('history');
                     markHistoryAction();
+                    // Call onEnterView to properly refresh the list and re-render
+                    try { window.OverlayHistory?.onEnterView?.(); } catch {}
                     // ensure history UI readiness
                     try { updateSessionUI(); } catch {}
                     try { if (typeof refreshHistoryIfAllowed === 'function') refreshHistoryIfAllowed('nav'); } catch {}
+                    // proactively render from store before/while fetching
+                    try { if (typeof renderHistoryTotals === 'function') renderHistoryTotals(); } catch {}
+                    try { if (typeof renderHistoryActiveFilters === 'function') renderHistoryActiveFilters(); } catch {}
+                    try { if (typeof renderHistoryList === 'function') renderHistoryList(); } catch {}
+                    try { if (typeof renderHistoryDetail === 'function') renderHistoryDetail(0); } catch {}
+                    // proactively compute and draw chart from last known data if available
+                    try { if (typeof recomputeChartSeriesFromStore === 'function') recomputeChartSeriesFromStore(); } catch {}
+                    // Draw after container becomes visible – schedule multiple attempts
+                    try {
+                        if (typeof drawHistoryChart === 'function') {
+                            drawHistoryChart(); // immediate
+                            requestAnimationFrame(()=>{ try { drawHistoryChart(); } catch {} });
+                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 50);
+                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 150);
+                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 300);
+                        }
+                    } catch {}
                     setHeader('Merchant History');
                     recordHeaderAction('Merchant History');
                     
@@ -3818,19 +3889,38 @@
             } catch {}
         }
 
-        // ResizeObserver also fires when the chart becomes visible after navigation.
-        document.addEventListener('DOMContentLoaded', () => {
-            const observer = new ResizeObserver(() => {
-                if (!document.body.classList.contains('view-history')) return;
-                adjustHistoryChartHeight();
-                drawHistoryChart();
-            });
-            for (const id of ['historyChartWrap', 'historyRight', 'historyDetail']) {
-                const panel = document.getElementById(id);
-                if (panel) observer.observe(panel);
-            }
+        window.addEventListener('resize', ()=> { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
+    // Draw again after a brief delay to handle first-layout canvas sizes
+    document.addEventListener('DOMContentLoaded', ()=>{ setTimeout(()=>{ try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} }, 50); });
+        // Observe visibility/size changes on the historyRight container
+        document.addEventListener('DOMContentLoaded', ()=>{
+            const right = document.getElementById('historyRight');
+            if (!right || typeof MutationObserver === 'undefined') return;
+            const obs = new MutationObserver(()=>{ try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
+            obs.observe(right, { attributes:true, attributeFilter:['style','class'] });
         });
-
+        // Also observe actual size changes of the chart wrapper if supported
+        document.addEventListener('DOMContentLoaded', ()=>{
+            try {
+                const wrap = document.getElementById('historyChartWrap');
+                const right = document.getElementById('historyRight');
+                const detail = document.getElementById('historyDetail');
+                if (typeof ResizeObserver !== 'undefined') {
+                    if (wrap) {
+                        const ro = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
+                        ro.observe(wrap);
+                    }
+                    if (right) {
+                        const ro2 = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
+                        ro2.observe(right);
+                    }
+                    if (detail) {
+                        const ro3 = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
+                        ro3.observe(detail);
+                    }
+                }
+            } catch {}
+        });
         // Legend click handlers: delegate to module
         document.addEventListener('DOMContentLoaded', ()=>{
             const els = [

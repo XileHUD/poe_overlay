@@ -93,11 +93,11 @@ export const historyState: HistoryState = {
  */
 export function canonicalTs(r: any): number {
   try {
-    const raw = r?.time ?? r?.listedAt ?? r?.date ?? r?.ts ?? 0;
+    const raw = r?.time ?? r?.listedAt ?? r?.date ?? 0;
     if (!raw) return 0;
     if (typeof raw === 'number') {
       if (!isFinite(raw) || raw <= 0) return 0;
-      return raw < 1e12 ? raw * 1000 : raw; // treat plausible seconds epoch
+      return raw < 2_000_000_000 ? raw * 1000 : raw; // treat plausible seconds epoch
     }
     if (typeof raw === 'string' && raw.trim()) {
       const p = Date.parse(raw.trim());
@@ -126,9 +126,10 @@ export async function deleteHistoryEntry(idx: number): Promise<boolean> {
     const entry = historyState.items[idx];
     if (!entry) return false;
     
-    // Filtering and sorting keep the original object. Two sales can have
-    // identical names and timestamps even when their prices differ.
-    const storeIdx = historyState.store.entries.indexOf(entry);
+    // Find the entry in the store (store is in chronological order, items is filtered/sorted)
+    const entryKey = keyForRow(entry);
+    const storeIdx = historyState.store.entries.findIndex(e => keyForRow(e) === entryKey);
+    
     if (storeIdx === -1) {
       console.error('[HistoryData] Could not find entry in store to delete');
       return false;
@@ -160,21 +161,50 @@ export async function deleteHistoryEntry(idx: number): Promise<boolean> {
  * Initialize history from local storage
  */
 export async function initHistoryFromLocal(
-  onLoaded: () => void
+  recomputeTotals: () => void,
+  applyFiltersAndSort: () => void,
+  renderCallbacks: {
+    renderList: () => void;
+    renderDetail: (idx: number) => void;
+    renderTotals: () => void;
+    renderFilters: () => void;
+    recomputeChartSeries: () => void;
+    drawChart: () => void;
+  }
 ): Promise<void> {
   console.log('[HistoryData] initHistoryFromLocal - loading history for league:', historyState.league);
   try {
     const saved = await (window as any).electronAPI?.historyLoad?.(historyState.league);
     console.log('[HistoryData] historyLoad returned:', saved ? 'data' : 'null', 'for league:', historyState.league);
     if (saved && typeof saved === 'object') {
-      const entries = Array.isArray(saved.entries) ? saved.entries : [];
-      const lastSync = Number(saved.lastSync) || 0;
-      const lastFetchAt = Number(saved.lastFetchAt || lastSync) || 0;
-      const endedLeague = typeof saved.endedLeague === 'string' ? saved.endedLeague : undefined;
-      historyState.store = { entries, totals: {}, lastSync, lastFetchAt, endedLeague };
+  const entries = Array.isArray((saved as any).entries) ? (saved as any).entries : [];
+  const totals = (saved as any).totals && typeof (saved as any).totals === 'object' ? (saved as any).totals : {};
+  const lastSync = Number((saved as any).lastSync || 0) || 0;
+  const lastFetchAt = Number((saved as any).lastFetchAt || lastSync || 0) || 0;
+  const endedLeague = typeof (saved as any).endedLeague === 'string' ? (saved as any).endedLeague : undefined;
+  historyState.store = { entries, totals, lastSync, lastFetchAt, endedLeague } as any;
+      
+      // Ensure totals are consistent with entries on load
+      try { recomputeTotals(); } catch {}
+      
+      // Pre-populate UI lists and chart from local store
+      applyFiltersAndSort();
+      historyState.selectedIndex = 0;
+      
+      try { 
+        renderCallbacks.renderList();
+        renderCallbacks.renderDetail(0);
+        renderCallbacks.renderTotals();
+        renderCallbacks.renderFilters();
+      } catch {}
+      
+      try { 
+        renderCallbacks.recomputeChartSeries();
+        renderCallbacks.drawChart();
+      } catch {}
+
       historyState.lastRefreshAt = lastFetchAt;
       historyState.remoteLastFetchAt = lastFetchAt;
-      onLoaded();
     }
   } catch {}
 }

@@ -9,10 +9,13 @@
  */
 
 import { historyState, deleteHistoryEntry } from './historyData';
-import { refreshResults } from './historyResults';
+import { historyVisible } from './historyView';
 import { normalizeCurrency, escapeHtml } from '../utils';
-import { recomputeTotalsFromEntries } from './historyTotals';
+import { applyFilters, applySort, renderHistoryActiveFilters } from './historyFilters';
+import { recomputeTotalsFromEntries, renderHistoryTotals } from './historyTotals';
 import { renderHistoryList } from './historyList';
+import { recomputeChartSeriesFromStore, drawHistoryChart, updateHistoryChartFromTotals } from './historyChart';
+import { sendHistoryToPopout } from './historyPopout';
 
 function isLikelyItem(value: any): boolean {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
@@ -705,8 +708,42 @@ export function renderHistoryDetail(idx: number): void {
         // Recompute totals
         recomputeTotalsFromEntries(historyState.store);
         
-        refreshResults(renderHistoryList, renderHistoryDetail, historyState.selectedIndex);
-
+        // Update filtered/sorted items
+        const all = (historyState.store.entries || []).slice().reverse();
+        historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
+        
+        // Adjust selected index if needed
+        if (historyState.selectedIndex >= historyState.items.length) {
+          historyState.selectedIndex = Math.max(0, historyState.items.length - 1);
+        }
+        
+        // Re-render everything
+        renderHistoryList((idx: number) => renderHistoryDetail(idx));
+        renderHistoryDetail(historyState.selectedIndex);
+        renderHistoryTotals(historyState.store, () => historyVisible(), (totals: any) => {
+          try { 
+            updateHistoryChartFromTotals(totals); 
+          } catch {}
+        }, { entries: historyState.items });
+        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
+          renderHistoryList((idx: number) => renderHistoryDetail(idx));
+          renderHistoryTotals(historyState.store, () => historyVisible(), (totals: any) => {
+            try { 
+              updateHistoryChartFromTotals(totals); 
+            } catch {}
+          }, { entries: historyState.items });
+        });
+        
+        // Update chart
+        try {
+          recomputeChartSeriesFromStore();
+          drawHistoryChart();
+        } catch {}
+        
+        // Send update to popout
+        try {
+          sendHistoryToPopout(historyState);
+        } catch {}
         
         console.log('[HistoryDetail] Entry deleted successfully');
       } else {

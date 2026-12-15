@@ -165,8 +165,6 @@ export async function show(): Promise<void> {
   const panel = ensurePanel();
   panel.style.display = '';
   panel.innerHTML = `<div class='no-mods'>Loading PoE1 Base Items...</div>`;
-  let loading = panel.firstElementChild;
-  const loadCancelled = () => loading && (!loading.isConnected || panel.style.display === 'none');
 
   // Only reset filters if this is the first load
   const isFirstLoad = !state.raw;
@@ -181,7 +179,6 @@ export async function show(): Promise<void> {
   try {
     if (!state.raw) {
       const response = await (window as any).electronAPI.getPoe1Bases();
-      if (loadCancelled()) return;
       if (!response || response.error) {
         panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Bases (${response?.error || 'unknown'})</div>`;
         return;
@@ -190,10 +187,8 @@ export async function show(): Promise<void> {
       state.prepared = prepareBases(state.raw);
     }
 
-    loading = null; // Rendering replaces the loading message itself.
     renderPrepared();
   } catch (err) {
-    if (loadCancelled()) return;
     console.error('[PoE1 Bases] Load error:', err);
     panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Bases</div>`;
   }
@@ -576,7 +571,7 @@ function renderPrepared(): void {
       chip.style.color = color;
       
       chip.addEventListener('click', () => {
-        if (selectedTags.has(tag)) {
+        if (active) {
           selectedTags.delete(tag);
         } else {
           selectedTags.add(tag);
@@ -625,24 +620,19 @@ function renderPrepared(): void {
   let renderToken = 0;
   let searchDebounce: number | undefined;
   const SEARCH_DEBOUNCE_MS = 120;
-  const isActive = () => listContainer.isConnected && panel.style.display !== 'none';
-  const scheduleUpdateList = (delay = 0) => {
-    // Stop the current batch queue even while a new search is debouncing.
-    ++renderToken;
-    window.clearTimeout(searchDebounce);
-    if (updateListFrame) cancelAnimationFrame(updateListFrame);
-    const requestUpdate = () => {
-      updateListFrame = requestAnimationFrame(updateList);
-    };
-    if (delay) searchDebounce = window.setTimeout(requestUpdate, delay);
-    else requestUpdate();
+  const scheduleUpdateList = () => {
+    if (updateListFrame) {
+      cancelAnimationFrame(updateListFrame);
+    }
+    updateListFrame = requestAnimationFrame(() => {
+      updateListFrame = 0;
+      updateList();
+    });
   };
 
   const updateList = () => {
-    updateListFrame = 0;
-    if (!isActive()) return;
     const query = searchValue.trim().toLowerCase();
-    const token = renderToken;
+    const token = ++renderToken;
 
     const filtered = state.prepared.filter((base) => {
       if (selectedCategory !== 'All' && base.category !== selectedCategory) return false;
@@ -715,52 +705,51 @@ function renderPrepared(): void {
     listContainer.appendChild(fragment);
     renderTagFilters(filtered);
 
+    const finalize = () => {
+      if (token !== renderToken) return;
+      bindImageFallback(
+        listContainer,
+        'img.base-img',
+        `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`,
+        0.55
+      );
+
+      attachModifierButtons(listContainer);
+
+      listContainer.querySelectorAll<HTMLElement>('[data-add-tag]').forEach((el) => {
+        el.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const tag = el.dataset.addTag;
+          if (!tag) return;
+          selectedTags.add(tag);
+          scheduleUpdateList();
+        });
+      });
+    };
+
     const processQueue = () => {
-      if (token !== renderToken || !isActive()) return;
+      if (token !== renderToken) return;
       const start = performance.now();
       while (renderQueue.length && performance.now() - start < RENDER_TIME_BUDGET) {
         const entry = renderQueue[0];
-        const batch = document.createDocumentFragment();
         let processed = 0;
         while (entry.items.length && processed < RENDER_BATCH_SIZE) {
-          batch.appendChild(buildCard(entry.items.shift()!));
+          entry.grid.appendChild(buildCard(entry.items.shift()!));
           processed++;
         }
-        bindImageFallback(
-          batch,
-          'img.base-img',
-          `<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110"><rect width="110" height="110" rx="8" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="14" font-family="sans-serif">IMG</text></svg>`,
-          0.55
-        );
-        entry.grid.appendChild(batch);
         if (!entry.items.length) {
           renderQueue.shift();
         }
       }
       if (renderQueue.length && token === renderToken) {
         requestAnimationFrame(processQueue);
+      } else if (token === renderToken) {
+        finalize();
       }
     };
 
     requestAnimationFrame(processQueue);
   };
-
-  listContainer.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return;
-    const button = event.target.closest<HTMLButtonElement>('button.base-modifiers-btn');
-    if (button) {
-      event.stopPropagation();
-      event.preventDefault();
-      openModifiers(button);
-      return;
-    }
-
-    const tag = event.target.closest<HTMLElement>('[data-add-tag]')?.dataset.addTag;
-    if (!tag) return;
-    event.stopPropagation();
-    selectedTags.add(tag);
-    scheduleUpdateList();
-  });
 
   categorySelect.value = selectedCategory;
   searchInput.value = searchValue;
@@ -777,12 +766,21 @@ function renderPrepared(): void {
 
   searchInput.addEventListener('input', () => {
     searchValue = searchInput.value;
-    scheduleUpdateList(SEARCH_DEBOUNCE_MS);
+    if (searchDebounce) {
+      window.clearTimeout(searchDebounce);
+    }
+    searchDebounce = window.setTimeout(() => {
+      scheduleUpdateList();
+    }, SEARCH_DEBOUNCE_MS);
   });
 
   clearButton.addEventListener('click', () => {
     searchValue = '';
     searchInput.value = '';
+    if (searchDebounce) {
+      window.clearTimeout(searchDebounce);
+      searchDebounce = undefined;
+    }
     scheduleUpdateList();
   });
 
@@ -924,44 +922,50 @@ function buildCard(base: PreparedBase): HTMLElement {
   return card;
 }
 
-function openModifiers(btn: HTMLButtonElement): void {
-  const raw = btn.dataset.modCandidates || '[]';
-  let slugs: string[] = [];
-  try {
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      slugs = parsed.map((entry) => String(entry)).filter(Boolean);
-    }
-  } catch {
-    slugs = raw.split('|').map((entry) => entry.trim()).filter(Boolean);
-  }
-  if (!slugs.length && btn.dataset.modCat) {
-    slugs = [btn.dataset.modCat];
-  }
-  if (!slugs.length) return;
+function attachModifierButtons(container: HTMLElement): void {
+  container.querySelectorAll<HTMLButtonElement>('button.base-modifiers-btn').forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      event.preventDefault();
+      const raw = btn.dataset.modCandidates || '[]';
+      let slugs: string[] = [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          slugs = parsed.map((entry) => String(entry)).filter(Boolean);
+        }
+      } catch {
+        slugs = raw.split('|').map((entry) => entry.trim()).filter(Boolean);
+      }
+      if (!slugs.length && btn.dataset.modCat) {
+        slugs = [btn.dataset.modCat];
+      }
+      if (!slugs.length) return;
 
-  try {
-    (window as any).openModifiersCategory?.(slugs, { bypassDebounce: true });
-  } catch (err) {
-    console.warn('[PoE1 Bases] Failed to open modifiers via helper', err);
-    try {
-      const select = document.getElementById('categorySelect') as HTMLSelectElement | null;
-      if (select) {
-        const options = Array.from(select.options || []);
-        for (const candidate of slugs) {
-          const match = options.find((opt) => (opt.value || '').toUpperCase() === candidate.toUpperCase());
-          if (match) {
-            select.value = match.value;
-            break;
+      try {
+        (window as any).openModifiersCategory?.(slugs, { bypassDebounce: true });
+      } catch (err) {
+        console.warn('[PoE1 Bases] Failed to open modifiers via helper', err);
+        try {
+          const select = document.getElementById('categorySelect') as HTMLSelectElement | null;
+          if (select) {
+            const options = Array.from(select.options || []);
+            for (const candidate of slugs) {
+              const match = options.find((opt) => (opt.value || '').toUpperCase() === candidate.toUpperCase());
+              if (match) {
+                select.value = match.value;
+                break;
+              }
+            }
           }
+          (window as any).setView?.('modifiers');
+          (window as any).switchCategory?.();
+        } catch (fallbackErr) {
+          console.warn('[PoE1 Bases] Fallback modifiers navigation failed', fallbackErr);
         }
       }
-      (window as any).setView?.('modifiers');
-      (window as any).switchCategory?.();
-    } catch (fallbackErr) {
-      console.warn('[PoE1 Bases] Fallback modifiers navigation failed', fallbackErr);
-    }
-  }
+    });
+  });
 }
 
 export async function reload(): Promise<void> {

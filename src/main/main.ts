@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell, net, protocol, session } from 'electron';
+import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell, net, protocol } from 'electron';
 import * as os from 'os';
 // Optional updater (will be active in packaged builds)
 let autoUpdater: any = null;
@@ -9,6 +9,7 @@ import * as fs from 'fs';
 import * as https from 'https';
 import { isDeepStrictEqual } from 'util';
 // Heavy modules will be lazy-imported after splash is visible
+import type { ClipboardMonitor } from './clipboard-monitor';
 import type { ItemParser } from './item-parser';
 import type { ModifierDatabase } from './modifier-database';
 import type { KeyboardMonitor } from './keyboard-monitor';
@@ -41,6 +42,9 @@ import { ImageCacheService } from './services/imageCache.js';
 import { createBundledImageResolver, resolveLocalImage, resolveByNameOrSlug, getImageIndexMeta } from './services/imageResolver.js';
 import { rateLimiter } from './services/rateLimiter.js';
 import { isOverlayVersion, type OverlayVersion } from '../types/overlayVersion.js';
+
+// History popout debug log path (moved logging helpers into historyPopoutHandlers)
+const historyPopoutDebugLogPath = path.join(app.getPath('userData'), 'history-popout-debug.log');
 
 const OVERLAY_RELEASE_URL = 'https://github.com/XileHUD/poe_overlay/releases/latest';
 
@@ -254,6 +258,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private mainWindow: BrowserWindow | null = null;
     private overlayWindow: BrowserWindow | null = null;
     private splashWindow: BrowserWindow | null = null;
+    private clipboardMonitor!: ClipboardMonitor;
     private itemParser!: ItemParser;
     private modifierDatabase!: ModifierDatabase;
     private poeAccountName: string | null = null;
@@ -264,8 +269,10 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private pinned = true; // Default to pinned
     private overlayLoaded = false;
     private pendingItemData: any | null = null;
+    private lastCopyTimestamp: number = 0;
     private keyboardMonitor: KeyboardMonitor | null = null;
-    private dataDirCache: Partial<Record<OverlayVersion, string>> = {};
+    private armedCaptureUntil: number = 0; // time window (ms epoch) during which clipboard events are accepted
+    private dataDirCache: string | null = null;
     private imageCache = new ImageCacheService();
     private readonly bundledImageUrl = createBundledImageResolver(
         () => this.getDataDir(), () => this.overlayVersion
@@ -284,7 +291,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private historyPopoutWindow: BrowserWindow | null = null;
     private lastProcessedItemText: string = ''; // track last processed item to avoid duplicate handling
     private lastOverlaySnapshot: OverlaySnapshot | null = null;
-    private lastHistoryFetchAt: number = 0; // global merchant history fetch timestamp (ms)
     private merchantHistoryLeague: string = ''; // Will be set during initialization based on version
     private merchantHistoryLeagueSource: 'auto' | 'manual' = 'auto';
     private pendingDefaultView = false; // request renderer to show last/default view when no item provided
@@ -520,14 +526,15 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             }
             
             // Lazy load heavy modules after splash is visible
-            const [ { ModifierDatabase }, { ItemParser }, { KeyboardMonitor } ] = await Promise.all([
+            const [ { ModifierDatabase }, { ItemParser }, { ClipboardMonitor }, { KeyboardMonitor } ] = await Promise.all([
                 import('./modifier-database.js'),
                 import('./item-parser.js'),
+                import('./clipboard-monitor.js'),
                 import('./keyboard-monitor.js')
             ]);
 
             this.updateSplash('Resolving data path');
-            const initialDataPath = this.getDataDir();
+            const initialDataPath = this.resolveInitialDataPath();
 
             if (this.overlayVersion === 'poe1') {
                 const modifiersPath = this.getModifiersDir();
@@ -561,6 +568,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             }
 
             this.itemParser = new ItemParser(this.overlayVersion as 'poe1' | 'poe2');
+            this.clipboardMonitor = new ClipboardMonitor();
             this.keyboardMonitor = new KeyboardMonitor();
 
             if (this.levelingOnlyMode) {
@@ -656,6 +664,10 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             this.registerShortcuts();
             this.updateSplash('Setting up services');
             this.setupIPC();
+            if (!this.levelingOnlyMode) {
+                this.setupClipboardMonitoring();
+                try { (this.clipboardMonitor as any).start?.(); } catch {}
+            }
             this.imageCache.init();
 
             // Auto-update configuration
@@ -828,6 +840,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             // Auto clean on quit
             app.on('will-quit', () => {
                 try { globalShortcut.unregisterAll(); } catch {}
+                try { (this.clipboardMonitor as any).stop?.(); } catch {}
                 try { this.keyboardMonitor?.removeListener?.('mouse-down', this.handleGlobalMouseDown); } catch {}
                 try { this.keyboardMonitor?.stop(); } catch {}
                 try { this.removeUiohookMouseDown?.(); } catch {}
@@ -1082,7 +1095,8 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     // (Legacy image cache methods removed; handled by ImageCacheService)
 
     private getDataDir(): string {
-        return this.dataDirCache[this.overlayVersion] ??= this.resolveInitialDataPath();
+        // Always resolve based on current overlayVersion to ensure version-aware path
+        return this.resolveInitialDataPath();
     }
 
     private getModifiersDir(): string {
@@ -1711,7 +1725,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 // Keep renderer timers running even when the overlay is not focused.
                 // Without this, Chromium may heavily throttle setTimeout/setInterval in the overlay,
                 // which breaks the merchant-history auto-refresh until the user interacts.
-                backgroundThrottling: !this.featureService?.getConfig().merchant
+                backgroundThrottling: false
             },
             frame: false,
             alwaysOnTop: true,
@@ -1954,11 +1968,16 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             return false;
         }
 
+        const now = Date.now();
+        this.armedCaptureUntil = now + 1200;
+        this.lastCopyTimestamp = now;
+        try { this.clipboardMonitor.resetLastSeen(); } catch {}
+
         const copyShortcutLabel = process.platform === 'darwin' ? 'Cmd+Alt+C' : 'Ctrl+Alt+C';
         console.log(`[Hotkey] Starting item capture: simulating ${copyShortcutLabel}`);
 
         let previousClipboardRaw = '';
-        let clearedPreviousItem = false;
+        let clipboardHasNewItem = false;
 
         try {
             try {
@@ -1971,14 +1990,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             const previousClipboardTrimmed = previousClipboardRaw.trim();
 
             if (this.isLikelyItemClipboardText(previousClipboardTrimmed)) {
-                // Only clear a prior plain-text item so copying the same item is detectable.
-                // A failed lookup must leave screenshots, rich text, and later copies alone.
-                try {
-                    if (clipboard.availableFormats().every(format => format.startsWith('text/plain'))) {
-                        clipboard.writeText('');
-                        clearedPreviousItem = true;
-                    }
-                } catch (err) {
+                try { clipboard.writeText(''); } catch (err) {
                     console.warn('[Hotkey] Failed to clear clipboard before copy', err);
                 }
             }
@@ -1991,16 +2003,14 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             }
 
             const { interval: clipboardPollInterval, timeout: clipboardPollTimeout } = this.getClipboardPollConfig();
-            const clipboardResult = await this.waitForClipboardItem(
-                clipboardPollInterval, clipboardPollTimeout, clearedPreviousItem ? '' : previousClipboardRaw
-            );
+            const clipboardResult = await this.waitForClipboardItem(clipboardPollInterval, clipboardPollTimeout);
             if (!clipboardResult) {
                 console.log('[Hotkey] Clipboard did not update with item text within timeout window');
                 this.hideTargetIndicator();
                 return false;
             }
 
-            clearedPreviousItem = false;
+            clipboardHasNewItem = true;
             const { rawText, trimmedText } = clipboardResult;
 
             if (trimmedText === this.lastProcessedItemText) {
@@ -2079,17 +2089,14 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             this.hideTargetIndicator();
             return false;
         } finally {
-            if (clearedPreviousItem) {
-                try {
-                    if (!clipboard.readText() && clipboard.availableFormats().every(format => format.startsWith('text/plain'))) {
-                        clipboard.writeText(previousClipboardRaw);
-                    }
-                } catch {}
+            this.armedCaptureUntil = 0;
+            if (!clipboardHasNewItem) {
+                try { clipboard.writeText(previousClipboardRaw); } catch {}
             }
         }
     }
 
-    private async waitForClipboardItem(interval: number, timeout: number, previousText: string): Promise<{ rawText: string; trimmedText: string } | null> {
+    private async waitForClipboardItem(interval: number, timeout: number): Promise<{ rawText: string; trimmedText: string } | null> {
         const deadline = Date.now() + timeout;
         while (Date.now() < deadline) {
             await new Promise<void>(resolve => setTimeout(resolve, interval));
@@ -2100,7 +2107,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 continue;
             }
 
-            if (raw === previousText) continue;
             const trimmed = raw.trim();
             if (!trimmed) continue;
             if (!this.isLikelyItemClipboardText(trimmed)) continue;
@@ -2263,6 +2269,15 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         // Clear last processed item to allow re-processing the same item after overlay is closed
         this.lastProcessedItemText = '';
         
+        // Do not clear clipboard if a capture is in progress
+        const captureInProgress = this.shortcutAwaitingCapture || Date.now() <= this.armedCaptureUntil;
+        console.log('[hideOverlay] captureInProgress=', captureInProgress, 'shortcutAwaitingCapture=', this.shortcutAwaitingCapture, 'armedCaptureUntil=', this.armedCaptureUntil, 'now=', Date.now());
+        if (!captureInProgress) {
+            console.log('[hideOverlay] Leaving clipboard contents intact');
+            try { this.clipboardMonitor.resetLastSeen(); } catch {}
+        } else {
+            console.log('[hideOverlay] Skipping clipboard clear - capture in progress');
+        }
         console.log('Overlay hidden');
 
         // Restore game focus shortly after overlay is hidden (Windows only)
@@ -2293,7 +2308,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
             if (!overlay || overlay.isDestroyed()) return;
             if (this.pinned || !this.isOverlayVisible) return;
 
-            const captureInProgress = this.shortcutAwaitingCapture;
+            const captureInProgress = this.shortcutAwaitingCapture || Date.now() <= this.armedCaptureUntil;
             if (captureInProgress) {
                 console.log('[blur] Skipping hide - capture in progress');
                 return;
@@ -3070,6 +3085,69 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
         }
     }
 
+    // Monitors clipboard for external (manual) copies while armed
+    private setupClipboardMonitoring() {
+        if (this.levelingOnlyMode) return;
+        try {
+            if (!this.clipboardMonitor) return;
+            this.clipboardMonitor.on('text-changed', async (text: string) => {
+                if (!text || typeof text !== 'string') return;
+                const trimmed = text.trim();
+                if (!trimmed || trimmed.length < 15) return;
+                // Only accept during armed window
+                if (Date.now() > this.armedCaptureUntil) return;
+                // Avoid duplicates
+                if (trimmed === this.lastProcessedItemText) {
+                    if (!this.isOverlayVisible) {
+                        if (!this.restoreLastOverlayView({ focus: false })) {
+                            this.showDefaultOverlay({ focus: false });
+                        }
+                    }
+                    return;
+                }
+                try {
+                    const parsed = await this.itemParser.parse(trimmed);
+                    if (parsed && parsed.category && parsed.category !== 'unknown') {
+                        if (!this.isParsedItemAllowed(parsed)) {
+                            console.log('[Clipboard] Feature disabled for parsed item.', { category: parsed.category, rarity: parsed.rarity });
+                            return;
+                        }
+
+                        if ((parsed.rarity || '').toLowerCase() === 'unique') {
+                            this.showUniqueItem(parsed, { silent: true, focus: false }, trimmed);
+                        } else if (parsed.category === 'Gems') {
+                            const gemName = parsed.name || parsed.baseType || '';
+                            this.rememberOverlaySnapshot({
+                                kind: 'gems',
+                                sourceText: trimmed,
+                                payload: { tab: 'characterTab', action: 'gems', gemName, delay: 140 }
+                            });
+                            // Gem handling - switch to character tab and show gems panel
+                            this.showOverlay(undefined, { silent: true, focus: false });
+                            setTimeout(() => {
+                                this.safeSendToOverlay('set-active-tab', 'characterTab');
+                                this.safeSendToOverlay('invoke-action', 'gems');
+                                if (gemName && this.overlayVersion === 'poe1') {
+                                    this.safeSendToOverlay('show-poe1-gem-detail', { gemName });
+                                }
+                            }, 140);
+                        } else {
+                            let modifiers: any[] = [];
+                            try { modifiers = await this.modifierDatabase.getModifiersForCategory(parsed.category); } catch {}
+                            this.safeSendToOverlay('set-active-category', parsed.category);
+                            this.rememberOverlaySnapshot({
+                                kind: 'item',
+                                sourceText: trimmed,
+                                payload: { item: parsed, modifiers, category: parsed.category }
+                            });
+                            this.showOverlay({ item: parsed, modifiers }, { silent: true, focus: false });
+                        }
+                    }
+                } catch {}
+            });
+        } catch {}
+    }
+
     // IPC handlers
     private setupIPC() {
         ipcMain.on('open-settings', () => {
@@ -3088,14 +3166,14 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
         });
 
         // Register bulk data handlers
-        registerDataIpc({
+        const catalogs = registerDataIpc({
             modifierDatabase: this.modifierDatabase,
             getDataDir: () => this.getDataDir(),
-            invalidateDataDir: () => { this.dataDirCache = {}; },
             getUserConfigDir: () => this.getUserConfigDir(),
             getOverlayVersion: () => this.overlayVersion,
             validateDataDir: (dirPath) => this.validateDataDirCandidate(dirPath, this.overlayVersion)
         });
+        if (this.overlayVersion === 'poe1') this.itemParser.setPoe1CurrencyLookup(catalogs.hasPoe1Currency);
 
         // Feature configuration IPC handlers
         ipcMain.handle('get-enabled-features', () => {
@@ -3262,7 +3340,9 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
         // History popout handlers extracted
         registerHistoryPopoutIpc({
             historyPopoutWindowRef: { current: this.historyPopoutWindow },
-            overlayWindow: () => this.overlayWindow
+            overlayWindow: () => this.overlayWindow,
+            getUserConfigDir: () => this.getUserConfigDir(),
+            logPath: historyPopoutDebugLogPath
         });
 
         // Floating button IPC handlers
@@ -3362,87 +3442,21 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             this.saveWindowBounds();
         });
 
-        // PoE login and session
+        // The public trade page can redirect even when Merchant History works.
+        // Check only local availability here. The history response confirms access.
         ipcMain.handle('poe-get-session', async () => {
-            // Fast cookie check first
-            const hasCookie = await this.hasPoeSession();
-            if (!hasCookie) {
-                return { loggedIn: false, cookiePresent: false, accountName: null };
-            }
-            
-            // If we have a cookie AND we've successfully fetched history in the last 30 minutes,
-            // trust that the session is valid (avoid fragile trade page checks)
-            const recentSuccessThreshold = 30 * 60 * 1000; // 30 minutes
-            const hasRecentSuccess = this.lastHistoryFetchAt > 0 && 
-                                    (Date.now() - this.lastHistoryFetchAt) < recentSuccessThreshold;
-            
-            if (hasRecentSuccess) {
-                return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            }
-            
-            // For stale/new sessions, verify by checking if we can access the trade page.
-            // We intentionally probe the /trade frontend (instead of the history API)
-            // so this check never consumes merchant-history rate limit budget.
-            try {
-                const cookies = await session.defaultSession.cookies.get({ domain: 'pathofexile.com' });
-                const cookieStr = cookies.map((c: any) => `${c.name}=${c.value}`).join('; ');
-                const probePaths = ['/trade', '/trade2'];
-                for (const path of probePaths) {
-                    const response = await fetch(`https://www.pathofexile.com${path}`, {
-                        method: 'GET',
-                        headers: {
-                            ...(cookieStr ? { 'Cookie': cookieStr } : {}),
-                            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-                        },
-                        redirect: 'manual' // Don't follow redirects
-                    });
-                
-                    // If we get 200, we're logged in. If 302/redirect, we need to login
-                    if (response.status === 200) {
-                        return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-                    }
-
-                    if (response.status === 302 || response.status === 401) {
-                        break; // Definitive redirect to login – no need to probe other paths
-                    }
-                }
-
-                return { loggedIn: false, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            } catch (e) {
-                console.warn('[Session] Failed to verify login status:', e);
-                // If verification fails but we have a cookie, optimistically assume logged in
-                // (The actual history fetch will fail gracefully if session is truly invalid)
-                return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            }
+            const cookiePresent = await this.hasPoeSession();
+            return { loggedIn: cookiePresent, cookiePresent, accountName: cookiePresent ? this.poeAccountName : null };
         });
 
-        ipcMain.handle('poe-login', async () => {
-            // If we have a CONFIRMED recent session, treat click as "manage / logout" action -> still open window.
-            // If only a cookie is present but unconfirmed, we also open the login window to finish auth.
-            const r = await this.openPoeLoginWindow();
-            // If login was successful, set a timestamp so poe-get-session immediately recognizes it
-            if (r.loggedIn) {
-                this.lastHistoryFetchAt = Date.now() - 60000; // Set to 1min ago so session is confirmed
-            }
-            return r;
-        });
+        ipcMain.handle('poe-login', () => this.openPoeLoginWindow());
 
         ipcMain.handle('poe-fetch-history', async (_e, league: string) => {
             // Rate limiter handles ALL timing - no manual interval checks
             const targetLeague = (typeof league === 'string' && league.trim()) ? league.trim() : this.merchantHistoryLeague;
             const { ok, status, data, headers, error, rateLimited, retryAfter, leagueEnded } = await this.fetchPoeHistory(targetLeague);
             
-            // Only update lastFetchAt on successful requests
-            if (ok) {
-                this.lastHistoryFetchAt = Date.now();
-            }
-            
-            // Reset session state on 401 (expired/invalid session)
-            if (status === 401) {
-                this.lastHistoryFetchAt = 0;
-                this.poeAccountName = null;
-                console.log('[Main] Session expired (401) - reset session state');
-            }
+            if (status === 401) this.poeAccountName = null;
 
             if (targetLeague && targetLeague !== this.merchantHistoryLeague) {
                 this.merchantHistoryLeague = targetLeague;
@@ -3458,7 +3472,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                 retryAfter,
                 leagueEnded,
                 accountName: this.poeAccountName, 
-                lastFetchAt: this.lastHistoryFetchAt,
+                lastFetchAt: ok ? Date.now() : 0,
                 league: targetLeague
             };
         });

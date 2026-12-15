@@ -9,7 +9,9 @@
  */
 
 import { historyState } from './historyData';
-import { renderVirtualHistoryList, resetVirtualHistoryList } from './historyVirtualScroll';
+import { historyVisible } from './historyView';
+import { normalizeCurrency, escapeHtml } from '../utils';
+import { renderVirtualHistoryList } from './historyVirtualScroll';
 
 declare global {
   interface Window {
@@ -52,19 +54,19 @@ export function toRelativeTime(ts: number | string): string {
 export function renderHistoryList(renderDetailCallback: (idx: number) => void): void {
   const histList = document.getElementById("historyList");
   if (!histList) return;
+  if (!histList.hasAttribute('tabindex')) {
+    histList.setAttribute('tabindex', '0');
+  }
+  
   // Update trade count
   const cntEl = document.getElementById("historyTradeCount");
   if (cntEl) {
     const totalCount = (historyState.store?.entries || []).length;
-    const nextText = totalCount ? `${totalCount} trades` : "";
-    if ((cntEl as HTMLElement).textContent !== nextText) {
-      (cntEl as HTMLElement).textContent = nextText;
-    }
+    (cntEl as HTMLElement).textContent = totalCount ? `${totalCount} trades` : "";
   }
   
   // Show empty state if no items
   if (!historyState.items || historyState.items.length === 0) {
-    resetVirtualHistoryList();
     (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">No history found.</div>';
     return;
   }

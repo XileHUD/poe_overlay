@@ -4,7 +4,7 @@
  */
 
 import { normalizeCurrency, escapeHtml } from "../utils";
-import { canonicalTs, type HistoryEntryRaw, type HistoryState } from "./historyData";
+import type { HistoryEntryRaw, HistoryState } from "./historyData";
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -277,7 +277,27 @@ export function renderHistoryActiveFilters(
         const el = document.getElementById('histTimeframe');
         if (el) (el as HTMLSelectElement).value = 'all';
       }
+      try {
+        const allEntries = (state.store?.entries || []).slice().reverse();
+        state.items = applySort(applyFilters(allEntries, state.filters), state.sort);
+        if (!state.items || state.items.length === 0) {
+          state.selectedIndex = 0;
+        } else if (state.selectedIndex >= state.items.length) {
+          state.selectedIndex = Math.max(0, state.items.length - 1);
+        }
+      } catch (err) {
+        console.warn('[History] Failed to recompute filters after chip clear:', err);
+      }
+
       refreshList();
+      // Re-render chips so cleared filters disappear immediately
+      setTimeout(() => {
+        try {
+          renderHistoryActiveFilters(state, isVisible, refreshList);
+        } catch (err) {
+          console.warn('[History] Failed to refresh filter chips:', err);
+        }
+      }, 0);
     });
   });
 }
@@ -290,9 +310,6 @@ export function applyFilters(list: HistoryEntryRaw[], filters: HistoryState['fil
   const cur = normalizeCurrency(filters.cur || "");
   const catSel = filters.category || "";
   const searchTerm = (search || '').trim().toLowerCase();
-  if (!min && !max && !cur && !catSel && !searchTerm && !rarity && (!timeframe || timeframe === 'all')) {
-    return list;
-  }
   const searchTokens: SearchToken[] = searchTerm
     ? searchTerm
         .split(/\s+/)
@@ -339,17 +356,26 @@ export function applyFilters(list: HistoryEntryRaw[], filters: HistoryState['fil
 
     // Timeframe filter
     if (earliest || latest !== Infinity) {
-      const t = canonicalTs(it);
-      if (t < earliest || t > latest) return false;
+      const tRaw = it?.time || it?.listedAt || it?.date || 0;
+      const t = typeof tRaw === 'number' ? (tRaw > 1e12 ? tRaw : tRaw * 1000) : Date.parse(tRaw || 0 as any);
+      if (t < earliest) return false;
+      if (t > latest) return false;
     }
-
-    if (cur && normalizeCurrency(it.price?.currency ?? it.currency ?? '') !== cur) return false;
-    if (min > 0 || max > 0) {
-      const amount = Number(it.price?.amount ?? it.amount ?? 0);
+    
+    // Currency filter (when currency is selected, filter by currency regardless of min)
+    const amount = Number(it?.price?.amount ?? it?.amount ?? 0);
+    const currency = normalizeCurrency(it?.price?.currency ?? it?.currency ?? "");
+    if (cur) {
+      // Currency selected: filter by currency
+      if (currency !== cur) return false;
+      if (min > 0 && amount < min) return false;
+      if (max > 0 && amount > max) return false;
+    } else {
+      // No currency selected ("All"): only filter by amount bounds if set
       if (min > 0 && amount < min) return false;
       if (max > 0 && amount > max) return false;
     }
-
+    
     // Category filter
     if (catSel) {
       const item = it?.item || {};
@@ -476,26 +502,85 @@ export function applyFilters(list: HistoryEntryRaw[], filters: HistoryState['fil
  * Apply current sort mode to history list
  */
 export function applySort(list: HistoryEntryRaw[], sortMode: string): HistoryEntryRaw[] {
-  const mode = sortMode || 'newest';
-  const priceSort = /^(divine|exalted|annul)-(asc|desc)$/.exec(mode);
-  if (!priceSort && mode !== 'newest' && mode !== 'oldest') return list.slice();
-
-  // Parse each timestamp and price once. Unpriced rows follow the chosen
-  // currency in descending time order. Stable sorting preserves ties.
-  const direction = priceSort?.[2] === 'asc' || mode === 'oldest' ? 1 : -1;
-  const rows = list.map(entry => {
-    let amount: number | undefined;
-    if (priceSort && normalizeCurrency(entry.price?.currency ?? entry.currency ?? '') === priceSort[1]) {
-      const value = Number(entry.price?.amount ?? entry.amount);
-      if (Number.isFinite(value)) amount = value;
+  const mode = sortMode || "newest";
+  
+  const byTime = (r: any) => {
+    const t = r?.time || r?.listedAt || r?.date || 0;
+    try {
+      return typeof t === "number" ? (t > 1e12 ? t : t * 1000) : Date.parse(t);
+    } catch {
+      return 0;
     }
-    return { entry, time: canonicalTs(entry), amount };
-  });
-  rows.sort((a, b) => {
-    if (a.amount !== undefined && b.amount !== undefined) return direction * (a.amount - b.amount);
-    if (a.amount !== undefined) return -1;
-    if (b.amount !== undefined) return 1;
-    return mode === 'oldest' ? a.time - b.time : b.time - a.time;
-  });
-  return rows.map(row => row.entry);
+  };
+  
+  const byAmt = (r: any, wantCur: string) => {
+    const cur = normalizeCurrency(r?.price?.currency ?? r?.currency ?? "");
+    if (cur !== wantCur) return null;
+    const a = Number(r?.price?.amount ?? r?.amount ?? NaN);
+    return isFinite(a) ? a : null;
+  };
+  
+  const copy = list.slice();
+  
+  if (mode === "newest") {
+    copy.sort((a, b) => (byTime(b as any) - byTime(a as any)) as number);
+  } else if (mode === "oldest") {
+    copy.sort((a, b) => (byTime(a as any) - byTime(b as any)) as number);
+  } else if (mode === "divine-desc") {
+    copy.sort((a, b) => {
+      const av = byAmt(a as any, "divine");
+      const bv = byAmt(b as any, "divine");
+      if (av == null && bv == null) return (byTime(b as any) - byTime(a as any)) as number;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (bv as number) - (av as number);
+    });
+  } else if (mode === "divine-asc") {
+    copy.sort((a, b) => {
+      const av = byAmt(a as any, "divine");
+      const bv = byAmt(b as any, "divine");
+      if (av == null && bv == null) return (byTime(b as any) - byTime(a as any)) as number;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (av as number) - (bv as number);
+    });
+  } else if (mode === "exalted-desc") {
+    copy.sort((a, b) => {
+      const av = byAmt(a as any, "exalted");
+      const bv = byAmt(b as any, "exalted");
+      if (av == null && bv == null) return (byTime(b as any) - byTime(a as any)) as number;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (bv as number) - (av as number);
+    });
+  } else if (mode === "exalted-asc") {
+    copy.sort((a, b) => {
+      const av = byAmt(a as any, "exalted");
+      const bv = byAmt(b as any, "exalted");
+      if (av == null && bv == null) return (byTime(b as any) - byTime(a as any)) as number;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (av as number) - (bv as number);
+    });
+  } else if (mode === "annul-desc") {
+    copy.sort((a, b) => {
+      const av = byAmt(a as any, "annul");
+      const bv = byAmt(b as any, "annul");
+      if (av == null && bv == null) return (byTime(b as any) - byTime(a as any)) as number;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (bv as number) - (av as number);
+    });
+  } else if (mode === "annul-asc") {
+    copy.sort((a, b) => {
+      const av = byAmt(a as any, "annul");
+      const bv = byAmt(b as any, "annul");
+      if (av == null && bv == null) return (byTime(b as any) - byTime(a as any)) as number;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return (av as number) - (bv as number);
+    });
+  }
+  
+  return copy;
 }

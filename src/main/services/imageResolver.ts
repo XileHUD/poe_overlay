@@ -33,7 +33,7 @@ export function createBundledImageResolver(getDataDir: () => string, getVersion:
     if (!name || name.includes(':') || name.split('/').includes('..')) return null;
 
     if (!manifest) {
-      const indexFile = path.join(root, '..', 'image-index.json');
+      const indexFile = path.join(root, 'image-index.json');
       manifest = {};
       if (fs.existsSync(indexFile)) {
         try {

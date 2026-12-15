@@ -5,11 +5,13 @@ export type CardGrid<T> = { grid: HTMLElement; items: T[] };
 export function fillCardGrids<T>(
   groups: CardGrid<T>[],
   renderCard: (item: T) => HTMLElement,
-  bindImages: (cards: DocumentFragment) => void
+  bindImages: (cards: DocumentFragment) => void,
+  isActive?: () => boolean
 ): void {
   let group = 0;
   let index = 0;
   function append(limit: number) {
+    if (isActive && !isActive()) return;
     const deadline = performance.now() + 5;
     let count = 0;
     while (group < groups.length && count < limit) {

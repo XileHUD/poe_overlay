@@ -859,16 +859,37 @@ export function registerDataIpc(deps: DataIpcDeps) {
 
   try { ipcMain.removeHandler('get-poe1-gem-detail'); } catch {}
   ipcMain.handle('get-poe1-gem-detail', async (_event, gemSlug: string) => {
+    const cache = jsonCache;
+    let detailPath: string | undefined;
     try {
-      const detailPath = toDataPath('items', 'gems', 'details', `${gemSlug}.json`);
+      detailPath = toDataPath('items', 'gems', 'details', `${gemSlug}.json`);
+      // Prefer individual files in development, custom folders and overrides.
+      // Only a missing file should fall through to a packaged group.
       try {
-        return await jsonCache.get(detailPath);
+        return await cache.get(detailPath);
       } catch (err: any) {
-        const error = err?.code === 'ENOENT' ? 'not_found' : err?.message || 'unknown_error';
-        return { error, filePath: detailPath };
+        if (err?.code !== 'ENOENT' || !/^[a-z]/i.test(gemSlug)) throw err;
       }
+      const key = gemSlug.toLowerCase();
+      const groupPath = path.join(path.dirname(detailPath), 'by-letter', key[0] + '.json');
+      const group = await cache.get<Record<string, unknown>>(groupPath);
+      if (Object.hasOwn(group, key)) return group[key];
+      return { error: 'not_found', filePath: detailPath };
     } catch (e: any) {
-      return { error: e?.message || 'unknown_error' };
+      const error = e?.code === 'ENOENT' ? 'not_found' : e?.message || 'unknown_error';
+      return { error, filePath: detailPath };
     }
   });
+
+  // Clipboard lookups use the panel's lazy loader, including its reload handling.
+  return {
+    async hasPoe1Currency(name: string): Promise<boolean> {
+      if (overlayVersion !== 'poe1' || !name) return false;
+      const catalog = await loadPoe1Currency();
+      const key = name.toLowerCase();
+      return Array.isArray(catalog?.items) && catalog.items.some(
+        (item: { name?: string }) => typeof item?.name === 'string' && item.name.toLowerCase() === key
+      );
+    }
+  };
 }

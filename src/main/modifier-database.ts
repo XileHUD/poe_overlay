@@ -1,3 +1,4 @@
+import { POE2_ESSENCES, POE2_CORRUPTIONS, POE2_AUGMENTS } from '../shared/poe2Domains.js';
 import * as path from 'path';
 import { promises as fsp } from 'fs';
 import { getVirtualCategories, type OverlayGameVersion } from './config/modifierVersionConfig.js';
@@ -543,7 +544,7 @@ export class ModifierDatabase {
                     return this.formatModifierData(data);
                 }
                 console.log('Essence file not found, falling back to live aggregation');
-                return this.getDomainAggregated('essence');
+                return this.getMultiDomainAggregated(POE2_ESSENCES);
             }
             if (norm === 'CORRUPTED') {
                 console.log('Loading pre-generated Corrupted aggregate');
@@ -552,7 +553,7 @@ export class ModifierDatabase {
                     return this.formatModifierData(data);
                 }
                 console.log('Corrupted file not found, falling back to live aggregation');
-                return this.getDomainAggregated('corrupted');
+                return this.getMultiDomainAggregated(POE2_CORRUPTIONS);
             }
             if (norm === 'SOCKETABLE' || norm === 'SOCKETABLES' || norm === 'AUGMENT' || norm === 'AUGMENTS') {
                 console.log('Loading pre-generated Socketable aggregate');
@@ -561,7 +562,7 @@ export class ModifierDatabase {
                     return this.formatModifierData(data);
                 }
                 console.log('Socketable file not found, falling back to live aggregation');
-                return this.getDomainAggregated('socketable');
+                return this.getMultiDomainAggregated(POE2_AUGMENTS);
             }
         }
 

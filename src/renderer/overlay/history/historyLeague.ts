@@ -1,6 +1,5 @@
 import { historyState } from './historyData';
 import { historyVisible } from './historyView';
-import { sendHistoryToPopout } from './historyPopout';
 
 export type LeagueSource = 'auto' | 'manual';
 
@@ -216,7 +215,6 @@ function resetHistoryStoreForLeagueChange(): void {
   historyState.lastRefreshAt = 0;
   historyState.remoteLastFetchAt = 0;
   historyState.rateLimitUntil = 0;
-  void sendHistoryToPopout(historyState);
 }
 
 function buildPromptMessage(reason: LeaguePromptReason, opts?: { previousLeague?: string; newLeague?: string; message?: string }): string {
