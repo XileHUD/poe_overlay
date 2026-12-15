@@ -14,12 +14,13 @@ export interface DataIpcDeps {
   getUserConfigDir(): string; // for persistence of data dir selection
   getOverlayVersion(): OverlayVersion;
   validateDataDir?(dirPath: string): { valid: boolean; reason?: string };
+  invalidateDataDir?(): void;
 }
 
 export function registerDataIpc(deps: DataIpcDeps) {
   const { modifierDatabase } = deps;
 
-  const jsonCache = new JsonCache();
+  let jsonCache = new JsonCache();
   
   // Only set file cache if modifierDatabase exists (in leveling-only mode, it may be null)
   if (modifierDatabase) {
@@ -27,7 +28,7 @@ export function registerDataIpc(deps: DataIpcDeps) {
   }
 
   const cacheInvalidators = new Map<string, () => void>();
-  const preloadTasks: Array<() => Promise<void>> = [];
+  const simpleInflight = new Map<string, Promise<any>>();
   const overlayVersion = deps.getOverlayVersion();
 
   const toDataPath = (...segments: string[]) => path.join(deps.getDataDir(), ...segments);
@@ -43,10 +44,9 @@ export function registerDataIpc(deps: DataIpcDeps) {
     }
   };
 
-  const loadJsonSafe = async <T>(...segments: string[]) => {
-    const filePath = toDataPath(...segments);
+  const loadJsonFromFile = async <T>(filePath: string, cache: JsonCache = jsonCache) => {
     try {
-      const data = await jsonCache.get<T>(filePath);
+      const data = await cache.get<T>(filePath);
       return { ok: true as const, data };
     } catch (err: any) {
       const code = err?.code === 'ENOENT' ? 'not_found' : err?.message || 'unknown_error';
@@ -54,9 +54,14 @@ export function registerDataIpc(deps: DataIpcDeps) {
     }
   };
 
+  const loadJsonSafe = async <T>(...segments: string[]) => {
+    return loadJsonFromFile<T>(toDataPath(...segments), jsonCache);
+  };
+
   const createCachedLoader = <T>(cacheKey: string, factory: () => Promise<T | { error: string; filePath?: string }>) => {
     let cache: (T | { error: string; filePath?: string }) | undefined;
     let inflight: Promise<T | { error: string; filePath?: string }> | null = null;
+    let generation = 0;
 
     const load = async () => {
       if (typeof cache !== 'undefined') {
@@ -66,48 +71,35 @@ export function registerDataIpc(deps: DataIpcDeps) {
         return inflight;
       }
 
-      inflight = (async () => {
-        try {
-          const result = await factory();
-          cache = result;
-          return result;
-        } catch (err: any) {
-          const error = err?.message || 'unknown_error';
-          cache = { error };
-          return cache;
-        } finally {
-          inflight = null;
-        }
-      })();
-
-      return inflight;
+      const loadGeneration = generation;
+      const request = factory().catch((err: any) => ({ error: err?.message || 'unknown_error' }));
+      inflight = request;
+      try {
+        const result = await request;
+        if (generation === loadGeneration) cache = result;
+        return result;
+      } finally {
+        if (inflight === request) inflight = null;
+      }
     };
 
     cacheInvalidators.set(cacheKey, () => {
+      generation++;
       cache = undefined;
+      inflight = null;
     });
 
     return load;
   };
 
-  const queuePreload = (name: string, loader: () => Promise<void>) => {
-    preloadTasks.push(async () => {
-      try {
-        await loader();
-      } catch (err) {
-        console.warn(`[DataIPC] preload ${name} failed`, err);
-      }
-    });
-  };
-
-  const runPreloadTasks = async () => {
-    for (const task of preloadTasks) {
-      await task();
-    }
-  };
-
   const invalidateCaches = () => {
+    deps.invalidateDataDir?.();
+    simpleInflight.clear();
     jsonCache.clear();
+    jsonCache = new JsonCache();
+    if (modifierDatabase) {
+      modifierDatabase.setFileCache?.(jsonCache);
+    }
     for (const [key, clear] of cacheInvalidators.entries()) {
       try {
         clear();
@@ -159,8 +151,7 @@ export function registerDataIpc(deps: DataIpcDeps) {
       if (!validation.valid) {
         return { ok: false, error: validation.reason || 'invalid_path' };
       }
-      (modifierDatabase as any).setDataPath?.(dirPath);
-      (modifierDatabase as any).reload?.();
+      modifierDatabase?.setDataPath(dirPath);
       // persist
       try {
         const cfgDir = deps.getUserConfigDir();
@@ -184,7 +175,7 @@ export function registerDataIpc(deps: DataIpcDeps) {
         fs.writeFileSync(cfgPath, JSON.stringify(nextConfig, null, 2));
       } catch {}
       invalidateCaches();
-      await runPreloadTasks();
+      await modifierDatabase?.reload();
       return { ok: true, dataDir: dirPath };
     }
     return { ok: false, error: 'invalid_path' };
@@ -192,9 +183,8 @@ export function registerDataIpc(deps: DataIpcDeps) {
 
   ipcMain.handle('reload-data', async () => {
     try {
-      (modifierDatabase as any).reload?.();
       invalidateCaches();
-      await runPreloadTasks();
+      await modifierDatabase?.reload();
       return { ok: true };
     } catch (e: any) {
       return { ok: false, error: e?.message || 'reload_failed' };
@@ -206,51 +196,59 @@ export function registerDataIpc(deps: DataIpcDeps) {
   });
 
   // Generic helper to reduce repetition for static JSON catalogs
-  function simpleJsonHandler(channel: string, fileName: string, options?: { cache?: boolean; preload?: boolean; cacheKey?: string }) {
+  function simpleJsonHandler(channel: string, fileName: string, options?: { cache?: boolean; cacheKey?: string }) {
     try { ipcMain.removeHandler(channel); } catch {}
 
     const useCache = Boolean(options?.cache);
     const cacheKey = options?.cacheKey || channel;
     let cachedValue: any;
     let hasCache = false;
+    let generation = 0;
 
-    const filePath = toDataPath(fileName);
-
-    const loadFromDisk = async (force = false) => {
-      try {
-        cachedValue = await jsonCache.get(filePath, { force });
-      } catch (err: any) {
-        const errorCode = err?.code === 'ENOENT' ? 'not_found' : err?.message || 'unknown_error';
-        cachedValue = { error: errorCode, filePath };
+    const loadFromDisk = (force = false) => {
+      const filePath = toDataPath(fileName);
+      const inflightKey = `${useCache ? 'cached' : 'fresh'}:${filePath}`;
+      const existing = simpleInflight.get(inflightKey);
+      if (existing) {
+        return existing;
       }
-      hasCache = true;
-      return cachedValue;
+
+      const loadGeneration = generation;
+      const activeJsonCache = jsonCache;
+      const request = activeJsonCache.get(filePath, { force }).catch((err: any) => ({
+        error: err?.code === 'ENOENT' ? 'not_found' : err?.message || 'unknown_error',
+        filePath
+      })).then(value => {
+        if (useCache && generation === loadGeneration) {
+          cachedValue = value;
+          hasCache = true;
+        } else if (!useCache) {
+          activeJsonCache.clear(filePath);
+        }
+        return value;
+      }).finally(() => {
+        if (simpleInflight.get(inflightKey) === request) simpleInflight.delete(inflightKey);
+      });
+
+      simpleInflight.set(inflightKey, request);
+      return request;
     };
 
     const clearCache = () => {
+      generation++;
       cachedValue = undefined;
       hasCache = false;
-      jsonCache.clear(filePath);
     };
 
-    if (useCache) {
-      cacheInvalidators.set(cacheKey, clearCache);
-    }
-
-    if (options?.preload) {
-      queuePreload(cacheKey, async () => {
-        clearCache();
-        await loadFromDisk(true);
-      });
-    }
+    cacheInvalidators.set(cacheKey, clearCache);
 
     ipcMain.handle(channel, async () => {
       try {
         if (useCache) {
-          if (!hasCache) {
-            await loadFromDisk();
+          if (hasCache) {
+            return cachedValue;
           }
-          return cachedValue;
+          return await loadFromDisk(false);
         }
         return await loadFromDisk(true);
       } catch (e: any) {
@@ -269,7 +267,6 @@ export function registerDataIpc(deps: DataIpcDeps) {
   simpleJsonHandler('get-keywords', 'Keywords.json');
   simpleJsonHandler('get-uniques', 'Uniques.json', {
     cache: true,
-    preload: overlayVersion === 'poe2',
     cacheKey: `${overlayVersion}:globalUniques`
   });
   simpleJsonHandler('get-omens', 'Omens.json');
@@ -280,7 +277,6 @@ export function registerDataIpc(deps: DataIpcDeps) {
   simpleJsonHandler('get-gems', 'Gems.json');
   simpleJsonHandler('get-bases', 'Bases.json', {
     cache: true,
-    preload: overlayVersion === 'poe2',
     cacheKey: `${overlayVersion}:globalBases`
   });
 
@@ -581,6 +577,7 @@ export function registerDataIpc(deps: DataIpcDeps) {
   });
 
   const loadPoe1AscendancyNotables = createCachedLoader('poe1:ascendancyNotables', async () => {
+    const activeJsonCache = jsonCache;
     const notablesDir = toDataPath('ascendancy-notables');
     if (!fs.existsSync(notablesDir)) {
       return { error: 'not_found', filePath: notablesDir };
@@ -599,7 +596,7 @@ export function registerDataIpc(deps: DataIpcDeps) {
     const files = (await fsp.readdir(notablesDir)).filter(file => file.toLowerCase().endsWith('.json'));
     for (const file of files) {
       try {
-        const fileResult = await loadJsonSafe<any>('ascendancy-notables', file);
+        const fileResult = await loadJsonFromFile<any>(path.join(notablesDir, file), activeJsonCache);
         if (!fileResult.ok) {
           if (fileResult.error !== 'not_found') {
             console.warn('[DataHandlers] Failed to load PoE1 Ascendancy Notables file:', file, fileResult.error);
@@ -628,6 +625,7 @@ export function registerDataIpc(deps: DataIpcDeps) {
   });
 
   const loadPoe1Anointments = createCachedLoader('poe1:anointments', async () => {
+    const activeJsonCache = jsonCache;
     const dataDir = deps.getDataDir();
 
     const tryResolveBaseDir = (): string => {
@@ -643,7 +641,7 @@ export function registerDataIpc(deps: DataIpcDeps) {
     const loadFile = async (fileName: string) => {
       const filePath = path.join(baseDir, fileName);
       try {
-        return await jsonCache.get(filePath);
+        return await activeJsonCache.get(filePath);
       } catch (err: any) {
         const error = err?.code === 'ENOENT' ? 'not_found' : err?.message || 'unknown_error';
         return { error, filePath };
@@ -714,25 +712,6 @@ export function registerDataIpc(deps: DataIpcDeps) {
       genesisTree
     };
   });
-
-  if (overlayVersion === 'poe1') {
-    queuePreload('poe1:uniques', async () => { await loadPoe1Uniques(); });
-    queuePreload('poe1:bases', async () => { await loadPoe1Bases(); });
-    queuePreload('poe1:essences', async () => { await loadPoe1Essences(); });
-    queuePreload('poe1:embers', async () => { await loadPoe1Embers(); });
-    queuePreload('poe1:fossils', async () => { await loadPoe1Fossils(); });
-    queuePreload('poe1:currency', async () => { await loadPoe1Currency(); });
-    queuePreload('poe1:scarabs', async () => { await loadPoe1Scarabs(); });
-    queuePreload('poe1:horticrafting', async () => { await loadPoe1Horticrafting(); });
-    queuePreload('poe1:bestiary', async () => { await loadPoe1Bestiary(); });
-    queuePreload('poe1:runegrafts', async () => { await loadPoe1Runegrafts(); });
-    queuePreload('poe1:divinationCards', async () => { await loadPoe1DivinationCards(); });
-    queuePreload('poe1:tattoos', async () => { await loadPoe1Tattoos(); });
-    queuePreload('poe1:anointments', async () => { await loadPoe1Anointments(); });
-    queuePreload('poe1:gems', async () => { await loadPoe1Gems(); });
-    queuePreload('poe1:ascendancyNotables', async () => { await loadPoe1AscendancyNotables(); });
-    queuePreload('poe1:keepers', async () => { await loadPoe1Keepers(); });
-  }
 
   try { ipcMain.removeHandler('get-poe1-uniques'); } catch {}
   ipcMain.handle('get-poe1-uniques', async () => {
@@ -880,18 +859,37 @@ export function registerDataIpc(deps: DataIpcDeps) {
 
   try { ipcMain.removeHandler('get-poe1-gem-detail'); } catch {}
   ipcMain.handle('get-poe1-gem-detail', async (_event, gemSlug: string) => {
+    const cache = jsonCache;
+    let detailPath: string | undefined;
     try {
-      const detailPath = toDataPath('items', 'gems', 'details', `${gemSlug}.json`);
+      detailPath = toDataPath('items', 'gems', 'details', `${gemSlug}.json`);
+      // Prefer individual files in development, custom folders and overrides.
+      // Only a missing file should fall through to a packaged group.
       try {
-        return await jsonCache.get(detailPath);
+        return await cache.get(detailPath);
       } catch (err: any) {
-        const error = err?.code === 'ENOENT' ? 'not_found' : err?.message || 'unknown_error';
-        return { error, filePath: detailPath };
+        if (err?.code !== 'ENOENT' || !/^[a-z]/i.test(gemSlug)) throw err;
       }
+      const key = gemSlug.toLowerCase();
+      const groupPath = path.join(path.dirname(detailPath), 'by-letter', key[0] + '.json');
+      const group = await cache.get<Record<string, unknown>>(groupPath);
+      if (Object.hasOwn(group, key)) return group[key];
+      return { error: 'not_found', filePath: detailPath };
     } catch (e: any) {
-      return { error: e?.message || 'unknown_error' };
+      const error = e?.code === 'ENOENT' ? 'not_found' : e?.message || 'unknown_error';
+      return { error, filePath: detailPath };
     }
   });
 
-  void runPreloadTasks();
+  // Clipboard lookups use the panel's lazy loader, including its reload handling.
+  return {
+    async hasPoe1Currency(name: string): Promise<boolean> {
+      if (overlayVersion !== 'poe1' || !name) return false;
+      const catalog = await loadPoe1Currency();
+      const key = name.toLowerCase();
+      return Array.isArray(catalog?.items) && catalog.items.some(
+        (item: { name?: string }) => typeof item?.name === 'string' && item.name.toLowerCase() === key
+      );
+    }
+  };
 }

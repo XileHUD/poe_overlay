@@ -1461,7 +1461,7 @@
     function renderAugments(list){ if (window.OverlayAugments && window.OverlayAugments.render) { try { return window.OverlayAugments.render(list); } catch {} } }
     async function showOmens(){ if (window.OverlayOmens && window.OverlayOmens.show) { try { return await window.OverlayOmens.show(); } catch {} } }
     function renderOmens(list){ if (window.OverlayOmens && window.OverlayOmens.render) { try { return window.OverlayOmens.render(list); } catch {} } }
-    async function showCurrency(){ if (window.OverlayCurrency && window.OverlayCurrency.show) { try { return await window.OverlayCurrency.show(); } catch {} } }
+    async function showCurrency(initialSearch){ if (window.OverlayCurrency && window.OverlayCurrency.show) { try { return await window.OverlayCurrency.show(initialSearch); } catch {} } }
     function renderCurrency(list){ if (window.OverlayCurrency && window.OverlayCurrency.render) { try { return window.OverlayCurrency.render(list); } catch {} } }
     // Uniques, Bases, Glossar (version-aware)
     async function showUniques(){ 
@@ -1509,9 +1509,9 @@
     async function showPoe1Runegrafts(){ if (window.OverlayPoe1Runegrafts && window.OverlayPoe1Runegrafts.show) { try { return await window.OverlayPoe1Runegrafts.show(); } catch {} } }
     async function showPoe1Horticrafting(){ if (window.OverlayPoe1Horticrafting && window.OverlayPoe1Horticrafting.show) { try { return await window.OverlayPoe1Horticrafting.show(); } catch {} } }
     async function showPoe1Bestiary(){ if (window.OverlayPoe1Bestiary && window.OverlayPoe1Bestiary.show) { try { return await window.OverlayPoe1Bestiary.show(); } catch {} } }
-    async function showPoe1Scarabs(){ if (window.OverlayPoe1Scarabs && window.OverlayPoe1Scarabs.show) { try { return await window.OverlayPoe1Scarabs.show(); } catch {} } }
+    async function showPoe1Scarabs(initialSearch){ if (window.OverlayPoe1Scarabs && window.OverlayPoe1Scarabs.show) { try { return await window.OverlayPoe1Scarabs.show(initialSearch); } catch {} } }
     function renderPoe1Scarabs(list){ if (window.OverlayPoe1Scarabs && window.OverlayPoe1Scarabs.render) { try { return window.OverlayPoe1Scarabs.render(list); } catch {} } }
-    async function showPoe1Currency(){ if (window.OverlayPoe1Currency && window.OverlayPoe1Currency.show) { try { return await window.OverlayPoe1Currency.show(); } catch {} } }
+    async function showPoe1Currency(initialSearch){ if (window.OverlayPoe1Currency && window.OverlayPoe1Currency.show) { try { return await window.OverlayPoe1Currency.show(initialSearch); } catch {} } }
     function renderPoe1Currency(list){ if (window.OverlayPoe1Currency && window.OverlayPoe1Currency.render) { try { return window.OverlayPoe1Currency.render(list); } catch {} } }
     async function showPoe1Essences(){ if (window.OverlayPoe1Essences && window.OverlayPoe1Essences.show) { try { return await window.OverlayPoe1Essences.show(); } catch {} } }
     function renderPoe1Essences(list){ if (window.OverlayPoe1Essences && window.OverlayPoe1Essences.render) { try { return window.OverlayPoe1Essences.render(list); } catch {} } }
@@ -2965,8 +2965,6 @@
             applyOverlayVersionMode(modeToApply);
             pendingOverlayVersionMode = null;
 
-            // Notify main process that overlay is ready (this will trigger pinned state sync)
-            try { window.electronAPI?.overlayReady?.(); } catch {}
             setTimeout(()=>{ try { triggerStartupUpdateCheck(); } catch {} }, 1200);
             
             // Font size management - robust scaling for all inline px fonts
@@ -3164,8 +3162,12 @@
                 window.electronAPI.onItemData(async (data) => {
                     try {
                         if (!data || !data.item) return;
-                        // Always start from a clean state
+                        // A late manual category load must not replace a newer copied item.
+                        const request = ++categoryRequest;
+                        switchCategoryLocked = false;
+                        lastSwitchedCategory = '';
                         closeAllMenus();
+                        closeCategoryMenu();
 
                         const item = data.item || {};
                         const rarity = (item.rarity || '').toLowerCase();
@@ -3189,13 +3191,14 @@
                         });
 
                         // Small helper: prepare crafting view and run a show() with a couple retries
-                        const prepareCrafting = (headerTitle, tabId = 'craftingTab') => {
+                        const prepareCrafting = (headerTitle, tabId = 'craftingTab', actionTitle = headerTitle) => {
                             setActiveTab(tabId);
                             setView('crafting');
                             setHeader(headerTitle || '');
-                            recordHeaderAction(headerTitle || '');
+                            recordHeaderAction(actionTitle || '');
                         };
                         const retryShow = (readyFn, runFn, attempts = 3) => {
+                            if (request !== categoryRequest) return;
                             if (readyFn()) { try { runFn(); } catch {} return; }
                             if (attempts <= 0) return;
                             setTimeout(() => retryShow(readyFn, runFn, attempts - 1), 120);
@@ -3203,37 +3206,33 @@
 
                         const normalizedCategory = String(category || '').toLowerCase();
                         const itemClass = (item.itemClass || '').toLowerCase();
-                        const isEssence = normalizedCategory === 'essences' ||
-                                           (!normalizedCategory && itemClass.includes('stackable currency') &&
-                                            (/essence/i.test(name) || /essence/i.test(baseType) || /essences?/i.test(blob)));
-                        const isOmen = /omen/i.test(blob);
-                        const isCatalyst = /catalyst/i.test(blob);
-                        // AUGMENTs exclude Waystones now; handle Waystones separately so they stay in Modifiers
-                        const isAUGMENT = /AUGMENT|AUGMENTs/i.test(blob);
-                        const isWaystone = /waystone|waystones/i.test(blob) || /^Waystones?_?/i.test(category || '');
-                        // Fix: Liquid Emotions detection - check category first, then fallback to name/baseType containing "liquid"
-                        const isEmotion = normalizedCategory === 'liquid_emotions' || /liquid/i.test(name) || /liquid/i.test(baseType);
-                        // Fix: Gems should route to Character > Gems - use itemClass instead of text matching to avoid false positives with "spirit" in rare item names
-                        const isGem = itemClass.includes('skill gem') || itemClass.includes('spirit gem') || itemClass.includes('uncut spirit gem') || itemClass.includes('support gem');
+                        // Prefer the parsed class. A rare item's name can contain words
+                        // such as Omen, Ember or Augment without changing its item type.
                         const isPoe1Mode = overlayVersionMode === 'poe1';
-                        const isPoe1Scarabs = isPoe1Mode && (normalizedCategory === 'scarabs' || /scarab/i.test(blob));
-                        const isPoe1Fossils = isPoe1Mode && (normalizedCategory === 'fossils' || /fossil/i.test(blob));
-                        const isPoe1Runegrafts = isPoe1Mode && (normalizedCategory === 'runegrafts' || /runegraft/i.test(blob));
-                        const isPoe1Horticrafting = isPoe1Mode && (normalizedCategory === 'horticrafting' || /crystallised lifeforce|lifeforce/i.test(blob) || /horticrafting/i.test(blob));
-                        // Beast detection: Stackable Currency + typical beast name patterns (Farric/Fenumal/Saqawine/Craicic + creature type)
-                        const isPoe1Bestiary = isPoe1Mode && itemClass.includes('stackable currency') && /\b(farric|fenumal|saqawine|craicic)\s+/i.test(baseType);
-                        const isPoe1Allflames = isPoe1Mode && (normalizedCategory === 'embers' || /allflame|ember/i.test(blob));
-                        const isPoe1Essence = isPoe1Mode && isEssence;
-                        // Oil detection: Silver Oil, Golden Oil, etc. - route to Anointments
-                        const isPoe1Oil = isPoe1Mode && (normalizedCategory === 'annoints' || /\boil\b/i.test(blob));
-                        const isPoe1Currency = isPoe1Mode && !isPoe1Scarabs && !isPoe1Fossils && !isPoe1Runegrafts && !isPoe1Horticrafting && !isPoe1Bestiary && !isPoe1Allflames && !isPoe1Essence && !isPoe1Oil && (
-                            normalizedCategory === 'currency' ||
-                            ((itemClass.includes('stackable currency') || itemClass.includes('currency')) && /orb|scroll|bauble|whetstone|chisel|fusing|jeweller|chromatic|binding|annul|mirror|regret|exalted|chaos|splinter|fragment|sextant|compass|coin|prism|catalyst|harvest|fossil|resonator|blessing|prophecy|favour|perandus|remnant|ancient/i.test(blob))
-                        );
-                        const isPoe1DivinationCard = isPoe1Mode && (normalizedCategory === 'divination_cards' || itemClass.includes('divination card') || blob.includes('divination card'));
+                        const stackable = itemClass === 'stackable currency' || normalizedCategory === 'stackable_currency';
+                        const fragment = itemClass === 'map fragments';
+                        const isEssence = normalizedCategory === 'essences';
+                        const isOmen = !isPoe1Mode && (normalizedCategory === 'omens' || itemClass === 'omen');
+                        const isCatalyst = !isPoe1Mode && normalizedCategory === 'catalysts';
+                        const isAugment = !isPoe1Mode && (normalizedCategory === 'augments' || itemClass === 'socketable');
+                        const isWaystone = /^waystones?(?:_|$)/.test(normalizedCategory) || /^waystones?$/.test(itemClass);
+                        const isEmotion = !isPoe1Mode && normalizedCategory === 'liquid_emotions';
+                        const isGem = normalizedCategory === 'gems' || /^(?:uncut )?(?:skill|spirit|support) gems?$/.test(itemClass);
+                        const threadName = [name, baseType].find(value => /\bthreads?$|^threaded /i.test(value));
+                        const isPoe1Scarabs = isPoe1Mode && (normalizedCategory === 'scarabs' || (fragment && !!threadName));
+                        const isPoe1Fossils = isPoe1Mode && (normalizedCategory === 'fossils' || (stackable && /\bfossil\b/i.test(blob)));
+                        const isPoe1Runegrafts = isPoe1Mode && normalizedCategory === 'runegrafts';
+                        const isPoe1Horticrafting = isPoe1Mode && (normalizedCategory === 'horticrafting' ||
+                            (stackable && /\blifeforce\b/i.test(blob)));
+                        const isPoe1Bestiary = isPoe1Mode && (normalizedCategory === 'bestiary' ||
+                            (stackable && /\b(farric|fenumal|saqawine|craicic)\s+/i.test(blob)));
+                        const isPoe1Allflames = isPoe1Mode && (normalizedCategory === 'embers' ||
+                            (stackable && /\ballflame ember\b/i.test(blob)));
+                        const isPoe1Oil = isPoe1Mode && normalizedCategory === 'annoints';
+                        const isPoe1DivinationCard = isPoe1Mode && (normalizedCategory === 'divination_cards' || itemClass.includes('divination card'));
                         const socketsPoe1 = Array.isArray(item?.socketsPoe1) ? item.socketsPoe1 : null;
                         const totalSocketsPoe1 = socketsPoe1 ? socketsPoe1.flat().filter(Boolean).length : 0;
-                        const voriciMenuItem = document.querySelector('#toolsMenu .tools-menu-item[data-action="poe1-vorici"]');
+                        const voriciMenuItem = isPoe1Mode && totalSocketsPoe1 > 0 && document.querySelector('#toolsMenu .tools-menu-item[data-action="poe1-vorici"]');
                         const voriciFeatureEnabled = !!voriciMenuItem && window.getComputedStyle(voriciMenuItem).display !== 'none';
                         const voriciAutoEligible = isPoe1Mode && voriciFeatureEnabled && totalSocketsPoe1 > 0;
                         const voriciSocketedItems = Array.isArray(item?.socketedItems) ? item.socketedItems : [];
@@ -3252,11 +3251,8 @@
                             console.log('Stored Vorici data for item with sockets:', totalSocketsPoe1);
                         }
 
-                        // Route checks - order matters!
-                        // Hard rule: Handle unique items first - use simple text detection like essences
-                        const isUnique = /unique/i.test(name) || /unique/i.test(baseType) || /unique/i.test(blob) || 
-                                        data.isUnique || /unique/i.test(rarity) || frameType === '3' || String(frameType) === '3' ||
-                                        /\bUniques\//i.test(icon);
+                        const isUnique = data.isUnique || /\bunique\b/i.test(rarity) || frameType === '3' ||
+                            /\bUniques\//i.test(icon);
 
                         if (isUnique) {
                             console.log('Unique item detected:', {
@@ -3264,22 +3260,24 @@
                                 baseType: baseType,
                                 hasVoriciData: !!window.pendingVoriciData
                             });
-                            // Uniques page is PoE2-only for now
-                            if (overlayVersionMode === 'poe2') {
-                                prepareCrafting('Uniques', 'itemsTab');
-                                retryShow(
-                                    () => !!(window.OverlayUniques && typeof window.OverlayUniques.show === 'function'),
-                                    async () => {
-                                        try { await showUniques(); } catch {}
-                                    }
-                                );
-                            } else {
-                                // PoE1 mode - just open overlay on last visited page (Modifiers)
-                                console.log('Unique copied in PoE1 mode - opening on last page (Vorici data stored if has sockets)');
-                                setActiveTab('tabModifier');
-                                setView('modifiers');
-                                setHeader('Modifier');
-                            }
+                            prepareCrafting('Uniques', 'itemsTab');
+                            retryShow(
+                                () => !!(isPoe1Mode ? window.OverlayPoe1Uniques : window.OverlayUniques)?.show,
+                                showUniques
+                            );
+                            return;
+                        }
+
+                        const openPoe1Currency = (initialSearch) => {
+                            prepareCrafting('Currency', 'craftingTab', 'PoE1 Currency');
+                            retryShow(
+                                () => !!(window.OverlayPoe1Currency && typeof window.OverlayPoe1Currency.show === 'function'),
+                                async () => { try { await showPoe1Currency(initialSearch); } catch {} }
+                            );
+                        };
+                        // Exact catalog matches take precedence over keywords such as "Fossilised".
+                        if (isPoe1Mode && normalizedCategory === 'currency' && itemClass === 'stackable currency') {
+                            openPoe1Currency(name || baseType);
                             return;
                         }
 
@@ -3291,7 +3289,7 @@
                                     async () => { try { await showEssences(); } catch {} }
                                 );
                             } else {
-                                prepareCrafting('PoE1 Essences');
+                                prepareCrafting('Essences', 'craftingTab', 'PoE1 Essences');
                                 retryShow(
                                     () => !!(window.OverlayPoe1Essences && typeof window.OverlayPoe1Essences.show === 'function'),
                                     async () => { try { await showPoe1Essences(); } catch {} }
@@ -3301,67 +3299,40 @@
                         }
 
                         if (isOmen) {
-                            // Omens page is PoE2-only
-                            if (overlayVersionMode === 'poe2') {
-                                prepareCrafting('Omens');
-                                retryShow(
-                                    () => !!(window.OverlayOmens && typeof window.OverlayOmens.show === 'function'),
-                                    async () => { try { await showOmens(); } catch {} }
-                                );
-                            } else {
-                                console.log('Omen copied in PoE1 mode - opening on last page');
-                                setActiveTab('tabModifier');
-                                setView('modifiers');
-                                setHeader('Modifier');
-                            }
+                            prepareCrafting('Omens');
+                            retryShow(() => !!window.OverlayOmens?.show, showOmens);
                             return;
                         }
 
                         if (isCatalyst) {
-                            // Catalysts page is PoE2-only
-                            if (overlayVersionMode === 'poe2') {
-                                prepareCrafting('Catalysts');
-                                retryShow(
-                                    () => !!(window.OverlayCatalysts && typeof window.OverlayCatalysts.show === 'function'),
-                                    async () => { try { await showCatalysts(); } catch {} }
-                                );
-                            } else {
-                                console.log('Catalyst copied in PoE1 mode - opening on last page');
-                                setActiveTab('tabModifier');
-                                setView('modifiers');
-                                setHeader('Modifier');
-                            }
+                            prepareCrafting('Catalysts');
+                            retryShow(() => !!window.OverlayCatalysts?.show, showCatalysts);
                             return;
                         }
 
-                        if (isAUGMENT) {
-                            // AUGMENTs page is PoE2-only
-                            if (overlayVersionMode === 'poe2') {
-                                prepareCrafting('augments');
-                                retryShow(
-                                    () => !!(window.OverlayAugments && typeof window.OverlayAugments.show === 'function'),
-                                    async () => { try { await showAugments(); } catch {} }
-                                );
-                            } else {
-                                console.log('AUGMENT copied in PoE1 mode - opening on last page');
-                                setActiveTab('tabModifier');
-                                setView('modifiers');
-                                setHeader('Modifier');
-                            }
+                        if (isAugment) {
+                            prepareCrafting('Augments');
+                            retryShow(() => !!window.OverlayAugments?.show, showAugments);
+                            return;
+                        }
+
+                        if (isEmotion) {
+                            prepareCrafting('Liquid Emotions');
+                            retryShow(() => !!window.OverlayLiquid?.show, showLiquidEmotions);
                             return;
                         }
 
                         if (isPoe1Scarabs) {
-                            prepareCrafting('PoE1 Scarabs');
+                            prepareCrafting('Threads & Scarabs');
                             retryShow(
                                 () => !!(window.OverlayPoe1Scarabs && typeof window.OverlayPoe1Scarabs.show === 'function'),
-                                async () => { try { await showPoe1Scarabs(); } catch {} }
+                                async () => { try { await showPoe1Scarabs(threadName); } catch {} }
                             );
                             return;
                         }
 
                         if (isPoe1Fossils) {
-                            prepareCrafting('PoE1 Fossils');
+                            prepareCrafting('Fossils', 'craftingTab', 'PoE1 Fossils');
                             retryShow(
                                 () => !!(window.OverlayPoe1Fossils && typeof window.OverlayPoe1Fossils.show === 'function'),
                                 async () => { try { await showPoe1Fossils(); } catch {} }
@@ -3370,7 +3341,7 @@
                         }
 
                         if (isPoe1Runegrafts) {
-                            prepareCrafting('PoE1 Runegrafts');
+                            prepareCrafting('Runegrafts', 'craftingTab', 'PoE1 Runegrafts');
                             retryShow(
                                 () => !!(window.OverlayPoe1Runegrafts && typeof window.OverlayPoe1Runegrafts.show === 'function'),
                                 async () => { try { await showPoe1Runegrafts(); } catch {} }
@@ -3379,7 +3350,7 @@
                         }
 
                         if (isPoe1Horticrafting) {
-                            prepareCrafting('PoE1 Horticrafting');
+                            prepareCrafting('Horticrafting', 'craftingTab', 'PoE1 Horticrafting');
                             retryShow(
                                 () => !!(window.OverlayPoe1Horticrafting && typeof window.OverlayPoe1Horticrafting.show === 'function'),
                                 async () => { try { await showPoe1Horticrafting(); } catch {} }
@@ -3388,7 +3359,7 @@
                         }
 
                         if (isPoe1Bestiary) {
-                            prepareCrafting('PoE1 Bestiary');
+                            prepareCrafting('Bestiary', 'craftingTab', 'PoE1 Bestiary');
                             retryShow(
                                 () => !!(window.OverlayPoe1Bestiary && typeof window.OverlayPoe1Bestiary.show === 'function'),
                                 async () => { try { await showPoe1Bestiary(); } catch {} }
@@ -3397,7 +3368,7 @@
                         }
 
                         if (isPoe1Allflames) {
-                            prepareCrafting('PoE1 Allflames');
+                            prepareCrafting('Allflame Embers', 'craftingTab', 'PoE1 Allflames');
                             retryShow(
                                 () => !!(window.OverlayPoe1Embers && typeof window.OverlayPoe1Embers.show === 'function'),
                                 async () => { try { await showPoe1Embers(); } catch {} }
@@ -3421,12 +3392,13 @@
                             return;
                         }
 
-                        if (isPoe1Currency) {
-                            prepareCrafting('PoE1 Currency');
-                            retryShow(
-                                () => !!(window.OverlayPoe1Currency && typeof window.OverlayPoe1Currency.show === 'function'),
-                                async () => { try { await showPoe1Currency(); } catch {} }
-                            );
+                        if (stackable || normalizedCategory === 'currency') {
+                            if (isPoe1Mode) {
+                                openPoe1Currency(name || baseType);
+                            } else {
+                                prepareCrafting('Currency');
+                                retryShow(() => !!window.OverlayCurrency?.show, () => showCurrency(name || baseType));
+                            }
                             return;
                         }
 
@@ -3455,57 +3427,24 @@
                                 console.log('Waystone copied in PoE1 mode - opening on last page');
                                 setActiveTab('tabModifier');
                                 setView('modifiers');
-                                setHeader('Modifier');
+                                setHeader('Modifiers');
                                 return;
                             }
                         }
 
-                        if (isEmotion) {
-                            // Liquid Emotions page is PoE2-only
-                            if (overlayVersionMode === 'poe2') {
-                                prepareCrafting('Liquid Emotions');
-                                retryShow(
-                                    () => !!(window.OverlayLiquid && typeof window.OverlayLiquid.show === 'function'),
-                                    async () => { try { await showLiquidEmotions(); } catch {} }
-                                );
-                            } else {
-                                console.log('Liquid Emotion copied in PoE1 mode - opening on last page');
-                                setActiveTab('tabModifier');
-                                setView('modifiers');
-                                setHeader('Modifier');
-                            }
-                            return;
-                        }
-
                         if (isGem) {
-                            if (overlayVersionMode === 'poe2') {
-                                // Route to Character > Gems directly (no crafting mode)
-                                setActiveTab('characterTab');
-                                setView('character');
-                                retryShow(
-                                    () => !!(window.OverlayGems && typeof window.OverlayGems.show === 'function'),
-                                    async () => { 
-                                        try { 
-                                            await showGems(); 
-                                            setHeader('Gems');
-                                            recordHeaderAction('Gems');
-                                        } catch {} 
-                                    }
-                                );
-                            } else {
-                                setActiveTab('characterTab');
-                                setView('character');
-                                retryShow(
-                                    () => !!(window.OverlayPoe1Gems && typeof window.OverlayPoe1Gems.showList === 'function'),
-                                    async () => {
-                                        try {
-                                            await window.OverlayPoe1Gems.showList();
-                                            setHeader('Gems');
-                                            recordHeaderAction('Gems');
-                                        } catch {}
-                                    }
-                                );
-                            }
+                            setActiveTab('characterTab');
+                            setView('character');
+                            setHeader('Gems');
+                            recordHeaderAction('Gems');
+                            const gemName = name || baseType;
+                            retryShow(
+                                () => !!(isPoe1Mode ? window.OverlayPoe1Gems?.showList : window.OverlayGems?.show),
+                                () => {
+                                    if (!isPoe1Mode) return showGems();
+                                    return gemName ? window.OverlayPoe1Gems.showDetailByName(gemName) : window.OverlayPoe1Gems.showList();
+                                }
+                            );
                             return;
                         }
 
@@ -3525,40 +3464,25 @@
                             return;
                         }
 
-                        // Store Vorici data if eligible, but don't auto-open
-                        if (voriciAutoEligible) {
-                            // Store data in global for later use when user manually opens Vorici
-                            window.pendingVoriciData = {
-                                item,
-                                socketsPoe1,
-                                socketedItems: voriciSocketedItems,
-                                requirements: item.requirements || {},
-                                quality: item.quality,
-                                name,
-                                baseType
-                            };
-                            console.log('Stored Vorici data for item with sockets:', totalSocketsPoe1);
-                        }
-
                         // Default: Modifiers view
                         setActiveTab('tabModifier');
                         setView('modifiers');
-                        await populateCategoryDropdown();
                         const categorySelect = document.getElementById('categorySelect');
-                        if (categorySelect && item.category) {
-                            const slug = String(item.category);
-                            console.log('Looking for category option:', slug);
-                            const opt = Array.from(categorySelect.options||[]).find(o=>o.value===slug);
-                            console.log('Found option:', opt);
-                            if (opt) { 
-                                // Set dropdown value WITHOUT triggering change event (data already has modifiers)
-                                categorySelect.value = slug;
-                                syncCategorySelectAppearance();
-                                console.log('Set category dropdown to:', slug, '(no reload, using provided modifiers)');
-                                markModifiersCategory(slug);
-                            } else {
-                                console.log('Category option not found in dropdown for:', slug);
+                        const slug = String(item.category || '');
+                        if (categorySelect && slug) {
+                            if (categoryDropdownFilter || !Array.from(categorySelect.options).some(option => option.value === slug)) {
+                                categoryDropdownFilter = '';
+                                await populateCategoryDropdown();
+                                if (request !== categoryRequest) return;
                             }
+                            // The item already contains the modifier list. A change
+                            // event would load the same list again without item data.
+                            window.currentModifierCategory = slug;
+                            window.OverlayModifiers?.clearManualSelections?.();
+                            categorySelect.value = slug;
+                            syncCategorySelectAppearance();
+                            markModifiersCategory(slug);
+                            updateAttributeFilterUI(slug);
                         }
                         // Set max ilvl filter to item's ilvl if available
                         if (item.itemLevel && typeof item.itemLevel === 'number' && item.itemLevel > 0) {
@@ -3579,6 +3503,9 @@
                     } catch (e) { console.warn('onItemData handling failed', e); }
                 });
             }
+
+            // The main process can now deliver an item captured during startup.
+            try { window.electronAPI?.overlayReady?.(); } catch {}
         });
             if (tabMod) {
                 tabMod.addEventListener('click', () => {
@@ -4550,6 +4477,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Debounce mechanism to prevent category spam
+let categoryRequest = 0;
 let switchCategoryLocked = false;
 let lastSwitchedCategory = '';
 let lastSwitchTime = 0;
@@ -4575,6 +4503,7 @@ function switchCategory(){
         return;
     }
     
+    const request = ++categoryRequest;
     switchCategoryLocked = true;
     lastSwitchedCategory = cat;
     lastSwitchTime = now;
@@ -4608,10 +4537,11 @@ function switchCategory(){
     } catch {}
     // Fetch modifier data for chosen category and render a synthetic item context
     window.electronAPI.getModifierData(cat).then(mods=>{
+        if (request !== categoryRequest) return;
         if(!Array.isArray(mods)){
             console.warn('Category returned non-array', mods);
             switchCategoryLocked = false;
-            throw new Error('invalid_data');
+            throw new Error('Invalid modifier data');
         }
         const data={
             item:{ name: cat.replace(/_/g,' '), category: cat, baseType: cat.replace(/_/g,' '), itemClass: cat.replace(/_/g,' ') },
@@ -4621,12 +4551,13 @@ function switchCategory(){
     try { window.OverlayModifiers?.mechanicsPostProcess?.(data); } catch {}
     window.originalData=data;
     renderCategoryDetail(data);
-    try { setHeader('Modifier', cat.replace(/_/g,' ')); } catch {}
+    try { setHeader('Modifiers', formatCategoryLabel(cat)); } catch {}
     markModifiersCategory(cat);
     // Update attribute filter buttons
     try { updateAttributeFilterUI(cat); } catch (err) { console.warn('Failed to update attribute filters:', err); }
     switchCategoryLocked = false; // Unlock after successful load
     }).catch(err=>{
+        if (request !== categoryRequest) return;
         console.error('switchCategory error', err);
         const content=document.getElementById('content');
         if(content) content.innerHTML=`<div class="no-mods" style="color:var(--accent-red);">Failed to load category (${err?.message||'error'})</div>`;
@@ -4872,8 +4803,7 @@ window.openModifiersCategory = openModifiersCategory;
                                     if (!featureAvailability.modifiers) return;
                                     const modTab = document.getElementById('tabModifier');
                                     if (!modTab || window.getComputedStyle(modTab).display === 'none') return;
-                                    setActiveTab('tabModifier');
-                                    setView('modifiers');
+                                    modTab.click();
                                 }
                                 if (tab === 'crafting' || tab === 'character') {
                                     if (!featureAvailability.crafting) return;
@@ -4884,9 +4814,7 @@ window.openModifiersCategory = openModifiersCategory;
                                     if (!featureAvailability.history) return;
                                     const histTab = document.getElementById('tabHistory');
                                     if (!histTab || window.getComputedStyle(histTab).display === 'none') return;
-                                    setActiveTab('tabHistory');
-                                    setView('history');
-                                    try { setHeader('Merchant History'); } catch {}
+                                    histTab.click();
                                 }
                             });
                             window.electronAPI.onInvokeAction?.(async (action)=>{

@@ -3,7 +3,8 @@
  * Shown on first launch or when user wants to reconfigure features.
  */
 
-import { BrowserWindow, ipcMain, screen } from 'electron';
+import { BrowserWindow, screen } from 'electron';
+import { trackOverlayWindow } from './windowZManager.js';
 import { FeatureConfig, DEFAULT_FEATURES, MINIMAL_FEATURES, ALL_FEATURES } from '../features/featureTypes.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 
@@ -406,7 +407,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
       <div class="header-title">
         <h1>🎯 Feature Selection</h1>
       </div>
-      <div class="header-subtitle">Choose which features you want to use. You can change this later from the tray menu.</div>
+      <div class="header-subtitle">Choose your features. You can change them in Settings → General → Configure Features.</div>
     </div>
     <button class="close-btn" onclick="closeWindow()" title="Close">×</button>
   </div>
@@ -924,7 +925,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
         config.poe1Character.enabled || config.items.enabled || config.poe1Items.enabled || config.tools.enabled;
       
       if (!hasAny) {
-        alert('Please enable at least one feature!');
+        alert('Select at least one feature to continue.');
         return;
       }
       
@@ -933,13 +934,13 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
       try {
         if (!window.electronAPI) {
           console.error('[FeatureSplash] ERROR: window.electronAPI is not defined!');
-          alert('ERROR: electronAPI not available. Check console.');
+          alert('Could not save feature settings. Please restart XileHUD and try again.');
           return;
         }
         
         if (!window.electronAPI.saveFeatureConfig) {
           console.error('[FeatureSplash] ERROR: saveFeatureConfig method not found!');
-          alert('ERROR: saveFeatureConfig not available. Check console.');
+          alert('Could not save feature settings. Please restart XileHUD and try again.');
           return;
         }
         
@@ -947,7 +948,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
         console.log('[FeatureSplash] Config sent via IPC');
       } catch (error) {
         console.error('[FeatureSplash] Exception:', error);
-        alert('ERROR sending config: ' + error.message);
+        alert('Could not save feature settings. Please restart XileHUD and try again.');
       }
     }
   </script>
@@ -961,7 +962,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
  * Returns a promise that resolves with the selected configuration.
  */
 export function showFeatureSplash(currentConfig?: FeatureConfig, overlayVersion: OverlayVersion = 'poe2'): Promise<FeatureConfig> {
-  return new Promise((resolve, reject) => {
+  return new Promise(resolve => {
     const { width, height } = screen.getPrimaryDisplay().workAreaSize;
     
     // Get preload script path - it's in dist/main/, not dist/main/ui/
@@ -989,45 +990,17 @@ export function showFeatureSplash(currentConfig?: FeatureConfig, overlayVersion:
       }
     });
 
-  const html = buildFeatureSplashHtml(currentConfig, overlayVersion);
+    trackOverlayWindow(`features-${win.id}`, win);
+    const html = buildFeatureSplashHtml(currentConfig, overlayVersion);
     win.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
 
-    let resolved = false;
-
-    // Handle close button
-    const closeHandler = () => {
-      if (resolved) return;
+    // A second configuration window must not handle this one's save or X.
+    let selection = currentConfig ?? DEFAULT_FEATURES;
+    win.webContents.ipc.once('feature-splash-close', () => win.close());
+    win.webContents.ipc.once('save-feature-config', (_event, config: FeatureConfig) => {
+      selection = config;
       win.close();
-    };
-
-    ipcMain.on('feature-splash-close', closeHandler);
-
-    // Handle save event
-    const saveHandler = (_event: any, config: FeatureConfig) => {
-      if (resolved) return;
-      resolved = true;
-      ipcMain.removeListener('save-feature-config', saveHandler);
-      ipcMain.removeListener('feature-splash-close', closeHandler);
-      console.log('[FeatureSplash] Saving config:', config);
-      win.close();
-      resolve(config);
-    };
-
-    ipcMain.on('save-feature-config', saveHandler);
-
-    // Handle window close without saving
-    win.on('closed', () => {
-      if (resolved) return;
-      resolved = true;
-      ipcMain.removeListener('save-feature-config', saveHandler);
-      ipcMain.removeListener('feature-splash-close', closeHandler);
-      console.log('[FeatureSplash] Window closed without saving');
-      // If window closed without saving, use current config or defaults
-      if (currentConfig) {
-        resolve(currentConfig);
-      } else {
-        resolve(DEFAULT_FEATURES);
-      }
     });
+    win.once('closed', () => resolve(selection));
   });
 }

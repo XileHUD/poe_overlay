@@ -11,6 +11,8 @@ type HoldDurations = {
 
 type TriggerCopyOptions = {
     includeAlt?: boolean;
+    /** Start waiting for the game's response while we finish releasing keys. */
+    onCopySent?: () => void;
     logger?: Logger;
     hold?: Partial<HoldDurations>;
 };
@@ -203,16 +205,16 @@ export async function triggerCopyShortcut(options: TriggerCopyOptions = {}): Pro
 
         const cPhysicallyDown = pressedPhysicalKeys.has(c);
 
-        if (!cPhysicallyDown) {
-            uIOhook.keyToggle(c, 'down');
-            await sleep(timings.keyHold);
-            uIOhook.keyToggle(c, 'up');
-        } else {
-            // If C is already held, emit an up/down pair while restoring the state
+        if (cPhysicallyDown) {
             uIOhook.keyToggle(c, 'up');
             await sleep(timings.modifierDownDelay);
-            uIOhook.keyToggle(c, 'down');
-            await sleep(timings.modifierDownDelay);
+        }
+        uIOhook.keyToggle(c, 'down');
+        try {
+            options.onCopySent?.();
+            await sleep(cPhysicallyDown ? timings.modifierDownDelay : timings.keyHold);
+        } finally {
+            if (!cPhysicallyDown) uIOhook.keyToggle(c, 'up');
         }
 
         await sleep(timings.unwindDelay);
@@ -220,7 +222,7 @@ export async function triggerCopyShortcut(options: TriggerCopyOptions = {}): Pro
         for (let i = modifiersPressedByUs.length - 1; i >= 0; i--) {
             const key = modifiersPressedByUs[i];
             uIOhook.keyToggle(key, 'up');
-            await sleep(timings.modifierDownDelay);
+            if (i > 0) await sleep(timings.modifierDownDelay);
         }
 
         return true;

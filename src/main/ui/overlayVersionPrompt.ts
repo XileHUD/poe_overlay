@@ -232,7 +232,7 @@ function buildOverlayVersionPromptHtml(): string {
       </button>
     </div>
 
-    <p class="note"><strong>You can change this later</strong> from Settings → Splash. Each version keeps its own features and data; the other game's files stay completely unloaded. Switching games asks for a quick overlay restart.</p>
+    <p class="note">Switch games in <strong>Settings → General</strong>. Each game keeps its own settings and data. XileHUD restarts when you switch.</p>
 
     <button class="quit-btn" id="quitBtn" type="button">Quit overlay</button>
   </div>

@@ -125,7 +125,7 @@ async function handleMissingLatestYaml(event: Electron.IpcMainEvent, currentVers
       event.reply('settings-update-result', {
         available: true,
         version: github.version,
-        message: `New version available: ${github.version}. Download it from the releases page.`
+        message: `New version available: v${remoteNorm}. Download it from the releases page.`
       });
     } else {
       event.reply('settings-update-result', {
@@ -1828,9 +1828,9 @@ function buildSettingsSplashHtml(
     <div class="setting-item">
       <div class="setting-label">
         <span class="setting-label-text">Reload Data</span>
-        <span class="setting-label-desc">Refresh JSON data from disk</span>
+        <span class="setting-label-desc">Refresh item and modifier lists from your local files.</span>
       </div>
-      <button class="btn btn-orange" id="reloadDataBtn">Reload JSON</button>
+      <button class="btn btn-orange" id="reloadDataBtn">Reload Data</button>
     </div>
     <div id="dataReloadStatus" class="data-reload-status"></div>
   </div>
@@ -2048,7 +2048,7 @@ function buildSettingsSplashHtml(
         const installNowBtn = document.getElementById('installNowBtn');
         
         if (result.version && latestVersionDisplay) {
-          latestVersionDisplay.textContent = 'Latest: v' + result.version;
+          latestVersionDisplay.textContent = 'Latest: v' + String(result.version).replace(/^v/i, '');
           latestVersionDisplay.style.color = result.available ? 'var(--accent-orange)' : 'var(--accent-green)';
         }
         
@@ -2394,7 +2394,7 @@ function buildSettingsSplashHtml(
       
       ipcRenderer.on('settings-data-reloaded', (event, result) => {
         reloadDataBtn.disabled = false;
-        reloadDataBtn.textContent = 'Reload JSON';
+        reloadDataBtn.textContent = 'Reload Data';
         
         dataReloadStatus.className = 'data-reload-status';
         
