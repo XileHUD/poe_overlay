@@ -1,11 +1,13 @@
-import { BrowserWindow, ipcMain } from 'electron';
+import { BrowserWindow } from 'electron';
+import { fitToWorkArea, rememberWindowBounds } from './windowBounds.js';
 import { registerOverlayWindow, bringToFront, updateOverlayWindowPinned } from './windowZManager.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 import type { SettingsService } from '../services/settingsService.js';
 import { getActiveBuild } from '../../shared/pob/buildManager.js';
 import gemsData from '../../data/leveling-data/gems.json';
 import gemColoursData from '../../data/leveling-data/gem-colours.json';
-import gemAcquisitionData from '../../data/leveling-data/gem-acquisition.json';
+import { loadLevelingData } from '../../shared/pob/levelingData.js';
+import type gemAcquisitionData from '../../data/leveling-data/gem-acquisition.json';
 
 interface LevelingGemsWindowOptions {
   settingsService: SettingsService;
@@ -20,7 +22,7 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
 
   // If window already exists, focus it
   if (gemsWindow && !gemsWindow.isDestroyed()) {
-    gemsWindow.focus();
+    bringToFront('gems');
     return gemsWindow;
   }
 
@@ -31,15 +33,13 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
   const { x = 100, y = 100, width = 450, height = 600, ultraMinimal = false, pinned = true } = gemsWindowSettings;
 
   gemsWindow = new BrowserWindow({
-    width,
-    height,
-    x,
-    y,
+    ...fitToWorkArea({ x, y, width, height }),
     frame: false,
     transparent: true,
     resizable: true,
     skipTaskbar: true,
     alwaysOnTop: pinned,
+    show: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
@@ -50,11 +50,9 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
     // which breaks click-to-front across sibling overlays. We intentionally do NOT set `parent` here.
   });
 
+  const win = gemsWindow;
+  win.once('ready-to-show', () => win.showInactive());
   gemsWindow.setIgnoreMouseEvents(false);
-  // Debounce timers for position/size saves
-  let _moveTimer = null as any;
-  let _resizeTimer = null as any;
-
   // Register and elevate when shown/focused
   try { registerOverlayWindow('gems', gemsWindow, pinned); } catch {}
 
@@ -80,48 +78,19 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
   const html = buildLevelingGemsWindowHtml(pobBuild, initialAct, characterLevel, overlayVersion, ultraMinimal, autoDetectEnabled, savedGemsIndex, pinned);
   gemsWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
 
-  // Save position on move
-  gemsWindow.on('move', () => {
-    if (!gemsWindow || gemsWindow.isDestroyed()) return;
-    if (_moveTimer) clearTimeout(_moveTimer);
-    _moveTimer = setTimeout(() => {
-      if (!gemsWindow || gemsWindow.isDestroyed()) return;
-      const [newX, newY] = gemsWindow.getPosition();
-      settingsService.update(settingsKey, (current: any) => ({
-        ...current,
-        gemsWindow: {
-          ...(current.gemsWindow || {}),
-          x: newX,
-          y: newY,
-        },
-      }));
-    }, 150);
+  rememberWindowBounds(gemsWindow, bounds => {
+    settingsService.update(settingsKey, (current: any) => ({
+      ...current,
+      gemsWindow: { ...current.gemsWindow, ...bounds }
+    }));
   });
 
-  // Save size on resize
-  gemsWindow.on('resize', () => {
-    if (!gemsWindow || gemsWindow.isDestroyed()) return;
-    if (_resizeTimer) clearTimeout(_resizeTimer);
-    _resizeTimer = setTimeout(() => {
-      if (!gemsWindow || gemsWindow.isDestroyed()) return;
-      const [newWidth, newHeight] = gemsWindow.getSize();
-      settingsService.update(settingsKey, (current: any) => ({
-        ...current,
-        gemsWindow: {
-          ...(current.gemsWindow || {}),
-          width: newWidth,
-          height: newHeight,
-        },
-      }));
-    }, 150);
-  });
-
-  gemsWindow.on('closed', () => {
-    gemsWindow = null;
+  win.on('closed', () => {
+    if (gemsWindow === win) gemsWindow = null;
   });
   
   // Handle ultra minimal mode toggle
-  ipcMain.on('gems-window-toggle-minimal', (event, isMinimal) => {
+  gemsWindow.webContents.ipc.on('gems-window-toggle-minimal', (event, isMinimal) => {
     if (!gemsWindow || gemsWindow.isDestroyed()) return;
     
     // Don't use click-through at all - we need buttons to work
@@ -138,9 +107,8 @@ export function openLevelingGemsWindow(options: LevelingGemsWindowOptions): Brow
   });
   
   // Handle pin toggle
-  ipcMain.on('gems-window-toggle-pinned', (event, isPinned) => {
+  gemsWindow.webContents.ipc.on('gems-window-toggle-pinned', (event, isPinned) => {
     if (!gemsWindow || gemsWindow.isDestroyed()) return;
-    gemsWindow.setAlwaysOnTop(isPinned);
     
     // Update the window manager's pinned state
     try { updateOverlayWindowPinned('gems', isPinned); } catch {}
@@ -195,6 +163,16 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
   const ascendancy = pobBuild?.ascendancyName || '';
   const level = pobBuild?.level || 0;
 
+  // Keep existing builds intact and use current names for gem art and quest data.
+  const gemAliases = new Map<string, string>();
+  if (overlayVersion === 'poe1') {
+    for (const gem of Object.values(gemsData)) {
+      if (!('oldName' in gem) || !gem.oldName) continue;
+      gemAliases.set(gem.oldName.toLowerCase(), gem.name);
+      if (gem.is_support) gemAliases.set(gem.oldName.toLowerCase().replace(/ support$/, ''), gem.name);
+    }
+  }
+
   // Extract unique gem names from the PoB build
   const uniqueGemNames = new Set<string>();
   if (pobBuild?.skillSets) {
@@ -234,10 +212,11 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
 
   // Filter acquisition data to only include gems used in this build
   const filteredAcquisition: Record<string, any> = {};
-  const acquisitionDataAsRecord = gemAcquisitionData as Record<string, any>;
-  for (const gemName of uniqueGemNames) {
-    if (acquisitionDataAsRecord[gemName]) {
-      filteredAcquisition[gemName] = acquisitionDataAsRecord[gemName];
+  const acquisitions: Record<string, unknown> = loadLevelingData<typeof gemAcquisitionData>('gem-acquisition.json');
+  for (const buildName of uniqueGemNames) {
+    const gemName = gemAliases.get(buildName.toLowerCase()) ?? buildName;
+    if (acquisitions[gemName]) {
+      filteredAcquisition[gemName] = acquisitions[gemName];
     }
   }
 
@@ -990,8 +969,8 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
 <body>
   <div class="header">
     <div class="header-title">
-      <h1>💎 Gem Links</h1>
-      <div class="header-subtitle">${ascendancy || className} - Level ${level}</div>
+      <h1>💎 ${overlayVersion === 'poe2' ? 'Skill Gems' : 'Gem Links'}</h1>
+      <div class="header-subtitle">${pobBuild ? `${ascendancy || className} - Level ${level}` : 'No Build Loaded'}</div>
     </div>
     <div class="header-controls">
       <div class="pin-btn active" onclick="togglePinned()" id="pinBtn" title="Toggle Always On Top">📌</div>
@@ -1021,12 +1000,6 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
     const { ipcRenderer } = require('electron');
     const path = require('path');
     const fs = require('fs');
-    // Ensure clicking this window brings it to front above other overlays
-    try {
-      document.addEventListener('mousedown', () => {
-        try { ipcRenderer.send('overlay-window-focus', 'gems'); } catch {}
-      }, { capture: true });
-    } catch {}
     
     // Initial build data injected from main process
     let currentBuild = ${pobBuildJSON};
@@ -1047,6 +1020,11 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
   const INJECTED_GEMS_DATA = ${gemsJSON};
   const INJECTED_GEM_COLOURS = ${gemColoursJSON};
   const INJECTED_GEM_ACQUISITION = ${gemAcquisitionJSON};
+  const gemAliases = new Map(${JSON.stringify([...gemAliases]).replace(/</g, '\\u003c')});
+
+    function currentGemName(name) {
+      return gemAliases.get(name.replace(/^Support:\\s*/i, '').trim().toLowerCase()) || name;
+    }
     
     // Load gem database
     async function loadGemDatabase() {
@@ -1088,7 +1066,7 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
     
     function getGemColor(gemName, isSupport) {
       // PoE1 database uses "<Name> Support" naming; PoE2 uses base names
-      const lookupName = (overlayVersion === 'poe1' && isSupport)
+      const lookupName = (overlayVersion === 'poe1' && isSupport && !/ Support$/i.test(gemName))
         ? gemName + ' Support'
         : gemName;
       const cleanName = lookupName.replace(/^Support: /, '');
@@ -1119,9 +1097,9 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
     
     // Robust support detection that doesn't depend solely on PoB attribute
     function computeIsSupport(gem) {
-      const gemName = (gem.nameSpec || gem.gemId || '').trim();
+      const gemName = currentGemName(gem.nameSpec || gem.gemId || '').trim();
       const fromPob = gem.supportGem === true || gem.isSupport === true;
-      const nameHints = /^Support:\s*/.test(gemName) || /\s+Support$/i.test(gemName);
+      const nameHints = /^Support:\\s*/.test(gemName) || /\\s+Support$/i.test(gemName);
       const skillIdHints = typeof gem.skillId === 'string' && /support/i.test(gem.skillId);
       let dbHints = false;
       try {
@@ -1165,7 +1143,7 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
         .trim();
       
       // PoE1 has separate _support images; PoE2 uses the base icon for supports
-      let filename = (overlayVersion === 'poe1' && isSupport) ? (slug + '_support') : slug;
+      let filename = (overlayVersion === 'poe1' && isSupport && !slug.endsWith('_support')) ? (slug + '_support') : slug;
       
       // For PoE2, add roman numeral suffix based on gem version
       // Support gems default to version 1 if no version specified
@@ -1621,7 +1599,10 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
         console.log('[GemsWindow] hasSkillSets:', hasSkillSets, 'hasSocketGroups:', hasSocketGroups);
         
         if (!hasSkillSets && !hasSocketGroups) {
-          content.innerHTML = '<div class="no-build"><div class="no-build-icon">💎</div><div class="no-build-text">No gem setup available</div><div class="no-build-text" style="font-size: 12px; opacity: 0.7;">Import a PoB build to see your gem links</div></div>';
+          const emptyHint = overlayVersion === 'poe2'
+            ? 'Import a build to see your skill gems'
+            : 'Import a build to see your gem links';
+          content.innerHTML = '<div class="no-build"><div class="no-build-icon">💎</div><div class="no-build-text">No gem setup available</div><div class="no-build-text" style="font-size: 12px; opacity: 0.7;">' + emptyHint + '</div></div>';
           return;
         }
       
@@ -1683,8 +1664,9 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
         if (!group.gems || group.gems.length === 0) continue;
         
         const socketCount = group.gems.length;
-        const socketWord = socketCount === 1 ? 'Socket' : 'Sockets';
-        const linkLabel = socketCount >= 2 ? \`\${socketCount}-Link\` : \`\${socketCount} \${socketWord}\`;
+        const linkLabel = overlayVersion === 'poe2'
+          ? \`\${socketCount} \${socketCount === 1 ? 'Gem' : 'Gems'}\`
+          : (socketCount >= 2 ? \`\${socketCount}-Link\` : \`\${socketCount} Socket\`);
         
         html += \`
           <div class="socket-group">
@@ -1695,7 +1677,7 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
         \`;
         
         for (const gem of group.gems) {
-          const gemName = gem.nameSpec || gem.gemId || 'Unknown Gem';
+          const gemName = currentGemName(gem.nameSpec || gem.gemId || 'Unknown Gem');
           // Robust support detection
           const isSupport = computeIsSupport(gem);
           
@@ -1769,7 +1751,7 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
       console.error('[GemsWindow] renderGems error:', err);
       const content = document.getElementById('content');
       if (content) {
-        content.innerHTML = '<div class="no-build"><div class="no-build-icon">💎</div><div class="no-build-text">Failed to render gems</div><div class="no-build-text" style="font-size: 12px; opacity: 0.7;">Check import data or restart overlay</div></div>';
+        content.innerHTML = '<div class="no-build"><div class="no-build-icon">💎</div><div class="no-build-text">Could not display gems</div><div class="no-build-text" style="font-size: 12px; opacity: 0.7;">Try re-importing your build or restarting XileHUD</div></div>';
       }
     }
   }
@@ -1876,8 +1858,9 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
         if (!group.gems || group.gems.length === 0) continue;
         
         const socketCount = group.gems.length;
-        const socketWord = socketCount === 1 ? 'Socket' : 'Sockets';
-        const linkLabel = socketCount >= 2 ? socketCount + '-Link' : socketCount + ' ' + socketWord;
+        const linkLabel = overlayVersion === 'poe2'
+          ? (socketCount === 1 ? '1 Gem' : socketCount + ' Gems')
+          : (socketCount >= 2 ? socketCount + '-Link' : socketCount + ' Socket');
         
         html += '<div class="socket-group">';
         html += '<div class="socket-group-header">';
@@ -1886,7 +1869,7 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
         html += '<div class="gems-list">';
         
         for (const gem of group.gems) {
-          const gemName = gem.nameSpec || gem.gemId || gem.name || 'Unknown Gem';
+          const gemName = currentGemName(gem.nameSpec || gem.gemId || gem.name || 'Unknown Gem');
           // Use robust support detection (same as renderGems)
           const isSupport = computeIsSupport(gem);
           const colorClass = getGemColor(gemName, isSupport);
@@ -2045,8 +2028,8 @@ function buildLevelingGemsWindowHtml(pobBuild: any, currentAct: number, characte
           content.innerHTML = \`
             <div class="no-build">
               <div class="no-build-icon">⚠️</div>
-              <div class="no-build-text">Failed to load gems window</div>
-              <div class="no-build-text" style="font-size: 12px; opacity: 0.7;">Error: \${err.message}</div>
+              <div class="no-build-text">Could not load gems</div>
+              <div class="no-build-text" style="font-size: 12px; opacity: 0.7;">Try re-importing your build or restarting XileHUD</div>
             </div>
           \`;
         }

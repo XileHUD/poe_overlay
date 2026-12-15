@@ -64,14 +64,15 @@ export function calculateTreeProgressionByAct(
   allNodes: number[],
   buildLevel: number,
   className?: string,
-  nodeLookup?: Record<number, any>
+  nodeLookup?: Record<number, any>,
+  startNodeId?: string
 ): ActTreeProgression[] {
   const progression: ActTreeProgression[] = [];
 
   // Sort nodes by distance from starting position for more natural progression
   let sortedNodes = allNodes;
   if (className && nodeLookup) {
-    const startingNode = CLASS_STARTING_NODES[className];
+    const startingNode = startNodeId ? Number(startNodeId) : CLASS_STARTING_NODES[className];
     if (startingNode && nodeLookup[startingNode]) {
       const startPos = nodeLookup[startingNode];
       

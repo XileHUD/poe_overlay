@@ -96,7 +96,7 @@ export async function fetchMobalyticsBuild(url: string): Promise<MobalyticsBuild
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch Mobalytics page: ${response.status} ${response.statusText}`);
+    throw new Error(`Could not load the Mobalytics page (HTTP ${response.status}). Check that the build link is public and try again.`);
   }
 
   const html = await response.text();
@@ -105,12 +105,18 @@ export async function fetchMobalyticsBuild(url: string): Promise<MobalyticsBuild
   // Extract PRELOADED_STATE
   const stateMatch = html.match(/window\.__PRELOADED_STATE__=({[\s\S]*?});<\/script>/);
   if (!stateMatch) {
-    throw new Error('Could not find __PRELOADED_STATE__ in page. The page structure may have changed.');
+    throw new Error('Could not read build data from this Mobalytics page. Make sure it is a valid Path of Exile 2 build link, or Mobalytics may have changed its page format.');
   }
 
   // Parse the JSON (handle escaped slashes)
   const stateJson = stateMatch[1].replace(/\\u002F/g, '/');
-  const state = JSON.parse(stateJson);
+  let state: any;
+  try {
+    state = JSON.parse(stateJson);
+  } catch (err) {
+    console.error('[Mobalytics Parser] Failed to parse embedded page state:', err);
+    throw new Error('Could not read build data from this Mobalytics page. The page format may have changed.');
+  }
   console.log('[Mobalytics Parser] State extracted');
 
   // Normalize the state into our format
@@ -124,14 +130,14 @@ export async function fetchMobalyticsBuild(url: string): Promise<MobalyticsBuild
 export function normalizeMobalyticsState(state: any): MobalyticsBuild {
   const gql = state?.poe2State?.apollo?.graphql;
   if (!gql) {
-    throw new Error('Missing poe2State.apollo.graphql in page data');
+    throw new Error('Could not find Path of Exile 2 build data on this Mobalytics page. Make sure the link points to a Path of Exile 2 build.');
   }
 
   // Find the build document - prefer the one with content (the main page build)
   // Other documents in the page are usually featured/related builds without full content
   const docEntries = Object.entries(gql).filter(([k]) => k.startsWith('Poe2UserGeneratedDocument:'));
   if (docEntries.length === 0) {
-    throw new Error('Poe2UserGeneratedDocument not found in page data');
+    throw new Error('Could not find a build guide on this Mobalytics page. Make sure the link points to a public Path of Exile 2 build.');
   }
 
   // Find the document with content (the main build being viewed)

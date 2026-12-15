@@ -1,5 +1,6 @@
-import { BrowserWindow, ipcMain } from 'electron';
-import { registerOverlayWindow, updateOverlayWindowPinned } from './windowZManager.js';
+import { BrowserWindow } from 'electron';
+import { fitToWorkArea, rememberWindowBounds } from './windowBounds.js';
+import { registerOverlayWindow, bringToFront, updateOverlayWindowPinned } from './windowZManager.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 import type { SettingsService } from '../services/settingsService.js';
 import type { ItemSet } from '../../shared/pob/types.js';
@@ -18,7 +19,7 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
 
   // If window already exists, focus it
   if (gearWindow && !gearWindow.isDestroyed()) {
-    gearWindow.focus();
+    bringToFront('gear');
     return gearWindow;
   }
 
@@ -29,15 +30,13 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   const { x = 200, y = 200, width = 650, height = 700, ultraMinimal = false, hideInfo = false, pinned = true } = gearWindowSettings;
 
   gearWindow = new BrowserWindow({
-    width,
-    height,
-    x,
-    y,
+    ...fitToWorkArea({ x, y, width, height }),
     frame: false,
     transparent: true,
     resizable: true,
     skipTaskbar: true,
     alwaysOnTop: pinned,
+    show: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
@@ -47,11 +46,9 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
     // Owned windows on Windows are grouped above their owner and cannot freely reorder across groups.
   });
 
+  const win = gearWindow;
+  win.once('ready-to-show', () => win.showInactive());
   gearWindow.setIgnoreMouseEvents(false);
-  // Debounce timers for position/size saves
-  let _moveTimer = null as any;
-  let _resizeTimer = null as any;
-
   // Register and participate in managed z-order
   try { registerOverlayWindow('gear', gearWindow, pinned); } catch {}
 
@@ -67,48 +64,19 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   const html = buildLevelingGearWindowHtml(itemSets, overlayVersion, ultraMinimal, pobBuild, savedGearIndex, hideInfo, autoDetectEnabled, pinned);
   gearWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
 
-  // Save position on move
-  gearWindow.on('move', () => {
-    if (!gearWindow || gearWindow.isDestroyed()) return;
-    if (_moveTimer) clearTimeout(_moveTimer);
-    _moveTimer = setTimeout(() => {
-      if (!gearWindow || gearWindow.isDestroyed()) return;
-      const [newX, newY] = gearWindow.getPosition();
-      settingsService.update(settingsKey, (current: any) => ({
-        ...current,
-        gearWindow: {
-          ...(current.gearWindow || {}),
-          x: newX,
-          y: newY,
-        },
-      }));
-    }, 150);
+  rememberWindowBounds(gearWindow, bounds => {
+    settingsService.update(settingsKey, (current: any) => ({
+      ...current,
+      gearWindow: { ...current.gearWindow, ...bounds }
+    }));
   });
 
-  // Save size on resize
-  gearWindow.on('resize', () => {
-    if (!gearWindow || gearWindow.isDestroyed()) return;
-    if (_resizeTimer) clearTimeout(_resizeTimer);
-    _resizeTimer = setTimeout(() => {
-      if (!gearWindow || gearWindow.isDestroyed()) return;
-      const [newWidth, newHeight] = gearWindow.getSize();
-      settingsService.update(settingsKey, (current: any) => ({
-        ...current,
-        gearWindow: {
-          ...(current.gearWindow || {}),
-          width: newWidth,
-          height: newHeight,
-        },
-      }));
-    }, 150);
-  });
-
-  gearWindow.on('closed', () => {
-    gearWindow = null;
+  win.on('closed', () => {
+    if (gearWindow === win) gearWindow = null;
   });
   
   // Handle ultra minimal mode toggle
-  ipcMain.on('gear-window-toggle-minimal', (event, isMinimal) => {
+  gearWindow.webContents.ipc.on('gear-window-toggle-minimal', (event, isMinimal) => {
     if (!gearWindow || gearWindow.isDestroyed()) return;
     
     // Save minimal mode state
@@ -122,10 +90,8 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   });
   
   // Handle pinned toggle
-  ipcMain.on('gear-window-toggle-pinned', (event, isPinned) => {
+  gearWindow.webContents.ipc.on('gear-window-toggle-pinned', (event, isPinned) => {
     if (!gearWindow || gearWindow.isDestroyed()) return;
-    
-    gearWindow.setAlwaysOnTop(isPinned);
     
     // Update the window manager's pinned state
     try { updateOverlayWindowPinned('gear', isPinned); } catch {}
@@ -141,7 +107,7 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   });
 
   // Handle set selection
-  ipcMain.on('gear-window-set-selected', (event, setIndex) => {
+  gearWindow.webContents.ipc.on('gear-window-set-selected', (event, setIndex) => {
     if (!gearWindow || gearWindow.isDestroyed()) return;
     
     // Save selected set index at root level (for persistent user selection)
@@ -157,7 +123,7 @@ export function openLevelingGearWindow(options: LevelingGearWindowOptions): Brow
   });
 
   // Handle dismissing info banner (persist hide)
-  ipcMain.on('gear-window-dismiss-info', () => {
+  gearWindow.webContents.ipc.on('gear-window-dismiss-info', () => {
     if (!gearWindow || gearWindow.isDestroyed()) return;
     settingsService.update(settingsKey, (current: any) => ({
       ...current,
@@ -739,8 +705,8 @@ function buildLevelingGearWindowHtml(itemSets: ItemSet[], overlayVersion: Overla
   ${filteredItemSets.length > 1 ? `<div class="set-selector-container">${setSelector}</div>` : ''}
   ${showInfoBanner ? `<div class="info-banner" id="infoBanner" style="display: ${hideInfo ? 'none' : 'flex'};">
       <div>
-        <p>Please keep in mind that most creators either choose not to add resistance/attribute lines at all on the gear OR they just split between the gear/put all on one gear. So it usually doesn’t matter on which piece the resists/attributes are — what matters is that you’re capped in endgame and meet gear/gem requirements.</p>
-        ${overlayVersion === 'poe1' ? `<p>You can easily swap resistances on a gear with the horticrafting bench.</p>` : ''}
+        <p>Keep in mind that build creators often omit resistance and attribute mods or place them on a single item. It rarely matters which slot has them — focus on capping resistances for endgame and meeting your gear and gem requirements.</p>
+        ${overlayVersion === 'poe1' ? `<p>You can easily swap elemental resistances on gear using the Horticrafting Station.</p>` : ''}
       </div>
       <div class="actions"><button class="hide-btn" onclick="dismissInfo()">Hide</button></div>
     </div>` : ''}
@@ -749,12 +715,6 @@ function buildLevelingGearWindowHtml(itemSets: ItemSet[], overlayVersion: Overla
   
   <script>
     const { ipcRenderer } = require('electron');
-    // Ensure clicking this window brings it to front above other overlays
-    try {
-      document.addEventListener('mousedown', () => {
-        try { ipcRenderer.send('overlay-window-focus', 'gear'); } catch {}
-      }, { capture: true });
-    } catch {}
     
     let isUltraMinimal = ${ultraMinimal};
     let isPinned = ${pinned};
@@ -998,9 +958,12 @@ function buildLevelingGearWindowHtml(itemSets: ItemSet[], overlayVersion: Overla
       }
       
       if (flasks.length > 0) {
+        const hasFlasks = flasks.some(({ slotName }) => slotName.startsWith('Flask'));
+        const hasCharms = flasks.some(({ slotName }) => slotName.startsWith('Charm'));
+        const flasksHeader = hasFlasks && hasCharms ? 'Flasks & Charms' : (hasCharms ? 'Charms' : 'Flasks');
         html += \`
           <div class="gear-category">
-            <div class="category-header">🧪 Flasks</div>
+            <div class="category-header">🧪 \${flasksHeader}</div>
             <div class="flask-grid">
               \${flasks.map(({ slotName, item }) => renderSlot(slotName, item)).join('')}
             </div>
@@ -1011,13 +974,25 @@ function buildLevelingGearWindowHtml(itemSets: ItemSet[], overlayVersion: Overla
       return html;
     }
     
+    function formatSlotName(slotName) {
+      if (!slotName) return '';
+      return String(slotName)
+        .replace(/_/g, ' ')
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .replace(/([A-Za-z])(\\d+)/g, '$1 $2')
+        .replace(/\\s+/g, ' ')
+        .trim()
+        .replace(/\\b\\w/g, c => c.toUpperCase());
+    }
+
     function renderSlot(slotName, item) {
+      const displaySlotName = formatSlotName(slotName);
       if (!item || !item.name) {
         return \`
           <div class="gear-slot" onclick="this.classList.toggle('expanded')">
             <div class="gear-slot-header">
               <div class="gear-slot-header-left">
-                <div class="slot-name">\${getSlotIcon(slotName)} \${slotName}</div>
+                <div class="slot-name">\${getSlotIcon(slotName)} \${displaySlotName}</div>
                 <div class="item-empty">Empty</div>
               </div>
             </div>
@@ -1078,7 +1053,7 @@ function buildLevelingGearWindowHtml(itemSets: ItemSet[], overlayVersion: Overla
         <div class="gear-slot" onclick="this.classList.toggle('expanded')">
           <div class="gear-slot-header">
             <div class="gear-slot-header-left">
-              <div class="slot-name">\${getSlotIcon(slotName)} \${slotName}</div>
+              <div class="slot-name">\${getSlotIcon(slotName)} \${displaySlotName}</div>
               <div class="item-name \${rarityClass}">\${displayName}\${uniqueTag}</div>
             </div>
             <div class="gear-slot-expand-icon">▶</div>

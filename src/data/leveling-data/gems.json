@@ -50,10 +50,11 @@
   },
   "Metadata/Items/Gems/SkillGemSweep": {
     "id": "Metadata/Items/Gems/SkillGemSweep",
-    "name": "Sweep",
+    "name": "Holy Sweep",
     "primary_attribute": "strength",
     "required_level": 12,
-    "is_support": false
+    "is_support": false,
+    "oldName": "Sweep"
   },
   "Metadata/Items/Gems/SkillGemGroundSlam": {
     "id": "Metadata/Items/Gems/SkillGemGroundSlam",
@@ -211,10 +212,11 @@
   },
   "Metadata/Items/Gems/SupportGemLesserMultipleProjectiles": {
     "id": "Metadata/Items/Gems/SupportGemLesserMultipleProjectiles",
-    "name": "Lesser Multiple Projectiles Support",
+    "name": "Multiple Projectiles Support",
     "primary_attribute": "dexterity",
     "required_level": 8,
-    "is_support": true
+    "is_support": true,
+    "oldName": "Lesser Multiple Projectiles Support"
   },
   "Metadata/Items/Gems/SupportGemFasterProjectiles": {
     "id": "Metadata/Items/Gems/SupportGemFasterProjectiles",
@@ -2010,10 +2012,11 @@
   },
   "Metadata/Items/Gems/SkillGemDarkPact": {
     "id": "Metadata/Items/Gems/SkillGemDarkPact",
-    "name": "Dark Pact",
+    "name": "Dark Bargain",
     "primary_attribute": "intelligence",
     "required_level": 28,
-    "is_support": false
+    "is_support": false,
+    "oldName": "Dark Pact"
   },
   "Metadata/Items/Gems/SkillGemFireBeam": {
     "id": "Metadata/Items/Gems/SkillGemFireBeam",
@@ -3771,5 +3774,145 @@
     "primary_attribute": "dexterity",
     "required_level": 38,
     "is_support": true
+  },
+  "Metadata/Items/Gems/SupportGemFocusedChannelling": {
+    "id": "Metadata/Items/Gems/SupportGemFocusedChannelling",
+    "name": "Focused Channelling Support",
+    "primary_attribute": "intelligence",
+    "required_level": 31,
+    "is_support": true
+  },
+  "Metadata/Items/Gems/SkillGemKineticFusillade": {
+    "id": "Metadata/Items/Gems/SkillGemKineticFusillade",
+    "name": "Kinetic Fusillade",
+    "primary_attribute": "intelligence",
+    "required_level": 12,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SupportGemLivingLightning": {
+    "id": "Metadata/Items/Gems/SupportGemLivingLightning",
+    "name": "Living Lightning Support",
+    "primary_attribute": "intelligence",
+    "required_level": 18,
+    "is_support": true
+  },
+  "Metadata/Items/Gems/SupportGemKineticInstability": {
+    "id": "Metadata/Items/Gems/SupportGemKineticInstability",
+    "name": "Kinetic Instability Support",
+    "primary_attribute": "intelligence",
+    "required_level": 18,
+    "is_support": true
+  },
+  "Metadata/Items/Gems/SkillGemWallOfForce": {
+    "id": "Metadata/Items/Gems/SkillGemWallOfForce",
+    "name": "Wall of Force",
+    "primary_attribute": "intelligence",
+    "required_level": 16,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SupportGemWindburst": {
+    "id": "Metadata/Items/Gems/SupportGemWindburst",
+    "name": "Windburst Support",
+    "primary_attribute": "dexterity",
+    "required_level": 31,
+    "is_support": true
+  },
+  "Metadata/Items/Gems/SkillGemConflagration": {
+    "id": "Metadata/Items/Gems/SkillGemConflagration",
+    "name": "Conflagration",
+    "primary_attribute": "dexterity",
+    "required_level": 28,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SkillGemThunderstorm": {
+    "id": "Metadata/Items/Gems/SkillGemThunderstorm",
+    "name": "Thunderstorm",
+    "primary_attribute": "dexterity",
+    "required_level": 28,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SkillGemKineticRain": {
+    "id": "Metadata/Items/Gems/SkillGemKineticRain",
+    "name": "Kinetic Rain",
+    "primary_attribute": "intelligence",
+    "required_level": 28,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SkillGemSomaticShell": {
+    "id": "Metadata/Items/Gems/SkillGemSomaticShell",
+    "name": "Somatic Shell",
+    "primary_attribute": "intelligence",
+    "required_level": 28,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SkillGemHolyStrike": {
+    "id": "Metadata/Items/Gems/SkillGemHolyStrike",
+    "name": "Holy Strike",
+    "primary_attribute": "strength",
+    "required_level": 1,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SupportGemHallow": {
+    "id": "Metadata/Items/Gems/SupportGemHallow",
+    "name": "Hallow Support",
+    "primary_attribute": "strength",
+    "required_level": 1,
+    "is_support": true
+  },
+  "Metadata/Items/Gems/SkillGemShieldOfLight": {
+    "id": "Metadata/Items/Gems/SkillGemShieldOfLight",
+    "name": "Shield of Light",
+    "primary_attribute": "strength",
+    "required_level": 16,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SupportGemExemplar": {
+    "id": "Metadata/Items/Gems/SupportGemExemplar",
+    "name": "Exemplar Support",
+    "primary_attribute": "intelligence",
+    "required_level": 18,
+    "is_support": true
+  },
+  "Metadata/Items/Gems/SkillGemDivineBlast": {
+    "id": "Metadata/Items/Gems/SkillGemDivineBlast",
+    "name": "Divine Blast",
+    "primary_attribute": "strength",
+    "required_level": 28,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SkillGemHolyHammers": {
+    "id": "Metadata/Items/Gems/SkillGemHolyHammers",
+    "name": "Holy Hammers",
+    "primary_attribute": "strength",
+    "required_level": 28,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SupportGemBlessedCall": {
+    "id": "Metadata/Items/Gems/SupportGemBlessedCall",
+    "name": "Blessed Call Support",
+    "primary_attribute": "strength",
+    "required_level": 31,
+    "is_support": true
+  },
+  "Metadata/Items/Gems/SupportGemExcommunicate": {
+    "id": "Metadata/Items/Gems/SupportGemExcommunicate",
+    "name": "Excommunicate Support",
+    "primary_attribute": "strength",
+    "required_level": 31,
+    "is_support": true
+  },
+  "Metadata/Items/Gems/SkillGemManaInfusedStaff": {
+    "id": "Metadata/Items/Gems/SkillGemManaInfusedStaff",
+    "name": "Mana-Infused Staff",
+    "primary_attribute": "intelligence",
+    "required_level": 16,
+    "is_support": false
+  },
+  "Metadata/Items/Gems/SkillGemArcaneLink": {
+    "id": "Metadata/Items/Gems/SkillGemArcaneLink",
+    "name": "Arcane Link",
+    "primary_attribute": "intelligence",
+    "required_level": 34,
+    "is_support": false
   }
 }
