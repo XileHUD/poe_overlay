@@ -8,11 +8,13 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { shell, BrowserWindow } from 'electron';
+import { canonicalTs } from '../../shared/historyTimestamp.js';
 
 export interface HistoryEntry {
   time?: number | string;
   listedAt?: number | string;
   date?: number | string;
+  ts?: number | string;
   price?: { amount?: number; currency?: string };
   amount?: number;
   currency?: string;
@@ -69,8 +71,8 @@ export class MerchantHistoryExportService {
       csvLines.push('Timestamp,Item Name,Item Type,Rarity,Price Amount,Price Currency,Note');
 
       for (const entry of store.entries) {
-        const timestamp = entry.time || entry.listedAt || entry.date || '';
-        const dateStr = timestamp ? new Date(Number(timestamp)).toISOString() : '';
+        const timestamp = canonicalTs(entry);
+        const dateStr = timestamp ? new Date(timestamp).toISOString() : '';
         
         const item = entry.item || (entry.data && entry.data.item);
         const itemName = item?.name || '';

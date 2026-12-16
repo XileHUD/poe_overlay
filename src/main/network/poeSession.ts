@@ -2,6 +2,8 @@ import { BrowserWindow, session } from 'electron';
 import { httpGetRaw } from './http';
 import { rateLimiter } from '../services/rateLimiter';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
+import { isEndedPoe1League } from '../../shared/poe1Leagues.js';
+import { isEndedPoe2League } from '../../shared/poe2Leagues.js';
 import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED } from '../../shared/leagueStatus.js';
 
 export interface PoeHistoryResponse { 
@@ -25,33 +27,12 @@ export class PoeSessionHelper {
 
   async hasSession(): Promise<boolean> {
     try {
-      const cookies = await session.defaultSession.cookies.get({ domain: 'pathofexile.com', name: 'POESESSID' });
-      return cookies && cookies.length > 0 && !!cookies[0].value;
+      const root = this.safeOverlayVersion() === 'poe1' ? 'trade' : 'trade2';
+      const cookies = await session.defaultSession.cookies.get({
+        url: `https://www.pathofexile.com/api/${root}/history/`, name: 'POESESSID'
+      });
+      return cookies.length > 0;
     } catch { return false; }
-  }
-
-  /**
-   * Maps display league names to API league names.
-   * PoE1 API uses shorter league names (e.g., "Keepers" instead of "Keepers of the Flame")
-   */
-  private mapLeagueNameForApi(league: string, overlayVersion: OverlayVersion): string {
-    if (overlayVersion !== 'poe1') {
-      // PoE2 leagues use full names in API
-      return league;
-    }
-
-    // PoE1 league name mapping (display name -> API name)
-    const poe1LeagueMap: Record<string, string> = {
-      'Mirage': 'Mirage',
-      'Hardcore Mirage': 'Hardcore Mirage',
-      'Keepers of the Flame': 'Keepers',
-      'Hardcore Keepers of the Flame': 'Hardcore Keepers',
-      'HC Keepers of the Flame': 'Hardcore Keepers',
-      'Standard': 'Standard',
-      'Hardcore': 'Hardcore'
-    };
-
-    return poe1LeagueMap[league] || league;
   }
 
   async fetchHistory(league: string): Promise<PoeHistoryResponse> {
@@ -60,8 +41,9 @@ export class PoeSessionHelper {
     const overlayVersion = this.safeOverlayVersion();
     const leagueEnded = (overlayVersion === 'poe1' ? POE1_LEAGUE_ENDED : POE2_LEAGUE_ENDED) && !isPermanentLeague;
     
-    if (leagueEnded) {
-      console.log(`[PoeSession] Global ${overlayVersion === 'poe1' ? 'POE1' : 'POE2'}_LEAGUE_ENDED flag is true, blocking fetch for "${league}"`);
+    const retired = overlayVersion === 'poe1' ? isEndedPoe1League(league) : isEndedPoe2League(league);
+    if (leagueEnded || retired) {
+      console.log(`[PoeSession] Blocking fetch for ended league "${league}"`);
       return {
         ok: false,
         status: 410,
@@ -70,7 +52,7 @@ export class PoeSessionHelper {
       };
     }
     const tradeRoot = overlayVersion === 'poe1' ? 'trade' : 'trade2';
-    const apiLeagueName = this.mapLeagueNameForApi(league, overlayVersion);
+    const apiLeagueName = league;
     const url = `https://www.pathofexile.com/api/${tradeRoot}/history/${encodeURIComponent(apiLeagueName)}`;
     
     console.log(`[PoeSession] Fetching history for ${overlayVersion} league: "${league}" -> API: "${apiLeagueName}"`);
@@ -121,12 +103,17 @@ export class PoeSessionHelper {
       }
 
       if (statusCode === 200) {
-        // Success - record this request
+        // Even an unexpected body consumes one request.
         rateLimiter.recordRequest();
         
-        let json: any = null; 
-        try { json = JSON.parse(body); } catch {}
-        return { ok: true, status: statusCode, data: json ?? body, headers };
+        // A redirect can end at a sign-in page with HTTP 200. Only history
+        // JSON (including a valid empty list) confirms a successful sync.
+        let data;
+        try { data = JSON.parse(body); } catch {}
+        if (!Array.isArray(data) && !Array.isArray(data?.result) && !Array.isArray(data?.entries)) {
+          return { ok: false, status: statusCode, error: 'Unexpected history response', headers };
+        }
+        return { ok: true, status: statusCode, data, headers };
       }
 
       if (statusCode === 429) {
@@ -171,13 +158,6 @@ export class PoeSessionHelper {
     }
   }
 
-  async isAuthenticatedProbe(defaultLeague: string): Promise<boolean> {
-    try {
-      const probe = await this.fetchHistory(defaultLeague);
-      return !!probe.ok && probe.status === 200;
-    } catch { return false; }
-  }
-
   private safeOverlayVersion(): OverlayVersion {
     try {
       const value = this.getOverlayVersion();
@@ -188,7 +168,7 @@ export class PoeSessionHelper {
   }
 
   openLoginWindow(): Promise<{ loggedIn: boolean; accountName?: string | null }>{
-    return new Promise(async (resolve) => {
+    return new Promise((resolve) => {
       // Calculate position to the right of overlay (or left if not enough space)
       let x = 100, y = 100;
       try {
@@ -239,7 +219,7 @@ export class PoeSessionHelper {
         webPreferences: { nodeIntegration: false, contextIsolation: true }
       });
       
-      // When window closes, just check if cookie exists (don't probe API - that triggers CF challenges)
+      // The usual history refresh checks access after the window closes.
       loginWin.on('closed', async () => {
         const hasCookie = await this.hasSession();
         if (hasCookie) {

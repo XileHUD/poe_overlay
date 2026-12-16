@@ -1,3 +1,5 @@
+import { currencyId } from '../../shared/historyPrices';
+
 // Extracted utility functions from inline overlay.html (no behavior changes)
 
 export function formatJoinedModText(raw: any): string {
@@ -137,23 +139,8 @@ export function escapeHtml(str: any): string {
     .replace(/'/g, '&#39;');
 }
 
-// Normalize currency labels to canonical keys used across filters/totals/UI
-export function normalizeCurrency(c: any): string {
-  const raw = (c || '').toString().toLowerCase().trim();
-  if (!raw) return '';
-  const s = raw
-    .replace(/\borbs?\b/g, '')
-    .replace(/\borb\b/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (/^(ex|exa|exalt|exalted)/.test(s)) return 'exalted';
-  if (/^(div|divi|divine)/.test(s)) return 'divine';
-  if (/^(ann|annul|annulment)/.test(s)) return 'annul';
-  if (/^(c|chaos)/.test(s)) return 'chaos';
-  if (/^(r|reg|regal)/.test(s)) return 'regal';
-  if (/altar/.test(s)) return 'altar';
-  return s;
-}
+// Match the same exact currencies for filtering, grouping and valuation.
+export const normalizeCurrency = currencyId;
 
 export function sanitizeCraftingHtml(html: any): string {
   if (!html) return '';

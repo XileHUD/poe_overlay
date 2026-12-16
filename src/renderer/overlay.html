@@ -110,13 +110,22 @@
         <!-- Merchant header (shown only on History tab) -->
         <div id="historyHeaderMain" style="flex:1 1 auto; min-width:0; align-items:center; gap:8px; justify-content:space-between; display:flex; -webkit-app-region: drag;">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <button id="poeLoginBtn" class="pin-btn login-state" style="-webkit-app-region: no-drag;" title="Login to pathofexile.com">Login</button>
+                <button id="poeLoginBtn" class="pin-btn login-state" style="-webkit-app-region: no-drag;" title="Log in to pathofexile.com">Login</button>
                 <button id="historyRefreshBtn" class="pin-btn" style="-webkit-app-region: no-drag;" title="Refresh history">Refresh</button>
-                <button id="historyPopoutBtn" class="pin-btn" style="-webkit-app-region: no-drag;" title="Pop out history">📌</button>
-                <span id="historyInfoBadge" class="price-badge" style="display:none;">Info</span>
+                <button id="historyLeagueBtn" type="button" class="pin-btn" title="Change trade league">Choose league</button>
+                <button id="historyPopoutBtn" class="pin-btn" style="-webkit-app-region: no-drag;" aria-label="Pop out history" title="Pop out history">
+                    <svg width="14" height="14" viewBox="0 0 16 16" style="display:block" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <path d="M7 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9M9 2h5v5m0-5L7 9"/>
+                    </svg>
+                </button>
+                <span id="historyInfoBadge" class="price-badge" style="display:none;"></span>
             </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <div id="historyTotals" style="display:flex; gap:6px; flex-wrap:nowrap; align-items:center; overflow:hidden;"></div>
+            <div class="history-sales">
+                <span id="historyCombinedTotal" class="price-badge" hidden>
+                    <svg class="history-sum" viewBox="0 0 16 16" aria-hidden="true"><use href="#sumGlyph"/></svg>
+                    <span id="historyCombinedAmount"></span>
+                </span>
+                <div id="historyTotals"></div>
                 <span id="historyTradeCount" style="color:var(--text-secondary); font-size:11px;"></span>
             </div>
         </div>
@@ -173,7 +182,7 @@
             </div>
             <!-- History header/filters -->
                         <div id="historyHeader" style="display:flex; flex-direction:column; gap:2px; padding:4px 8px 2px 8px; border-bottom:1px solid var(--border-color); background: var(--bg-secondary); -webkit-app-region: no-drag;">
-                            <div id="historyHeaderRow2" style="display:flex; flex-direction:row; align-items:center; gap:8px; flex-wrap:nowrap; overflow:hidden;">
+                            <div id="historyHeaderRow2" style="display:flex; gap:4px 8px; flex-wrap:wrap;">
                                 <div class="fgrp grp-currency" style="display:flex; align-items:center; gap:4px;">
                                     <label style="color:var(--text-secondary); font-size:11px;">Currency:</label>
                                       <select id="histCurrency" class="sel-currency" style="padding:3px 6px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px; appearance:none;">
@@ -185,9 +194,9 @@
                                         <option value="regal">Regal</option>
                                     </select>
                                     <div id="histAmountRange" style="display:flex; align-items:center; gap:4px;">
-                                        <input id="histMinValue" type="number" min="0" placeholder="min" style="width:60px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
+                                        <input id="histMinValue" type="number" min="0" placeholder="Min" style="width:60px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
                                         <span style="color:var(--text-secondary); font-size:11px;">-</span>
-                                        <input id="histMaxValue" type="number" min="0" placeholder="max" style="width:60px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
+                                        <input id="histMaxValue" type="number" min="0" placeholder="Max" style="width:60px; padding:3px 4px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:4px; color:var(--text-primary); font-size:11px;" />
                                     </div>
                                 </div>
                                 <div class="fgrp grp-time" style="display:flex; align-items:center; gap:4px;">
@@ -210,6 +219,8 @@
                                         <option value="divine-asc">Lowest Divine</option>
                                         <option value="exalted-desc">Highest Exalted</option>
                                         <option value="exalted-asc">Lowest Exalted</option>
+                                        <option value="annul-desc">Highest Annul</option>
+                                        <option value="annul-asc">Lowest Annul</option>
                                         <option value="chaos-desc">Highest Chaos</option>
                                         <option value="chaos-asc">Lowest Chaos</option>
                                         <option value="regal-desc">Highest Regal</option>
@@ -253,7 +264,7 @@
             <!-- History body (list + details + chart) -->
             <div id="historyBody" style="display:flex; flex:1 1 auto; min-height:0;">
             <!-- Left list -->
-            <div id="historyList" style="flex: 0 0 55%; border-right:1px solid var(--border-color); overflow-y:auto; min-height:0;">
+            <div id="historyList" tabindex="0" style="flex: 0 0 55%; border-right:1px solid var(--border-color); overflow-y:auto; min-height:0;">
                 <!-- rows injected here -->
             </div>
             <!-- Right details -->
@@ -269,12 +280,14 @@
                             <div class="history-chart-title">Totals over time</div>
                         </div>
                         <!-- Currency selector (default mode) -->
-                        <div id="chartLegend" class="chart-legend" data-min-lock="2">
-                            <span id="chartCur-divine" class="chart-cur active" data-cur="divine" data-priority="1" data-lock="1"><span class="sw" style="background:#d4af37;"></span> Divine</span>
-                            <span id="chartCur-exalted" class="chart-cur" data-cur="exalted" data-priority="2" data-lock="1"><span class="sw" style="background:#3f6aa1;"></span> Exalted</span>
-                            <span id="chartCur-annul" class="chart-cur" data-cur="annul" data-priority="3"><span class="sw" style="background:#7b40b3;"></span> Annul</span>
-                            <span id="chartCur-chaos" class="chart-cur" data-cur="chaos" data-priority="4"><span class="sw" style="background:#4a6a35;"></span> Chaos</span>
-                            <button id="chartLegendMore" class="chart-legend-more" type="button" aria-expanded="false" hidden>+0</button>
+                        <div id="chartLegend" class="chart-legend" role="group" aria-label="Cumulative sales">
+                            <button type="button" id="chartCur-combined" class="chart-cur" aria-pressed="false" aria-controls="historyChart" aria-label="Convert all sales to the selected currency" title="Sum all sales in the selected currency using historical rates">
+                                <svg class="history-sum" viewBox="0 0 16 16" aria-hidden="true"><path id="sumGlyph" d="M13 4.5 12.5 2H3l5.6 6L3 14h9.5l.5-2.5"/></svg>
+                            </button>
+                            <button type="button" id="chartCur-divine" class="chart-cur active" data-cur="divine" aria-pressed="true"><span class="sw" style="background:#d4af37;"></span>Divine</button>
+                            <button type="button" id="chartCur-exalted" class="chart-cur" data-cur="exalted" aria-pressed="false"><span class="sw" style="background:#3f6aa1;"></span>Exalted</button>
+                            <button type="button" id="chartCur-annul" class="chart-cur" data-cur="annul" aria-pressed="false"><span class="sw" style="background:#7b40b3;"></span>Annul</button>
+                            <button type="button" id="chartCur-chaos" class="chart-cur" data-cur="chaos" aria-pressed="false"><span class="sw" style="background:#4a6a35;"></span>Chaos</button>
                             <div class="chart-mode-separator"></div>
                             <button id="chartTimeBtn" class="chart-time-btn" type="button" title="View trade time analytics">Time</button>
                         </div>
@@ -294,6 +307,7 @@
                             </select>
                         </div>
                     </div>
+                    <div id="historyCombinedInfo" hidden></div>
                     <div id="historyChartBody" class="history-chart-body">
                         <canvas id="historyChart" height="150"></canvas>
                     </div>
@@ -1537,7 +1551,7 @@
     function recomputeChartSeriesFromStore(){ return window.OverlayHistory?.recomputeChartSeriesFromStore?.(); }
     function updateHistoryChartFromTotals(t){ return window.OverlayHistory?.updateHistoryChartFromTotals?.(t); }
     function drawHistoryChart(){ return window.OverlayHistory?.drawHistoryChart?.(); }
-    function setChartCurrency(cur){ return window.OverlayHistory?.setChartCurrency?.(cur); }
+    function setChartCurrency(cur, combined){ return window.OverlayHistory?.setChartCurrency?.(cur, combined); }
     function enableTimeMode(period, metric, currency){ return window.OverlayHistory?.enableTimeMode?.(period, metric, currency); }
     function disableTimeMode(){ return window.OverlayHistory?.disableTimeMode?.(); }
     function updateTimeMode(period, metric, currency){ return window.OverlayHistory?.updateTimeMode?.(period, metric, currency); }
@@ -3663,21 +3677,7 @@
                     chartExpandBtn.textContent = expanded ? '▼' : '▲';
                     chartExpandBtn.title = expanded ? 'Show item details panel' : 'Expand chart to take full space';
 
-                    // Trigger height adjustment and redraw
-                    adjustHistoryChartHeight();
-                    
-                    const refresh = () => {
-                        try { if (typeof drawHistoryChart === 'function') drawHistoryChart(); } catch {}
-                    };
-
-                    requestAnimationFrame(() => {
-                        adjustHistoryChartHeight();
-                        refresh();
-                        setTimeout(() => {
-                            adjustHistoryChartHeight();
-                            refresh();
-                        }, 120);
-                    });
+                    drawHistoryChart();
                 });
             }
             
@@ -3695,28 +3695,9 @@
                     // Use strong view gate
                     setView('history');
                     markHistoryAction();
-                    // Call onEnterView to properly refresh the list and re-render
-                    try { window.OverlayHistory?.onEnterView?.(); } catch {}
                     // ensure history UI readiness
                     try { updateSessionUI(); } catch {}
                     try { if (typeof refreshHistoryIfAllowed === 'function') refreshHistoryIfAllowed('nav'); } catch {}
-                    // proactively render from store before/while fetching
-                    try { if (typeof renderHistoryTotals === 'function') renderHistoryTotals(); } catch {}
-                    try { if (typeof renderHistoryActiveFilters === 'function') renderHistoryActiveFilters(); } catch {}
-                    try { if (typeof renderHistoryList === 'function') renderHistoryList(); } catch {}
-                    try { if (typeof renderHistoryDetail === 'function') renderHistoryDetail(0); } catch {}
-                    // proactively compute and draw chart from last known data if available
-                    try { if (typeof recomputeChartSeriesFromStore === 'function') recomputeChartSeriesFromStore(); } catch {}
-                    // Draw after container becomes visible – schedule multiple attempts
-                    try {
-                        if (typeof drawHistoryChart === 'function') {
-                            drawHistoryChart(); // immediate
-                            requestAnimationFrame(()=>{ try { drawHistoryChart(); } catch {} });
-                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 50);
-                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 150);
-                            setTimeout(()=>{ try { drawHistoryChart(); } catch {} }, 300);
-                        }
-                    } catch {}
                     setHeader('Merchant History');
                     recordHeaderAction('Merchant History');
                     
@@ -3748,23 +3729,64 @@
                 console.log('[Filter Setup] Binding filters on attempt', attempt, 'state entries:', H.historyState.store?.entries?.length||0);
                 const histState = H.historyState;
                 const applyAndRenderFn = H.applyAndRender;
+                const parseNonNegative = (raw) => {
+                    const n = Number(raw);
+                    return Number.isFinite(n) && n > 0 ? n : 0;
+                };
                 const wire = (el, ev, fn)=>{ if(el){ el.addEventListener(ev, fn); el.setAttribute('data-filter-wired','1'); } };
-                if (minEl) minEl.value = histState.filters.min > 0 ? String(histState.filters.min) : '';
-                if (maxEl) maxEl.value = histState.filters.max > 0 ? String(histState.filters.max) : '';
-                if (curEl) curEl.value = histState.filters.cur || '';
-                if (catEl) catEl.value = histState.filters.category || '';
-                if (sortEl) sortEl.value = histState.sort || 'newest';
-                if (rarEl) rarEl.value = histState.filters.rarity || '';
-                if (timeEl) timeEl.value = histState.filters.timeframe || 'all';
-                if (searchEl) searchEl.value = histState.filters.search || '';
-                wire(minEl,'input', ()=>{ histState.filters.min = Number(minEl.value||0); applyAndRenderFn(); });
-                wire(maxEl,'input', ()=>{ histState.filters.max = Number(maxEl.value||0); applyAndRenderFn(); });
+                let adoptedEarlyInput = false;
+                if (minEl) {
+                    const domMin = parseNonNegative(minEl.value);
+                    if (histState.filters.min > 0) minEl.value = String(histState.filters.min);
+                    else if (domMin > 0) { histState.filters.min = domMin; adoptedEarlyInput = true; }
+                    else minEl.value = '';
+                }
+                if (maxEl) {
+                    const domMax = parseNonNegative(maxEl.value);
+                    if (histState.filters.max > 0) maxEl.value = String(histState.filters.max);
+                    else if (domMax > 0) { histState.filters.max = domMax; adoptedEarlyInput = true; }
+                    else maxEl.value = '';
+                }
+                if (curEl) {
+                    if (histState.filters.cur) curEl.value = histState.filters.cur;
+                    else if (curEl.value) { histState.filters.cur = String(curEl.value); adoptedEarlyInput = true; }
+                    else curEl.value = '';
+                }
+                if (catEl) {
+                    if (histState.filters.category) catEl.value = histState.filters.category;
+                    else if (catEl.value) { histState.filters.category = String(catEl.value); adoptedEarlyInput = true; }
+                    else catEl.value = '';
+                }
+                if (sortEl) {
+                    if (histState.sort && histState.sort !== 'newest') sortEl.value = histState.sort;
+                    else if (sortEl.value && sortEl.value !== 'newest') { histState.sort = String(sortEl.value); adoptedEarlyInput = true; }
+                    else sortEl.value = histState.sort || 'newest';
+                }
+                if (rarEl) {
+                    if (histState.filters.rarity) rarEl.value = histState.filters.rarity;
+                    else if (rarEl.value) { histState.filters.rarity = String(rarEl.value); adoptedEarlyInput = true; }
+                    else rarEl.value = '';
+                }
+                if (timeEl) {
+                    if (histState.filters.timeframe && histState.filters.timeframe !== 'all') timeEl.value = histState.filters.timeframe;
+                    else if (timeEl.value && timeEl.value !== 'all') { histState.filters.timeframe = String(timeEl.value); adoptedEarlyInput = true; }
+                    else timeEl.value = histState.filters.timeframe || 'all';
+                }
+                if (searchEl) {
+                    const domSearch = String(searchEl.value || '').trim();
+                    if (histState.filters.search) searchEl.value = histState.filters.search;
+                    else if (domSearch) { histState.filters.search = domSearch; adoptedEarlyInput = true; }
+                    else searchEl.value = '';
+                }
+                wire(minEl,'input', ()=>{ histState.filters.min = parseNonNegative(minEl.value); applyAndRenderFn(); });
+                wire(maxEl,'input', ()=>{ histState.filters.max = parseNonNegative(maxEl.value); applyAndRenderFn(); });
                 wire(curEl,'change', ()=>{ histState.filters.cur = String(curEl.value||''); applyAndRenderFn(); });
                 wire(catEl,'change', ()=>{ histState.filters.category = String(catEl.value||''); applyAndRenderFn(); });
                 wire(sortEl,'change', ()=>{ histState.sort = String(sortEl.value||'newest'); applyAndRenderFn(); });
                 wire(rarEl,'change', ()=>{ histState.filters.rarity = String(rarEl.value||''); applyAndRenderFn(); });
                 wire(timeEl,'change', ()=>{ histState.filters.timeframe = String(timeEl.value||'all'); applyAndRenderFn(); });
-                wire(searchEl,'input', ()=>{ histState.filters.search = String(searchEl.value||'').trim().toLowerCase(); applyAndRenderFn(); });
+                wire(searchEl,'input', ()=>{ histState.filters.search = String(searchEl.value||'').trim(); applyAndRenderFn(); });
+                if (adoptedEarlyInput) applyAndRenderFn();
                 console.log('[Filter Setup] Filters wired');
             })();
         
@@ -3791,106 +3813,8 @@
             apply();
         }
 
-        function setupLegendOverflow() {
-            const legend = document.getElementById('chartLegend');
-            const moreBtn = document.getElementById('chartLegendMore');
-            if (!legend || !moreBtn) return;
-            if (legend.dataset.legendEnhanced === '1') return;
-            legend.dataset.legendEnhanced = '1';
-
-            const items = Array.from(legend.querySelectorAll('.chart-cur'));
-            if (!items.length) return;
-
-            let expanded = false;
-            let rafId = 0;
-
-            const schedule = () => {
-                if (expanded) return;
-                if (rafId) cancelAnimationFrame(rafId);
-                rafId = requestAnimationFrame(() => {
-                    rafId = 0;
-                    apply();
-                });
-            };
-
-            function apply() {
-                if (expanded) return;
-                moreBtn.hidden = true;
-                moreBtn.textContent = '';
-                moreBtn.title = '';
-                items.forEach(item => item.classList.remove('legend-condensed'));
-
-                const baseHidden = items.filter(item => item.dataset.defaultCondensed === '1');
-                baseHidden.forEach(item => item.classList.add('legend-condensed'));
-
-                let overflow = legend.scrollWidth > legend.clientWidth + 1;
-                const hidden = [];
-                const hideCandidates = items
-                    .filter(item => item.dataset.lock !== '1' && !baseHidden.includes(item))
-                    .sort((a, b) => Number(b.dataset.priority || '999') - Number(a.dataset.priority || '999'));
-
-                for (const item of hideCandidates) {
-                    if (!overflow) break;
-                    item.classList.add('legend-condensed');
-                    hidden.push(item);
-                    overflow = legend.scrollWidth > legend.clientWidth + 1;
-                }
-
-                if (overflow) {
-                    const locked = items
-                        .filter(item => item.dataset.lock === '1' && !baseHidden.includes(item))
-                        .sort((a, b) => Number(b.dataset.priority || '999') - Number(a.dataset.priority || '999'));
-                    for (const item of locked) {
-                        if (!overflow) break;
-                        item.classList.add('legend-condensed');
-                        hidden.push(item);
-                        overflow = legend.scrollWidth > legend.clientWidth + 1;
-                    }
-                }
-
-                const totalHidden = baseHidden.concat(hidden);
-
-                if (totalHidden.length) {
-                    const tooltip = totalHidden
-                        .map(item => (item.textContent || item.dataset.cur || '')?.trim())
-                        .filter(Boolean)
-                        .join('\n');
-                    moreBtn.hidden = false;
-                    moreBtn.textContent = `+${totalHidden.length}`;
-                    moreBtn.title = tooltip;
-                    moreBtn.dataset.tooltip = tooltip;
-                } else {
-                    moreBtn.hidden = true;
-                    delete moreBtn.dataset.tooltip;
-                }
-            }
-
-            moreBtn.addEventListener('click', () => {
-                expanded = !expanded;
-                moreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-                if (expanded) {
-                    items.forEach(item => item.classList.remove('legend-condensed'));
-                    moreBtn.hidden = false;
-                    moreBtn.textContent = 'Show less';
-                    moreBtn.title = 'Hide additional currencies';
-                } else {
-                    schedule();
-                }
-            });
-
-            if (typeof ResizeObserver !== 'undefined') {
-                const ro = new ResizeObserver(() => schedule());
-                ro.observe(legend);
-            }
-            window.addEventListener('resize', schedule);
-
-            schedule();
-        }
-
         document.addEventListener('DOMContentLoaded', () => {
             setupAdaptiveBar(document.getElementById('controlPanel'), ['#ilvlControls', '#searchInputWrap', '#domainFilters', '#clearFilters']);
-            setupAdaptiveBar(document.getElementById('historyHeaderRow2'), ['.grp-type', '.grp-rarity', '.grp-sort', '.grp-time']);
-            setupLegendOverflow();
         });
 
 
@@ -3925,90 +3849,47 @@
 
         // History fallback moved to module
 
-        // ===== Simple totals chart (canvas, no external deps) =====
-    // Redraw on resize using module's chart
-        function adjustHistoryChartHeight(){
-            try {
-                const right = document.getElementById('historyRight');
-                const detail = document.getElementById('historyDetail');
-                const wrap = document.getElementById('historyChartWrap');
-                if (!right || !detail || !wrap) return;
-
-                const expanded = right.classList.contains('history-chart-expanded');
-                const collapsed = wrap.classList.contains('chart-collapsed');
-
-                // Always enforce an 8px gap above the chart in normal mode; remove in expanded/collapsed
-                const GAP = 8;
-                if (collapsed) {
-                    // Hide body via class; let flex naturally size
-                    detail.style.marginBottom = '';
-                    wrap.style.flex = '0 0 auto';
-                    wrap.style.height = '';
-                    return;
-                }
-
-                if (expanded) {
-                    // Chart takes all vertical space; remove gap and let flex grow
-                    detail.style.marginBottom = '';
-                    wrap.style.flex = '1 1 auto';
-                    wrap.style.height = '';
-                    return;
-                }
-
-                // Normal mode: detail sits on top, chart flexes to fill the rest; dock naturally
-                detail.style.marginBottom = GAP + 'px';
-                wrap.style.flex = '1 1 auto';
-                wrap.style.height = '';
-            } catch {}
-        }
-
-        window.addEventListener('resize', ()=> { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-    // Draw again after a brief delay to handle first-layout canvas sizes
-    document.addEventListener('DOMContentLoaded', ()=>{ setTimeout(()=>{ try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} }, 50); });
-        // Observe visibility/size changes on the historyRight container
-        document.addEventListener('DOMContentLoaded', ()=>{
-            const right = document.getElementById('historyRight');
-            if (!right || typeof MutationObserver === 'undefined') return;
-            const obs = new MutationObserver(()=>{ try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-            obs.observe(right, { attributes:true, attributeFilter:['style','class'] });
+        // ResizeObserver also fires when the chart becomes visible after navigation.
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new ResizeObserver(() => {
+                if (!document.body.classList.contains('view-history')) return;
+                drawHistoryChart();
+            });
+            for (const id of ['historyChartWrap', 'historyChartBody', 'historyRight', 'historyDetail']) {
+                const panel = document.getElementById(id);
+                if (panel) observer.observe(panel);
+            }
         });
-        // Also observe actual size changes of the chart wrapper if supported
-        document.addEventListener('DOMContentLoaded', ()=>{
-            try {
-                const wrap = document.getElementById('historyChartWrap');
-                const right = document.getElementById('historyRight');
-                const detail = document.getElementById('historyDetail');
-                if (typeof ResizeObserver !== 'undefined') {
-                    if (wrap) {
-                        const ro = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-                        ro.observe(wrap);
-                    }
-                    if (right) {
-                        const ro2 = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-                        ro2.observe(right);
-                    }
-                    if (detail) {
-                        const ro3 = new ResizeObserver(() => { try { adjustHistoryChartHeight(); drawHistoryChart(); } catch {} });
-                        ro3.observe(detail);
-                    }
-                }
-            } catch {}
-        });
+
         // Legend click handlers: delegate to module
         document.addEventListener('DOMContentLoaded', ()=>{
-            const els = [
-                document.getElementById('chartCur-divine'),
-                document.getElementById('chartCur-exalted'),
-                document.getElementById('chartCur-annul'),
-                document.getElementById('chartCur-chaos')
-            ].filter(Boolean);
-            els.forEach(el=>{
-                el.addEventListener('click', ()=>{
-                    const cur = el.getAttribute('data-cur')||'divine';
-                    try { setChartCurrency(cur); } catch {}
-                    els.forEach(e=> e.classList.toggle('active', e===el));
-                    drawHistoryChart();
+            const chartCurrencies = document.querySelectorAll('#chartLegend [data-cur]');
+            const sumToggle = document.getElementById('chartCur-combined');
+            let selected = document.getElementById('chartCur-divine');
+            let combined = false;
+            function syncCurrencyTitle() {
+                chartTitle.textContent = combined ? 'Sales in ' + selected.textContent.trim() : 'Totals over time';
+                document.getElementById('historyCombinedInfo').hidden = !combined;
+            }
+            function updateCurrency() {
+                syncCurrencyTitle();
+                setChartCurrency(selected.dataset.cur, combined);
+            }
+            chartCurrencies.forEach(el => {
+                el.addEventListener('click', () => {
+                    selected = el;
+                    chartCurrencies.forEach(button => {
+                        button.classList.toggle('active', button === el);
+                        button.setAttribute('aria-pressed', String(button === el));
+                    });
+                    updateCurrency();
                 });
+            });
+            sumToggle.addEventListener('click', () => {
+                combined = !combined;
+                sumToggle.classList.toggle('active', combined);
+                sumToggle.setAttribute('aria-pressed', String(combined));
+                updateCurrency();
             });
 
             // Time analytics mode handlers
@@ -4031,6 +3912,7 @@
                     chartTimeControls.classList.add('active');
                     chartTimeBtn.classList.add('active');
                     if (chartTitle) chartTitle.textContent = 'Trade Time Analytics';
+                    document.getElementById('historyCombinedInfo').hidden = true;
                     
                     // Reset UI controls to default state (hourly + trades)
                     if (chartPeriodHourly) chartPeriodHourly.classList.add('active');
@@ -4055,7 +3937,7 @@
                     chartLegend.style.display = 'flex';
                     chartTimeControls.classList.remove('active');
                     chartTimeBtn.classList.remove('active');
-                    if (chartTitle) chartTitle.textContent = 'Totals over time';
+                    syncCurrencyTitle();
                     
                     try {
                         if (typeof disableTimeMode === 'function') {
@@ -4161,8 +4043,6 @@
                     collapseBtn.textContent = collapsed ? '▶' : '▼';
                     collapseBtn.title = collapsed ? 'Expand chart' : 'Collapse chart';
                 }
-                // Always adjust after state change
-                setTimeout(() => adjustHistoryChartHeight(), 10);
                 if (!collapsed) {
                     const triggerRedraw = () => { try { drawHistoryChart(); } catch {} };
                     requestAnimationFrame(triggerRedraw);

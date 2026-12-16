@@ -10,17 +10,17 @@
  */
 
 import { historyState, keyForRow, canonicalTs } from './historyData';
-import { historyVisible } from './historyView';
-import { addToTotals, recomputeTotalsFromEntries, renderHistoryTotals } from './historyTotals';
-import { applyFilters, renderHistoryActiveFilters } from './historyFilters';
-import { applySort } from './historyFilters';
+import { refreshResults } from './historyResults';
+import { addToTotals, recomputeTotalsFromEntries } from './historyTotals';
 import { nextAllowedRefreshAt, updateHistoryRefreshButton, setRateLimitInfo, parseRateLimitHeaders } from './historyRateLimit';
-import { updateSessionUI } from './sessionManager';
-import { sendHistoryToPopout } from './historyPopout';
-import { recomputeChartSeriesFromStore, drawHistoryChart, updateHistoryChartFromTotals } from './historyChart';
-import { getLeaguePreference, setLeaguePreference, showLeaguePrompt, formatLeagueLabel } from './historyLeague';
+import { currentLogin, setHistoryAccess, updateSessionUI } from './sessionManager';
+import { formatLeagueLabel } from './historyLeague';
+import { escapeHtml, normalizeCurrency } from '../utils';
 import { POE1_LEAGUE_ENDED, POE2_LEAGUE_ENDED, LEAGUE_ENDED_MESSAGE, LEAGUE_ENDED_TOOLTIP } from '../../../shared/leagueStatus';
-import { groupHistoryEntries, expandGroupsForDisplay } from './historyGrouping';
+
+// Tab activation, manual refresh and the timer can all overlap. Each league
+// selection has its own store. A new sign-in supersedes any in-flight fetch.
+const pendingRefreshes = new WeakMap<object, number>();
 
 function isPoe1Mode(): boolean {
   try {
@@ -72,7 +72,10 @@ async function handleRateLimitedResponse(
   if (info) {
     (info as HTMLElement).style.display = "";
     const until = nextAllowedRefreshAt();
+    const login = currentLogin();
+    const store = historyState.store;
     const tick = () => {
+      if (currentLogin() !== login || historyState.store !== store) return;
       const ms = Math.max(0, until - Date.now());
       const s = Math.ceil(ms / 1000);
       const mins = Math.floor(s / 60);
@@ -90,28 +93,10 @@ async function handleRateLimitedResponse(
 
   try { updateHistoryRefreshButton(); } catch {}
 
-  if (historyState.store.entries && historyState.store.entries.length > 0) {
-    const all = (historyState.store.entries || []).slice().reverse();
-    historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-    
-    // Apply grouping to sync left list
-    historyState.groupedItems = groupHistoryEntries(historyState.items);
-    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
-    
-    historyState.selectedIndex = 0;
-    historyState.selectedOriginalIndex = 0;
-    renderListCallback(renderDetailCallback);
-    renderDetailCallback(0);
-    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-      try { updateHistoryChartFromTotals(totals); } catch {}
-    }, { entries: historyState.items });
-    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-      renderListCallback(renderDetailCallback);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-    });
-    try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+  if (!historyState.store.entries?.length) {
+    histList.innerHTML = '<div class="no-mods" style="padding:8px;">Trade history is rate limited. Wait for the countdown before refreshing.</div>';
+  } else {
+    refreshResults(renderListCallback, renderDetailCallback);
   }
 }
 
@@ -156,14 +141,7 @@ export async function refreshHistory(
     (histList as HTMLElement).innerHTML = `
       <div class="no-mods" style="padding:16px;line-height:1.6;">
         <div style="font-size:14px;font-weight:500;margin-bottom:12px;">👋 Welcome to Merchant History!</div>
-        <div style="font-size:13px;color:#bbb;margin-bottom:8px;">
-          Before fetching your trade history, please select your league:
-        </div>
-        <div style="font-size:12px;color:#999;">
-          1. Click the <strong>Settings</strong> icon (top-left gear)<br/>
-          2. Select your league under <strong>"Merchant History League"</strong><br/>
-          3. Come back here and click <strong>Refresh</strong>
-        </div>
+        <div style="font-size:13px;color:#bbb;">Select your trade league above, then sign in to see your trades.</div>
       </div>`;
     console.log('[History] League not explicitly set – showing welcome message');
     return;
@@ -179,21 +157,7 @@ export async function refreshHistory(
     
     // Show cached data if available
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      const all = (historyState.store.entries || []).slice().reverse();
-      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-      historyState.selectedIndex = 0;
-      renderListCallback(renderDetailCallback);
-      renderDetailCallback(0);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-        renderListCallback(renderDetailCallback);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-      });
-      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+      refreshResults(renderListCallback, renderDetailCallback);
     } else {
       (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
     }
@@ -216,21 +180,7 @@ export async function refreshHistory(
     
     // Show cached data if available
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      const all = (historyState.store.entries || []).slice().reverse();
-      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-      historyState.selectedIndex = 0;
-      renderListCallback(renderDetailCallback);
-      renderDetailCallback(0);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-        renderListCallback(renderDetailCallback);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-      });
-      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+      refreshResults(renderListCallback, renderDetailCallback);
     } else {
       (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
     }
@@ -247,15 +197,26 @@ export async function refreshHistory(
     return;
   }
   
-  // Show loading state only if we don't already have items displayed
-  if (!historyState.items || historyState.items.length === 0) {
+  const login = currentLogin();
+  if (login === null || pendingRefreshes.get(historyState.store) === login) return;
+  // Show loading state only if we don't already have cached entries in the store
+  if (!historyState.store.entries || historyState.store.entries.length === 0) {
     (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Loading…</div>';
   }
   
+  const league = historyState.league;
+  const store = historyState.store;
+  const isCurrent = () => currentLogin() === login && historyState.league === league && historyState.store === store;
+  pendingRefreshes.set(store, login);
   try {
-    let rows: any[] = [];
-    let res: any = await (window as any).electronAPI.poeFetchHistory(historyState.league);
+    const res = await (window as any).electronAPI.poeFetchHistory(league);
+    // Changing leagues while a request is in flight must never mix two histories.
+    if (!isCurrent() || (res?.league && res.league !== league)) return;
     
+    if (res?.loginRequired) {
+      await updateSessionUI();
+      return;
+    }
     // Track last response status for debugging
     if (res?.status !== undefined) {
       historyState.lastResponseStatus = res.status;
@@ -279,25 +240,12 @@ export async function refreshHistory(
       } catch (e) {
         console.warn('[History] Failed to save endedLeague:', e);
       }
+      if (!isCurrent()) return;
       
       // Show cached data if available
       if (historyState.store.entries && historyState.store.entries.length > 0) {
         // Re-render from cache
-        const all = (historyState.store.entries || []).slice().reverse();
-        historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-        historyState.selectedIndex = 0;
-        renderListCallback(renderDetailCallback);
-        renderDetailCallback(0);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-        renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-          renderListCallback(renderDetailCallback);
-          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-            try { updateHistoryChartFromTotals(totals); } catch {}
-          }, { entries: historyState.items });
-        });
-        try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+        refreshResults(renderListCallback, renderDetailCallback);
       } else {
         // No cached data
         (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">This league has ended. No trade history available.</div>';
@@ -320,105 +268,50 @@ export async function refreshHistory(
     if (!(res as any)?.ok) {
       historyState.lastRefreshAt = Date.now();
       
-      // Check if we got a 401 Unauthorized response (expired session)
-      const is401 = (res as any)?.status === 401;
-      
-      // Handle 401 specifically - cookie expired
-      if (is401) {
-        // Force button to Login state immediately since we know session is expired
-        const loginBtn = document.getElementById("poeLoginBtn") as HTMLButtonElement | null;
-        if (loginBtn) {
-          loginBtn.disabled = false;
-          loginBtn.textContent = 'Login';
-          loginBtn.title = 'Login to pathofexile.com';
-          loginBtn.classList.remove('logout-state');
-          loginBtn.classList.add('login-state');
-        }
-        
-        // Show clear message about expired session
-        if (historyState.store.entries && historyState.store.entries.length > 0) {
-          // Re-render from cache
-          const all = (historyState.store.entries || []).slice().reverse();
-          historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-          historyState.selectedIndex = 0;
-          renderListCallback(renderDetailCallback);
-          renderDetailCallback(0);
-          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-            try { updateHistoryChartFromTotals(totals); } catch {}
-          }, { entries: historyState.items });
-          renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-            renderListCallback(renderDetailCallback);
-            renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-              try { updateHistoryChartFromTotals(totals); } catch {}
-            }, { entries: historyState.items });
-          });
-          try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
-        } else {
-          // No cached data, show login prompt
-          (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Your session has expired. Please log in again to pathofexile.com.</div>';
-        }
-        
-        // Show error badge with clear message
-        const info = document.getElementById("historyInfoBadge");
-        if (info) {
-          (info as HTMLElement).style.display = "";
-          (info as HTMLElement).textContent = "Session expired • Please login again";
-          setTimeout(() => {
-            if (info) (info as HTMLElement).style.display = "none";
-          }, 6000);
-        }
+      // Only a current 401 invalidates the login. A failed request, a busy
+      // site or an unexpected page shouldn't make a signed-in user log in again.
+      if (res?.status === 401) {
+        setHistoryAccess(false);
       } else {
-        // Other errors (not 401)
-        // Update session UI for non-401 errors
-        const loggedIn = await updateSessionUI();
-        
-        // If not logged in and no cached data, show login prompt
-        if (!loggedIn && (!historyState.items || historyState.items.length === 0)) {
-          (histList as HTMLElement).innerHTML = '<div class="no-mods" style="padding:8px;">Please log in to pathofexile.com to view history.</div>';
-        } else if (historyState.store.entries && historyState.store.entries.length > 0) {
-          // Re-render from cache
-          const all = (historyState.store.entries || []).slice().reverse();
-          historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-          historyState.selectedIndex = 0;
-          renderListCallback(renderDetailCallback);
-          renderDetailCallback(0);
-          renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-            try { updateHistoryChartFromTotals(totals); } catch {}
-          }, { entries: historyState.items });
-          renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-            renderListCallback(renderDetailCallback);
-            renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-              try { updateHistoryChartFromTotals(totals); } catch {}
-            }, { entries: historyState.items });
-          });
-          try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
-        }
-        
-        // Show error badge
-        const info = document.getElementById("historyInfoBadge");
-        if (info) {
-          (info as HTMLElement).style.display = "";
-          (info as HTMLElement).textContent = loggedIn ? "Fetch failed" : "Not logged in";
-          setTimeout(() => {
-            if (info) (info as HTMLElement).style.display = "none";
-          }, 4000);
+        showInfoBadge('Could not refresh history');
+        if (!historyState.store.entries.length) {
+          histList.innerHTML = '<div class="no-mods" style="padding:8px;">Could not load Merchant History. Try refreshing later.</div>';
         }
       }
-      
+
+      if (historyState.store.entries.length) {
+        // Re-render from cache
+        refreshResults(renderListCallback, renderDetailCallback);
+      }
+
       try { updateHistoryRefreshButton(); } catch {}
       return;
     }
     
-    // Sync league with response if main defaulted to stored preference
-    const responseLeagueRaw = typeof (res as any)?.league === 'string' ? String((res as any).league).trim() : '';
-    if (responseLeagueRaw && responseLeagueRaw !== historyState.league) {
-      await setLeaguePreference(responseLeagueRaw, historyState.leagueSource === 'manual' ? 'manual' : 'auto', { persist: false, reason: 'sync' });
+    setHistoryAccess(true);
+    // Successful empty responses count towards the same cooldown as trades.
+    const lf = Number((res as any)?.lastFetchAt || 0) || 0;
+    if (lf) historyState.remoteLastFetchAt = lf;
+
+    const mi = Number((res as any)?.minInterval || 0) || 0;
+    if (mi > 0) historyState.globalMinInterval = mi;
+
+    // Store rate limit info from headers for display
+    if ((res as any)?.headers) {
+      try { setRateLimitInfo((res as any).headers); } catch {}
+      try {
+        const until = parseRateLimitHeaders((res as any).headers, (res as any)?.status);
+        if (typeof until === 'number') {
+          historyState.rateLimitUntil = until > Date.now() ? until : 0;
+        }
+      } catch (e) {
+        console.warn('[History] Failed to interpret rate limit headers', e);
+      }
     }
 
-    // ========== Extract Rows from Response ==========
-    rows = extractRowsFromResponse(res);
+    const rows = extractRowsFromResponse(res);
 
-    // If no data found, show league selection prompt (no auto-detection to avoid rate-limit loops)
+    // A quiet league may have no trades. Keep any local history visible.
     if (!rows || rows.length === 0) {
       const hasExistingEntries = Array.isArray(historyState.store.entries) && historyState.store.entries.length > 0;
       const leagueLabel = formatLeagueLabel(historyState.league);
@@ -434,43 +327,16 @@ export async function refreshHistory(
         console.warn('[History] Failed to save timestamp after empty response:', e);
       }
 
+      if (!isCurrent()) return;
       if (!hasExistingEntries) {
-        (histList as HTMLElement).innerHTML =
-          `<div class="no-mods" style="padding:8px;">We checked ${leagueLabel} but there are no merchant trades yet.<br/><br/>` +
-          `This is normal at league start or right after logging in. We'll keep auto-refreshing in the background and update as soon as data appears.` +
-          `<br/><br/>If you play in a different league (Softcore vs Hardcore), open <strong>Settings</strong> (gear icon) and switch it there.</div>`;
-        showInfoBadge(`No trades returned for ${leagueLabel} yet. We'll keep checking automatically.`);
+        histList.innerHTML = `<div class="no-mods" style="padding:8px;">No merchant trades yet in ${escapeHtml(leagueLabel)}. Use the league button above to change leagues.</div>`;
       } else {
-        (histList as HTMLElement).innerHTML =
-          `<div class="no-mods" style="padding:8px;">No history returned for ${leagueLabel}.<br/><br/>` +
-          `This usually means the selected league doesn't match your character (Softcore vs Hardcore).` +
-          `<br/><br/>Pick the correct league in <strong>Settings</strong> (top-left gear icon) to keep data accurate.</div>`;
-        showInfoBadge(`No trades found for ${leagueLabel}. Double-check your league choice; we'll keep auto-refreshing just in case.`);
-        showLeaguePrompt('empty-data', { previousLeague: historyState.league });
+        refreshResults(renderListCallback, renderDetailCallback, historyState.selectedIndex, true);
+        showInfoBadge('No new trades. Showing saved history.');
       }
 
       try { updateHistoryRefreshButton(); } catch {}
       return;
-    }
-    
-    // ========== Success: Process Metadata ==========
-    const lf = Number((res as any)?.lastFetchAt || 0) || 0;
-    if (lf) historyState.remoteLastFetchAt = lf;
-    
-    const mi = Number((res as any)?.minInterval || 0) || 0;
-    if (mi > 0) historyState.globalMinInterval = mi;
-    
-    // Store rate limit info from headers for display
-    if ((res as any)?.headers) {
-      try { setRateLimitInfo((res as any).headers); } catch {}
-      try {
-        const until = parseRateLimitHeaders((res as any).headers, (res as any)?.status);
-        if (typeof until === 'number') {
-          historyState.rateLimitUntil = until > Date.now() ? until : 0;
-        }
-      } catch (e) {
-        console.warn('[History] Failed to interpret rate limit headers', e);
-      }
     }
     
     // ========== Normalize and Merge Data ==========
@@ -577,7 +443,7 @@ export async function refreshHistory(
       if (!existingEntry) {
         // New entry (complete or incomplete) - add it
         historyState.store.entries.push(entry);
-        addToTotals(entry.price);
+        addToTotals(historyState.store, entry.price);
         newCount++;
         needsPersist = true;
       } else {
@@ -591,7 +457,7 @@ export async function refreshHistory(
           // Remove old totals
           const oldPrice = existingEntry.price || (existingEntry.amount ? { amount: existingEntry.amount, currency: existingEntry.currency } : undefined);
           if (oldPrice && oldPrice.currency && oldPrice.amount) {
-            const cur = oldPrice.currency.toLowerCase();
+            const cur = normalizeCurrency(oldPrice.currency);
             historyState.store.totals[cur] = Math.max(0, (historyState.store.totals[cur] || 0) - oldPrice.amount);
           }
           
@@ -602,7 +468,7 @@ export async function refreshHistory(
           }
           
           // Add new totals
-          addToTotals(entry.price);
+          addToTotals(historyState.store, entry.price);
           
           replacedCount++;
           needsPersist = true;
@@ -637,37 +503,10 @@ export async function refreshHistory(
       needsPersist = true;
     }
     
-    // ========== Update UI ==========
-    historyState.items = (historyState.store.entries || []).slice().reverse();
-    historyState.items = applySort(applyFilters(historyState.items, historyState.filters), historyState.sort);
-    
-    // Apply grouping to sync left list with grouped/expanded state
-    historyState.groupedItems = groupHistoryEntries(historyState.items);
-    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
-    
-    historyState.selectedIndex = 0;
-    historyState.selectedOriginalIndex = 0;
-    
-    renderListCallback(renderDetailCallback);
-    renderDetailCallback(0);
-    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-      try { updateHistoryChartFromTotals(totals); } catch {}
-    }, { entries: historyState.items });
-    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-      renderListCallback(renderDetailCallback);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-    });
-    
-    try {
-      recomputeChartSeriesFromStore();
-      drawHistoryChart();
-    } catch {}
-    
     const refreshTs = historyState.store.lastFetchAt || historyState.remoteLastFetchAt || Date.now();
     historyState.lastRefreshAt = refreshTs;
     historyState.store.lastFetchAt = refreshTs;
+    refreshResults(renderListCallback, renderDetailCallback);
 
     if (needsPersist) {
       try {
@@ -679,39 +518,25 @@ export async function refreshHistory(
       updateHistoryRefreshButton();
     } catch {}
     
-    // Send updated data to popout if it exists
-    try {
-      sendHistoryToPopout(historyState);
-    } catch {}
+    if (!isCurrent()) return;
 
     return true;
   } catch (e) {
+    if (!isCurrent()) return;
     console.error('[History] Exception during refresh:', e);
     
     // Re-render from cache if we have it
     if (historyState.store.entries && historyState.store.entries.length > 0) {
-      const all = (historyState.store.entries || []).slice().reverse();
-      historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-      historyState.selectedIndex = 0;
-      renderListCallback(renderDetailCallback);
-      renderDetailCallback(0);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-      renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-        renderListCallback(renderDetailCallback);
-        renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-          try { updateHistoryChartFromTotals(totals); } catch {}
-        }, { entries: historyState.items });
-      });
-      try { recomputeChartSeriesFromStore(); drawHistoryChart(); } catch {}
+      refreshResults(renderListCallback, renderDetailCallback);
     } else {
       // No cache - show error message
       (histList as HTMLElement).innerHTML =
-        '<div class="no-mods" style="padding:8px;">Error loading history (timeout or network).<br/><br/>Tip: Click "View in browser", verify the page shows, then Refresh.</div>';
+        '<div class="no-mods" style="padding:8px;">Could not load Merchant History (timeout or network error).<br/><br/>Check your connection, verify you are signed in to pathofexile.com, and click Refresh to try again.</div>';
     }
     
     try { updateHistoryRefreshButton(); } catch {}
+  } finally {
+    if (pendingRefreshes.get(store) === login) pendingRefreshes.delete(store);
   }
 }
 
@@ -735,32 +560,13 @@ export async function refreshHistoryIfAllowed(
     }
   } catch {}
   
-  const isAutoRefresh = origin === 'auto-refresh';
   const now = Date.now();
   const nextAt = nextAllowedRefreshAt();
   
-  if (!isAutoRefresh && now < nextAt) {
+  if (now < nextAt) {
     // Rate limited - just re-render from cache
-    const all = (historyState.store.entries || []).slice().reverse();
-    historyState.items = applySort(applyFilters(all, historyState.filters), historyState.sort);
-    
-    // Apply grouping to sync left list with grouped/expanded state
-    historyState.groupedItems = groupHistoryEntries(historyState.items);
-    historyState.displayItems = expandGroupsForDisplay(historyState.groupedItems);
-    
-    historyState.selectedIndex = 0;
-    historyState.selectedOriginalIndex = 0;
-    renderListCallback(renderDetailCallback);
-    renderDetailCallback(0);
-    renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-      try { updateHistoryChartFromTotals(totals); } catch {}
-    }, { entries: historyState.items });
-    renderHistoryActiveFilters(historyState, () => historyVisible(), () => {
-      renderListCallback(renderDetailCallback);
-      renderHistoryTotals(historyState.store, () => historyVisible(), (totals) => {
-        try { updateHistoryChartFromTotals(totals); } catch {}
-      }, { entries: historyState.items });
-    });
+    // Navigation already rendered this snapshot in onEnterView.
+    if (origin !== 'nav') refreshResults(renderListCallback, renderDetailCallback);
     updateHistoryRefreshButton();
     return false;
   }

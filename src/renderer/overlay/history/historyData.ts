@@ -3,6 +3,7 @@
  * Core state, types, and data utilities
  */
 
+import { normalizeCurrency } from '../utils';
 import type { GroupedHistoryEntry } from './historyGrouping';
 
 export type Price = { amount?: number; currency?: string } | undefined;
@@ -55,15 +56,6 @@ export interface HistoryState {
 }
 
 /**
- * Get default league based on game version
- * NOTE: This is called lazily to ensure overlay version mode is set before reading it
- */
-function getVersionDefaultLeague(): string {
-  const mode = (window as any).__overlayVersionMode;
-  return mode === 'poe1' ? 'Keepers of the Flame' : 'Runes of Aldur';
-}
-
-/**
  * Global history state
  * NOTE: league field is initialized to empty string and will be set by initializeHistoryLeagueState()
  * This prevents using the wrong default if overlay version mode hasn't been set yet.
@@ -88,24 +80,7 @@ export const historyState: HistoryState = {
   lastResponseStatus: undefined, // Will be set after first fetch attempt
 };
 
-/**
- * Normalize timestamp to milliseconds
- */
-export function canonicalTs(r: any): number {
-  try {
-    const raw = r?.time ?? r?.listedAt ?? r?.date ?? 0;
-    if (!raw) return 0;
-    if (typeof raw === 'number') {
-      if (!isFinite(raw) || raw <= 0) return 0;
-      return raw < 2_000_000_000 ? raw * 1000 : raw; // treat plausible seconds epoch
-    }
-    if (typeof raw === 'string' && raw.trim()) {
-      const p = Date.parse(raw.trim());
-      return isFinite(p) ? p : 0;
-    }
-  } catch {}
-  return 0;
-}
+export { canonicalTs } from '../../../shared/historyTimestamp';
 
 /**
  * Generate unique key for a history entry
@@ -126,10 +101,9 @@ export async function deleteHistoryEntry(idx: number): Promise<boolean> {
     const entry = historyState.items[idx];
     if (!entry) return false;
     
-    // Find the entry in the store (store is in chronological order, items is filtered/sorted)
-    const entryKey = keyForRow(entry);
-    const storeIdx = historyState.store.entries.findIndex(e => keyForRow(e) === entryKey);
-    
+    // Filtering and sorting keep the original object. Two sales can have
+    // identical names and timestamps even when their prices differ.
+    const storeIdx = historyState.store.entries.indexOf(entry);
     if (storeIdx === -1) {
       console.error('[HistoryData] Could not find entry in store to delete');
       return false;
@@ -138,7 +112,7 @@ export async function deleteHistoryEntry(idx: number): Promise<boolean> {
     // Remove from totals
     const price = entry.price || (entry.amount ? { amount: entry.amount, currency: entry.currency } : undefined);
     if (price && price.currency && price.amount) {
-      const cur = price.currency.toLowerCase();
+      const cur = normalizeCurrency(price.currency);
       historyState.store.totals[cur] = Math.max(0, (historyState.store.totals[cur] || 0) - price.amount);
     }
     
@@ -161,50 +135,24 @@ export async function deleteHistoryEntry(idx: number): Promise<boolean> {
  * Initialize history from local storage
  */
 export async function initHistoryFromLocal(
-  recomputeTotals: () => void,
-  applyFiltersAndSort: () => void,
-  renderCallbacks: {
-    renderList: () => void;
-    renderDetail: (idx: number) => void;
-    renderTotals: () => void;
-    renderFilters: () => void;
-    recomputeChartSeries: () => void;
-    drawChart: () => void;
-  }
+  onLoaded: () => void
 ): Promise<void> {
   console.log('[HistoryData] initHistoryFromLocal - loading history for league:', historyState.league);
   try {
-    const saved = await (window as any).electronAPI?.historyLoad?.(historyState.league);
+    const league = historyState.league;
+    const loadingStore = historyState.store;
+    const saved = await (window as any).electronAPI?.historyLoad?.(league);
+    if (league !== historyState.league || historyState.store !== loadingStore || (saved?.league && saved.league !== league)) return;
     console.log('[HistoryData] historyLoad returned:', saved ? 'data' : 'null', 'for league:', historyState.league);
     if (saved && typeof saved === 'object') {
-  const entries = Array.isArray((saved as any).entries) ? (saved as any).entries : [];
-  const totals = (saved as any).totals && typeof (saved as any).totals === 'object' ? (saved as any).totals : {};
-  const lastSync = Number((saved as any).lastSync || 0) || 0;
-  const lastFetchAt = Number((saved as any).lastFetchAt || lastSync || 0) || 0;
-  const endedLeague = typeof (saved as any).endedLeague === 'string' ? (saved as any).endedLeague : undefined;
-  historyState.store = { entries, totals, lastSync, lastFetchAt, endedLeague } as any;
-      
-      // Ensure totals are consistent with entries on load
-      try { recomputeTotals(); } catch {}
-      
-      // Pre-populate UI lists and chart from local store
-      applyFiltersAndSort();
-      historyState.selectedIndex = 0;
-      
-      try { 
-        renderCallbacks.renderList();
-        renderCallbacks.renderDetail(0);
-        renderCallbacks.renderTotals();
-        renderCallbacks.renderFilters();
-      } catch {}
-      
-      try { 
-        renderCallbacks.recomputeChartSeries();
-        renderCallbacks.drawChart();
-      } catch {}
-
+      const entries = Array.isArray(saved.entries) ? saved.entries : [];
+      const lastSync = Number(saved.lastSync) || 0;
+      const lastFetchAt = Number(saved.lastFetchAt || lastSync) || 0;
+      const endedLeague = typeof saved.endedLeague === 'string' ? saved.endedLeague : undefined;
+      historyState.store = { entries, totals: {}, lastSync, lastFetchAt, endedLeague };
       historyState.lastRefreshAt = lastFetchAt;
       historyState.remoteLastFetchAt = lastFetchAt;
+      onLoaded();
     }
   } catch {}
 }

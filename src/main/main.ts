@@ -1,4 +1,4 @@
-import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell, session } from 'electron';
+import { app, BrowserWindow, globalShortcut, ipcMain, screen, Tray, Menu, nativeImage, clipboard, shell, net, protocol } from 'electron';
 import * as os from 'os';
 // Optional updater (will be active in packaged builds)
 let autoUpdater: any = null;
@@ -31,6 +31,8 @@ import type { FeatureConfig } from './features/featureTypes.js';
 import { showFeatureSplash } from './ui/featureSplash.js';
 import { showSettingsSplash } from './ui/settingsSplash.js';
 import { showOverlayVersionPrompt } from './ui/overlayVersionPrompt.js';
+import { HistoryPrices } from './services/historyPrices.js';
+import type { PriceQuery } from '../shared/historyPrices.js';
 import { MerchantHistoryExportService } from './services/merchantHistoryExport.js';
 import { MerchantHistoryCleanupService } from './services/merchantHistoryCleanup.js';
 import { backupMerchantHistories } from './services/merchantHistoryBackup.js';
@@ -42,6 +44,8 @@ import { PoeSessionHelper } from './network/poeSession.js';
 import { ImageCacheService } from './services/imageCache.js';
 import { resolveLocalImage, resolveByNameOrSlug, getImageIndexMeta } from './services/imageResolver.js';
 import { rateLimiter } from './services/rateLimiter.js';
+import { POE1_SOFTCORE_LEAGUE, resolvePoe1Preference } from '../shared/poe1Leagues.js';
+import { POE2_SOFTCORE_LEAGUE, resolvePoe2Preference } from '../shared/poe2Leagues.js';
 import { isOverlayVersion, type OverlayVersion } from '../types/overlayVersion.js';
 
 // History popout debug log path (moved logging helpers into historyPopoutHandlers)
@@ -289,7 +293,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     private historyPopoutWindow: BrowserWindow | null = null;
     private lastProcessedItemText: string = ''; // track last processed item to avoid duplicate handling
     private lastOverlaySnapshot: OverlaySnapshot | null = null;
-    private lastHistoryFetchAt: number = 0; // global merchant history fetch timestamp (ms)
     private merchantHistoryLeague: string = ''; // Will be set during initialization based on version
     private merchantHistoryLeagueSource: 'auto' | 'manual' = 'auto';
     private pendingDefaultView = false; // request renderer to show last/default view when no item provided
@@ -331,7 +334,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
     }
 
     private getDefaultLeague(): string {
-        return this.overlayVersion === 'poe1' ? 'Allflame' : 'Runes of Aldur';
+        return this.overlayVersion === 'poe1' ? POE1_SOFTCORE_LEAGUE : POE2_SOFTCORE_LEAGUE;
     }
 
     constructor() {
@@ -464,50 +467,26 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                 const sourceKey = this.getLeagueSourceSettingKey();
                 const storedLeagueRaw = this.settingsService.get(leagueKey);
                 const storedSource = this.settingsService.get(sourceKey);
-                let trimmedLeague = typeof storedLeagueRaw === 'string' ? storedLeagueRaw.trim() : '';
+                const trimmedLeague = typeof storedLeagueRaw === 'string' ? storedLeagueRaw.trim() : '';
                 const hasManualPreference = storedSource === 'manual' && trimmedLeague.length > 0;
 
-                // Migrate legacy PoE2 league selections (Fate of the Vaal -> Runes of Aldur)
-                if (this.overlayVersion === 'poe2' && trimmedLeague) {
-                    let migratedLeague: string | null = null;
-                    if (/^hc\s*fate of the vaal$/i.test(trimmedLeague)) {
-                        migratedLeague = 'HC Runes of Aldur';
-                    }
-                    else if (/^fate of the vaal$/i.test(trimmedLeague)) {
-                        migratedLeague = 'Runes of Aldur';
-                    }
-
-                    if (migratedLeague && migratedLeague !== trimmedLeague) {
-                        console.log(`[Init] Migrating PoE2 merchant history league "${trimmedLeague}" -> "${migratedLeague}"`);
-                        trimmedLeague = migratedLeague;
-                        try { this.settingsService.set(leagueKey, migratedLeague); } catch {}
-                        // Preserve source if it was manual so the user doesn't get re-prompted.
-                        if (storedSource === 'manual') {
-                            try { this.settingsService.set(sourceKey, 'manual'); } catch {}
-                        }
-                    }
-                }
-
-                // Validate that the stored league matches the current game version
                 const defaultLeague = this.getDefaultLeague();
-                let leagueIsValid = false;
-                if (trimmedLeague) {
-                    if (this.overlayVersion === 'poe1') {
-                        leagueIsValid = /Allflame|Hardcore Allflame|Keepers of the Flame|Hardcore Keepers of the Flame|Standard|Hardcore/i.test(trimmedLeague);
-                    } else {
-                        leagueIsValid = /Runes of Aldur|HC Runes of Aldur|Standard|Hardcore/i.test(trimmedLeague);
-                    }
-                }
+                const resolved = this.overlayVersion === 'poe1'
+                    ? resolvePoe1Preference(trimmedLeague)
+                    : resolvePoe2Preference(trimmedLeague);
 
-                if (hasManualPreference && leagueIsValid) {
-                    this.merchantHistoryLeague = trimmedLeague;
+                if (hasManualPreference && resolved) {
+                    if (resolved !== trimmedLeague) {
+                        try { this.settingsService.set(leagueKey, resolved); } catch {}
+                    }
+                    this.merchantHistoryLeague = resolved;
                     this.merchantHistoryLeagueSource = 'manual';
                 } else {
                     // Use default league for this version
                     this.merchantHistoryLeague = defaultLeague;
                     this.merchantHistoryLeagueSource = 'auto';
                     // Clear invalid stored preference
-                    if (trimmedLeague && !leagueIsValid) {
+                    if (trimmedLeague && !resolved) {
                         console.log(`[Init] Cleared invalid league "${trimmedLeague}" for ${this.overlayVersion}, using default: ${defaultLeague}`);
                         try {
                             this.settingsService.clear(leagueKey);
@@ -1077,10 +1056,8 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                     });
                 if (entries.length > 0) {
                     if (version === 'poe2') {
-                        const vaal = entries.find((candidate) => /Runes of Aldur/i.test(candidate));
-                        if (vaal) return vaal;
-                        const abyssal = entries.find((candidate) => /Fate of the Vaal/i.test(candidate));
-                        if (abyssal) return abyssal;
+                        const current = entries.find(entry => path.basename(entry) === POE2_SOFTCORE_LEAGUE);
+                        if (current && this.validateDataDirCandidate(current, version).valid) return current;
                     } else if (version === 'poe1') {
                         // Look for PoE1Modules (items/gems/etc.)
                         const modules = entries.find((candidate) => /PoE1Modules/i.test(candidate));
@@ -1108,7 +1085,7 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
                         return poe1Modules;
                     }
                 }
-                // PoE2 or fallback: prefer the first valid data directory (e.g., "Runes of Aldur")
+                // The packaged data folder may keep its legacy name for compatibility.
                 const entries = fs.readdirSync(base)
                     .map((entry) => path.join(base, entry))
                     .filter((fullPath) => {
@@ -2222,7 +2199,6 @@ if ($hwnd -eq [System.IntPtr]::Zero) {
         const targetLeague = (typeof league === 'string' && league.trim()) ? league.trim() : this.merchantHistoryLeague;
         return this.poeSession.fetchHistory(targetLeague);
     }
-    private async isAuthenticated() { return this.poeSession.isAuthenticatedProbe(this.merchantHistoryLeague || this.getDefaultLeague()); }
 
 
     // Best-effort copy trigger: send real Ctrl/Command+C sequence to force a copy in PoE
@@ -3531,103 +3507,40 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             this.saveWindowBounds();
         });
 
-        // PoE login and session
+        // The public trade page can redirect even when Merchant History works.
+        // Check only local availability here. The history response confirms access.
         ipcMain.handle('poe-get-session', async () => {
-            // Fast cookie check first
-            const hasCookie = await this.hasPoeSession();
-            if (!hasCookie) {
-                return { loggedIn: false, cookiePresent: false, accountName: null };
-            }
-            
-            // If we have a cookie AND we've successfully fetched history in the last 30 minutes,
-            // trust that the session is valid (avoid fragile trade page checks)
-            const recentSuccessThreshold = 30 * 60 * 1000; // 30 minutes
-            const hasRecentSuccess = this.lastHistoryFetchAt > 0 && 
-                                    (Date.now() - this.lastHistoryFetchAt) < recentSuccessThreshold;
-            
-            if (hasRecentSuccess) {
-                return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            }
-            
-            // For stale/new sessions, verify by checking if we can access the trade page.
-            // We intentionally probe the /trade frontend (instead of the history API)
-            // so this check never consumes merchant-history rate limit budget.
-            try {
-                const cookies = await session.defaultSession.cookies.get({ domain: 'pathofexile.com' });
-                const cookieStr = cookies.map((c: any) => `${c.name}=${c.value}`).join('; ');
-                const probePaths = ['/trade', '/trade2'];
-                for (const path of probePaths) {
-                    const response = await fetch(`https://www.pathofexile.com${path}`, {
-                        method: 'GET',
-                        headers: {
-                            ...(cookieStr ? { 'Cookie': cookieStr } : {}),
-                            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-                        },
-                        redirect: 'manual' // Don't follow redirects
-                    });
-                
-                    // If we get 200, we're logged in. If 302/redirect, we need to login
-                    if (response.status === 200) {
-                        return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-                    }
-
-                    if (response.status === 302 || response.status === 401) {
-                        break; // Definitive redirect to login – no need to probe other paths
-                    }
-                }
-
-                return { loggedIn: false, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            } catch (e) {
-                console.warn('[Session] Failed to verify login status:', e);
-                // If verification fails but we have a cookie, optimistically assume logged in
-                // (The actual history fetch will fail gracefully if session is truly invalid)
-                return { loggedIn: true, cookiePresent: hasCookie, accountName: this.poeAccountName };
-            }
+            const cookiePresent = await this.hasPoeSession();
+            return { loggedIn: cookiePresent, cookiePresent, accountName: cookiePresent ? this.poeAccountName : null };
         });
 
-        ipcMain.handle('poe-login', async () => {
-            // If we have a CONFIRMED recent session, treat click as "manage / logout" action -> still open window.
-            // If only a cookie is present but unconfirmed, we also open the login window to finish auth.
-            const r = await this.openPoeLoginWindow();
-            // If login was successful, set a timestamp so poe-get-session immediately recognizes it
-            if (r.loggedIn) {
-                this.lastHistoryFetchAt = Date.now() - 60000; // Set to 1min ago so session is confirmed
-            }
-            return r;
-        });
+        ipcMain.handle('poe-login', () => this.openPoeLoginWindow());
 
         ipcMain.handle('poe-fetch-history', async (_e, league: string) => {
             // Rate limiter handles ALL timing - no manual interval checks
             const targetLeague = (typeof league === 'string' && league.trim()) ? league.trim() : this.merchantHistoryLeague;
+            // Selecting a league on first launch is allowed before logging in.
+            // Don't spend a request or record an expired login on a fresh profile.
+            if (this.overlayVersion === 'poe2' && !(await this.hasPoeSession())) {
+                return { ok: false, loginRequired: true, league: targetLeague };
+            }
             const { ok, status, data, headers, error, rateLimited, retryAfter, leagueEnded } = await this.fetchPoeHistory(targetLeague);
             
-            // Only update lastFetchAt on successful requests
-            if (ok) {
-                this.lastHistoryFetchAt = Date.now();
-            }
-            
-            // Reset session state on 401 (expired/invalid session)
-            if (status === 401) {
-                this.lastHistoryFetchAt = 0;
-                this.poeAccountName = null;
-                console.log('[Main] Session expired (401) - reset session state');
-            }
+            if (status === 401) this.poeAccountName = null;
 
-            if (targetLeague && targetLeague !== this.merchantHistoryLeague) {
-                this.merchantHistoryLeague = targetLeague;
-            }
-            
             return { 
                 ok, 
                 status, 
-                data, 
-                headers, 
-                error, 
+                data,
+                // The renderer only needs the request budget.
+                headers: headers && Object.fromEntries(Object.entries(headers).filter(([name]) =>
+                    name.startsWith('x-rate-limit-') || name === 'retry-after')),
+                error,
                 rateLimited,
                 retryAfter,
                 leagueEnded,
                 accountName: this.poeAccountName, 
-                lastFetchAt: this.lastHistoryFetchAt,
+                lastFetchAt: ok ? Date.now() : 0,
                 league: targetLeague
             };
         });
@@ -3667,7 +3580,8 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             });
             this.historyWindow = win;
             win.on('closed', () => { this.historyWindow = null; });
-            win.loadURL('https://www.pathofexile.com/trade2/history');
+            const tradeRoot = this.overlayVersion === 'poe1' ? 'trade' : 'trade2';
+            win.loadURL('https://www.pathofexile.com/' + tradeRoot + '/history');
             // Optional: uncomment to help debug
             // win.webContents.openDevTools({ mode: 'detach' });
             return true;
@@ -3721,6 +3635,21 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             };
         });
 
+        // Public prices only. Price requests carry no account or individual sale data.
+        const prices = new HistoryPrices(this.getUserConfigDir(), url => net.fetch(url, {
+            credentials: 'omit', redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(12_000),
+            headers: { Accept: 'application/json', 'User-Agent': 'XileHUD/' + app.getVersion() }
+        }));
+        ipcMain.handle('history-hourly-prices', (event, league: string, query: PriceQuery, online: boolean) => {
+            if (event.sender !== this.overlayWindow?.webContents || league !== (this.merchantHistoryLeague || this.getDefaultLeague())) {
+                return { prices: {}, more: false };
+            }
+            if (online && !this.overlayWindow.isVisible()) {
+                return { prices: {}, more: true, paused: true };
+            }
+            return prices.read(this.overlayVersion, league, query, online === true);
+        });
+
         // Local merchant history persistence (per-league)
         try { ipcMain.removeHandler('history-load'); } catch {}
         try { ipcMain.removeHandler('history-save'); } catch {}
@@ -3741,7 +3670,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                     const totals = json?.totals && typeof json.totals === 'object' ? json.totals : {};
                     const lastSync = Number(json?.lastSync || 0) || 0;
                     const lastFetchAt = Number(json?.lastFetchAt || 0) || 0;
-                    return { entries, totals, lastSync, lastFetchAt, league: targetLeague };
+                    return { entries, totals, lastSync, lastFetchAt, league: targetLeague, endedLeague: json?.endedLeague };
                 }
                 // Initialize empty store if missing
                 const empty = { entries: [], totals: {}, lastSync: 0, lastFetchAt: 0, league: targetLeague };
@@ -3766,6 +3695,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                     totals: store?.totals || {},
                     lastSync: store?.lastSync || 0,
                     lastFetchAt: store?.lastFetchAt || 0,
+                    endedLeague: store?.endedLeague === targetLeague ? targetLeague : undefined,
                     league: targetLeague
                 };
                 fs.writeFileSync(file, JSON.stringify(dataToSave, null, 2));
@@ -3853,21 +3783,21 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                 const trimmedLegacy = legacyLeague.trim();
                 
                 // Determine which version this league belongs to based on league name
-                const isPoe1League = /Allflame|Hardcore Allflame|Mirage|Hardcore Mirage|Keepers of the Flame|Standard|Hardcore/i.test(trimmedLegacy);
-                const isPoe2League = /Runes of Aldur|Fate of the Vaal|Standard|Hardcore/i.test(trimmedLegacy);
+                const poe1League = resolvePoe1Preference(trimmedLegacy);
+                const poe2League = resolvePoe2Preference(trimmedLegacy);
                 
                 // If it's the current version's league, migrate it
-                if (this.overlayVersion === 'poe1' && isPoe1League) {
+                if (poe1League && (this.overlayVersion === 'poe1' || !poe2League)) {
                     const existingPoe1 = this.settingsService.get('merchantHistoryLeaguePoe1');
                     if (!existingPoe1) {
-                        this.settingsService.set('merchantHistoryLeaguePoe1', trimmedLegacy);
+                        this.settingsService.set('merchantHistoryLeaguePoe1', poe1League);
                         this.settingsService.set('merchantHistoryLeagueSourcePoe1', legacySource || 'auto');
                         console.log('[Migration] Migrated PoE1 league from legacy setting:', trimmedLegacy);
                     }
-                } else if (this.overlayVersion === 'poe2' && isPoe2League) {
+                } else if (poe2League) {
                     const existingPoe2 = this.settingsService.get('merchantHistoryLeaguePoe2');
                     if (!existingPoe2) {
-                        this.settingsService.set('merchantHistoryLeaguePoe2', trimmedLegacy);
+                        this.settingsService.set('merchantHistoryLeaguePoe2', poe2League);
                         this.settingsService.set('merchantHistoryLeagueSourcePoe2', legacySource || 'auto');
                         console.log('[Migration] Migrated PoE2 league from legacy setting:', trimmedLegacy);
                     }
@@ -3909,10 +3839,10 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                     
                     // Determine which game version this league belongs to
                     let gameVersion: 'poe1' | 'poe2';
-                    if (/Allflame|Hardcore_Allflame|Mirage|Hardcore_Mirage|Keepers_of_the_Flame|HC_Keepers_of_the_Flame/i.test(leaguePart)) {
+                    if (resolvePoe1Preference(leaguePart.replace(/_/g, ' ')) && !/^(standard|hardcore)$/i.test(leaguePart)) {
                         gameVersion = 'poe1';
                     } else {
-                        // Default to poe2 for all other leagues (Runes of Aldur, Fate of the Vaal, Standard, Hardcore)
+                        // Keep the original league name when moving older PoE2 files.
                         gameVersion = 'poe2';
                     }
                     
@@ -3933,7 +3863,7 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
             // STEP 2: Migrate original single-file format (merchant-history.json) if it still exists
             const oldFile = path.join(cfgDir, 'merchant-history.json');
             
-            // If old single-league file exists, migrate it to the current league
+            // Keep historical entries separate from newly selected challenge leagues.
             if (fs.existsSync(oldFile)) {
                 const raw = fs.readFileSync(oldFile, 'utf8');
                 const json = JSON.parse(raw);
@@ -3942,8 +3872,8 @@ if ([ForegroundWindowHelper]::IsIconic($ptr)) {
                 const backupFile = path.join(cfgDir, 'merchant-history-legacy-backup.json');
                 fs.writeFileSync(backupFile, raw);
                 
-                // Determine which league this data belongs to (default to current)
-                const targetLeague = this.merchantHistoryLeague || this.getDefaultLeague();
+                const recordedLeague = typeof json?.league === 'string' ? json.league.trim() : '';
+                const targetLeague = recordedLeague || 'Legacy';
                 const safeLeagueName = targetLeague.replace(/[^a-zA-Z0-9_-]/g, '_');
                 const gameVersion = this.overlayVersion;
                 const newFile = path.join(cfgDir, `merchant-history-${gameVersion}-${safeLeagueName}.json`);

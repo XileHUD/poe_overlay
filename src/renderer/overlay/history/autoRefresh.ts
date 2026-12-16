@@ -8,8 +8,15 @@ export class HistoryAutoRefresh {
   private scheduledTimeout: NodeJS.Timeout | null = null;
   private refreshCallback: (() => Promise<void>) | null = null;
   private nextAllowedProvider: (() => number) | null = null;
-  private readonly AUTO_REFRESH_INTERVAL_MS = 15 * 60 * 1000; // 15 minutes
+  private enabled = true;
+  private intervalMs = 15 * 60 * 1000;
   private readonly INITIAL_DELAY_MS = 3000; // 3 seconds after login
+
+  configure(enabled: boolean, minutes: number): void {
+    this.enabled = enabled;
+    this.intervalMs = Math.min(240, Math.max(15, Number(minutes) || 15)) * 60_000;
+    if (!enabled) this.stopAutoRefresh();
+  }
 
   /**
    * Start auto-refresh after successful login
@@ -18,7 +25,8 @@ export class HistoryAutoRefresh {
     refreshCallback: () => Promise<void>,
     nextAllowedProvider?: () => number
   ): void {
-    this.stopAutoRefresh(); // Clear any existing timers
+    this.stopAutoRefresh();
+    if (!this.enabled) return;
 
     this.refreshCallback = refreshCallback;
     this.nextAllowedProvider = nextAllowedProvider ?? null;
@@ -27,7 +35,7 @@ export class HistoryAutoRefresh {
       this.executeRefresh('initial');
     }, this.INITIAL_DELAY_MS);
 
-    console.log('[Auto-refresh] Started (dynamic interval, base 15min)');
+    console.log('[Auto-refresh] Started, interval in minutes:', this.intervalMs / 60_000);
   }
 
   private async executeRefresh(reason: 'initial' | 'scheduled'): Promise<void> {
@@ -45,7 +53,7 @@ export class HistoryAutoRefresh {
     } catch (e) {
       console.error('Auto-refresh run failed:', e);
     } finally {
-      this.scheduleNextRun();
+      if (this.refreshCallback === callback) this.scheduleNextRun();
     }
   }
 
@@ -53,7 +61,7 @@ export class HistoryAutoRefresh {
     if (!this.refreshCallback) return;
 
     const now = Date.now();
-    let delay = this.AUTO_REFRESH_INTERVAL_MS;
+    let delay = this.intervalMs;
 
     if (this.nextAllowedProvider) {
       try {
@@ -64,10 +72,6 @@ export class HistoryAutoRefresh {
       } catch (e) {
         console.warn('[Auto-refresh] nextAllowedProvider threw', e);
       }
-    }
-
-    if (delay < this.AUTO_REFRESH_INTERVAL_MS) {
-      delay = this.AUTO_REFRESH_INTERVAL_MS;
     }
 
     if (this.scheduledTimeout) {

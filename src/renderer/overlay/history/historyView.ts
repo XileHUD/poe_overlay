@@ -32,14 +32,7 @@ export function isActiveGeneration(): boolean {
 /**
  * Called when entering history view
  */
-export function onEnterView(renderCallbacks: {
-  renderTotals: () => void;
-  renderFilters: () => void;
-  renderList: () => void;
-  renderDetail: (idx: number) => void;
-  drawChart: () => void;
-  updateRefreshButton: () => void;
-}, hasData: () => boolean): void {
+export function onEnterView(): void {
   _viewGeneration += 1;
   _activeGeneration = _viewGeneration;
   
@@ -49,18 +42,6 @@ export function onEnterView(renderCallbacks: {
     if (hh) (hh as HTMLElement).style.display = 'flex';
     const hhMain = document.getElementById('historyHeaderMain');
     if (hhMain) (hhMain as HTMLElement).style.display = 'flex';
-  } catch {}
-  
-  // When (re)entering, re-render if we already have data
-  try {
-    if (hasData()) {
-      renderCallbacks.renderTotals();
-      renderCallbacks.renderFilters();
-      renderCallbacks.renderList();
-      renderCallbacks.renderDetail(0);
-      renderCallbacks.drawChart();
-      renderCallbacks.updateRefreshButton();
-    }
   } catch {}
 }
 
