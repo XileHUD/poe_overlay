@@ -68,7 +68,7 @@
     "category": "Amulets",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "# to maximum Mana# to maximum ManaRegenerate # Mana per second# to maximum Mana#% reduced Mana Cost of Skills# to maximum Mana#% of Damage taken Recouped as Mana# to maximum ManaRegenerate # Life per second",
+    "text_plain": "# to maximum Mana# to maximum ManaRegenerate # Mana per second# to maximum Mana#% increased Mana Cost Efficiency# to maximum Mana#% of Damage taken Recouped as Mana# to maximum ManaRegenerate # Life per second",
     "tier": 15,
     "ilvl": 81,
     "weight": 0,
@@ -122,21 +122,21 @@
       {
         "tier_name": "Upgraded",
         "tier_level": 60,
-        "text_plain": "60 +(26–30) to maximum Mana3% reduced Mana Cost of Skills",
+        "text_plain": "60 +(26–30) to maximum Mana(6–7)% increased Mana Cost Efficiency",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 72,
-        "text_plain": "72 +(31–35) to maximum Mana4% reduced Mana Cost of Skills",
+        "text_plain": "72 +(31–35) to maximum Mana(8–9)% increased Mana Cost Efficiency",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 81,
-        "text_plain": "81 +(36–40) to maximum Mana5% reduced Mana Cost of Skills",
+        "text_plain": "81 +(36–40) to maximum Mana(10–12)% increased Mana Cost Efficiency",
         "weight": 0,
         "weight_pct": 0
       },
@@ -526,6 +526,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -578,6 +579,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -630,6 +632,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -744,8 +747,8 @@
     "category": "Amulets",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -754,7 +757,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -803,6 +820,7 @@
       "Runic_Gauntlets",
       "Runic_Sabatons",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1223,6 +1241,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1401,6 +1420,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1495,6 +1515,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1696,6 +1717,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1747,6 +1769,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1961,6 +1984,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1996,6 +2020,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2031,6 +2056,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2077,6 +2103,7 @@
       "One_Hand_Swords",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2130,6 +2157,7 @@
       "One_Hand_Swords",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2228,6 +2256,7 @@
       "One_Hand_Swords",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3117,28 +3146,28 @@
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 (52–66)% increased Trap Damage",
+        "text_plain": "50 (61–78)% increased Trap Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 (67–81)% increased Trap Damage",
+        "text_plain": "68 (79–95)% increased Trap Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 (52–66)% increased Mine Damage",
+        "text_plain": "50 (61–78)% increased Mine Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 (67–81)% increased Mine Damage",
+        "text_plain": "68 (79–95)% increased Mine Damage",
         "weight": 0,
         "weight_pct": 0
       },
@@ -3640,63 +3669,63 @@
       {
         "tier_name": "Upgraded",
         "tier_level": 30,
-        "text_plain": "30 Adds (12–16) to (23–27) Fire Damage to Spells",
+        "text_plain": "30 Adds (13–18) to (25–30) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 Adds (21–28) to (42–49) Fire Damage to Spells",
+        "text_plain": "50 Adds (23–31) to (46–54) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 Adds (31–41) to (61–71) Fire Damage to Spells",
+        "text_plain": "68 Adds (34–45) to (67–78) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 30,
-        "text_plain": "30 Adds (10–13) to (19–22) Cold Damage to Spells",
+        "text_plain": "30 Adds (11–14) to (21–24) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 Adds (17–23) to (34–40) Cold Damage to Spells",
+        "text_plain": "50 Adds (19–25) to (37–44) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 Adds (25–33) to (50–58) Cold Damage to Spells",
+        "text_plain": "68 Adds (28–36) to (55–64) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 30,
-        "text_plain": "30 Adds (1–4) to (39–42) Lightning Damage to Spells",
+        "text_plain": "30 Adds (1–4) to (43–46) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 Adds (2–6) to (73–77) Lightning Damage to Spells",
+        "text_plain": "50 Adds (2–7) to (80–85) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 Adds (3–9) to (106–112) Lightning Damage to Spells",
+        "text_plain": "68 Adds (3–10) to (117–123) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5203,6 +5232,7 @@
       "Runic_Gauntlets",
       "Runic_Sabatons",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -5307,6 +5337,7 @@
       "Rings",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -5355,24 +5386,8 @@
     "sourceCategories": [
       "Amulets",
       "Bone_Ring",
-      "Bows",
-      "Claws",
-      "Convoking_Wand",
-      "Daggers",
-      "One_Hand_Axes",
-      "One_Hand_Maces",
-      "One_Hand_Swords",
       "Rings",
-      "Rune_Daggers",
-      "Sceptres",
-      "Staves",
-      "Thrusting_One_Hand_Swords",
-      "Two_Hand_Axes",
-      "Two_Hand_Maces",
-      "Two_Hand_Swords",
-      "Unset_Ring",
-      "Wands",
-      "Warstaves"
+      "Unset_Ring"
     ]
   },
   {
@@ -5408,24 +5423,8 @@
     "sourceCategories": [
       "Amulets",
       "Bone_Ring",
-      "Bows",
-      "Claws",
-      "Convoking_Wand",
-      "Daggers",
-      "One_Hand_Axes",
-      "One_Hand_Maces",
-      "One_Hand_Swords",
       "Rings",
-      "Rune_Daggers",
-      "Sceptres",
-      "Staves",
-      "Thrusting_One_Hand_Swords",
-      "Two_Hand_Axes",
-      "Two_Hand_Maces",
-      "Two_Hand_Swords",
-      "Unset_Ring",
-      "Wands",
-      "Warstaves"
+      "Unset_Ring"
     ]
   },
   {
@@ -5461,24 +5460,8 @@
     "sourceCategories": [
       "Amulets",
       "Bone_Ring",
-      "Bows",
-      "Claws",
-      "Convoking_Wand",
-      "Daggers",
-      "One_Hand_Axes",
-      "One_Hand_Maces",
-      "One_Hand_Swords",
       "Rings",
-      "Rune_Daggers",
-      "Sceptres",
-      "Staves",
-      "Thrusting_One_Hand_Swords",
-      "Two_Hand_Axes",
-      "Two_Hand_Maces",
-      "Two_Hand_Swords",
-      "Unset_Ring",
-      "Wands",
-      "Warstaves"
+      "Unset_Ring"
     ]
   },
   {
@@ -5513,24 +5496,8 @@
     "sourceCategories": [
       "Amulets",
       "Bone_Ring",
-      "Bows",
-      "Claws",
-      "Convoking_Wand",
-      "Daggers",
-      "One_Hand_Axes",
-      "One_Hand_Maces",
-      "One_Hand_Swords",
       "Rings",
-      "Rune_Daggers",
-      "Sceptres",
-      "Staves",
-      "Thrusting_One_Hand_Swords",
-      "Two_Hand_Axes",
-      "Two_Hand_Maces",
-      "Two_Hand_Swords",
-      "Unset_Ring",
-      "Wands",
-      "Warstaves"
+      "Unset_Ring"
     ]
   },
   {
@@ -5588,6 +5555,7 @@
       "Rings",
       "Runic_Crown",
       "Runic_Gauntlets",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -5628,6 +5596,7 @@
     "sourceCategories": [
       "Amulets",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -5728,6 +5697,7 @@
     "sourceCategories": [
       "Amulets",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6141,6 +6111,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6222,6 +6193,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6303,6 +6275,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6447,8 +6420,8 @@
     "category": "Amulets",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -6457,7 +6430,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6506,6 +6493,7 @@
       "Runic_Gauntlets",
       "Runic_Sabatons",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6584,6 +6572,7 @@
       "Runic_Gauntlets",
       "Runic_Sabatons",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6662,6 +6651,7 @@
       "Runic_Gauntlets",
       "Runic_Sabatons",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6740,6 +6730,7 @@
       "Runic_Gauntlets",
       "Runic_Sabatons",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6824,6 +6815,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6900,6 +6892,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6976,6 +6969,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7053,6 +7047,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7130,6 +7125,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7207,6 +7203,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7350,7 +7347,7 @@
     "category": "Belts",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Regenerate # Energy Shield per second while a Rare or Unique Enemy is Nearby",
+    "text_plain": "Regenerate # Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
     "tier": 3,
     "ilvl": 81,
     "weight": 0,
@@ -7363,21 +7360,21 @@
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 Regenerate 90 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 Regenerate 90 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 72,
-        "text_plain": "72 Regenerate 120 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "72 Regenerate 120 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 81,
-        "text_plain": "81 Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "81 Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7525,6 +7522,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7618,6 +7616,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7690,6 +7689,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7734,6 +7734,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7797,6 +7798,7 @@
       "Runic_Crown",
       "Runic_Gauntlets",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7842,6 +7844,7 @@
       "Body_Armours_str_dex_int",
       "Body_Armours_str_int",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8357,7 +8360,7 @@
     "category": "Bone_Ring",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Shock nearby Enemies for # Seconds when you Focusgrant focus skill [#]",
+    "text_plain": "Shock Enemies within 3 metres for # Seconds when you Focusgrant focus skill [#]",
     "tier": 3,
     "ilvl": 81,
     "weight": 0,
@@ -8371,21 +8374,21 @@
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 Shock nearby Enemies for 2 Seconds when you Focusgrant focus skill [1]",
+        "text_plain": "60 Shock Enemies within 3 metres for 2 Seconds when you Focusgrant focus skill [1]",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 72,
-        "text_plain": "72 Shock nearby Enemies for 3 Seconds when you Focusgrant focus skill [1]",
+        "text_plain": "72 Shock Enemies within 3 metres for 3 Seconds when you Focusgrant focus skill [1]",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 81,
-        "text_plain": "81 Shock nearby Enemies for 4 Seconds when you Focusgrant focus skill [1]",
+        "text_plain": "81 Shock Enemies within 3 metres for 4 Seconds when you Focusgrant focus skill [1]",
         "weight": 0,
         "weight_pct": 0
       }
@@ -8536,6 +8539,7 @@
       "Gloves_str_int",
       "Quivers",
       "Runic_Gauntlets",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8584,6 +8588,7 @@
       "Boots_str_dex",
       "Boots_str_int",
       "Runic_Sabatons",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8614,6 +8619,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8652,6 +8658,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8685,6 +8692,7 @@
     "sourceCategories": [
       "Bone_Spirit_Shield",
       "Quivers",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8731,6 +8739,7 @@
       "One_Hand_Swords",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8776,6 +8785,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8829,6 +8839,7 @@
       "One_Hand_Swords",
       "Rune_Daggers",
       "Sceptres",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -9942,7 +9953,7 @@
     "category": "Bows",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "#% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+    "text_plain": "#% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
     "tier": 3,
     "ilvl": 81,
     "weight": 0,
@@ -9955,21 +9966,21 @@
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 +(25–31)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 +(25–31)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 72,
-        "text_plain": "72 +(32–38)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "72 +(32–38)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 81,
-        "text_plain": "81 +(39–45)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "81 +(39–45)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       }
@@ -9997,7 +10008,7 @@
     "category": "Bows",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "#% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+    "text_plain": "#% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
     "tier": 3,
     "ilvl": 81,
     "weight": 0,
@@ -10010,21 +10021,21 @@
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 (14–16)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 (14–16)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 72,
-        "text_plain": "72 (17–19)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "72 (17–19)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 81,
-        "text_plain": "81 (20–22)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "81 (20–22)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       }
@@ -10248,14 +10259,14 @@
       {
         "tier_name": "of Craft",
         "tier_level": 40,
-        "text_plain": "40 (30–49)% increased Spell Critical Strike Chance",
+        "text_plain": "40 (50–59)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 (50–69)% increased Spell Critical Strike Chance",
+        "text_plain": "60 (60–69)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -10716,6 +10727,74 @@
     ],
     "sourceCategories": [
       "Quivers"
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "master",
+    "side": "suffix",
+    "text_plain": "#% Chance to Block Attack Damage",
+    "tier": 2,
+    "ilvl": 68,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Craft",
+        "tier_level": 50,
+        "text_plain": "50 +(8–10)% Chance to Block Attack Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Craft",
+        "tier_level": 68,
+        "text_plain": "68 +(11–13)% Chance to Block Attack Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Staves",
+      "Two_Hand_Axes",
+      "Two_Hand_Maces",
+      "Two_Hand_Swords",
+      "Warstaves"
+    ]
+  },
+  {
+    "category": "Staves",
+    "domain": "master",
+    "side": "suffix",
+    "text_plain": "#% Chance to Block Spell Damage",
+    "tier": 2,
+    "ilvl": 68,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of Craft",
+        "tier_level": 50,
+        "text_plain": "50 +(8–10)% Chance to Block Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Craft",
+        "tier_level": 68,
+        "text_plain": "68 +(11–13)% Chance to Block Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ],
+    "sourceCategories": [
+      "Staves",
+      "Two_Hand_Axes",
+      "Two_Hand_Maces",
+      "Two_Hand_Swords",
+      "Warstaves"
     ]
   }
 ]

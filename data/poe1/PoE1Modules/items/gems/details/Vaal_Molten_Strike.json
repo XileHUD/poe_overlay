@@ -5,276 +5,307 @@
     "Tags": "Attack, Projectile, AoE, Melee, Strike, Fire, Chaining, Vaal",
     "Level": "(1-20)",
     "Souls Per Use": "15",
-    "Can Store": "3 Use(s)",
+    "Can Store": "3 uses",
     "Soul Gain Prevention": "3 sec",
     "Attack Speed": "70% of base",
-    "Attack Damage": "(126-329)% of base",
-    "Effectiveness of Added Damage": "(126-329)%",
-    "Info 9": "Corrupted",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted",
+    "Attack Damage": "(86-199)% of base",
+    "Effectiveness of Added Damage": "(86-199)%",
+    "Requires Level": "1",
+    "Requires": "Claw, Dagger, One Hand Sword, Thrusting One Hand Sword, One Hand Axe, One Hand Mace, Sceptre, Staff, Two Hand Sword, Two Hand Axe, Two Hand Mace, Warstaff, Rune Dagger",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "1",
-    "Vaal Molten Strike can drop from the Vaal Vessels found in Vaal side areas , or by corrupting Molten StrikeMolten StrikeAttack, Projectile, AoE, Melee, Strike, FireLevel": "(1-20)Cost: (6-10) ManaAttack Damage: (126-329)% of baseEffectiveness of Added Damage: (126-329)%Projectile Speed: 750Infuses your melee weapon with molten energies to attack with physical and fire damage. This attack causes balls of molten magma to launch forth from the enemies you hit, divided amongst all enemies hit by the strike. These will deal area attack damage to enemies where they land.Fires 4 Projectiles60% of Physical Damage Converted to Fire DamageProjectiles deal 60% less Damage with Hits and Ailments Additional Effects From 1-20% Quality: Projectiles deal (0.5-10)% more Damage with Hits and AilmentsPlace into an item socket of the right colour to gain this skill. Right click to remove from a socket. .",
-    "Info 14": "Attack , Projectile , AoE , Melee , Strike , Fire",
-    "Cost": "(6-10) Mana",
-    "Projectile Speed": "750",
-    "Info 17": "Infuses your melee weapon with molten energies to attack with physical and fire damage. This attack causes balls of molten magma to launch forth from the enemies you hit, divided amongst all enemies hit by the strike. These will deal area attack damage to enemies where they land.",
-    "Info 18": "Fires 4 Projectiles",
-    "Info 19": "60% of Physical Damage Converted to Fire Damage",
-    "Info 20": "Projectiles deal 60% less Damage with Hits and Ailments",
-    "Additional Effects From 1-20% Quality": "Projectiles deal (0.5-10)% more Damage with Hits and Ailments",
-    "Info 22": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
     "Item class": "Skill Gem",
+    "Acquisition": "Vaal gem. Obtainable from Vaal Vessels in Vaal side areas.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemVaalMoltenStrike"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "1",
-      "Base Damage": "126.5%, 126.5%",
-      "Experience": ""
+      "Str": "0",
+      "Base Damage (%)": "86.3",
+      "Experience": "70"
     },
     {
       "Level": "2",
       "Requires Level": "2",
-      "Base Damage": "132.4%, 132.4%",
-      "Experience": ""
+      "Str": "0",
+      "Base Damage (%)": "90.1",
+      "Experience": "308"
     },
     {
       "Level": "3",
       "Requires Level": "4",
-      "Base Damage": "138.9%, 138.9%",
-      "Experience": ""
+      "Str": "16",
+      "Base Damage (%)": "94.2",
+      "Experience": "1554"
     },
     {
       "Level": "4",
       "Requires Level": "7",
-      "Base Damage": "146%, 146%",
-      "Experience": ""
+      "Str": "22",
+      "Base Damage (%)": "98.4",
+      "Experience": "6667"
     },
     {
       "Level": "5",
       "Requires Level": "11",
-      "Base Damage": "153.7%, 153.7%",
-      "Experience": ""
+      "Str": "31",
+      "Base Damage (%)": "102.9",
+      "Experience": "26047"
     },
     {
       "Level": "6",
       "Requires Level": "16",
-      "Base Damage": "162%, 162%",
-      "Experience": ""
+      "Str": "41",
+      "Base Damage (%)": "107.5",
+      "Experience": "49725"
     },
     {
       "Level": "7",
       "Requires Level": "20",
-      "Base Damage": "170.5%, 170.5%",
-      "Experience": ""
+      "Str": "50",
+      "Base Damage (%)": "112.3",
+      "Experience": "95714"
     },
     {
       "Level": "8",
       "Requires Level": "24",
-      "Base Damage": "179.4%, 179.4%",
-      "Experience": ""
+      "Str": "58",
+      "Base Damage (%)": "117.4",
+      "Experience": "169595"
     },
     {
       "Level": "9",
       "Requires Level": "28",
-      "Base Damage": "188.9%, 188.9%",
-      "Experience": ""
+      "Str": "67",
+      "Base Damage (%)": "122.7",
+      "Experience": "283759"
     },
     {
       "Level": "10",
       "Requires Level": "32",
-      "Base Damage": "198.8%, 198.8%",
-      "Experience": ""
+      "Str": "75",
+      "Base Damage (%)": "128.2",
+      "Experience": "453996"
     },
     {
       "Level": "11",
       "Requires Level": "36",
-      "Base Damage": "209.2%, 209.2%",
-      "Experience": ""
+      "Str": "83",
+      "Base Damage (%)": "133.9",
+      "Experience": "703128"
     },
     {
       "Level": "12",
       "Requires Level": "40",
-      "Base Damage": "220.1%, 220.1%",
-      "Experience": ""
+      "Str": "92",
+      "Base Damage (%)": "140",
+      "Experience": "1061223"
     },
     {
       "Level": "13",
       "Requires Level": "44",
-      "Base Damage": "231.6%, 231.6%",
-      "Experience": ""
+      "Str": "100",
+      "Base Damage (%)": "146.3",
+      "Experience": "2065870"
     },
     {
       "Level": "14",
       "Requires Level": "48",
-      "Base Damage": "243.7%, 243.7%",
-      "Experience": ""
+      "Str": "109",
+      "Base Damage (%)": "152.9",
+      "Experience": "2507110"
     },
     {
       "Level": "15",
       "Requires Level": "52",
-      "Base Damage": "256.4%, 256.4%",
-      "Experience": ""
+      "Str": "117",
+      "Base Damage (%)": "159.7",
+      "Experience": "5798936"
     },
     {
       "Level": "16",
       "Requires Level": "56",
-      "Base Damage": "269.7%, 269.7%",
-      "Experience": ""
+      "Str": "125",
+      "Base Damage (%)": "166.9",
+      "Experience": "15083919"
     },
     {
       "Level": "17",
       "Requires Level": "60",
-      "Base Damage": "283.7%, 283.7%",
-      "Experience": ""
+      "Str": "134",
+      "Base Damage (%)": "174.4",
+      "Experience": "27792735"
     },
     {
       "Level": "18",
       "Requires Level": "64",
-      "Base Damage": "298.5%, 298.5%",
-      "Experience": ""
+      "Str": "142",
+      "Base Damage (%)": "182.3",
+      "Experience": "43869739"
     },
     {
       "Level": "19",
       "Requires Level": "67",
-      "Base Damage": "313.5%, 313.5%",
-      "Experience": ""
+      "Str": "148",
+      "Base Damage (%)": "190.5",
+      "Experience": "242081556"
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Base Damage": "329.2%, 329.2%",
+      "Str": "155",
+      "Base Damage (%)": "199.1",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Base Damage": "345.2%, 345.2%",
+      "Str": "159",
+      "Base Damage (%)": "208",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Base Damage": "361.9%, 361.9%",
+      "Str": "163",
+      "Base Damage (%)": "217.4",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Base Damage": "379.4%, 379.4%",
+      "Str": "167",
+      "Base Damage (%)": "227.2",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Base Damage": "397.7%, 397.7%",
+      "Str": "172",
+      "Base Damage (%)": "237.4",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Base Damage": "417%, 417%",
+      "Str": "176",
+      "Base Damage (%)": "248.1",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Base Damage": "437.2%, 437.2%",
+      "Str": "180",
+      "Base Damage (%)": "259.2",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Base Damage": "458.3%, 458.3%",
+      "Str": "184",
+      "Base Damage (%)": "270.9",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Base Damage": "480.5%, 480.5%",
+      "Str": "188",
+      "Base Damage (%)": "283.1",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Base Damage": "503.7%, 503.7%",
+      "Str": "193",
+      "Base Damage (%)": "295.8",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Base Damage": "528.1%, 528.1%",
+      "Str": "197",
+      "Base Damage (%)": "309.1",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Base Damage": "565.1%, 565.1%",
+      "Str": "199",
+      "Base Damage (%)": "330.3",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Base Damage": "578.7%, 578.7%",
+      "Str": "201",
+      "Base Damage (%)": "337.7",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Base Damage": "592.7%, 592.7%",
+      "Str": "203",
+      "Base Damage (%)": "345.3",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Base Damage": "607%, 607%",
+      "Str": "205",
+      "Base Damage (%)": "353.1",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Base Damage": "621.6%, 621.6%",
+      "Str": "207",
+      "Base Damage (%)": "361",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Base Damage": "636.7%, 636.7%",
+      "Str": "209",
+      "Base Damage (%)": "369.2",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Base Damage": "651.9%, 651.9%",
+      "Str": "211",
+      "Base Damage (%)": "377.5",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Base Damage": "667.7%, 667.7%",
+      "Str": "214",
+      "Base Damage (%)": "386",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Base Damage": "683.7%, 683.7%",
+      "Str": "216",
+      "Base Damage (%)": "394.7",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Base Damage": "700.3%, 700.3%",
+      "Str": "218",
+      "Base Damage (%)": "403.5",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Infuses your melee weapon with molten energies to attack with physical and fire damage. This attack causes balls of molten magma to launch forth causing area attack damage to enemies where they land.",
   "stats": [
     "Fires 9 Projectiles",
-    "+0.4 metres to radius",
     "Chains +8 Times",
     "60% of Physical Damage Converted to Fire Damage",
+    "+0.4 metres to radius",
     "Can't be Evaded",
     "Projectiles can Chain when impacting the ground",
     "Projectiles do not change direction when Chaining"
@@ -284,7 +315,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "Projectiles deal (0.5-10)% more Damage with Hits and Ailments",
+      "text": "Projectiles deal +(0-10)% more Damage with Hits and Ailments",
       "values": []
     }
   ]

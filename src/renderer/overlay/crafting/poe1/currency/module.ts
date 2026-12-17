@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../../shared/catalogError";
 // PoE1 Currency module
 import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
 import { bindImageFallback } from "../../utils/imageFallback";
@@ -57,25 +58,26 @@ function setCraftingTabActive(): void {
   document.body.classList.add("crafting-mode");
 }
 
-export async function show(): Promise<void> {
+export async function show(initialSearch = ''): Promise<void> {
   setCraftingTabActive();
   const panel = ensurePanel();
   panel.style.display='';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Currency...</div>`;
+  panel.innerHTML = `<div class='no-mods'>Loading Currency...</div>`;
   setTimeout(()=>{ panel.scrollTop=0; }, 10);
   try {
     const data = await (window as any).electronAPI.getPoe1Currency();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Currency (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Currency. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
-    render(data.items || []);
+    render(data.items || [], initialSearch);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Currency: ${e}</div>`;
+    console.error('[PoE1 Currency] Load error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Currency. ${catalogHelp()}</div>`;
   }
 }
 
-export function render(list: CurrencyItem[]): void {
+export function render(list: CurrencyItem[], initialSearch = ''): void {
   const panel = ensurePanel();
   state.cache = [...(list||[])];
   state.selectedTags.clear();
@@ -87,25 +89,26 @@ export function render(list: CurrencyItem[]): void {
     const tags = new Set<string>();
     const blob = `${item.name||''} ${(item.mods||[]).join(' ')} ${Object.values(item.properties||{}).join(' ')}`.toLowerCase();
     const add = (label: string) => tags.add(label);
-    if (/orb|mirror|blessing|transmut|augment|alchemy|alchem|chance|binding|engineer|ancient|annul|exalted|chaos|regal|scouring|fracting|fractur|transfigure|regrade|fusing|chromatic|jeweller|instilling|enkindling/.test(blob)) add('Crafting');
-    if (/quality|scrap|whetstone|stone|bauble|chis|gloss|temper|perfect/.test(blob)) add('Quality');
-    if (/socket|link|fusing|jeweller|chromatic|resonator|fossil/.test(blob)) add('Sockets');
-    if (/map|atlas|scarab|sextant|compass|survey|invitation|beacon|temple|harvest map|delirium orbs?/.test(blob)) add('Atlas');
-    if (/fragment|splinter|key|scarab|breachstone|timeless|invitation|reliquary|sacrifice/.test(blob)) add('Fragments');
-    if (/shaper|elder|warlord|hunter|redeemer|crusader|conqueror|maven|eldritch|sirus|searing|eater/.test(blob)) add('Influence');
-    if (/harbinger|breach|legion|delirium|ritual|incursion|abyss|sanctum|ultimatum|talisman|prophecy|essence|metamorph|blight|expedition|perandus|domination|ambush|torment|invasion|beyond/.test(blob)) add('League');
-    if (/harvest|horticult|seed/.test(blob)) add('Harvest');
-    if (/heist|rogue|contract|blueprint|marker/.test(blob)) add('Heist');
-    if (/bestiar|beast|menagerie/.test(blob)) add('Bestiary');
-    if (/delve|sulphite|azurite|resonator|fossil/.test(blob)) add('Delve');
-    if (/catalyst|metamorph/.test(blob)) add('Metamorph');
-    if (/oil|septic|amber|azure|crimson|golden|silver|teal|indigo|opalescent|verdant|blight/.test(blob)) add('Blight');
-    if (/expedition|artifact|logbook|knights of the sun|black scythe|broken circle|order of the chalice/.test(blob)) add('Expedition');
-    if (/regret|unmaking|regrade lens|refund|tincture of liberation/.test(blob)) add('Respec');
-    if (/veil|veiled/.test(blob)) add('Veiled');
-    if (/tainted|corrupted|vaal/.test(blob)) add('Corruption');
-    if (/gem|quality gem/.test(blob)) add('Gems');
-    if (/essence|remnant/.test(blob)) add('Essence');
+    if (/\b(?:orbs?|mirror(?:ed)?|blessing|transmut(?:e|ation)?|augment(?:s|ing|ation)?|alchem(?:y|ist)?|orb of chance|orb of binding|engineer(?:'s)?|ancient|annul(?:ment)?|exalted|chaos (?:orb|shard)|regal|scouring|refracting|fracturing (?:orb|shard)|fractured items?|transfigure|regrad(?:e|ing)|fusing|chromatic|jeweller(?:'s)?|instilling|enkindling)\b/.test(blob)) add('Crafting');
+    if (/\b(?:quality|armourer's scrap|whetstone|bauble|chisel|gloss|perfect)\b/.test(blob)) add('Quality');
+    if (/\b(?:sockets?|links?|linked|fusing|jeweller's orb|chromatic|resonators?)\b/.test(blob)) add('Sockets');
+    if (/\b(?:maps?|atlas|scarabs?|sextants?|compass|surveyor|invitations?|beacons?|temples?|delirium orbs?)\b/.test(blob)) add('Atlas');
+    if (/\bthread(?:s|ed)?\b/.test(blob)) add('Threads');
+    if (/\b(?:fragments?|splinters?|keys?|scarabs?|breachstones?|timeless|invitations?|reliquary|sacrifice)\b/.test(blob)) add('Fragments');
+    if (/\b(?:shaper|elder|warlord|hunter|redeemer|crusader|conqueror|maven|eldritch|sirus|searing|eater|influenced?)\b/.test(blob)) add('Influence');
+    if (/\b(?:harbinger|breach(?:es)?|legion|delirium|ritual|incursions?|abyss(?:es|al)?|sanctum|ultimatum|talismans?|prophecy|essences?|metamorph|blight(?:ed)?|expedition|perandus|domination|ambush|torment|invasion|beyond)\b/.test(blob)) add('League');
+    if (/\b(?:harvest|horticraft(?:ing)?|lifeforce|seeds?)\b/.test(blob)) add('Harvest');
+    if (/\b(?:heist|rogue|contracts?|blueprints?|markers?)\b/.test(blob)) add('Heist');
+    if (/\b(?:bestiary|beasts?|menagerie)\b/.test(blob)) add('Bestiary');
+    if (/\b(?:delve|sulphite|azurite|resonators?|fossils?|fossilised)\b/.test(blob)) add('Delve');
+    if (/\b(?:catalysts?|metamorph)\b/.test(blob)) add('Metamorph');
+    if (/\b(?:oils?|blight(?:ed)?)\b|\b(?:septic|amber|azure|crimson|golden|silver|teal|indigo|opalescent|verdant)\s+oil\b/.test(blob)) add('Blight');
+    if (/\b(?:expedition|artifacts?|logbooks?|knights of the sun|black scythe|broken circle|order of the chalice|gwennen|tujen|rog|dannig)\b/.test(blob)) add('Expedition');
+    if (/\b(?:regret|unmaking|regrade lens|refund|tincture of liberation)\b/.test(blob)) add('Respec');
+    if (/\bveiled?\b/.test(blob)) add('Veiled');
+    if (/\b(?:tainted|corrupted|vaal)\b/.test(blob)) add('Corruption');
+    if (/\b(?:gems?|gemcutter'?s?|gemstones?)\b/.test(blob)) add('Gems');
+    if (/\b(?:essences?|remnant of corruption)\b/.test(blob)) add('Essence');
     return Array.from(tags);
   };
 
@@ -133,7 +136,7 @@ export function render(list: CurrencyItem[]): void {
   const wrap = panel.querySelector('#currencyWrap') as HTMLElement | null;
   const tagWrap = panel.querySelector('#currencyTagFilters') as HTMLElement | null;
 
-  const TAG_ORDER = ['Crafting','Quality','Sockets','Atlas','Fragments','Influence','League','Harvest','Heist','Bestiary','Delve','Metamorph','Blight','Expedition','Essence','Respec','Veiled','Corruption','Gems'];
+  const TAG_ORDER = ['Crafting','Quality','Sockets','Atlas','Threads','Fragments','Influence','League','Harvest','Heist','Bestiary','Delve','Metamorph','Blight','Expedition','Essence','Respec','Veiled','Corruption','Gems'];
   const tagOrderMap = TAG_ORDER.reduce<Record<string, number>>((acc, tag, index) => {
     acc[tag] = index;
     return acc;
@@ -145,6 +148,7 @@ export function render(list: CurrencyItem[]): void {
     if (t === 'quality') return [129, 199, 132];
     if (t === 'sockets') return [100, 181, 246];
     if (t === 'atlas') return [255, 138, 101];
+    if (t === 'threads') return [58, 153, 186];
     if (t === 'fragments') return [161, 136, 127];
     if (t === 'influence') return [186, 104, 200];
     if (t === 'league') return [144, 164, 174];
@@ -223,7 +227,8 @@ export function render(list: CurrencyItem[]): void {
   function apply(filter='') {
     if (!wrap) return;
     wrap.innerHTML='';
-    const search = filter.toLowerCase();
+    const query = filter.trim().toLowerCase();
+    const search = query.replace(/\bthreads\b/g, 'thread');
     state.filtered = state.cache.filter(c => {
       const name = (c.name||'').toLowerCase();
       const modMatch = (c.mods||[]).some(m => m.toLowerCase().includes(search));
@@ -232,6 +237,11 @@ export function render(list: CurrencyItem[]): void {
       const matchesTags = !state.selectedTags.size || tags.some(tag => state.selectedTags.has(tag));
       return matchesSearch && matchesTags;
     });
+    // Keep a copied item above variants that also contain its name.
+    if (query) {
+      const exact = state.filtered.findIndex(item => item.name?.toLowerCase() === query);
+      if (exact > 0) state.filtered.unshift(...state.filtered.splice(exact, 1));
+    }
 
     state.filtered.forEach(c => {
       const modsHtml = (c.mods||[]).map(m=>highlight(m)).join('<br>');
@@ -254,7 +264,7 @@ export function render(list: CurrencyItem[]): void {
           ${imgHtml}
           <div style='font-weight:600;'>${c.name}</div>
         </div>
-        <div style='font-size:11px; color:var(--text-muted);'>Stack: ${stackSize}</div>
+        ${stackSize ? `<div style='font-size:11px; color:var(--text-muted);'>Stack: ${stackSize}</div>` : ''}
         <div style='font-size:11px;'>${modsHtml}</div>`;
       wrap.appendChild(card);
     });
@@ -274,7 +284,8 @@ export function render(list: CurrencyItem[]): void {
   });
   
   renderTagFilters();
-  apply('');
+  if (state.input) state.input.value = initialSearch;
+  apply(initialSearch);
 }
 
 export async function reload(): Promise<void> {
@@ -287,11 +298,12 @@ export async function reload(): Promise<void> {
   try {
     const data = await (window as any).electronAPI.getPoe1Currency();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload PoE1 Currency (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Currency. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed: ${e}</div>`;
+    console.error('[PoE1 Currency] Reload error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Currency. ${catalogHelp()}</div>`;
   }
 }

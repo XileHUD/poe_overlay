@@ -9,7 +9,7 @@
     "Can Store": "1 Use(s)",
     "Cast Time": "Instant",
     "Requires Level": "16",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "16",
     "Item class": "Skill Gem",
     "Metadata ID": "Metadata/Items/Gems/SkillGemHeraldOfPurity"
@@ -508,7 +508,9 @@
   ],
   "gemDescription": "Grants a buff which lets you deal more physical damage. When you kill an enemy while you have this buff, this skill will summon a Sentinel of Purity, or refresh the duration and life of an existing one instead if you have the maximum number of them. The Sentinels of Purity have a single-target melee attack and an area melee attack.",
   "explicitMods": [],
-  "modDescriptions": [],
+  "modDescriptions": [
+    "The Holy Slam used by these minions gained 32% more area of effect in 3.28."
+  ],
   "qualityMods": [
     {
       "text": "Minions have (2-40)% increased Cooldown Recovery Rate",

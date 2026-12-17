@@ -2,7 +2,7 @@
   "name": "Sweep",
   "slug": "Sweep",
   "metadata": {
-    "Tags": "Attack, AoE, Melee",
+    "Tags": "Attack, AoE, Melee, Legacy",
     "Level": "(1-20)",
     "Cost": "(9-14) Mana",
     "Attack Speed": "70% of base",
@@ -10,10 +10,11 @@
     "Effectiveness of Added Damage": "(289-664)%",
     "AoE Radius": "26",
     "Requires Level": "12",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "12",
     "Item class": "Skill Gem",
-    "Metadata ID": "Metadata/Items/Gems/SkillGemSweep"
+    "Metadata ID": "Metadata/Items/Gems/SkillGemSweep",
+    "Acquisition": "Reworked as Holy Sweep in 3.28. This entry shows the earlier version."
   },
   "levelProgression": [
     {
@@ -377,12 +378,12 @@
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Reworked as Holy Sweep in 3.28. Swings a two handed melee weapon in a circle, knocking back monsters around the character.",
   "stats": [
     "Knocks Enemies Back on Hit",
     "+(0-0.4) metres to radius"
   ],
-  "gemDescription": "Swings a two handed melee weapon in a circle, knocking back monsters around the character.",
+  "gemDescription": "Reworked as Holy Sweep in 3.28. Swings a two handed melee weapon in a circle, knocking back monsters around the character.",
   "explicitMods": [],
   "modDescriptions": [],
   "qualityMods": [

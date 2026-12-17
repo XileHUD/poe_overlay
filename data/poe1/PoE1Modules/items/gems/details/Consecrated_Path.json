@@ -2,14 +2,15 @@
   "name": "Consecrated Path",
   "slug": "Consecrated_Path",
   "metadata": {
-    "Tags": "Fire, Attack, AoE, Movement, Duration, Slam, Melee",
+    "Tags": "Fire, Melee, Attack, AoE, Movement, Duration, Slam",
     "Level": "(1-20)",
     "Cost": "(9-13) Mana",
     "Attack Speed": "80% of base",
-    "Attack Damage": "(227-417)% of base",
-    "Effectiveness of Added Damage": "(227-417)%",
+    "Attack Damage": "(273-468)% of base",
+    "Effectiveness of Added Damage": "(273-468)%",
     "Requires Level": "28",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
+    "Requires": "One Hand Sword, Thrusting One Hand Sword, Two Hand Sword, One Hand Axe, Two Hand Axe, One Hand Mace, Sceptre, Two Hand Mace, Staff, Unarmed, Warstaff",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "28",
     "Item class": "Skill Gem",
     "Metadata ID": "Metadata/Items/Gems/SkillGemConsecratedPath"
@@ -21,8 +22,8 @@
       "Str": "42",
       "Int": "29",
       "Mana": "9",
-      "Base Damage": "227%, 227%",
-      "Experience": "199,345"
+      "Base Damage (%)": "273.9",
+      "Experience": "199345"
     },
     {
       "Level": "2",
@@ -30,8 +31,8 @@
       "Str": "46",
       "Int": "32",
       "Mana": "9",
-      "Base Damage": "234.7%, 234.7%",
-      "Experience": "285,815"
+      "Base Damage (%)": "281.7",
+      "Experience": "285815"
     },
     {
       "Level": "3",
@@ -39,8 +40,8 @@
       "Str": "50",
       "Int": "35",
       "Mana": "10",
-      "Base Damage": "242.8%, 242.8%",
-      "Experience": "401,344"
+      "Base Damage (%)": "289.8",
+      "Experience": "401344"
     },
     {
       "Level": "4",
@@ -48,8 +49,8 @@
       "Str": "54",
       "Int": "37",
       "Mana": "10",
-      "Base Damage": "251.1%, 251.1%",
-      "Experience": "554,379"
+      "Base Damage (%)": "298.1",
+      "Experience": "554379"
     },
     {
       "Level": "5",
@@ -57,17 +58,17 @@
       "Str": "58",
       "Int": "40",
       "Mana": "10",
-      "Base Damage": "259.6%, 259.6%",
-      "Experience": "477,437"
+      "Base Damage (%)": "306.7",
+      "Experience": "477437"
     },
     {
       "Level": "6",
       "Requires Level": "42",
-      "Str": "61",
+      "Str": "60",
       "Int": "42",
       "Mana": "10",
-      "Base Damage": "267.9%, 267.9%",
-      "Experience": "583,786"
+      "Base Damage (%)": "315.4",
+      "Experience": "583786"
     },
     {
       "Level": "7",
@@ -75,8 +76,8 @@
       "Str": "63",
       "Int": "44",
       "Mana": "10",
-      "Base Damage": "276.6%, 276.6%",
-      "Experience": "710,359"
+      "Base Damage (%)": "324.5",
+      "Experience": "710359"
     },
     {
       "Level": "8",
@@ -84,17 +85,17 @@
       "Str": "66",
       "Int": "46",
       "Mana": "11",
-      "Base Damage": "285.4%, 285.4%",
-      "Experience": "1,355,511"
+      "Base Damage (%)": "333.8",
+      "Experience": "1355511"
     },
     {
       "Level": "9",
       "Requires Level": "48",
-      "Str": "69",
+      "Str": "68",
       "Int": "48",
       "Mana": "11",
-      "Base Damage": "294.7%, 294.7%",
-      "Experience": "1,138,877"
+      "Base Damage (%)": "343.3",
+      "Experience": "1138877"
     },
     {
       "Level": "10",
@@ -102,8 +103,8 @@
       "Str": "71",
       "Int": "49",
       "Mana": "11",
-      "Base Damage": "304.1%, 304.1%",
-      "Experience": "1,368,233"
+      "Base Damage (%)": "353.2",
+      "Experience": "1368233"
     },
     {
       "Level": "11",
@@ -111,8 +112,8 @@
       "Str": "74",
       "Int": "51",
       "Mana": "11",
-      "Base Damage": "313.9%, 313.9%",
-      "Experience": "1,638,338"
+      "Base Damage (%)": "363.3",
+      "Experience": "1638338"
     },
     {
       "Level": "12",
@@ -120,8 +121,8 @@
       "Str": "76",
       "Int": "53",
       "Mana": "11",
-      "Base Damage": "323.9%, 323.9%",
-      "Experience": "1,956,648"
+      "Base Damage (%)": "373.7",
+      "Experience": "1956648"
     },
     {
       "Level": "13",
@@ -129,8 +130,8 @@
       "Str": "79",
       "Int": "55",
       "Mana": "11",
-      "Base Damage": "334.4%, 334.4%",
-      "Experience": "3,655,184"
+      "Base Damage (%)": "384.4",
+      "Experience": "3655184"
     },
     {
       "Level": "14",
@@ -138,8 +139,8 @@
       "Str": "82",
       "Int": "57",
       "Mana": "12",
-      "Base Damage": "345.1%, 345.1%",
-      "Experience": "3,017,327"
+      "Base Damage (%)": "395.4",
+      "Experience": "3017327"
     },
     {
       "Level": "15",
@@ -147,8 +148,8 @@
       "Str": "84",
       "Int": "59",
       "Mana": "12",
-      "Base Damage": "356.1%, 356.1%",
-      "Experience": "7,759,995"
+      "Base Damage (%)": "406.8",
+      "Experience": "7759995"
     },
     {
       "Level": "16",
@@ -156,8 +157,8 @@
       "Str": "87",
       "Int": "60",
       "Mana": "12",
-      "Base Damage": "367.6%, 367.6%",
-      "Experience": "15,138,193"
+      "Base Damage (%)": "418.4",
+      "Experience": "15138193"
     },
     {
       "Level": "17",
@@ -165,8 +166,8 @@
       "Str": "90",
       "Int": "62",
       "Mana": "12",
-      "Base Damage": "379.4%, 379.4%",
-      "Experience": "26,083,825"
+      "Base Damage (%)": "430.4",
+      "Experience": "26083825"
     },
     {
       "Level": "18",
@@ -174,8 +175,8 @@
       "Str": "92",
       "Int": "64",
       "Mana": "12",
-      "Base Damage": "391.5%, 391.5%",
-      "Experience": "62,620,247"
+      "Base Damage (%)": "442.7",
+      "Experience": "62620247"
     },
     {
       "Level": "19",
@@ -183,8 +184,8 @@
       "Str": "95",
       "Int": "66",
       "Mana": "12",
-      "Base Damage": "404.1%, 404.1%",
-      "Experience": "211,708,088"
+      "Base Damage (%)": "455.4",
+      "Experience": "211708088"
     },
     {
       "Level": "20",
@@ -192,191 +193,191 @@
       "Str": "98",
       "Int": "68",
       "Mana": "13",
-      "Base Damage": "417%, 417%",
+      "Base Damage (%)": "468.5",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Str": "",
-      "Int": "",
+      "Str": "100",
+      "Int": "70",
       "Mana": "13",
-      "Base Damage": "430.4%, 430.4%",
+      "Base Damage (%)": "481.9",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Str": "",
-      "Int": "",
+      "Str": "103",
+      "Int": "72",
       "Mana": "13",
-      "Base Damage": "444.1%, 444.1%",
+      "Base Damage (%)": "495.7",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Str": "",
-      "Int": "",
+      "Str": "106",
+      "Int": "73",
       "Mana": "13",
-      "Base Damage": "458.3%, 458.3%",
+      "Base Damage (%)": "509.9",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Str": "",
-      "Int": "",
+      "Str": "108",
+      "Int": "75",
       "Mana": "13",
-      "Base Damage": "473.1%, 473.1%",
+      "Base Damage (%)": "524.5",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Str": "",
-      "Int": "",
+      "Str": "111",
+      "Int": "77",
       "Mana": "13",
-      "Base Damage": "488.1%, 488.1%",
+      "Base Damage (%)": "539.5",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Str": "",
-      "Int": "",
+      "Str": "113",
+      "Int": "79",
       "Mana": "14",
-      "Base Damage": "503.7%, 503.7%",
+      "Base Damage (%)": "555",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Str": "",
-      "Int": "",
+      "Str": "116",
+      "Int": "81",
       "Mana": "14",
-      "Base Damage": "519.9%, 519.9%",
+      "Base Damage (%)": "570.9",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Str": "",
-      "Int": "",
+      "Str": "119",
+      "Int": "83",
       "Mana": "14",
-      "Base Damage": "536.5%, 536.5%",
+      "Base Damage (%)": "587.2",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Str": "",
-      "Int": "",
+      "Str": "121",
+      "Int": "85",
       "Mana": "14",
-      "Base Damage": "553.7%, 553.7%",
+      "Base Damage (%)": "604.1",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Str": "",
-      "Int": "",
+      "Str": "124",
+      "Int": "86",
       "Mana": "14",
-      "Base Damage": "571.4%, 571.4%",
+      "Base Damage (%)": "621.4",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Str": "",
-      "Int": "",
+      "Str": "125",
+      "Int": "87",
       "Mana": "14",
-      "Base Damage": "597%, 597%",
+      "Base Damage (%)": "648.3",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Str": "",
-      "Int": "",
+      "Str": "127",
+      "Int": "88",
       "Mana": "14",
-      "Base Damage": "606.6%, 606.6%",
+      "Base Damage (%)": "657.6",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Str": "",
-      "Int": "",
+      "Str": "128",
+      "Int": "89",
       "Mana": "14",
-      "Base Damage": "616.2%, 616.2%",
+      "Base Damage (%)": "667",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Str": "",
-      "Int": "",
+      "Str": "129",
+      "Int": "90",
       "Mana": "15",
-      "Base Damage": "626%, 626%",
+      "Base Damage (%)": "676.6",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Str": "",
-      "Int": "",
+      "Str": "131",
+      "Int": "91",
       "Mana": "15",
-      "Base Damage": "636%, 636%",
+      "Base Damage (%)": "686.3",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Str": "",
-      "Int": "",
+      "Str": "132",
+      "Int": "92",
       "Mana": "15",
-      "Base Damage": "646.2%, 646.2%",
+      "Base Damage (%)": "696.1",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Str": "",
-      "Int": "",
+      "Str": "133",
+      "Int": "93",
       "Mana": "15",
-      "Base Damage": "656.4%, 656.4%",
+      "Base Damage (%)": "706.1",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Str": "",
-      "Int": "",
+      "Str": "135",
+      "Int": "94",
       "Mana": "15",
-      "Base Damage": "666.9%, 666.9%",
+      "Base Damage (%)": "716.2",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Str": "",
-      "Int": "",
+      "Str": "136",
+      "Int": "95",
       "Mana": "15",
-      "Base Damage": "677.5%, 677.5%",
+      "Base Damage (%)": "726.5",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Str": "",
-      "Int": "",
+      "Str": "137",
+      "Int": "96",
       "Mana": "15",
-      "Base Damage": "688.2%, 688.2%",
+      "Base Damage (%)": "736.9",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Slams the ground at a targeted location. If an enemy is near where you target, you'll teleport to it from a short distance away, slam, and create an area of consecrated ground. Can't be supported by Multistrike, and requires a Sword, Axe, Mace, Sceptre, Staff or Unarmed.",
   "stats": [
     "Base duration is 4.00 seconds",
     "50% of Physical Damage Converted to Fire Damage",
@@ -387,7 +388,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "Deals up to +(0.5-10)% more Damage with Hits to closer targets",
+      "text": "Deals up to +(0-15)% more Damage with Hits to closer targets",
       "values": []
     }
   ]

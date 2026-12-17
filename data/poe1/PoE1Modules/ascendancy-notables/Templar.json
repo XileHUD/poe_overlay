@@ -20,7 +20,7 @@
       "slug": "Pious_Path",
       "ascendancy": "Inquisitor",
       "mods": [
-        "Consecrated Ground you create causes Life Regeneration toalso Recover Energy Shield for you and Allies",
+        "Consecrated Ground you create causes Life Regeneration to also Recover Energy Shield for you and Allies",
         "Effects of Consecrated Ground you create Linger for 4 seconds",
         "(The effects of the ground still apply to you, allies or enemies after leaving its area)"
       ],
@@ -33,11 +33,11 @@
       "slug": "Instruments_of_Zeal",
       "ascendancy": "Inquisitor",
       "mods": [
-        "Gain Fanaticism for 4 seconds on reaching Maximum Fanatic Charges",
+        "Gain Fanaticism for 5 seconds on reaching Maximum Fanatic Charges",
         "Gain 1 Fanatic Charge every second if you've Attacked in the past second",
         "Lose all Fanatic Charges on reaching Maximum Fanatic Charges",
-        "+4 to Maximum Fanatic Charges",
-        "(Fanaticism grants Spells you Cast yourself 75% more Cast Speed, 75% reduced Cost and 75% increased Area of Effect)"
+        "+3 to Maximum Fanatic Charges",
+        "(Fanaticism grants Spells you Cast yourself 75% more Cast Speed, 75% less Cost and 75% increased Area of Effect)"
       ],
       "properties": {},
       "character": "Templar",
@@ -96,11 +96,22 @@
       "imageLocal": "ascendancy-notables/templar/augury_of_penitence.webp"
     },
     {
+      "name": "Instruments of Justice",
+      "slug": "Instruments_of_Justice",
+      "ascendancy": "Inquisitor",
+      "mods": [
+        "Base Spell Critical Strike Chance of Spells is equal to that of Main Hand Weapon"
+      ],
+      "properties": {},
+      "character": "Templar",
+      "imageLocal": "ascendancy-notables/templar/instruments_of_justice.webp"
+    },
+    {
       "name": "Ritual of Awakening",
       "slug": "Ritual_of_Awakening",
       "ascendancy": "Hierophant",
       "mods": [
-        "5% more Damage per Summoned Totem",
+        "3% more Damage per Summoned Totem",
         "Regenerate 0.5% of Mana per second for each Summoned Totem",
         "You and your Totems Regenerate 1% of Life per second for each Summoned Totem"
       ],
@@ -140,7 +151,7 @@
       "slug": "Arcane_Blessing",
       "ascendancy": "Hierophant",
       "mods": [
-        "Arcane Surge grants 20% more Spell Damage to you",
+        "Arcane Surge also grants 20% more Spell Damage to you",
         "Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell",
         "(Arcane Surge grants 20% increased Cast Speed and 30% increased Mana Regeneration rate, for 4 seconds)"
       ],
@@ -228,7 +239,7 @@
       "slug": "Radiant_Crusade",
       "ascendancy": "Guardian",
       "mods": [
-        "Grants Level 20 Summon Sentinel of Radiance Skill",
+        "Grants Level 20 Summon Sentinel of Radiance",
         "20% of Damage from Hits is taken from your Sentinel of Radiance's Life before you",
         "(Summons a Sentinel of Radiance which follows you and attacks enemies in melee, while burning enemies around it and taking a portion of damage from hits for you. You can only have one Sentinel of Radiance)"
       ],
@@ -241,7 +252,8 @@
       "slug": "Unwavering_Crusade",
       "ascendancy": "Guardian",
       "mods": [
-        "25% chance to Trigger Level 20 Summon Elemental Relic when you or a nearby Ally Kill an Enemy, or Hit a Rare or Unique Enemy",
+        "Grants Level 20 Summon Elemental Relic",
+        "25% chance to Trigger Level 20 Summon Elemental Relic when you or Allies within 6 metres Kill an Enemy, or Hit a Rare or Unique Enemy",
         "(Summons a Relic of a random element that stays near you. Depending on the element chosen, the relic minion will have an Anger, Hatred, or Wrath aura. These relics explode when they die, dealing elemental damage to enemies around them. If you already have a relic of the chosen element, its duration will be refreshed instead of summoning a new one)"
       ],
       "properties": {
@@ -255,9 +267,9 @@
       "slug": "Time_of_Need",
       "ascendancy": "Guardian",
       "mods": [
-        "Every 4 seconds, remove Curses and Elemental Ailments from you",
+        "Every 4 seconds, remove Curses and Ailments from you",
         "Every 4 seconds, Regenerate 100% of Life over one second",
-        "(Elemental Ailments are Ignited, Scorched, Chilled, Frozen, Brittle, Shocked, and Sapped)"
+        "(Ailments are Bleeding, Ignited, Scorched, Chilled, Frozen, Brittle, Shocked, Sapped, and Poisoned)"
       ],
       "properties": {},
       "character": "Templar",
@@ -268,8 +280,8 @@
       "slug": "Radiant_Faith",
       "ascendancy": "Guardian",
       "mods": [
-        "Grants Armour equal to 25% of your Reserved Mana to you and nearby Allies",
-        "Grants maximum Energy Shield equal to 10% of your Reserved Mana toyou and nearby Allies"
+        "Grants Armour equal to 25% of your Reserved Mana to you and Allies within 6 metres",
+        "Grants maximum Energy Shield equal to 10% of your Reserved Mana to you and Allies within 6 metres"
       ],
       "properties": {},
       "character": "Templar",
@@ -280,13 +292,28 @@
       "slug": "Bastion_of_Hope",
       "ascendancy": "Guardian",
       "mods": [
-        "If you've Attacked Recently, you and nearby Allies have +25% Chance to Block Attack Damage",
-        "If you've Cast a Spell Recently, you and nearby Allies have +25% Chance to Block Spell Damage",
+        "If you've Attacked Recently, you and Allies within 6 metres have +25% Chance to Block Attack Damage",
+        "If you've Cast a Spell Recently, you and Allies within 6 metres have +25% Chance to Block Spell Damage",
         "(Recently refers to the past 4 seconds)"
       ],
       "properties": {},
       "character": "Templar",
       "imageLocal": "ascendancy-notables/templar/bastion_of_hope.webp"
+    },
+    {
+      "name": "Marshal of Divinity",
+      "slug": "Marshal_of_Divinity",
+      "ascendancy": "Guardian",
+      "mods": [
+        "Inflict Hallowing Flame on Melee Hit",
+        "You can inflict +1 Hallowing Flame on Enemies",
+        "Gain 10% of Physical Damage as Extra Lightning Damage for each of your Hallowing Flames that have been removed by an allied hit recently, up to 80%",
+        "(Attacks made against Enemies affected by Hallowing Flame gain 25% of Physical Damage as Extra Fire Damage. Hallowing Flame is removed once an Attack that benefits from this Damage as Extra is successfully made. Hallowing Flame lasts for six seconds and cannot benefit the one who inflicted it)",
+        "(Recently refers to the past 4 seconds)"
+      ],
+      "properties": {},
+      "character": "Templar",
+      "imageLocal": "ascendancy-notables/templar/marshal_of_divinity.webp"
     }
   ]
 }

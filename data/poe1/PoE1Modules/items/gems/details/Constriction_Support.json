@@ -1,0 +1,30 @@
+{
+  "name": "Constriction Support",
+  "slug": "Constriction_Support",
+  "metadata": {
+    "Tags": "Support, Imbued",
+    "Level": "1",
+    "Icon": "!",
+    "Cost & Reservation Multiplier": "100%",
+    "Requires Level": "1",
+    "Usage": "A Soul Core can imbue a skill gem with this effect. It cannot be socketed separately.",
+    "Item class": "Imbued Support",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemConstriction"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "1",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Experience": ""
+    }
+  ],
+  "description": "Imbued effect. Supported Skills cannot be Supported by other Supports. Supports any skill gem. Cannot support skills that don't come from gems.",
+  "stats": [
+    "Supported Skills cannot be Supported by other Supports"
+  ],
+  "gemDescription": "Imbued effect. Supported Skills cannot be Supported by other Supports. Supports any skill gem. Cannot support skills that don't come from gems.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": []
+}

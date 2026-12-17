@@ -5,10 +5,11 @@
     "Tags": "Attack, Minion, Duration, Melee, Strike",
     "Level": "(1-20)",
     "Cost": "(7-10) Mana",
-    "Attack Damage": "(249-458)% of base",
-    "Effectiveness of Added Damage": "(249-458)%",
+    "Attack Damage": "(250-459)% of base",
+    "Effectiveness of Added Damage": "(250-459)%",
     "Requires Level": "28",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
+    "Requires": "One Hand Sword, Thrusting One Hand Sword, Two Hand Sword, One Hand Axe, Two Hand Axe, One Hand Mace, Sceptre, Two Hand Mace, Staff, Dagger, Claw, Unarmed, Warstaff, Rune Dagger",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "28",
     "Item class": "Skill Gem",
     "Metadata ID": "Metadata/Items/Gems/SkillGemDominatingBlow"
@@ -20,9 +21,8 @@
       "Str": "42",
       "Int": "29",
       "Mana": "7",
-      "Base Damage": "249.8%, 249.8%",
-      "Minion Level": "2",
-      "Experience": "199,345"
+      "Base Damage (%)": "249.8",
+      "Experience": "199345"
     },
     {
       "Level": "2",
@@ -30,9 +30,8 @@
       "Str": "46",
       "Int": "32",
       "Mana": "8",
-      "Base Damage": "258.3%, 258.3%",
-      "Minion Level": "4",
-      "Experience": "285,815"
+      "Base Damage (%)": "258.3",
+      "Experience": "285815"
     },
     {
       "Level": "3",
@@ -40,9 +39,8 @@
       "Str": "50",
       "Int": "35",
       "Mana": "8",
-      "Base Damage": "267.1%, 267.1%",
-      "Minion Level": "6",
-      "Experience": "401,344"
+      "Base Damage (%)": "267.1",
+      "Experience": "401344"
     },
     {
       "Level": "4",
@@ -50,9 +48,8 @@
       "Str": "54",
       "Int": "37",
       "Mana": "8",
-      "Base Damage": "276.1%, 276.1%",
-      "Minion Level": "8",
-      "Experience": "554,379"
+      "Base Damage (%)": "276.1",
+      "Experience": "554379"
     },
     {
       "Level": "5",
@@ -60,19 +57,17 @@
       "Str": "58",
       "Int": "40",
       "Mana": "8",
-      "Base Damage": "285.5%, 285.5%",
-      "Minion Level": "10",
-      "Experience": "477,437"
+      "Base Damage (%)": "285.5",
+      "Experience": "477437"
     },
     {
       "Level": "6",
       "Requires Level": "42",
-      "Str": "61",
+      "Str": "60",
       "Int": "42",
       "Mana": "8",
-      "Base Damage": "294.7%, 294.7%",
-      "Minion Level": "12",
-      "Experience": "583,786"
+      "Base Damage (%)": "294.7",
+      "Experience": "583786"
     },
     {
       "Level": "7",
@@ -80,9 +75,8 @@
       "Str": "63",
       "Int": "44",
       "Mana": "8",
-      "Base Damage": "304.2%, 304.2%",
-      "Minion Level": "14",
-      "Experience": "710,359"
+      "Base Damage (%)": "304.2",
+      "Experience": "710359"
     },
     {
       "Level": "8",
@@ -90,19 +84,17 @@
       "Str": "66",
       "Int": "46",
       "Mana": "8",
-      "Base Damage": "314%, 314%",
-      "Minion Level": "16",
-      "Experience": "1,355,511"
+      "Base Damage (%)": "314",
+      "Experience": "1355511"
     },
     {
       "Level": "9",
       "Requires Level": "48",
-      "Str": "69",
+      "Str": "68",
       "Int": "48",
       "Mana": "9",
-      "Base Damage": "324.1%, 324.1%",
-      "Minion Level": "18",
-      "Experience": "1,138,877"
+      "Base Damage (%)": "324.1",
+      "Experience": "1138877"
     },
     {
       "Level": "10",
@@ -110,9 +102,8 @@
       "Str": "71",
       "Int": "49",
       "Mana": "9",
-      "Base Damage": "334.5%, 334.5%",
-      "Minion Level": "20",
-      "Experience": "1,368,233"
+      "Base Damage (%)": "334.5",
+      "Experience": "1368233"
     },
     {
       "Level": "11",
@@ -120,9 +111,8 @@
       "Str": "74",
       "Int": "51",
       "Mana": "9",
-      "Base Damage": "345.3%, 345.3%",
-      "Minion Level": "22",
-      "Experience": "1,638,338"
+      "Base Damage (%)": "345.3",
+      "Experience": "1638338"
     },
     {
       "Level": "12",
@@ -130,9 +120,8 @@
       "Str": "76",
       "Int": "53",
       "Mana": "9",
-      "Base Damage": "356.3%, 356.3%",
-      "Minion Level": "24",
-      "Experience": "1,956,648"
+      "Base Damage (%)": "356.3",
+      "Experience": "1956648"
     },
     {
       "Level": "13",
@@ -140,9 +129,8 @@
       "Str": "79",
       "Int": "55",
       "Mana": "9",
-      "Base Damage": "367.8%, 367.8%",
-      "Minion Level": "26",
-      "Experience": "3,655,184"
+      "Base Damage (%)": "367.8",
+      "Experience": "3655184"
     },
     {
       "Level": "14",
@@ -150,9 +138,8 @@
       "Str": "82",
       "Int": "57",
       "Mana": "9",
-      "Base Damage": "379.6%, 379.6%",
-      "Minion Level": "28",
-      "Experience": "3,017,327"
+      "Base Damage (%)": "379.6",
+      "Experience": "3017327"
     },
     {
       "Level": "15",
@@ -160,9 +147,8 @@
       "Str": "84",
       "Int": "59",
       "Mana": "9",
-      "Base Damage": "391.8%, 391.8%",
-      "Minion Level": "30",
-      "Experience": "7,759,995"
+      "Base Damage (%)": "391.8",
+      "Experience": "7759995"
     },
     {
       "Level": "16",
@@ -170,9 +156,8 @@
       "Str": "87",
       "Int": "60",
       "Mana": "10",
-      "Base Damage": "404.4%, 404.4%",
-      "Minion Level": "32",
-      "Experience": "15,138,193"
+      "Base Damage (%)": "404.4",
+      "Experience": "15138193"
     },
     {
       "Level": "17",
@@ -180,9 +165,8 @@
       "Str": "90",
       "Int": "62",
       "Mana": "10",
-      "Base Damage": "417.4%, 417.4%",
-      "Minion Level": "34",
-      "Experience": "26,083,825"
+      "Base Damage (%)": "417.4",
+      "Experience": "26083825"
     },
     {
       "Level": "18",
@@ -190,9 +174,8 @@
       "Str": "92",
       "Int": "64",
       "Mana": "10",
-      "Base Damage": "430.7%, 430.7%",
-      "Minion Level": "36",
-      "Experience": "62,620,247"
+      "Base Damage (%)": "430.7",
+      "Experience": "62620247"
     },
     {
       "Level": "19",
@@ -200,9 +183,8 @@
       "Str": "95",
       "Int": "66",
       "Mana": "10",
-      "Base Damage": "444.5%, 444.5%",
-      "Minion Level": "38",
-      "Experience": "211,708,088"
+      "Base Damage (%)": "444.5",
+      "Experience": "211708088"
     },
     {
       "Level": "20",
@@ -210,226 +192,207 @@
       "Str": "98",
       "Int": "68",
       "Mana": "10",
-      "Base Damage": "458.7%, 458.7%",
-      "Minion Level": "40",
+      "Base Damage (%)": "458.7",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Str": "",
-      "Int": "",
+      "Str": "100",
+      "Int": "70",
       "Mana": "10",
-      "Base Damage": "473.5%, 473.5%",
-      "Minion Level": "42",
+      "Base Damage (%)": "473.5",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Str": "",
-      "Int": "",
+      "Str": "103",
+      "Int": "72",
       "Mana": "10",
-      "Base Damage": "488.6%, 488.6%",
-      "Minion Level": "44",
+      "Base Damage (%)": "488.6",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Str": "",
-      "Int": "",
+      "Str": "106",
+      "Int": "73",
       "Mana": "10",
-      "Base Damage": "504.2%, 504.2%",
-      "Minion Level": "46",
+      "Base Damage (%)": "504.2",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Str": "",
-      "Int": "",
+      "Str": "108",
+      "Int": "75",
       "Mana": "11",
-      "Base Damage": "520.4%, 520.4%",
-      "Minion Level": "48",
+      "Base Damage (%)": "520.4",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Str": "",
-      "Int": "",
+      "Str": "111",
+      "Int": "77",
       "Mana": "11",
-      "Base Damage": "537%, 537%",
-      "Minion Level": "50",
+      "Base Damage (%)": "537",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Str": "",
-      "Int": "",
+      "Str": "113",
+      "Int": "79",
       "Mana": "11",
-      "Base Damage": "554.2%, 554.2%",
-      "Minion Level": "52",
+      "Base Damage (%)": "554.2",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Str": "",
-      "Int": "",
+      "Str": "116",
+      "Int": "81",
       "Mana": "11",
-      "Base Damage": "571.9%, 571.9%",
-      "Minion Level": "54",
+      "Base Damage (%)": "571.9",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Str": "",
-      "Int": "",
+      "Str": "119",
+      "Int": "83",
       "Mana": "11",
-      "Base Damage": "590.2%, 590.2%",
-      "Minion Level": "56",
+      "Base Damage (%)": "590.2",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Str": "",
-      "Int": "",
+      "Str": "121",
+      "Int": "85",
       "Mana": "11",
-      "Base Damage": "609%, 609%",
-      "Minion Level": "58",
+      "Base Damage (%)": "609",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Str": "",
-      "Int": "",
+      "Str": "124",
+      "Int": "86",
       "Mana": "11",
-      "Base Damage": "628.4%, 628.4%",
-      "Minion Level": "60",
+      "Base Damage (%)": "628.4",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Str": "",
-      "Int": "",
+      "Str": "125",
+      "Int": "87",
       "Mana": "11",
-      "Base Damage": "656.7%, 656.7%",
-      "Minion Level": "62",
+      "Base Damage (%)": "656.7",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Str": "",
-      "Int": "",
+      "Str": "127",
+      "Int": "88",
       "Mana": "11",
-      "Base Damage": "667.2%, 667.2%",
-      "Minion Level": "64",
+      "Base Damage (%)": "667.2",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Str": "",
-      "Int": "",
+      "Str": "128",
+      "Int": "89",
       "Mana": "12",
-      "Base Damage": "677.9%, 677.9%",
-      "Minion Level": "66",
+      "Base Damage (%)": "677.9",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Str": "",
-      "Int": "",
+      "Str": "129",
+      "Int": "90",
       "Mana": "12",
-      "Base Damage": "688.7%, 688.7%",
-      "Minion Level": "68",
+      "Base Damage (%)": "688.7",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Str": "",
-      "Int": "",
+      "Str": "131",
+      "Int": "91",
       "Mana": "12",
-      "Base Damage": "699.6%, 699.6%",
-      "Minion Level": "70",
+      "Base Damage (%)": "699.6",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Str": "",
-      "Int": "",
+      "Str": "132",
+      "Int": "92",
       "Mana": "12",
-      "Base Damage": "710.7%, 710.7%",
-      "Minion Level": "72",
+      "Base Damage (%)": "710.7",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Str": "",
-      "Int": "",
+      "Str": "133",
+      "Int": "93",
       "Mana": "12",
-      "Base Damage": "722.1%, 722.1%",
-      "Minion Level": "74",
+      "Base Damage (%)": "722.1",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Str": "",
-      "Int": "",
+      "Str": "135",
+      "Int": "94",
       "Mana": "12",
-      "Base Damage": "733.6%, 733.6%",
-      "Minion Level": "76",
+      "Base Damage (%)": "733.6",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Str": "",
-      "Int": "",
+      "Str": "136",
+      "Int": "95",
       "Mana": "12",
-      "Base Damage": "745.3%, 745.3%",
-      "Minion Level": "78",
+      "Base Damage (%)": "745.3",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Str": "",
-      "Int": "",
+      "Str": "137",
+      "Int": "96",
       "Mana": "12",
-      "Base Damage": "757.1%, 757.1%",
-      "Minion Level": "80",
+      "Base Damage (%)": "757.1",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Attacks enemies with a melee strike, applying a debuff for a short duration. If a non-unique enemy dies while affected by the debuff, the enemy's corpse will be consumed and a Sentinel of Dominance with the same rarity, prefix and suffix modifiers will be summoned for a longer secondary duration.",
   "stats": [
-    "Base duration is 1.00 seconds",
-    "Base secondary duration is 20.00 seconds",
+    "Base duration is 3.00 seconds",
+    "Base secondary duration is 30.00 seconds",
     "Maximum 3 Summoned Magic Sentinels of Dominance",
     "Maximum 9 Summoned Normal Sentinels of Dominance",
     "Maximum 1 Summoned Rare Sentinel of Dominance",
-    "25% Chance to Summon a Normal Sentinel of Dominance on Hitting a Unique Monster"
+    "25% Chance to Summon a Normal Sentinel of Dominance on Hitting a Rare or Unique Monster"
   ],
   "gemDescription": "Attacks enemies with a melee strike, applying a debuff for a short duration. If a non-unique enemy dies while affected by the debuff, the enemy's corpse will be consumed and a Sentinel of Dominance with the same rarity, prefix and suffix modifiers will be summoned for a longer secondary duration.",
   "explicitMods": [],
-  "modDescriptions": [],
+  "modDescriptions": [
+    "The Holy Slam used by these minions gained 32% more area of effect in 3.28."
+  ],
   "qualityMods": [
     {
-      "text": "Minions have (2-40)% increased Cooldown Recovery Rate",
+      "text": "Minions have (0-40)% increased Cooldown Recovery Rate",
       "values": []
     }
   ]

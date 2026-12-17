@@ -472,7 +472,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
           <div class="feature-subs ${safeConfig.poe1Crafting.enabled ? 'visible' : ''}" id="subs-poe1Crafting">
             <div class="feature-sub">
               <input type="checkbox" id="feat-poe1-craft-scarabs" ${checked(safeConfig.poe1Crafting.subcategories.scarabs)}/>
-              <label for="feat-poe1-craft-scarabs">Scarabs</label>
+              <label for="feat-poe1-craft-scarabs">Threads &amp; Scarabs</label>
             </div>
             <div class="feature-sub">
               <input type="checkbox" id="feat-poe1-craft-runegrafts" ${checked(safeConfig.poe1Crafting.subcategories.runegrafts)}/>
@@ -492,7 +492,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
             </div>
             <div class="feature-sub">
               <input type="checkbox" id="feat-poe1-craft-embers" ${checked(safeConfig.poe1Crafting.subcategories.embers)}/>
-              <label for="feat-poe1-craft-embers">Embers</label>
+              <label for="feat-poe1-craft-embers">Allflame Embers</label>
             </div>
             <div class="feature-sub">
               <input type="checkbox" id="feat-poe1-craft-horticrafting" ${checked(safeConfig.poe1Crafting.subcategories.horticrafting)}/>
@@ -519,7 +519,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
             </div>
             <div class="feature-sub">
               <input type="checkbox" id="feat-char-annoints" ${checked(safeConfig.character.subcategories.annoints)}/>
-              <label for="feat-char-annoints">Annoints</label>
+              <label for="feat-char-annoints">Anoints</label>
             </div>
             <div class="feature-sub">
               <input type="checkbox" id="feat-char-keystones" ${checked(safeConfig.character.subcategories.keystones)}/>
@@ -539,7 +539,7 @@ export function buildFeatureSplashHtml(currentConfig?: FeatureConfig, overlayVer
             </div>
             <div class="feature-sub">
               <input type="checkbox" id="feat-char-glossar" ${checked(safeConfig.character.subcategories.glossar)}/>
-              <label for="feat-char-glossar">Glossar</label>
+              <label for="feat-char-glossar">Glossary</label>
             </div>
           </div>
         </div>

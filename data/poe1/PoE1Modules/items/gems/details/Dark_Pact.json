@@ -2,16 +2,17 @@
   "name": "Dark Pact",
   "slug": "Dark_Pact",
   "metadata": {
-    "Tags": "Minion, Spell, AoE, Chaining, Chaos, Nova",
+    "Tags": "Minion, Spell, AoE, Chaining, Chaos, Nova, Legacy",
     "Level": "(1-20)",
     "Cost": "(7-13) Mana",
     "Cast Time": "0.50 sec",
     "Critical Strike Chance": "7.00%",
     "Requires Level": "28",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "28",
     "Item class": "Skill Gem",
-    "Metadata ID": "Metadata/Items/Gems/SkillGemDarkPact"
+    "Metadata ID": "Metadata/Items/Gems/SkillGemDarkPact",
+    "Acquisition": "Renamed to Dark Bargain in 3.29. This entry shows the earlier version."
   },
   "levelProgression": [
     {
@@ -455,7 +456,7 @@
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Renamed to Dark Bargain in 3.29. This spell removes some life from one of your Skeleton minions near you or the targeted location to deal chaos damage in an area around it. This effect will chain to your other nearby skeletons. If you have no skeletons near you or the targeted location, it will sacrifice your own life to deal damage instead.",
   "stats": [
     "Deals (24-241) to (36-362) Chaos Damage",
     "Sacrifices 12% of Skeleton's Life to deal that much Chaos Damage",
@@ -463,7 +464,7 @@
     "Uses your Life if no Skeletons in range",
     "(56-136)% more Damage with Hits and Ailments if using your Life"
   ],
-  "gemDescription": "This spell removes some life from one of your Skeleton minions near you or the targeted location to deal chaos damage in an area around it. This effect will chain to your other nearby skeletons. If you have no skeletons near you or the targeted location, it will sacrifice your own life to deal damage instead.",
+  "gemDescription": "Renamed to Dark Bargain in 3.29. This spell removes some life from one of your Skeleton minions near you or the targeted location to deal chaos damage in an area around it. This effect will chain to your other nearby skeletons. If you have no skeletons near you or the targeted location, it will sacrifice your own life to deal damage instead.",
   "explicitMods": [],
   "modDescriptions": [],
   "qualityMods": [

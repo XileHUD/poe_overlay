@@ -5,390 +5,391 @@
     "Tags": "Spell, Chaos, AoE, Channelling, Duration",
     "Level": "(1-20)",
     "Cost": "(2-5) Mana",
-    "Cast Time": "0.25 sec",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted; This item is a transfigured gem . It can be obtained through the use of the Divine Font in the Lord's Labyrinth .",
-    "Drop level": "5",
-    "Item class": "Skill Gem"
+    "Cast Time": "0.20 sec",
+    "Requires Level": "1",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Item class": "Skill Gem",
+    "Acquisition": "Transfigured gem from the Divine Font in the Labyrinth.",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemBlight"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "1",
+      "Int": "0",
       "Mana": "2",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "9.7",
-      "# metres to radius": "0",
-      "Experience": ""
+      "Base Chaos DPS": "9.7",
+      "Radius bonus (m)": "0",
+      "Experience": "70"
     },
     {
       "Level": "2",
       "Requires Level": "2",
+      "Int": "0",
       "Mana": "2",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "11",
-      "# metres to radius": "0",
-      "Experience": ""
+      "Base Chaos DPS": "11.1",
+      "Radius bonus (m)": "0",
+      "Experience": "308"
     },
     {
       "Level": "3",
       "Requires Level": "4",
+      "Int": "16",
       "Mana": "2",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "13.9",
-      "# metres to radius": "0.1",
-      "Experience": ""
+      "Base Chaos DPS": "13.9",
+      "Radius bonus (m)": "0.1",
+      "Experience": "1554"
     },
     {
       "Level": "4",
       "Requires Level": "7",
+      "Int": "22",
       "Mana": "2",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "18.8",
-      "# metres to radius": "0.1",
-      "Experience": ""
+      "Base Chaos DPS": "19",
+      "Radius bonus (m)": "0.1",
+      "Experience": "6667"
     },
     {
       "Level": "5",
       "Requires Level": "11",
+      "Int": "31",
       "Mana": "2",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "26.8",
-      "# metres to radius": "0.1",
-      "Experience": ""
+      "Base Chaos DPS": "27.3",
+      "Radius bonus (m)": "0.1",
+      "Experience": "26047"
     },
     {
       "Level": "6",
       "Requires Level": "16",
+      "Int": "41",
       "Mana": "2",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "39.7",
-      "# metres to radius": "0.2",
-      "Experience": ""
+      "Base Chaos DPS": "40.8",
+      "Radius bonus (m)": "0.2",
+      "Experience": "49725"
     },
     {
       "Level": "7",
       "Requires Level": "20",
+      "Int": "50",
       "Mana": "2",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "52.8",
-      "# metres to radius": "0.2",
-      "Experience": ""
+      "Base Chaos DPS": "54.7",
+      "Radius bonus (m)": "0.2",
+      "Experience": "95714"
     },
     {
       "Level": "8",
       "Requires Level": "24",
+      "Int": "58",
       "Mana": "2",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "69.1",
-      "# metres to radius": "0.2",
-      "Experience": ""
+      "Base Chaos DPS": "72.1",
+      "Radius bonus (m)": "0.2",
+      "Experience": "169595"
     },
     {
       "Level": "9",
       "Requires Level": "28",
+      "Int": "67",
       "Mana": "3",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "89.1",
-      "# metres to radius": "0.3",
-      "Experience": ""
+      "Base Chaos DPS": "93.6",
+      "Radius bonus (m)": "0.3",
+      "Experience": "283759"
     },
     {
       "Level": "10",
       "Requires Level": "32",
+      "Int": "75",
       "Mana": "3",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "113.6",
-      "# metres to radius": "0.3",
-      "Experience": ""
+      "Base Chaos DPS": "120.2",
+      "Radius bonus (m)": "0.3",
+      "Experience": "453996"
     },
     {
       "Level": "11",
       "Requires Level": "36",
+      "Int": "83",
       "Mana": "3",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "143.5",
-      "# metres to radius": "0.3",
-      "Experience": ""
+      "Base Chaos DPS": "153",
+      "Radius bonus (m)": "0.3",
+      "Experience": "703128"
     },
     {
       "Level": "12",
       "Requires Level": "40",
+      "Int": "92",
       "Mana": "3",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "179.9",
-      "# metres to radius": "0.4",
-      "Experience": ""
+      "Base Chaos DPS": "193.2",
+      "Radius bonus (m)": "0.4",
+      "Experience": "1061223"
     },
     {
       "Level": "13",
       "Requires Level": "44",
+      "Int": "100",
       "Mana": "4",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "224",
-      "# metres to radius": "0.4",
-      "Experience": ""
+      "Base Chaos DPS": "242.3",
+      "Radius bonus (m)": "0.4",
+      "Experience": "2065870"
     },
     {
       "Level": "14",
       "Requires Level": "48",
+      "Int": "109",
       "Mana": "4",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "277.4",
-      "# metres to radius": "0.4",
-      "Experience": ""
+      "Base Chaos DPS": "302.4",
+      "Radius bonus (m)": "0.4",
+      "Experience": "2507110"
     },
     {
       "Level": "15",
       "Requires Level": "52",
+      "Int": "117",
       "Mana": "4",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "342",
-      "# metres to radius": "0.5",
-      "Experience": ""
+      "Base Chaos DPS": "375.5",
+      "Radius bonus (m)": "0.5",
+      "Experience": "5798936"
     },
     {
       "Level": "16",
       "Requires Level": "56",
+      "Int": "125",
       "Mana": "4",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "419.8",
-      "# metres to radius": "0.5",
-      "Experience": ""
+      "Base Chaos DPS": "464.3",
+      "Radius bonus (m)": "0.5",
+      "Experience": "15083919"
     },
     {
       "Level": "17",
       "Requires Level": "60",
+      "Int": "134",
       "Mana": "4",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "513.4",
-      "# metres to radius": "0.5",
-      "Experience": ""
+      "Base Chaos DPS": "572",
+      "Radius bonus (m)": "0.5",
+      "Experience": "27792735"
     },
     {
       "Level": "18",
       "Requires Level": "64",
+      "Int": "142",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "625.8",
-      "# metres to radius": "0.6",
-      "Experience": ""
+      "Base Chaos DPS": "702.3",
+      "Radius bonus (m)": "0.6",
+      "Experience": "43869739"
     },
     {
       "Level": "19",
       "Requires Level": "67",
+      "Int": "148",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "724.5",
-      "# metres to radius": "0.6",
-      "Experience": ""
+      "Base Chaos DPS": "817.6",
+      "Radius bonus (m)": "0.6",
+      "Experience": "242081556"
     },
     {
       "Level": "20",
       "Requires Level": "70",
+      "Int": "155",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "837.6",
-      "# metres to radius": "0.6",
+      "Base Chaos DPS": "950.5",
+      "Radius bonus (m)": "0.6",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
+      "Int": "159",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "921.9",
-      "# metres to radius": "0.7",
+      "Base Chaos DPS": "1049.9",
+      "Radius bonus (m)": "0.7",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
+      "Int": "163",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "1014",
-      "# metres to radius": "0.7",
+      "Base Chaos DPS": "1159.1",
+      "Radius bonus (m)": "0.7",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
+      "Int": "167",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "1114.8",
-      "# metres to radius": "0.7",
+      "Base Chaos DPS": "1279",
+      "Radius bonus (m)": "0.7",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
+      "Int": "172",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "1224.8",
-      "# metres to radius": "0.8",
+      "Base Chaos DPS": "1410.4",
+      "Radius bonus (m)": "0.8",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
+      "Int": "176",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "1345.1",
-      "# metres to radius": "0.8",
+      "Base Chaos DPS": "1554.5",
+      "Radius bonus (m)": "0.8",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
+      "Int": "180",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "1476.4",
-      "# metres to radius": "0.8",
+      "Base Chaos DPS": "1712.6",
+      "Radius bonus (m)": "0.8",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
+      "Int": "184",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "1619.8",
-      "# metres to radius": "0.9",
+      "Base Chaos DPS": "1885.8",
+      "Radius bonus (m)": "0.9",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
+      "Int": "188",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "1776.3",
-      "# metres to radius": "0.9",
+      "Base Chaos DPS": "2075.5",
+      "Radius bonus (m)": "0.9",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
+      "Int": "193",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "1947",
-      "# metres to radius": "0.9",
+      "Base Chaos DPS": "2283.4",
+      "Radius bonus (m)": "0.9",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
+      "Int": "197",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "2133.3",
-      "# metres to radius": "1",
+      "Base Chaos DPS": "2511.1",
+      "Radius bonus (m)": "1",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
+      "Int": "199",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "2232.7",
-      "# metres to radius": "1",
+      "Base Chaos DPS": "2632.8",
+      "Radius bonus (m)": "1",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
+      "Int": "201",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "2336.4",
-      "# metres to radius": "1",
+      "Base Chaos DPS": "2760.3",
+      "Radius bonus (m)": "1",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
+      "Int": "203",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "2444.8",
-      "# metres to radius": "1",
+      "Base Chaos DPS": "2893.6",
+      "Radius bonus (m)": "1",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
+      "Int": "205",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "2558",
-      "# metres to radius": "1",
+      "Base Chaos DPS": "3033.1",
+      "Radius bonus (m)": "1",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
+      "Int": "207",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "2676.1",
-      "# metres to radius": "1",
+      "Base Chaos DPS": "3179",
+      "Radius bonus (m)": "1",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
+      "Int": "209",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "2799.4",
-      "# metres to radius": "1.1",
+      "Base Chaos DPS": "3331.6",
+      "Radius bonus (m)": "1.1",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
+      "Int": "211",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "2928.2",
-      "# metres to radius": "1.1",
+      "Base Chaos DPS": "3491.2",
+      "Radius bonus (m)": "1.1",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
+      "Int": "214",
       "Mana": "6",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "3062.6",
-      "# metres to radius": "1.1",
+      "Base Chaos DPS": "3658.2",
+      "Radius bonus (m)": "1.1",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
+      "Int": "216",
       "Mana": "7",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "3202.9",
-      "# metres to radius": "1.1",
+      "Base Chaos DPS": "3832.8",
+      "Radius bonus (m)": "1.1",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
+      "Int": "218",
       "Mana": "7",
-      "Base Damage": "100%, 100%",
-      "Deals 9.7 Base Chaos Damage per second": "3349.4",
-      "# metres to radius": "1.1",
+      "Base Chaos DPS": "4015.4",
+      "Radius bonus (m)": "1.1",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Apply a debuff to enemies in front of you which deals chaos damage over time. Enemies who aren't already debuffed by Blight are also hindered for a shorter secondary duration, slowing their movement. Continued channelling adds layers of damage to the debuff, each with their own duration. The damaging debuff is spread by Contagion.",
   "stats": [
-    "Deals (9.7-837.6) Base Chaos Damage per second",
+    "Deals (9.7-950.5) Base Chaos Damage per second",
     "Base duration is 4.00 seconds",
     "Base secondary duration is 1.00 seconds",
     "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
-    "+(0-0.6) metres to radius",
     "80% reduced Movement Speed",
-    "Debuff can have up to 6 layers of Damage"
+    "Debuff can have up to 6 layers of Damage",
+    "+(0-0.6) metres to radius"
   ],
   "gemDescription": "Apply a debuff to enemies in front of you which deals chaos damage over time. Enemies who aren't already debuffed by Blight are also hindered for a shorter secondary duration, slowing their movement. Continued channelling adds layers of damage to the debuff, each with their own duration. The damaging debuff is spread by Contagion.",
   "explicitMods": [],
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "Base duration is (0.05-1) seconds",
+      "text": "+(0-1) seconds to base duration",
       "values": []
     }
   ]

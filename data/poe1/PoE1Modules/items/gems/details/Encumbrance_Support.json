@@ -1,0 +1,30 @@
+{
+  "name": "Encumbrance Support",
+  "slug": "Encumbrance_Support",
+  "metadata": {
+    "Tags": "Support, Imbued",
+    "Level": "1",
+    "Icon": "!",
+    "Cost & Reservation Multiplier": "200%",
+    "Requires Level": "1",
+    "Usage": "A Soul Core can imbue a skill gem with this effect. It cannot be socketed separately.",
+    "Item class": "Imbued Support",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemEncumbrance"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "1",
+      "Cost & Reservation Multiplier (%)": "200",
+      "Experience": ""
+    }
+  ],
+  "description": "Imbued effect. Supported Skills have a 200% Cost and Reservation Multiplier. Supports any skill gem. Cannot support skills that don't come from gems.",
+  "stats": [
+    "Supported Skills have a 200% Cost and Reservation Multiplier."
+  ],
+  "gemDescription": "Imbued effect. Supported Skills have a 200% Cost and Reservation Multiplier. Supports any skill gem. Cannot support skills that don't come from gems.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": []
+}

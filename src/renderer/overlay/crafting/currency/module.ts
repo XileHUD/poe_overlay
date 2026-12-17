@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../shared/catalogError";
 // Currency module: displays generic stackable currency (excluding Omens/Catalysts) similar to Essences
 import { applyFilterChipChrome, type ChipChrome } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
@@ -61,7 +62,7 @@ function setCraftingTabActive(): void {
   document.body.classList.add("crafting-mode");
 }
 
-export async function show(): Promise<void> {
+export async function show(initialSearch = ''): Promise<void> {
   setCraftingTabActive();
   const panel = ensurePanel();
   panel.style.display='';
@@ -69,47 +70,59 @@ export async function show(): Promise<void> {
   setTimeout(()=>{ panel.scrollTop=0; }, 10);
   try {
     const data = await (window as any).electronAPI.getCurrency();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Currency (${data?.error||'unknown'})</div>`; return; }
-    render(data.currency || []);
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Currency. ${catalogHelp(data?.error)}</div>`; return; }
+    render(data.currency || [], initialSearch);
   } catch {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Currency</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Currency. ${catalogHelp()}</div>`;
   }
 }
 
-export function render(list: CurrencyItem[]): void {
+export function render(list: CurrencyItem[], initialSearch = ''): void {
   const panel = ensurePanel();
-  state.cache = [...(list||[])];
+  state.selectedTags.clear();
+
+  function formatCurrencyMod(raw: string): string {
+    return (raw || '').replace(/\s+local jewel effect base radius\s*\[\d+\]\s*$/i, '').trim();
+  }
+
+  // Keep search, tag derivation, and rendered cards on the same visible text.
+  state.cache = (list || []).map((c) => ({
+    ...c,
+    explicitMods: (c.explicitMods || []).map(formatCurrencyMod).filter(Boolean),
+  }));
   // --- Derive tags for each currency item ---
   function deriveTags(c: CurrencyItem): string[] {
     const name = (c.name||'').toLowerCase();
-    const mods = (c.explicitMods||[]).join(' ').toLowerCase();
+    // Separate currency action descriptions from crafted item/jewel modifier lines ("<Slot/Jewel>: <mod>")
+    const actionMods = (c.explicitMods||[])
+      .filter((m) => !/^[A-Za-z][A-Za-z\s,/&-]{0,40}:\s/.test(m))
+      .join(' ')
+      .toLowerCase();
     const tags = new Set<string>();
-    if(/(orb|shard|splinter|artifact|feather|key)\b/.test(name)) {
-      if(name.includes('orb')) tags.add('Orb');
-      if(name.includes('shard')) tags.add('Shard');
-      if(name.includes('splinter')) tags.add('Splinter');
-      if(name.includes('artifact')) tags.add('Artifact');
-      if(name.includes('feather')) tags.add('Feather');
-      if(name.includes('key')) tags.add('Key');
-    }
-    if(/quality/.test(mods) || /quality/.test(name)) tags.add('Quality');
-    if(/socket/.test(mods) || /adds? a rune socket/.test(mods)) tags.add('Sockets');
-    if(/fracture/.test(mods)) tags.add('Fracture');
-    if(/desecrates?/.test(mods)) tags.add('Desecrate');
-    if(/corrupts?/.test(mods) || /corrupt/.test(mods)) tags.add('Corrupt');
-    if(/duplicate/.test(mods) || name.includes('mirror')) tags.add('Duplicate');
-    if(/foresee/.test(mods) || name.includes('lock')) tags.add('Preview');
-    if(/identif(y|ies)/.test(mods)) tags.add('Identify');
-    if(/reroll|removes a random modifier/.test(mods)) tags.add('Reroll');
-    if(/augments?/.test(mods)) tags.add('Augment');
-    if(/upgrades?/.test(mods)) tags.add('Upgrade');
-    if(/randomises the numeric values/.test(mods)) tags.add('Reroll Values');
-    if(/sets a skill gem to have \d support gem sockets/.test(mods)) tags.add('Gem Sockets');
-    if(/spent at vendors/.test(mods) || name==='gold') tags.add('Vendor');
+    if(/\borb\b/.test(name)) tags.add('Orb');
+    if(/\bshard\b/.test(name)) tags.add('Shard');
+    if(/\bsplinter\b/.test(name)) tags.add('Splinter');
+    if(/\bartifact\b/.test(name)) tags.add('Artifact');
+    if(/\bfeather\b/.test(name)) tags.add('Feather');
+    if(/\bkey\b/.test(name)) tags.add('Key');
+    if(/\bquality\b/.test(actionMods) || /\bquality\b/.test(name)) tags.add('Quality');
+    if(/\bsockets?\b(?!-bound)|\breturning\b.*\bsocketed\b/.test(actionMods)) tags.add('Sockets');
+    if(/\bfractur(?:e|es|ed|ing)\b/.test(actionMods)) tags.add('Fracture');
+    if(/\bdesecrates?\b/.test(actionMods)) tags.add('Desecrate');
+    if(/\bcorrupt(?:s|ed|ing|ion)?\b/.test(actionMods)) tags.add('Corrupt');
+    if(/\bduplicate\b/.test(actionMods) || /\bmirror\b/.test(name)) tags.add('Duplicate');
+    if(/\bforesee\b/.test(actionMods) || /\block\b/.test(name)) tags.add('Preview');
+    if(/\bidentif(?:y|ies)\b/.test(actionMods)) tags.add('Identify');
+    if(/\breroll\b|\bremoves a random modifier\b/.test(actionMods)) tags.add('Reroll');
+    if(/\baugments?\s+(?:a|an)\b/.test(actionMods)) tags.add('Augment');
+    if(/\bupgrades?\b|\bupgrading\b/.test(actionMods)) tags.add('Upgrade');
+    if(/\brandomises the numeric values\b/.test(actionMods)) tags.add('Reroll Values');
+    if(/\bsets a skill gem to have \d+ support gem sockets\b/.test(actionMods)) tags.add('Gem Sockets');
+    if(/\bspent at vendors\b/.test(actionMods) || name==='gold') tags.add('Vendor');
     if(c.minimum_modifier_level) tags.add('Tiered');
-    if(/greater/.test(name)) tags.add('Greater');
-    if(/perfect/.test(name)) tags.add('Perfect');
-    if(/lesser/.test(name)) tags.add('Lesser');
+    if(/\bgreater\b/.test(name)) tags.add('Greater');
+    if(/\bperfect\b/.test(name)) tags.add('Perfect');
+    if(/\blesser\b/.test(name)) tags.add('Lesser');
     return [...tags];
   }
 
@@ -169,7 +182,7 @@ export function render(list: CurrencyItem[]): void {
   function apply(filter='') {
     if (!wrap) return;
     wrap.innerHTML='';
-    const f = filter.toLowerCase();
+    const f = filter.toLowerCase().trim();
     const matchTags = (c: CurrencyItem) => {
       if(!state.selectedTags.size) return true;
       const tags = (c as any)._tags as string[] || [];
@@ -177,8 +190,12 @@ export function render(list: CurrencyItem[]): void {
     };
     state.filtered = state.cache.filter(c => (!f || (c.name||'').toLowerCase().includes(f) || (c.explicitMods||[]).some(m => m.toLowerCase().includes(f))) && matchTags(c));
     state.filtered.forEach(c => {
-      const modsHtml = (c.explicitMods||[]).map(m=>highlight(m)).join('<br>');
-      const minLvl = c.minimum_modifier_level ? `<div style='font-size:11px; color:var(--text-muted);'>Min Modifier Lvl: ${c.minimum_modifier_level}</div>` : '';
+      const modsHtml = (c.explicitMods||[]).map(m=>highlight(m)).filter(Boolean).join('<br>');
+      const minLvl = c.minimum_modifier_level ? `<div style='font-size:11px; color:var(--text-muted);'>Minimum Modifier Level: ${c.minimum_modifier_level}</div>` : '';
+      const metaParts: string[] = [];
+      if (c.stack_current != null || c.stack_max != null) metaParts.push(`Stack: ${c.stack_current??'?'} / ${c.stack_max??'?'}`);
+      if ((c as any)._tags.length) metaParts.push((c as any)._tags.join(', '));
+      const metaHtml = metaParts.length ? `<div style='font-size:11px; color:var(--text-muted);'>${metaParts.join(' • ')}</div>` : '';
       const card = document.createElement('div');
       card.style.background='var(--bg-card)';
       card.style.border='1px solid var(--border-color)';
@@ -188,16 +205,24 @@ export function render(list: CurrencyItem[]): void {
       card.style.flexDirection='column';
       card.style.gap='4px';
   const orig = c.imageLocal || c.image || '';
-  card.innerHTML = `<div style='display:flex; align-items:center; gap:6px;'>${c.imageLocal || c.image?`<img class='currency-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${orig}' decoding='async' style='width:26px; height:26px; object-fit:contain;'>`:''}<div style='font-weight:600;'>${c.name}</div></div><div style='font-size:11px; color:var(--text-muted);'>Stack: ${c.stack_current??'?'} / ${c.stack_max??'?'}${(c as any)._tags.length?` • ${(c as any)._tags.join(', ')}`:''}</div>${minLvl}<div style='font-size:11px;'>${modsHtml}</div>`;
+  card.innerHTML = `<div style='display:flex; align-items:center; gap:6px;'>${c.imageLocal || c.image?`<img class='currency-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${orig}' decoding='async' style='width:26px; height:26px; object-fit:contain;'>`:''}<div style='font-weight:600;'>${c.name}</div></div>${metaHtml}${minLvl}<div style='font-size:11px;'>${modsHtml}</div>`;
       wrap.appendChild(card);
     });
     bindImageFallback(panel, '.currency-img', '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 28 28"><rect width="28" height="28" rx="4" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="8" font-family="sans-serif">?</text></svg>', 0.5);
   }
 
   state.input?.addEventListener('input', () => apply(state.input?.value || ''));
-  panel.querySelector('#currencyClear')?.addEventListener('click', ()=>{ if (state.input) { state.input.value=''; apply(''); state.input.focus(); }});
+  panel.querySelector('#currencyClear')?.addEventListener('click', ()=>{
+    if (state.input) state.input.value='';
+    state.selectedTags.clear();
+    apply('');
+    renderTagFilters();
+    state.input?.focus();
+  });
   renderTagFilters();
-  apply('');
+  const query = initialSearch && state.cache.some(c => c.name === initialSearch) ? initialSearch : '';
+  if (state.input) state.input.value = query;
+  apply(query);
 }
 
 export async function reload(): Promise<void> {
@@ -206,9 +231,9 @@ export async function reload(): Promise<void> {
   const loader = document.createElement('div'); loader.className='no-mods'; loader.textContent='Reloading...'; panel.appendChild(loader);
   try {
     const data = await (window as any).electronAPI.getCurrency();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Currency (${data?.error||'unknown'})</div>`; return; }
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Currency. ${catalogHelp(data?.error)}</div>`; return; }
     render(data.currency || []);
   } catch {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed. ${catalogHelp()}</div>`;
   }
 }

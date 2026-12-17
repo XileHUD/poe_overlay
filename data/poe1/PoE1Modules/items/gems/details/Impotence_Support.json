@@ -1,0 +1,30 @@
+{
+  "name": "Impotence Support",
+  "slug": "Impotence_Support",
+  "metadata": {
+    "Tags": "Support, Imbued",
+    "Level": "1",
+    "Icon": "!",
+    "Cost & Reservation Multiplier": "100%",
+    "Requires Level": "1",
+    "Usage": "A Soul Core can imbue a skill gem with this effect. It cannot be socketed separately.",
+    "Item class": "Imbued Support",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemImpotence"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "1",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Experience": ""
+    }
+  ],
+  "description": "Imbued effect. Supported Skills deal 50% less Damage. Supports any skill that can damage enemies.",
+  "stats": [
+    "Supported Skills deal 50% less Damage"
+  ],
+  "gemDescription": "Imbued effect. Supported Skills deal 50% less Damage. Supports any skill that can damage enemies.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": []
+}

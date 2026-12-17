@@ -535,7 +535,7 @@
       },
       "effects": [
         "22% increased maximum Mana",
-        "6% reduced Mana Cost of Skills"
+        "12% increased Mana Cost Efficiency"
       ]
     },
     {
@@ -647,9 +647,9 @@
         "slug": "Weathered_Hunter"
       },
       "effects": [
-        "20% increased Global Accuracy Rating",
         "+100 to Accuracy Rating",
-        "+10% to all Elemental Resistances"
+        "+10% to all Elemental Resistances",
+        "20% increased Accuracy Rating"
       ]
     },
     {
@@ -965,9 +965,9 @@
         "slug": "Depth_Perception"
       },
       "effects": [
-        "20% increased Global Accuracy Rating",
         "+100 to Accuracy Rating",
-        "25% increased Critical Strike Chance"
+        "25% increased Critical Strike Chance",
+        "20% increased Accuracy Rating"
       ]
     },
     {
@@ -1488,7 +1488,7 @@
       },
       "effects": [
         "30% increased Mana Regeneration Rate",
-        "10% reduced Mana Cost of Skills"
+        "15% increased Mana Cost Efficiency"
       ]
     },
     {
@@ -2349,7 +2349,7 @@
         "slug": "Natures_Concoction"
       },
       "effects": [
-        "Flasks adjacent to active Tinctures gain 2 charges when you Hit anEnemy with a Melee Weapon, no more than once every second"
+        "Flasks adjacent to active Tinctures gain 2 charges when you Hit an Enemy with a Melee Weapon, no more than once every second"
       ]
     },
     {
@@ -2435,7 +2435,7 @@
       },
       "effects": [
         "Attack Skills Cost Life instead of 10% of Mana Cost",
-        "15% reduced Mana Cost of Attacks"
+        "25% increased Cost Efficiency of Attacks"
       ]
     },
     {
@@ -2633,8 +2633,8 @@
         "slug": "Successive_Detonations"
       },
       "effects": [
-        "10% increased Critical Strike Chance for each Mine DetonatedRecently, up to 100%",
-        "+4% to Critical Strike Multiplier for each Mine DetonatedRecently, up to 40%",
+        "10% increased Critical Strike Chance for each Mine Detonated Recently, up to 100%",
+        "+4% to Critical Strike Multiplier for each Mine Detonated Recently, up to 40%",
         "(Recently refers to the past 4 seconds)"
       ]
     },
@@ -2894,9 +2894,9 @@
         "slug": "Precision"
       },
       "effects": [
-        "10% increased Global Accuracy Rating",
         "6% increased Attack and Cast Speed",
-        "+20 to Dexterity"
+        "+20 to Dexterity",
+        "10% increased Accuracy Rating"
       ]
     },
     {
@@ -3746,6 +3746,35 @@
         "30% increased Effect of Cold Ailments",
         "(Cold Ailments are Chilled, Frozen and Brittle)",
         "(Freeze lowers Enemy Action Speed to zero, preventing them from acting. Duration is based on the Cold Damage of the Hit)"
+      ]
+    },
+    {
+      "slug": "arcane_conservation",
+      "oils": [
+        {
+          "name": "Indigo Oil",
+          "slug": "Indigo_Oil",
+          "imageLocal": "crafting/anointments/oils/indigo_oil.webp"
+        },
+        {
+          "name": "Violet Oil",
+          "slug": "Violet_Oil",
+          "imageLocal": "crafting/anointments/oils/violet_oil.webp"
+        },
+        {
+          "name": "Violet Oil",
+          "slug": "Violet_Oil",
+          "imageLocal": "crafting/anointments/oils/violet_oil.webp"
+        }
+      ],
+      "result": {
+        "name": "Arcane Conservation",
+        "slug": "Arcane_Conservation"
+      },
+      "effects": [
+        "10% increased Cast Speed",
+        "20% increased Mana Cost Efficiency of Spells",
+        "3% increased Intelligence"
       ]
     },
     {
@@ -4848,7 +4877,7 @@
       },
       "effects": [
         "24% increased Melee Damage",
-        "+0.4 metres to Melee Strike Range while at least 5 Enemies are Nearby",
+        "+0.4 metres to Melee Strike Range while at least 5 Enemies are within 6 metres",
         "(Affects Melee Strikes, including the Default Attack. Does not apply to Areas of Effect)"
       ]
     },
@@ -5080,8 +5109,8 @@
       },
       "effects": [
         "6% increased Attack Speed",
-        "20% increased Global Accuracy Rating",
-        "+100 to Accuracy Rating"
+        "+100 to Accuracy Rating",
+        "20% increased Accuracy Rating"
       ]
     },
     {
@@ -5109,8 +5138,8 @@
       },
       "effects": [
         "8% increased Attack Speed",
-        "15% increased Global Accuracy Rating",
-        "+20 to Dexterity"
+        "+20 to Dexterity",
+        "15% increased Accuracy Rating"
       ]
     },
     {
@@ -5460,9 +5489,9 @@
         "slug": "Eagle_Eye"
       },
       "effects": [
-        "20% increased Global Accuracy Rating",
         "+150 to Accuracy Rating",
-        "20% increased Critical Strike Chance"
+        "20% increased Critical Strike Chance",
+        "20% increased Accuracy Rating"
       ]
     },
     {
@@ -5917,9 +5946,9 @@
         "slug": "Versatility"
       },
       "effects": [
-        "15% increased Global Accuracy Rating",
         "5% increased Movement Speed",
-        "+20 to Dexterity and Intelligence"
+        "+20 to Dexterity and Intelligence",
+        "15% increased Accuracy Rating"
       ]
     },
     {
@@ -6150,7 +6179,7 @@
       "effects": [
         "Attacks used by Totems have 8% increased Attack Speed",
         "Attack Skills have +1 to maximum number of Summoned Ballista Totems",
-        "Each Totem applies 1% increased Damage taken to Enemies near it"
+        "Each Totem applies 1% increased Damage taken to Enemies within 3 metres"
       ]
     },
     {
@@ -6519,7 +6548,7 @@
         "slug": "Savage_Intensity"
       },
       "effects": [
-        "20% reduced Cost of Attacks while you have at least 20 Rage",
+        "30% increased Cost Efficiency of Attacks",
         "Inherent loss of Rage is 20% slower",
         "(This only affects the inherent loss of Rage when you haven't been Hit or gained Rage Recently)"
       ]
@@ -6835,7 +6864,7 @@
         "slug": "Magmatic_Strikes"
       },
       "effects": [
-        "Every 10 seconds, gain 30% of Physical Damageas Extra Fire Damage for 4 seconds"
+        "Every 10 seconds, gain 30% of Physical Damage as Extra Fire Damage for 4 seconds"
       ]
     },
     {
@@ -6950,7 +6979,7 @@
       },
       "effects": [
         "30% increased Projectile Speed",
-        "Projectiles gain Damage as they travel farther, dealing upto 60% increased Damage with Hits to targets"
+        "Projectiles gain Damage as they travel farther, dealing up to 60% increased Damage with Hits to targets"
       ]
     },
     {
@@ -7064,7 +7093,7 @@
       },
       "effects": [
         "10% reduced Projectile Speed",
-        "Projectiles deal 40% increased Damage with Hits to targets at the startof their movement, reducing to 0% as they travel farther"
+        "Projectiles deal 40% increased Damage with Hits to targets at the start of their movement, reducing to 0% as they travel farther"
       ]
     },
     {
@@ -7263,8 +7292,8 @@
         "slug": "Counterweight"
       },
       "effects": [
-        "60% increased Global Critical Strike Chance while wielding a Staff",
-        "+30% to Global Critical Strike Multiplier while wielding a Staff",
+        "60% increased Critical Strike Chance while wielding a Staff",
+        "+30% to Critical Strike Multiplier while wielding a Staff",
         "(Warstaves are considered Staves)"
       ]
     },
@@ -7576,7 +7605,7 @@
         "slug": "Shamans_Dominion"
       },
       "effects": [
-        "60% increased Critical Strike Chance with Totem Skills",
+        "50% increased Critical Strike Chance with Totem Skills",
         "+20% to Critical Strike Multiplier with Totem Skills"
       ]
     },
@@ -8130,6 +8159,34 @@
       ]
     },
     {
+      "slug": "contemplative_meditation",
+      "oils": [
+        {
+          "name": "Azure Oil",
+          "slug": "Azure_Oil",
+          "imageLocal": "crafting/anointments/oils/azure_oil.webp"
+        },
+        {
+          "name": "Indigo Oil",
+          "slug": "Indigo_Oil",
+          "imageLocal": "crafting/anointments/oils/indigo_oil.webp"
+        },
+        {
+          "name": "Silver Oil",
+          "slug": "Silver_Oil",
+          "imageLocal": "crafting/anointments/oils/silver_oil.webp"
+        }
+      ],
+      "result": {
+        "name": "Contemplative Meditation",
+        "slug": "Contemplative_Meditation"
+      },
+      "effects": [
+        "8% increased Reservation Efficiency of Skills",
+        "20% increased Cost Efficiency"
+      ]
+    },
+    {
       "slug": "king_of_the_hill",
       "oils": [
         {
@@ -8323,8 +8380,8 @@
         "slug": "Serpent_Stance"
       },
       "effects": [
-        "40% increased Global Critical Strike Chance while wielding a Staff",
-        "+30% to Global Critical Strike Multiplier while wielding a Staff",
+        "40% increased Critical Strike Chance while wielding a Staff",
+        "+30% to Critical Strike Multiplier while wielding a Staff",
         "+5% Chance to Block Attack Damage if you've dealt a Critical Strike Recently",
         "(Recently refers to the past 4 seconds)",
         "(Warstaves are considered Staves)"
@@ -8667,7 +8724,8 @@
         "slug": "Defiled_Forces"
       },
       "effects": [
-        "Refresh Duration of Ignite, Chill and Shock on Enemies you Curse",
+        "Curse Skills have 15% increased Cast Speed",
+        "Refresh Duration of Chill and Shock on Enemies you Curse",
         "Remove Elemental Ailments when you Cast a Curse Spell",
         "(Elemental Ailments are Ignited, Scorched, Chilled, Frozen, Brittle, Shocked, and Sapped)"
       ]
@@ -9277,7 +9335,7 @@
       "effects": [
         "10% increased maximum Energy Shield",
         "16% increased maximum Mana",
-        "10% reduced Mana Cost of Skills while on Full Energy Shield"
+        "16% increased Mana Cost Efficiency"
       ]
     },
     {
@@ -9304,9 +9362,8 @@
         "slug": "Settling_Ash"
       },
       "effects": [
-        "Nearby Enemies are Covered in Ash if you haven't moved in the past 2 seconds",
-        "(Being Covered in Ash applies 20% less Movement Speed and 20% increased Fire Damage Taken)",
-        "cover nearby enemies in ash if havent moved in past X seconds [2]"
+        "Enemies within 6 metres are Covered in Ash if you haven't moved in the past 2 seconds",
+        "(Being Covered in Ash applies 20% less Movement Speed and 20% increased Fire Damage Taken)"
       ]
     },
     {
@@ -9503,6 +9560,34 @@
       "effects": [
         "10% increased maximum Life",
         "25% increased Effect of Consecrated Ground you create"
+      ]
+    },
+    {
+      "slug": "glory_of_command",
+      "oils": [
+        {
+          "name": "Verdant Oil",
+          "slug": "Verdant_Oil",
+          "imageLocal": "crafting/anointments/oils/verdant_oil.webp"
+        },
+        {
+          "name": "Indigo Oil",
+          "slug": "Indigo_Oil",
+          "imageLocal": "crafting/anointments/oils/indigo_oil.webp"
+        },
+        {
+          "name": "Golden Oil",
+          "slug": "Golden_Oil",
+          "imageLocal": "crafting/anointments/oils/golden_oil.webp"
+        }
+      ],
+      "result": {
+        "name": "Glory of Command",
+        "slug": "Glory_of_Command"
+      },
+      "effects": [
+        "40% increased Accuracy Rating while you have an Ally within 6 metres",
+        "15% increased Area of Effect for Attacks while you have an Ally within 6 metres"
       ]
     },
     {
@@ -9757,7 +9842,7 @@
       },
       "effects": [
         "0.5% of Physical Attack Damage Leeched as Mana",
-        "15% reduced Mana Cost of Attacks",
+        "25% increased Cost Efficiency of Attacks",
         "(Leeched Mana is recovered over time. Multiple Leeches can occur simultaneously, up to a maximum rate)"
       ]
     },
@@ -9984,6 +10069,34 @@
       },
       "effects": [
         "Attacks fire an additional Projectile"
+      ]
+    },
+    {
+      "slug": "shining_justice",
+      "oils": [
+        {
+          "name": "Indigo Oil",
+          "slug": "Indigo_Oil",
+          "imageLocal": "crafting/anointments/oils/indigo_oil.webp"
+        },
+        {
+          "name": "Indigo Oil",
+          "slug": "Indigo_Oil",
+          "imageLocal": "crafting/anointments/oils/indigo_oil.webp"
+        },
+        {
+          "name": "Golden Oil",
+          "slug": "Golden_Oil",
+          "imageLocal": "crafting/anointments/oils/golden_oil.webp"
+        }
+      ],
+      "result": {
+        "name": "Shining Justice",
+        "slug": "Shining_Justice"
+      },
+      "effects": [
+        "20% increased Effect of Consecrated Ground you create",
+        "Consecrated Ground you create grants 30% increased Accuracy Rating to you and Allies"
       ]
     },
     {
@@ -11033,7 +11146,7 @@
       },
       "effects": [
         "15% increased maximum Mana",
-        "10% increased Effect of Arcane Surge on you per200 Mana spent Recently, up to 50%",
+        "10% increased Effect of Arcane Surge on you per 200 Mana spent Recently, up to 50%",
         "10% chance to gain Arcane Surge when you Kill an Enemy",
         "(Arcane Surge grants 20% increased Cast Speed and 30% increased Mana Regeneration rate, for 4 seconds)",
         "(Recently refers to the past 4 seconds)"
@@ -11064,7 +11177,7 @@
       },
       "effects": [
         "10% increased maximum Life",
-        "6% reduced Cost of Skills"
+        "10% increased Cost Efficiency"
       ]
     },
     {
@@ -11235,9 +11348,9 @@
       },
       "effects": [
         "10% increased Attack Speed",
-        "10% increased Global Accuracy Rating",
         "Ignore all Movement Penalties from Armour",
-        "+20 to Dexterity"
+        "+20 to Dexterity",
+        "10% increased Accuracy Rating"
       ]
     },
     {
@@ -11836,7 +11949,7 @@
       },
       "effects": [
         "Gain 2 Mana per Enemy Hit with Attacks",
-        "15% reduced Mana Cost of Attacks"
+        "25% increased Cost Efficiency of Attacks"
       ]
     },
     {
@@ -12035,8 +12148,8 @@
       },
       "effects": [
         "50% increased Area of Effect of Hex Skills",
-        "20% increased Mana Reservation Efficiency of Curse Aura Skills",
-        "20% reduced Mana Cost of Curse Skills"
+        "20% increased Mana Cost Efficiency of Curse Skills",
+        "20% increased Mana Reservation Efficiency of Curse Aura Skills"
       ]
     },
     {
@@ -12578,7 +12691,7 @@
         "slug": "Vinespike_Cordial"
       },
       "effects": [
-        "Inflict a Grasping Vine on Hit against Enemies with fewer than8 Grasping Vines during Effect of any Life Flask",
+        "Inflict a Grasping Vine on Hit against Enemies with fewer than 8 Grasping Vines during Effect of any Life Flask",
         "(Up to 10 Vines can grasp you, inflicting 8% less Movement Speed per Vine. Broken by moving)"
       ]
     },
@@ -12742,7 +12855,7 @@
         "slug": "Adaptive_Steel"
       },
       "effects": [
-        "5% chance to Defend with 200% of Armour for eachtime you've been Hit by an Enemy Recently, up to 30%",
+        "5% chance to Defend with 200% of Armour for each time you've been Hit by an Enemy Recently, up to 30%",
         "(Recently refers to the past 4 seconds)"
       ]
     },
@@ -12825,7 +12938,7 @@
         "slug": "Bastion_of_Faith"
       },
       "effects": [
-        "Consecrated Ground you create also grants50% reduced duration of Damaging Ailments on you",
+        "Consecrated Ground you create also grants 50% reduced duration of Damaging Ailments on you",
         "(Allies on your Consecrated Ground Regenerate a percentage of their Maximum Life per second, and Curses have 50% reduced effect on them)",
         "(Ailments that deal Damage are Bleeding, Ignited, and Poisoned)"
       ]
@@ -12909,7 +13022,7 @@
         "slug": "Jagged_Wounds"
       },
       "effects": [
-        "20% increased Maximum total Life Recovery per second fromLeech if you've dealt a Critical Strike recently",
+        "20% increased Maximum total Life Recovery per second from Leech if you've dealt a Critical Strike recently",
         "(Recently refers to the past 4 seconds)",
         "(Leeched Life is recovered over time. Multiple Leeches can occur simultaneously, up to a maximum rate)"
       ]

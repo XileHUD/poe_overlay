@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../../shared/catalogError";
 // PoE1 Fossils module
 import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
 import { bindImageFallback } from "../../utils/imageFallback";
@@ -60,17 +61,18 @@ export async function show(): Promise<void> {
   setCraftingTabActive();
   const panel = ensurePanel();
   panel.style.display='';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Fossils...</div>`;
+  panel.innerHTML = `<div class='no-mods'>Loading Fossils...</div>`;
   setTimeout(()=>{ panel.scrollTop=0; }, 10);
   try {
     const data = await (window as any).electronAPI.getPoe1Fossils();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Fossils (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Fossils. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Fossils: ${e}</div>`;
+    console.error('[PoE1 Fossils] Load error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Fossils. ${catalogHelp()}</div>`;
   }
 }
 
@@ -87,25 +89,25 @@ export function render(list: FossilItem[]): void {
     const blob = `${item.name||''} ${(item.mods||[]).join(' ')}`.toLowerCase();
     const add = (label: string) => tags.add(label);
     
-    if (/physical|bleed|impale/.test(blob)) add('Physical');
-    if (/fire|ignite|burn/.test(blob)) add('Fire');
-    if (/cold|chill|freeze/.test(blob)) add('Cold');
-    if (/lightning|shock/.test(blob)) add('Lightning');
-    if (/chaos|poison|wither/.test(blob)) add('Chaos');
-    if (/attack|weapon|melee|bow|projectile/.test(blob)) add('Attack');
-    if (/spell|cast|mana/.test(blob)) add('Spell');
-    if (/minion|summon/.test(blob)) add('Minion');
-    if (/life|regeneration/.test(blob)) add('Life');
-    if (/energy shield|es/.test(blob)) add('ES');
-    if (/armour|evasion|block/.test(blob)) add('Defence');
-    if (/speed|movement/.test(blob)) add('Speed');
-    if (/crit|critical/.test(blob)) add('Critical');
-    if (/elemental|resist/.test(blob)) add('Elemental');
-    if (/curse|hex/.test(blob)) add('Curse');
-    if (/flask/.test(blob)) add('Flask');
-    if (/socket|link/.test(blob)) add('Sockets');
-    if (/gem/.test(blob)) add('Gems');
-    if (/quality/.test(blob)) add('Quality');
+    if (/\b(?:physical|bleed|impale)\b/.test(blob)) add('Physical');
+    if (/\b(?:fire|ignite|burn)\b/.test(blob)) add('Fire');
+    if (/\b(?:cold|chill|freeze)\b/.test(blob)) add('Cold');
+    if (/\b(?:lightning|shock)\b/.test(blob)) add('Lightning');
+    if (/\b(?:chaos|poison|wither)\b/.test(blob)) add('Chaos');
+    if (/\b(?:attack|weapon|melee|bow|projectile)\b/.test(blob)) add('Attack');
+    if (/\b(?:spell|cast(?:er)?|mana)\b/.test(blob)) add('Spell');
+    if (/\b(?:minion|summon)\b/.test(blob)) add('Minion');
+    if (/\b(?:life|regeneration)\b/.test(blob)) add('Life');
+    if (/\b(?:energy shield|es)\b/.test(blob)) add('ES');
+    if (/\b(?:armour|evasion|block|defen[cs]e)\b/.test(blob)) add('Defence');
+    if (/\b(?:speed|movement)\b/.test(blob)) add('Speed');
+    if (/\b(?:crit|critical)\b/.test(blob)) add('Critical');
+    if (/\b(?:elemental|resist(?:ance)?)\b/.test(blob)) add('Elemental');
+    if (/\b(?:curse|hex)\b/.test(blob)) add('Curse');
+    if (/\bflasks?\b/.test(blob)) add('Flask');
+    if (/\b(?:sockets?|links?|linked)\b/.test(blob)) add('Sockets');
+    if (/\bgems?\b/.test(blob)) add('Gems');
+    if (/\bquality\b/.test(blob)) add('Quality');
     
     return Array.from(tags);
   };
@@ -224,7 +226,7 @@ export function render(list: FossilItem[]): void {
   function apply(filter='') {
     if (!wrap) return;
     wrap.innerHTML='';
-    const search = filter.toLowerCase();
+    const search = filter.trim().toLowerCase();
     state.filtered = state.cache.filter(foss => {
       const name = (foss.name||'').toLowerCase();
       const modMatch = (foss.mods||[]).some(m => m.toLowerCase().includes(search));
@@ -255,7 +257,7 @@ export function render(list: FossilItem[]): void {
           ${imgHtml}
           <div style='font-weight:600;'>${foss.name}</div>
         </div>
-        <div style='font-size:11px; color:var(--text-muted);'>Stack: ${stackSize}</div>
+        ${stackSize ? `<div style='font-size:11px; color:var(--text-muted);'>Stack: ${stackSize}</div>` : ''}
         <div style='font-size:11px;'>${modsHtml}</div>`;
       wrap.appendChild(card);
     });
@@ -288,11 +290,12 @@ export async function reload(): Promise<void> {
   try {
     const data = await (window as any).electronAPI.getPoe1Fossils();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload PoE1 Fossils (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Fossils. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed: ${e}</div>`;
+    console.error('[PoE1 Fossils] Reload error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Fossils. ${catalogHelp()}</div>`;
   }
 }

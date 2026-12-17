@@ -3,12 +3,13 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "# to maximum Life",
+    "text_plain": "+# to maximum Life",
     "tier": 11,
     "ilvl": 70,
-    "weight": 11000,
-    "weight_pct": 26.19,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "resource",
       "life"
     ],
     "family": "IncreasedLife",
@@ -16,79 +17,79 @@
       {
         "tier_name": "Hale",
         "tier_level": 1,
-        "text_plain": "1 +(10—19) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "1 +(10-19) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Healthy",
         "tier_level": 6,
-        "text_plain": "6 +(20—29) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "6 +(20-29) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Sanguine",
         "tier_level": 16,
-        "text_plain": "16 +(30—39) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "16 +(30-39) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Stalwart",
         "tier_level": 24,
-        "text_plain": "24 +(40—59) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "24 +(40-59) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Stout",
         "tier_level": 33,
-        "text_plain": "33 +(60—69) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "33 +(60-79) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Robust",
         "tier_level": 38,
-        "text_plain": "38 +(70—84) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "38 +(80-99) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Rotund",
         "tier_level": 46,
-        "text_plain": "46 +(85—99) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "46 +(100-119) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Virile",
         "tier_level": 54,
-        "text_plain": "54 +(100—119) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "54 +(120-139) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Athlete's",
         "tier_level": 60,
-        "text_plain": "60 +(120—149) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "60 +(140-159) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Fecund",
         "tier_level": 65,
-        "text_plain": "65 +(150—174) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "65 +(160-179) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Vigorous",
         "tier_level": 70,
-        "text_plain": "70 +(175—189) to maximum Life",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "70 +(180-199) to maximum Life",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -96,64 +97,66 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "# to Armour# to maximum Energy Shield",
+    "text_plain": "+# to Armour / +# to maximum Energy Shield",
     "tier": 7,
     "ilvl": 65,
-    "weight": 7000,
-    "weight_pct": 16.667,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
-      "defences"
+      "defences",
+      "armour",
+      "energy_shield"
     ],
-    "family": "BaseLocalDefences",
+    "family": "LocalBaseArmourAndEnergyShield",
     "tiers": [
       {
         "tier_name": "Blessed",
         "tier_level": 1,
-        "text_plain": "1 +(8—14) to Armour+(5—8) to maximum Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "1 +(9-16) to Armour / +(5-8) to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Anointed",
         "tier_level": 16,
-        "text_plain": "16 +(15—35) to Armour+(9—15) to maximum Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "16 +(17-46) to Armour / +(9-15) to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Sanctified",
         "tier_level": 33,
-        "text_plain": "33 +(36—53) to Armour+(16—21) to maximum Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "33 +(47-71) to Armour / +(16-21) to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Hallowed",
         "tier_level": 46,
-        "text_plain": "46 +(54—65) to Armour+(22—25) to maximum Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "46 +(72-85) to Armour / +(22-25) to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Beatified",
         "tier_level": 54,
-        "text_plain": "54 +(66—78) to Armour+(26—29) to maximum Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "54 +(86-102) to Armour / +(26-29) to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Consecrated",
         "tier_level": 60,
-        "text_plain": "60 +(79—98) to Armour+(30—36) to maximum Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "60 +(103-127) to Armour / +(30-36) to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Saintly",
         "tier_level": 65,
-        "text_plain": "65 +(99—117) to Armour+(37—42) to maximum Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "65 +(128-149) to Armour / +(37-42) to maximum Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -164,68 +167,70 @@
     "text_plain": "#% increased Armour and Energy Shield",
     "tier": 8,
     "ilvl": 75,
-    "weight": 8000,
-    "weight_pct": 19.048,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
-      "defences"
+      "defences",
+      "armour",
+      "energy_shield"
     ],
-    "family": "DefencesPercent",
+    "family": "LocalArmourAndEnergyShield",
     "tiers": [
       {
         "tier_name": "Infixed",
         "tier_level": 2,
-        "text_plain": "2 (15—26)% increased Armour and Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "2 (15-26)% increased Armour and Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Ingrained",
         "tier_level": 16,
-        "text_plain": "16 (27—42)% increased Armour and Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "16 (27-42)% increased Armour and Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Instilled",
         "tier_level": 33,
-        "text_plain": "33 (43—55)% increased Armour and Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "33 (43-55)% increased Armour and Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Infused",
         "tier_level": 46,
-        "text_plain": "46 (56—67)% increased Armour and Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "46 (56-67)% increased Armour and Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Inculcated",
         "tier_level": 54,
-        "text_plain": "54 (68—79)% increased Armour and Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "54 (68-79)% increased Armour and Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Interpolated",
         "tier_level": 60,
-        "text_plain": "60 (80—91)% increased Armour and Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "60 (80-91)% increased Armour and Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Inspired",
         "tier_level": 65,
-        "text_plain": "65 (92—100)% increased Armour and Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "65 (92-100)% increased Armour and Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Interpermeated",
         "tier_level": 75,
-        "text_plain": "75 (101—110)% increased Armour and Energy Shield",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "75 (101-110)% increased Armour and Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -233,55 +238,55 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "#% increased Armour and Energy Shield# to Stun Threshold",
+    "text_plain": "#% increased Armour and Energy Shield / +# to Stun Threshold",
     "tier": 6,
     "ilvl": 74,
-    "weight": 6000,
-    "weight_pct": 14.286,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
-    "family": "DefencesPercentAndStunThreshold",
+    "family": "LocalArmourAndEnergyShieldAndStunThreshold",
     "tiers": [
       {
         "tier_name": "Defender's",
         "tier_level": 10,
-        "text_plain": "10 (6—13)% increased Armour and Energy Shield+(8—13) to Stun Threshold",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "10 (6-13)% increased Armour and Energy Shield / +(8-13) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Protector's",
         "tier_level": 19,
-        "text_plain": "19 (14—20)% increased Armour and Energy Shield+(14—24) to Stun Threshold",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "19 (14-20)% increased Armour and Energy Shield / +(14-24) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Keeper's",
         "tier_level": 38,
-        "text_plain": "38 (21—26)% increased Armour and Energy Shield+(25—40) to Stun Threshold",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "38 (21-26)% increased Armour and Energy Shield / +(25-40) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Guardian's",
         "tier_level": 48,
-        "text_plain": "48 (27—32)% increased Armour and Energy Shield+(41—63) to Stun Threshold",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "48 (27-32)% increased Armour and Energy Shield / +(41-63) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Warden's",
         "tier_level": 63,
-        "text_plain": "63 (33—38)% increased Armour and Energy Shield+(64—94) to Stun Threshold",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "63 (33-38)% increased Armour and Energy Shield / +(64-94) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Sentinel's",
         "tier_level": 74,
-        "text_plain": "74 (39—42)% increased Armour and Energy Shield+(95—136) to Stun Threshold",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "74 (39-42)% increased Armour and Energy Shield / +(95-136) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -292,62 +297,63 @@
     "text_plain": "# to # Physical Thorns damage",
     "tier": 7,
     "ilvl": 74,
-    "weight": 7000,
-    "weight_pct": 16.667,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "physical_damage",
       "damage",
       "physical"
     ],
-    "family": "Thorns",
+    "family": "ThornsPhysicalDamage",
     "tiers": [
       {
         "tier_name": "Thorny",
         "tier_level": 1,
-        "text_plain": "1 (1—2) to (3—4) Physical Thorns damage",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "1 (1-2) to (3-4) Physical Thorns damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Spiny",
         "tier_level": 10,
-        "text_plain": "10 (5—7) to (7—10) Physical Thorns damage",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "10 (5-7) to (7-10) Physical Thorns damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Barbed",
         "tier_level": 19,
-        "text_plain": "19 (11—16) to (15—23) Physical Thorns damage",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "19 (11-16) to (17-23) Physical Thorns damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Pointed",
         "tier_level": 38,
-        "text_plain": "38 (24—35) to (35—53) Physical Thorns damage",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "38 (24-35) to (36-53) Physical Thorns damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Spiked",
         "tier_level": 48,
-        "text_plain": "48 (40—60) to (61—92) Physical Thorns damage",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "48 (40-60) to (61-92) Physical Thorns damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Edged",
         "tier_level": 63,
-        "text_plain": "63 (64—97) to (97—145) Physical Thorns damage",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "63 (64-97) to (98-145) Physical Thorns damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Jagged",
         "tier_level": 74,
-        "text_plain": "74 (101—151) to (146—220) Physical Thorns damage",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "74 (101-151) to (152-220) Physical Thorns damage",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -358,31 +364,33 @@
     "text_plain": "#% increased Block chance",
     "tier": 3,
     "ilvl": 65,
-    "weight": 3000,
-    "weight_pct": 7.143,
-    "tags": [],
-    "family": "IncreasedShieldBlockPercentage",
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block"
+    ],
+    "family": "LocalIncreasedBlockPercentage",
     "tiers": [
       {
         "tier_name": "Steadfast",
         "tier_level": 1,
-        "text_plain": "1 (15—19)% increased Block chance",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "1 (15-19)% increased Block chance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Unrelenting",
         "tier_level": 33,
-        "text_plain": "33 (20—24)% increased Block chance",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "33 (20-24)% increased Block chance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "Adamant",
         "tier_level": 65,
-        "text_plain": "65 (25—30)% increased Block chance",
-        "weight": 1000,
-        "weight_pct": 2.381
+        "text_plain": "65 (25-30)% increased Block chance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -390,11 +398,11 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "# to Strength",
+    "text_plain": "+# to Strength",
     "tier": 8,
     "ilvl": 74,
-    "weight": 4000,
-    "weight_pct": 7.521,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "attribute"
     ],
@@ -403,58 +411,58 @@
       {
         "tier_name": "of the Brute",
         "tier_level": 1,
-        "text_plain": "1 +(5—8) to Strength",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "1 +(5-8) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Wrestler",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Strength",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "11 +(9-12) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Bear",
         "tier_level": 22,
-        "text_plain": "22 +(13—16) to Strength",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "22 +(13-16) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Lion",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Strength",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "33 +(17-20) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Gorilla",
         "tier_level": 44,
-        "text_plain": "44 +(21—24) to Strength",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "44 +(21-24) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Goliath",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Strength",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "55 +(25-27) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Leviathan",
         "tier_level": 66,
-        "text_plain": "66 +(28—30) to Strength",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "66 +(28-30) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Titan",
         "tier_level": 74,
-        "text_plain": "74 +(31—33) to Strength",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "74 +(31-33) to Strength",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -462,11 +470,11 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "# to Intelligence",
+    "text_plain": "+# to Intelligence",
     "tier": 8,
     "ilvl": 74,
-    "weight": 4000,
-    "weight_pct": 7.521,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "attribute"
     ],
@@ -475,58 +483,58 @@
       {
         "tier_name": "of the Pupil",
         "tier_level": 1,
-        "text_plain": "1 +(5—8) to Intelligence",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "1 +(5-8) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Student",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Intelligence",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "11 +(9-12) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Prodigy",
         "tier_level": 22,
-        "text_plain": "22 +(13—16) to Intelligence",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "22 +(13-16) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Augur",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Intelligence",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "33 +(17-20) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Philosopher",
         "tier_level": 44,
-        "text_plain": "44 +(21—24) to Intelligence",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "44 +(21-24) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Sage",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Intelligence",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "55 +(25-27) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Savant",
         "tier_level": 66,
-        "text_plain": "66 +(28—30) to Intelligence",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "66 +(28-30) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Virtuoso",
         "tier_level": 74,
-        "text_plain": "74 +(31—33) to Intelligence",
-        "weight": 500,
-        "weight_pct": 0.94
+        "text_plain": "74 +(31-33) to Intelligence",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -534,12 +542,14 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to Fire Resistance",
+    "text_plain": "+#% to Fire Resistance",
     "tier": 8,
     "ilvl": 82,
-    "weight": 8000,
-    "weight_pct": 15.041,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "elemental_resistance",
+      "fire_resistance",
       "elemental",
       "fire",
       "resistance"
@@ -549,58 +559,58 @@
       {
         "tier_name": "of the Whelpling",
         "tier_level": 1,
-        "text_plain": "1 +(6—10)% to Fire Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "1 +(6-10)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Salamander",
         "tier_level": 12,
-        "text_plain": "12 +(11—15)% to Fire Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "12 +(11-15)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Drake",
         "tier_level": 24,
-        "text_plain": "24 +(16—20)% to Fire Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "24 +(16-20)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Kiln",
         "tier_level": 36,
-        "text_plain": "36 +(21—25)% to Fire Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "36 +(21-25)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Furnace",
         "tier_level": 48,
-        "text_plain": "48 +(26—30)% to Fire Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "48 +(26-30)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Volcano",
         "tier_level": 60,
-        "text_plain": "60 +(31—35)% to Fire Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "60 +(31-35)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Magma",
         "tier_level": 71,
-        "text_plain": "71 +(36—40)% to Fire Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "71 +(36-40)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Tzteosh",
         "tier_level": 82,
-        "text_plain": "82 +(41—45)% to Fire Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "82 +(41-45)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -608,12 +618,14 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to Cold Resistance",
+    "text_plain": "+#% to Cold Resistance",
     "tier": 8,
     "ilvl": 82,
-    "weight": 8000,
-    "weight_pct": 15.041,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "cold_resistance",
+      "elemental_resistance",
       "elemental",
       "cold",
       "resistance"
@@ -623,58 +635,58 @@
       {
         "tier_name": "of the Seal",
         "tier_level": 1,
-        "text_plain": "1 +(6—10)% to Cold Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "1 +(6-10)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Penguin",
         "tier_level": 14,
-        "text_plain": "14 +(11—15)% to Cold Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "14 +(11-15)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Narwhal",
         "tier_level": 26,
-        "text_plain": "26 +(16—20)% to Cold Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "26 +(16-20)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Yeti",
         "tier_level": 38,
-        "text_plain": "38 +(21—25)% to Cold Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "38 +(21-25)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Walrus",
         "tier_level": 50,
-        "text_plain": "50 +(26—30)% to Cold Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "50 +(26-30)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Polar Bear",
         "tier_level": 60,
-        "text_plain": "60 +(31—35)% to Cold Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "60 +(31-35)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Ice",
         "tier_level": 71,
-        "text_plain": "71 +(36—40)% to Cold Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "71 +(36-40)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Haast",
         "tier_level": 82,
-        "text_plain": "82 +(41—45)% to Cold Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "82 +(41-45)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -682,12 +694,14 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to Lightning Resistance",
+    "text_plain": "+#% to Lightning Resistance",
     "tier": 8,
     "ilvl": 82,
-    "weight": 8000,
-    "weight_pct": 15.041,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "elemental_resistance",
+      "lightning_resistance",
       "elemental",
       "lightning",
       "resistance"
@@ -697,58 +711,58 @@
       {
         "tier_name": "of the Cloud",
         "tier_level": 1,
-        "text_plain": "1 +(6—10)% to Lightning Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "1 +(6-10)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Squall",
         "tier_level": 13,
-        "text_plain": "13 +(11—15)% to Lightning Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "13 +(11-15)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Storm",
         "tier_level": 25,
-        "text_plain": "25 +(16—20)% to Lightning Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "25 +(16-20)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Thunderhead",
         "tier_level": 37,
-        "text_plain": "37 +(21—25)% to Lightning Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "37 +(21-25)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Tempest",
         "tier_level": 49,
-        "text_plain": "49 +(26—30)% to Lightning Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "49 +(26-30)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Maelstrom",
         "tier_level": 60,
-        "text_plain": "60 +(31—35)% to Lightning Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "60 +(31-35)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Lightning",
         "tier_level": 71,
-        "text_plain": "71 +(36—40)% to Lightning Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "71 +(36-40)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Ephij",
         "tier_level": 82,
-        "text_plain": "82 +(41—45)% to Lightning Resistance",
-        "weight": 1000,
-        "weight_pct": 1.88
+        "text_plain": "82 +(41-45)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -756,12 +770,16 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to all Elemental Resistances",
+    "text_plain": "+#% to all Elemental Resistances",
     "tier": 6,
     "ilvl": 80,
-    "weight": 4800,
-    "weight_pct": 9.025,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "cold_resistance",
+      "elemental_resistance",
+      "fire_resistance",
+      "lightning_resistance",
       "elemental",
       "fire",
       "cold",
@@ -773,44 +791,44 @@
       {
         "tier_name": "of the Crystal",
         "tier_level": 12,
-        "text_plain": "12 +(3—5)% to all Elemental Resistances",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "12 +(3-5)% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Prism",
         "tier_level": 26,
-        "text_plain": "26 +(6—8)% to all Elemental Resistances",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "26 +(6-8)% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Kaleidoscope",
         "tier_level": 40,
-        "text_plain": "40 +(9—11)% to all Elemental Resistances",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "40 +(9-11)% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Variegation",
         "tier_level": 54,
-        "text_plain": "54 +(12—14)% to all Elemental Resistances",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "54 +(12-14)% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Rainbow",
         "tier_level": 68,
-        "text_plain": "68 +(15—16)% to all Elemental Resistances",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "68 +(15-16)% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Span",
         "tier_level": 80,
-        "text_plain": "80 +(17—18)% to all Elemental Resistances",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "80 +(17-18)% to all Elemental Resistances",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -818,12 +836,13 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to Chaos Resistance",
+    "text_plain": "+#% to Chaos Resistance",
     "tier": 6,
     "ilvl": 81,
-    "weight": 1500,
-    "weight_pct": 2.82,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "chaos_resistance",
       "chaos",
       "resistance"
     ],
@@ -832,44 +851,44 @@
       {
         "tier_name": "of the Lost",
         "tier_level": 16,
-        "text_plain": "16 +(4—7)% to Chaos Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "text_plain": "16 +(4-7)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Banishment",
         "tier_level": 30,
-        "text_plain": "30 +(8—11)% to Chaos Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "text_plain": "30 +(8-11)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Eviction",
         "tier_level": 44,
-        "text_plain": "44 +(12—15)% to Chaos Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "text_plain": "44 +(12-15)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Expulsion",
         "tier_level": 56,
-        "text_plain": "56 +(16—19)% to Chaos Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "text_plain": "56 +(16-19)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Exile",
         "tier_level": 68,
-        "text_plain": "68 +(20—23)% to Chaos Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "text_plain": "68 +(20-23)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Bameth",
         "tier_level": 81,
-        "text_plain": "81 +(24—27)% to Chaos Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "text_plain": "81 +(24-27)% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -880,8 +899,8 @@
     "text_plain": "#% reduced Attribute Requirements",
     "tier": 5,
     "ilvl": 60,
-    "weight": 4000,
-    "weight_pct": 7.521,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "LocalAttributeRequirements",
     "tiers": [
@@ -889,36 +908,36 @@
         "tier_name": "of the Worthy",
         "tier_level": 24,
         "text_plain": "24 15% reduced Attribute Requirements",
-        "weight": 800,
-        "weight_pct": 1.504
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Apt",
         "tier_level": 32,
         "text_plain": "32 20% reduced Attribute Requirements",
-        "weight": 800,
-        "weight_pct": 1.504
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Talented",
         "tier_level": 40,
         "text_plain": "40 25% reduced Attribute Requirements",
-        "weight": 800,
-        "weight_pct": 1.504
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Skilled",
         "tier_level": 52,
         "text_plain": "52 30% reduced Attribute Requirements",
-        "weight": 800,
-        "weight_pct": 1.504
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Proficient",
         "tier_level": 60,
         "text_plain": "60 35% reduced Attribute Requirements",
-        "weight": 800,
-        "weight_pct": 1.504
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -926,83 +945,83 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "# to Stun Threshold",
+    "text_plain": "+# to Stun Threshold",
     "tier": 10,
     "ilvl": 72,
-    "weight": 8000,
-    "weight_pct": 15.041,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
     "family": "StunThreshold",
     "tiers": [
       {
         "tier_name": "of Thick Skin",
         "tier_level": 1,
-        "text_plain": "1 +(6—11) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "1 +(6-11) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Reinforced Skin",
         "tier_level": 8,
-        "text_plain": "8 +(12—29) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "8 +(12-29) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Stone Skin",
         "tier_level": 15,
-        "text_plain": "15 +(30—49) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "15 +(30-49) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Iron Skin",
         "tier_level": 22,
-        "text_plain": "22 +(50—72) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "22 +(50-72) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Steel Skin",
         "tier_level": 29,
-        "text_plain": "29 +(73—97) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "29 +(73-97) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Granite Skin",
         "tier_level": 36,
-        "text_plain": "36 +(98—124) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "36 +(98-124) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Platinum Skin",
         "tier_level": 45,
-        "text_plain": "45 +(125—163) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "45 +(125-163) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Adamantite Skin",
         "tier_level": 54,
-        "text_plain": "54 +(164—206) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "54 +(164-206) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Corundum Skin",
         "tier_level": 63,
-        "text_plain": "63 +(207—253) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "63 +(207-253) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Obsidian Skin",
         "tier_level": 72,
-        "text_plain": "72 +(254—304) to Stun Threshold",
-        "weight": 800,
-        "weight_pct": 1.504
+        "text_plain": "72 +(254-304) to Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1010,12 +1029,14 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to Maximum Fire Resistance",
+    "text_plain": "+#% to Maximum Fire Resistance",
     "tier": 3,
     "ilvl": 81,
-    "weight": 750,
-    "weight_pct": 1.41,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "elemental_resistance",
+      "fire_resistance",
       "elemental",
       "fire",
       "resistance"
@@ -1026,22 +1047,22 @@
         "tier_name": "of the Bushfire",
         "tier_level": 68,
         "text_plain": "68 +1% to Maximum Fire Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Molten Core",
         "tier_level": 75,
         "text_plain": "75 +2% to Maximum Fire Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Solar Storm",
         "tier_level": 81,
         "text_plain": "81 +3% to Maximum Fire Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1049,12 +1070,14 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to Maximum Cold Resistance",
+    "text_plain": "+#% to Maximum Cold Resistance",
     "tier": 3,
     "ilvl": 81,
-    "weight": 750,
-    "weight_pct": 1.41,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "cold_resistance",
+      "elemental_resistance",
       "elemental",
       "cold",
       "resistance"
@@ -1065,22 +1088,22 @@
         "tier_name": "of Furs",
         "tier_level": 68,
         "text_plain": "68 +1% to Maximum Cold Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Tundra",
         "tier_level": 75,
         "text_plain": "75 +2% to Maximum Cold Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Mammoth",
         "tier_level": 81,
         "text_plain": "81 +3% to Maximum Cold Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1088,12 +1111,14 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to Maximum Lightning Resistance",
+    "text_plain": "+#% to Maximum Lightning Resistance",
     "tier": 3,
     "ilvl": 81,
-    "weight": 750,
-    "weight_pct": 1.41,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "elemental_resistance",
+      "lightning_resistance",
       "elemental",
       "lightning",
       "resistance"
@@ -1104,22 +1129,22 @@
         "tier_name": "of Impedance",
         "tier_level": 68,
         "text_plain": "68 +1% to Maximum Lightning Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Shockproofing",
         "tier_level": 75,
         "text_plain": "75 +2% to Maximum Lightning Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Lightning Rod",
         "tier_level": 81,
         "text_plain": "81 +3% to Maximum Lightning Resistance",
-        "weight": 250,
-        "weight_pct": 0.47
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1127,12 +1152,13 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to Maximum Chaos Resistance",
+    "text_plain": "+#% to Maximum Chaos Resistance",
     "tier": 3,
     "ilvl": 81,
-    "weight": 375,
-    "weight_pct": 0.705,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "chaos_resistance",
       "chaos",
       "resistance"
     ],
@@ -1142,22 +1168,22 @@
         "tier_name": "of Regularity",
         "tier_level": 68,
         "text_plain": "68 +1% to Maximum Chaos Resistance",
-        "weight": 125,
-        "weight_pct": 0.235
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Concord",
         "tier_level": 75,
         "text_plain": "75 +2% to Maximum Chaos Resistance",
-        "weight": 125,
-        "weight_pct": 0.235
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Harmony",
         "tier_level": 81,
         "text_plain": "81 +3% to Maximum Chaos Resistance",
-        "weight": 125,
-        "weight_pct": 0.235
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1165,30 +1191,37 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% to all Maximum Elemental Resistances",
+    "text_plain": "+#% to all Maximum Elemental Resistances",
     "tier": 2,
     "ilvl": 81,
-    "weight": 250,
-    "weight_pct": 0.47,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
+      "cold_resistance",
+      "elemental_resistance",
+      "fire_resistance",
+      "lightning_resistance",
       "elemental",
+      "fire",
+      "cold",
+      "lightning",
       "resistance"
     ],
-    "family": "MaximumResistances",
+    "family": "MaximumElementalResistance",
     "tiers": [
       {
         "tier_name": "of the Deathless",
         "tier_level": 75,
         "text_plain": "75 +1% to all Maximum Elemental Resistances",
-        "weight": 125,
-        "weight_pct": 0.235
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of the Everlasting",
         "tier_level": 81,
         "text_plain": "81 +2% to all Maximum Elemental Resistances",
-        "weight": 125,
-        "weight_pct": 0.235
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1197,56 +1230,36 @@
     "domain": "normal",
     "side": "suffix",
     "text_plain": "#% increased Energy Shield Recharge Rate",
-    "tier": 6,
+    "tier": 3,
     "ilvl": 81,
-    "weight": 6,
-    "weight_pct": 0.011,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
-      "defences"
+      "defences",
+      "energy_shield"
     ],
     "family": "EnergyShieldRegeneration",
     "tiers": [
       {
-        "tier_name": "of Enlivening",
-        "tier_level": 1,
-        "text_plain": "1 (26—30)% increased Energy Shield Recharge Rate",
-        "weight": 1,
-        "weight_pct": 0.002
-      },
-      {
-        "tier_name": "of Diffusion",
-        "tier_level": 16,
-        "text_plain": "16 (31—35)% increased Energy Shield Recharge Rate",
-        "weight": 1,
-        "weight_pct": 0.002
-      },
-      {
-        "tier_name": "of Dispersal",
-        "tier_level": 36,
-        "text_plain": "36 (36—40)% increased Energy Shield Recharge Rate",
-        "weight": 1,
-        "weight_pct": 0.002
-      },
-      {
         "tier_name": "of Buffering",
         "tier_level": 48,
-        "text_plain": "48 (41—45)% increased Energy Shield Recharge Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "48 (16-19)% increased Energy Shield Recharge Rate",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Ardour",
         "tier_level": 66,
-        "text_plain": "66 (46—50)% increased Energy Shield Recharge Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "66 (20-23)% increased Energy Shield Recharge Rate",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Suffusion",
         "tier_level": 81,
-        "text_plain": "81 (51—55)% increased Energy Shield Recharge Rate",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "81 (24-27)% increased Energy Shield Recharge Rate",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
@@ -1254,13 +1267,14 @@
     "category": "Shields_str_int",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% of Armour also applies to Elemental Damage",
+    "text_plain": "+#% of Armour also applies to Elemental Damage",
     "tier": 6,
     "ilvl": 81,
-    "weight": 6,
-    "weight_pct": 0.011,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [
       "defences",
+      "armour",
       "elemental"
     ],
     "family": "ArmourAppliesToElementalDamage",
@@ -1268,149 +1282,42 @@
       {
         "tier_name": "of Covering",
         "tier_level": 1,
-        "text_plain": "1 +(14—19)% of Armour also applies to Elemental Damage",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "1 +(14-19)% of Armour also applies to Elemental Damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Sheathing",
         "tier_level": 16,
-        "text_plain": "16 +(20—25)% of Armour also applies to Elemental Damage",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "16 +(20-25)% of Armour also applies to Elemental Damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Lining",
         "tier_level": 36,
-        "text_plain": "36 +(26—31)% of Armour also applies to Elemental Damage",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "36 +(26-31)% of Armour also applies to Elemental Damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Padding",
         "tier_level": 48,
-        "text_plain": "48 +(32—37)% of Armour also applies to Elemental Damage",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "48 +(32-37)% of Armour also applies to Elemental Damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Furring",
         "tier_level": 66,
-        "text_plain": "66 +(38—43)% of Armour also applies to Elemental Damage",
-        "weight": 1,
-        "weight_pct": 0.002
+        "text_plain": "66 +(38-43)% of Armour also applies to Elemental Damage",
+        "weight": 0,
+        "weight_pct": 0
       },
       {
         "tier_name": "of Thermokryptance",
         "tier_level": 81,
-        "text_plain": "81 +(44—50)% of Armour also applies to Elemental Damage",
-        "weight": 1,
-        "weight_pct": 0.002
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "# to Strength and Intelligence# to Strength and Dexterity",
-    "tier": 2,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "amanamu_mod",
-      "attribute"
-    ],
-    "family": "Strength",
-    "tiers": [
-      {
-        "tier_name": "of Amanamu",
-        "tier_level": 65,
-        "text_plain": "65 +(9—15) to Strength and Intelligence",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "of Ulaman",
-        "tier_level": 65,
-        "text_plain": "65 +(9—15) to Strength and Dexterity",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "+(13—17)% to Fire and Chaos Resistances",
-    "tier": 1,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "amanamu_mod",
-      "elemental",
-      "fire",
-      "chaos",
-      "resistance"
-    ],
-    "family": "FireAndChaosDamageResistance",
-    "tiers": [
-      {
-        "tier_name": "of Amanamu",
-        "tier_level": 65,
-        "text_plain": "65 +(13—17)% to Fire and Chaos Resistances",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "(10—20)% of Damage taken Recouped as Life",
-    "tier": 1,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "amanamu_mod",
-      "life"
-    ],
-    "family": "DamageTakenGainedAsLife",
-    "tiers": [
-      {
-        "tier_name": "of Amanamu",
-        "tier_level": 65,
-        "text_plain": "65 (10—20)% of Damage taken Recouped as Life",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "(25—35)% reduced effect of Curses on you",
-    "tier": 1,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "amanamu_mod",
-      "caster",
-      "curse"
-    ],
-    "family": "ReducedCurseEffect",
-    "tiers": [
-      {
-        "tier_name": "of Amanamu",
-        "tier_level": 65,
-        "text_plain": "65 (25—35)% reduced effect of Curses on you",
+        "text_plain": "81 +(44-50)% of Armour also applies to Elemental Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1426,7 +1333,6 @@
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "amanamu_mod",
       "resistance"
     ],
     "family": "MaximumResistances",
@@ -1444,20 +1350,20 @@
     "category": "Shields_str_int",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "Your Heavy Stun buildup empties (30—40)% faster",
+    "text_plain": "Your Heavy Stun buildup empties (30-40)% faster",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "amanamu_mod"
+      "block"
     ],
     "family": "HeavyStunDecayRate",
     "tiers": [
       {
         "tier_name": "of Amanamu",
         "tier_level": 65,
-        "text_plain": "65 Your Heavy Stun buildup empties (30—40)% faster",
+        "text_plain": "65 Your Heavy Stun buildup empties (30-40)% faster",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1467,20 +1373,18 @@
     "category": "Shields_str_int",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "Hits with Shield Skills which Heavy Stun enemies break fully Break Armour",
+    "text_plain": "Shield Skills fully Break Armour when they Heavy Stun targets",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [
-      "amanamu_mod"
-    ],
+    "tags": [],
     "family": "ShieldSkillsStunningAlsoFullyBreaksArmour",
     "tiers": [
       {
         "tier_name": "of Amanamu",
         "tier_level": 65,
-        "text_plain": "65 Hits with Shield Skills which Heavy Stun enemies break fully Break Armour",
+        "text_plain": "65 Shield Skills fully Break Armour when they Heavy Stun targets",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1490,13 +1394,115 @@
     "category": "Shields_str_int",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "+(13—17)% to Cold and Chaos Resistances",
+    "text_plain": "+(13-17)% to Fire and Chaos Resistances",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "kurgal_mod",
+      "chaos_resistance",
+      "elemental_resistance",
+      "fire_resistance",
+      "elemental",
+      "fire",
+      "chaos",
+      "resistance"
+    ],
+    "family": "FireAndChaosDamageResistance",
+    "tiers": [
+      {
+        "tier_name": "of Amanamu",
+        "tier_level": 65,
+        "text_plain": "65 +(13-17)% to Fire and Chaos Resistances",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "(25-35)% reduced effect of Curses on you",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "caster",
+      "curse"
+    ],
+    "family": "ReducedCurseEffect",
+    "tiers": [
+      {
+        "tier_name": "of Amanamu",
+        "tier_level": 65,
+        "text_plain": "65 (25-35)% reduced effect of Curses on you",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "(10-20)% of Damage taken Recouped as Life",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "resource",
+      "life"
+    ],
+    "family": "DamageTakenGainedAsLife",
+    "tiers": [
+      {
+        "tier_name": "of Amanamu",
+        "tier_level": 65,
+        "text_plain": "65 (10-20)% of Damage taken Recouped as Life",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "+(9-15) to Strength and Intelligence",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "attribute"
+    ],
+    "family": "Strength, Intelligence",
+    "tiers": [
+      {
+        "tier_name": "of Amanamu",
+        "tier_level": 65,
+        "text_plain": "65 +(9-15) to Strength and Intelligence",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "+(13-17)% to Cold and Chaos Resistances",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "chaos_resistance",
+      "cold_resistance",
+      "elemental_resistance",
       "elemental",
       "cold",
       "chaos",
@@ -1507,7 +1513,7 @@
       {
         "tier_name": "of Kurgal",
         "tier_level": 65,
-        "text_plain": "65 +(13—17)% to Cold and Chaos Resistances",
+        "text_plain": "65 +(13-17)% to Cold and Chaos Resistances",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1517,21 +1523,20 @@
     "category": "Shields_str_int",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "+(9—15) to Dexterity and Intelligence",
+    "text_plain": "+(9-15) to Dexterity and Intelligence",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "kurgal_mod",
       "attribute"
     ],
-    "family": "Dexterity",
+    "family": "Dexterity, Intelligence",
     "tiers": [
       {
         "tier_name": "of Kurgal",
         "tier_level": 65,
-        "text_plain": "65 +(9—15) to Dexterity and Intelligence",
+        "text_plain": "65 +(9-15) to Dexterity and Intelligence",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1541,20 +1546,68 @@
     "category": "Shields_str_int",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "+(23—31)% of Armour also applies to Chaos Damage",
+    "text_plain": "(40-50)% increased Energy Shield Recharge Rate if you've Blocked Recently",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "kurgal_mod"
+      "block",
+      "defences",
+      "energy_shield"
     ],
+    "family": "EnergyShieldRechargeRateIfBlockedRecently",
+    "tiers": [
+      {
+        "tier_name": "of Kurgal",
+        "tier_level": 65,
+        "text_plain": "65 (40-50)% increased Energy Shield Recharge Rate if you've Blocked Recently",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "(6-12) Mana gained when you Block",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block",
+      "resource",
+      "mana"
+    ],
+    "family": "GainManaOnBlock",
+    "tiers": [
+      {
+        "tier_name": "of Kurgal",
+        "tier_level": 65,
+        "text_plain": "65 (6-12) Mana gained when you Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "+(23-31)% of Armour also applies to Chaos Damage",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
     "family": "ArmourAppliesToChaosDamage",
     "tiers": [
       {
         "tier_name": "of Kurgal",
         "tier_level": 65,
-        "text_plain": "65 +(23—31)% of Armour also applies to Chaos Damage",
+        "text_plain": "65 +(23-31)% of Armour also applies to Chaos Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1564,13 +1617,13 @@
     "category": "Shields_str_int",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "(10—20)% of Damage taken Recouped as Mana",
+    "text_plain": "(10-20)% of Damage taken Recouped as Mana",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "kurgal_mod",
+      "resource",
       "life",
       "mana"
     ],
@@ -1579,7 +1632,7 @@
       {
         "tier_name": "of Kurgal",
         "tier_level": 65,
-        "text_plain": "65 (10—20)% of Damage taken Recouped as Mana",
+        "text_plain": "65 (10-20)% of Damage taken Recouped as Mana",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1589,21 +1642,18 @@
     "category": "Shields_str_int",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "(40—50)% increased Energy Shield Recharge Rate if you've Blocked Recently",
+    "text_plain": "(10-20)% of Elemental Damage taken Recouped as Energy Shield",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [
-      "kurgal_mod",
-      "defences"
-    ],
-    "family": "EnergyShieldRechargeRateIfBlockedRecently",
+    "tags": [],
+    "family": "ElementalDamageTakenRecoupedAsEnergyShield",
     "tiers": [
       {
         "tier_name": "of Kurgal",
         "tier_level": 65,
-        "text_plain": "65 (40—50)% increased Energy Shield Recharge Rate if you've Blocked Recently",
+        "text_plain": "65 (10-20)% of Elemental Damage taken Recouped as Energy Shield",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1613,140 +1663,15 @@
     "category": "Shields_str_int",
     "domain": "desecrated",
     "side": "suffix",
-    "text_plain": "(6—12) Mana gained when you Block",
+    "text_plain": "+(13-17)% to Lightning and Chaos Resistances",
     "tier": 1,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "kurgal_mod",
-      "mana"
-    ],
-    "family": "GainManaOnBlock",
-    "tiers": [
-      {
-        "tier_name": "of Kurgal",
-        "tier_level": 65,
-        "text_plain": "65 (6—12) Mana gained when you Block",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "#% increased Parried Debuff Magnitude#% increased Parried Debuff Duration",
-    "tier": 2,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "ulaman_mod"
-    ],
-    "family": "ParriedDebuff",
-    "tiers": [
-      {
-        "tier_name": "of Ulaman",
-        "tier_level": 65,
-        "text_plain": "65 (20—30)% increased Parried Debuff Magnitude",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "of Ulaman",
-        "tier_level": 65,
-        "text_plain": "65 (25—35)% increased Parried Debuff Duration",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "+(1—2)% to maximum Block chance",
-    "tier": 1,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "ulaman_mod"
-    ],
-    "family": "MaximumBlockChance",
-    "tiers": [
-      {
-        "tier_name": "of Ulaman",
-        "tier_level": 65,
-        "text_plain": "65 +(1—2)% to maximum Block chance",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "You take (8—15)% of damage from Blocked Hits with a raised Shield(30—40)% of Physical Damage taken as Lightning while your Shield is raised",
-    "tier": 1,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "ulaman_mod",
-      "physical",
-      "elemental",
-      "lightning"
-    ],
-    "family": "PhysicalDamageTakenAsLightningWhileActiveBlocking",
-    "tiers": [
-      {
-        "tier_name": "of Ulaman",
-        "tier_level": 65,
-        "text_plain": "65 You take (8—15)% of damage from Blocked Hits with a raised Shield(30—40)% of Physical Damage taken as Lightning while your Shield is raised",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "Hits have (17—25)% reduced Critical Hit Chance against you",
-    "tier": 1,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "ulaman_mod",
-      "critical"
-    ],
-    "family": "ChanceToTakeCriticalStrike",
-    "tiers": [
-      {
-        "tier_name": "of Ulaman",
-        "tier_level": 65,
-        "text_plain": "65 Hits have (17—25)% reduced Critical Hit Chance against you",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "desecrated",
-    "side": "suffix",
-    "text_plain": "+(13—17)% to Lightning and Chaos Resistances",
-    "tier": 1,
-    "ilvl": 65,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "ulaman_mod",
+      "chaos_resistance",
+      "elemental_resistance",
+      "lightning_resistance",
       "elemental",
       "lightning",
       "chaos",
@@ -1757,7 +1682,424 @@
       {
         "tier_name": "of Ulaman",
         "tier_level": 65,
-        "text_plain": "65 +(13—17)% to Lightning and Chaos Resistances",
+        "text_plain": "65 +(13-17)% to Lightning and Chaos Resistances",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "(30-40)% of Physical damage taken as Lightning damage while Blocking / You take +(8-15)% of damage from Blocked Hits while Blocking",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block",
+      "physical",
+      "elemental",
+      "lightning"
+    ],
+    "family": "PhysicalDamageTakenAsLightningWhileActiveBlocking, BlockDamageTakenWhileActiveBlocking",
+    "tiers": [
+      {
+        "tier_name": "of Ulaman",
+        "tier_level": 65,
+        "text_plain": "65 (30-40)% of Physical damage taken as Lightning damage while Blocking / You take +(8-15)% of damage from Blocked Hits while Blocking",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "(25-35)% increased Parried Debuff Duration",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ParriedDebuff",
+    "tiers": [
+      {
+        "tier_name": "of Ulaman",
+        "tier_level": 65,
+        "text_plain": "65 (25-35)% increased Parried Debuff Duration",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "(20-30)% increased Parried Debuff Magnitude",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ParriedDebuff",
+    "tiers": [
+      {
+        "tier_name": "of Ulaman",
+        "tier_level": 65,
+        "text_plain": "65 (20-30)% increased Parried Debuff Magnitude",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "+(1-2)% to maximum Block chance",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block"
+    ],
+    "family": "MaximumBlockChance",
+    "tiers": [
+      {
+        "tier_name": "of Ulaman",
+        "tier_level": 65,
+        "text_plain": "65 +(1-2)% to maximum Block chance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "Hits have (17-25)% reduced Critical Hit Chance against you",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "critical"
+    ],
+    "family": "ChanceToTakeCriticalStrike",
+    "tiers": [
+      {
+        "tier_name": "of Ulaman",
+        "tier_level": 65,
+        "text_plain": "65 Hits have (17-25)% reduced Critical Hit Chance against you",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "desecrated",
+    "side": "suffix",
+    "text_plain": "+(9-15) to Strength and Dexterity",
+    "tier": 1,
+    "ilvl": 65,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "attribute"
+    ],
+    "family": "Strength, Dexterity",
+    "tiers": [
+      {
+        "tier_name": "of Ulaman",
+        "tier_level": 65,
+        "text_plain": "65 +(9-15) to Strength and Dexterity",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(10-20)% reduced Attribute Requirements",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LocalAttributeRequirements",
+    "tiers": [
+      {
+        "tier_name": "CorruptionReducedLocalAttributeRequirements1",
+        "tier_level": 1,
+        "text_plain": "1 (10-20)% reduced Attribute Requirements",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(40-50)% increased Thorns damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "damage"
+    ],
+    "family": "Thorns",
+    "tiers": [
+      {
+        "tier_name": "CorruptionThornsDamageIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 (40-50)% increased Thorns damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(10-15)% increased Block chance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block"
+    ],
+    "family": "IncreasedShieldBlockPercentage",
+    "tiers": [
+      {
+        "tier_name": "CorruptionLocalBlockChance1",
+        "tier_level": 1,
+        "text_plain": "1 (10-15)% increased Block chance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+3% to maximum Block chance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block"
+    ],
+    "family": "MaximumBlockChance",
+    "tiers": [
+      {
+        "tier_name": "CorruptionMaximumBlockChance1",
+        "tier_level": 1,
+        "text_plain": "1 +3% to maximum Block chance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(20-25) Life gained when you Block",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block",
+      "resource",
+      "life"
+    ],
+    "family": "GainLifeOnBlock",
+    "tiers": [
+      {
+        "tier_name": "CorruptionGainLifeOnBlock1",
+        "tier_level": 1,
+        "text_plain": "1 (20-25) Life gained when you Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(10-15) Mana gained when you Block",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block",
+      "resource",
+      "mana"
+    ],
+    "family": "GainManaOnBlock",
+    "tiers": [
+      {
+        "tier_name": "CorruptionGainManaOnBlock1",
+        "tier_level": 1,
+        "text_plain": "1 (10-15) Mana gained when you Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(40-55) Life gained when you Block",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block",
+      "resource",
+      "life"
+    ],
+    "family": "GainLifeOnBlock",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeGainLifeOnBlock1",
+        "tier_level": 1,
+        "text_plain": "1 (40-55) Life gained when you Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(20-30) Mana gained when you Block",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block",
+      "resource",
+      "mana"
+    ],
+    "family": "GainManaOnBlock",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeGainManaOnBlock1",
+        "tier_level": 1,
+        "text_plain": "1 (20-30) Mana gained when you Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(20-30)% increased Block chance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block"
+    ],
+    "family": "IncreasedShieldBlockPercentage",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeLocalBlockChance1",
+        "tier_level": 1,
+        "text_plain": "1 (20-30)% increased Block chance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "+(4-5)% to maximum Block chance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block"
+    ],
+    "family": "MaximumBlockChance",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeMaximumBlockChance1",
+        "tier_level": 1,
+        "text_plain": "1 +(4-5)% to maximum Block chance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(30-50)% reduced Attribute Requirements",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LocalAttributeRequirements",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeReducedLocalAttributeRequirements1",
+        "tier_level": 1,
+        "text_plain": "1 (30-50)% reduced Attribute Requirements",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "corruption_upgrade",
+    "side": "none",
+    "text_plain": "(100-150)% increased Thorns damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "damage"
+    ],
+    "family": "Thorns",
+    "tiers": [
+      {
+        "tier_name": "CorruptionUpgradeThornsDamageIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 (100-150)% increased Thorns damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1767,12 +2109,13 @@
     "category": "Shields_str_int",
     "domain": "essence",
     "side": "prefix",
-    "text_plain": "# to maximum Life",
+    "text_plain": "+# to maximum Life",
     "tier": 3,
     "ilvl": 54,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
+      "resource",
       "life"
     ],
     "family": "IncreasedLife",
@@ -1780,21 +2123,21 @@
       {
         "tier_name": "Lesser Essence of the Body",
         "tier_level": 16,
-        "text_plain": "16 +(30—39) to maximum Life",
+        "text_plain": "16 +(30-39) to maximum Life",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of the Body",
         "tier_level": 46,
-        "text_plain": "46 +(85—99) to maximum Life",
+        "text_plain": "46 +(100-119) to maximum Life",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of the Body",
         "tier_level": 54,
-        "text_plain": "54 +(100—119) to maximum Life",
+        "text_plain": "54 +(120-139) to maximum Life",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1804,181 +2147,142 @@
     "category": "Shields_str_int",
     "domain": "essence",
     "side": "prefix",
-    "text_plain": "#% increased Armour, Evasion or Energy Shield",
+    "text_plain": "#% increased Armour, Evasion and Energy Shield",
     "tier": 18,
     "ilvl": 54,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
-      "defences"
+      "defences",
+      "armour",
+      "evasion",
+      "energy_shield"
     ],
     "family": "DefencesPercent",
     "tiers": [
       {
         "tier_name": "Lesser Essence of Enhancement",
         "tier_level": 16,
-        "text_plain": "16 (27—42)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "16 (27-42)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Lesser Essence of Enhancement",
         "tier_level": 16,
-        "text_plain": "16 (27—42)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "16 (27-42)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Lesser Essence of Enhancement",
         "tier_level": 16,
-        "text_plain": "16 (27—42)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "16 (27-42)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Lesser Essence of Enhancement",
         "tier_level": 16,
-        "text_plain": "16 (27—42)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "16 (27-42)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Lesser Essence of Enhancement",
         "tier_level": 16,
-        "text_plain": "16 (27—42)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "16 (27-42)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Lesser Essence of Enhancement",
         "tier_level": 16,
-        "text_plain": "16 (27—42)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "16 (27-42)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of Enhancement",
         "tier_level": 46,
-        "text_plain": "46 (56—67)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "46 (56-67)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of Enhancement",
         "tier_level": 46,
-        "text_plain": "46 (56—67)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "46 (56-67)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of Enhancement",
         "tier_level": 46,
-        "text_plain": "46 (56—67)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "46 (56-67)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of Enhancement",
         "tier_level": 46,
-        "text_plain": "46 (56—67)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "46 (56-67)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of Enhancement",
         "tier_level": 46,
-        "text_plain": "46 (56—67)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "46 (56-67)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of Enhancement",
         "tier_level": 46,
-        "text_plain": "46 (56—67)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "46 (56-67)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of Enhancement",
         "tier_level": 54,
-        "text_plain": "54 (68—79)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "54 (68-79)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of Enhancement",
         "tier_level": 54,
-        "text_plain": "54 (68—79)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "54 (68-79)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of Enhancement",
         "tier_level": 54,
-        "text_plain": "54 (68—79)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "54 (68-79)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of Enhancement",
         "tier_level": 54,
-        "text_plain": "54 (68—79)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "54 (68-79)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of Enhancement",
         "tier_level": 54,
-        "text_plain": "54 (68—79)% increased Armour, Evasion or Energy Shield",
+        "text_plain": "54 (68-79)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of Enhancement",
         "tier_level": 54,
-        "text_plain": "54 (68—79)% increased Armour, Evasion or Energy Shield",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "essence",
-    "side": "prefix",
-    "text_plain": "(20—24)% increased Block chance",
-    "tier": 1,
-    "ilvl": 33,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [],
-    "family": "IncreasedShieldBlockPercentage",
-    "tiers": [
-      {
-        "tier_name": "Essence of Hysteria",
-        "tier_level": 33,
-        "text_plain": "33 (20—24)% increased Block chance",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "essence",
-    "side": "prefix",
-    "text_plain": "Mark of the Abyssal Lord",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [],
-    "family": "EssenceAbyss",
-    "tiers": [
-      {
-        "tier_name": "Essence of the Abyss",
-        "tier_level": 1,
-        "text_plain": "1 Mark of the Abyssal Lord",
+        "text_plain": "54 (68-79)% increased Armour, Evasion and Energy Shield",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1988,12 +2292,13 @@
     "category": "Shields_str_int",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "#% to Chaos Resistance",
+    "text_plain": "+#% to Chaos Resistance",
     "tier": 3,
     "ilvl": 56,
     "weight": 0,
     "weight_pct": 0,
     "tags": [
+      "chaos_resistance",
       "chaos",
       "resistance"
     ],
@@ -2002,21 +2307,21 @@
       {
         "tier_name": "Lesser Essence of Ruin",
         "tier_level": 16,
-        "text_plain": "16 +(4—7)% to Chaos Resistance",
+        "text_plain": "16 +(4-7)% to Chaos Resistance",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of Ruin",
         "tier_level": 30,
-        "text_plain": "30 +(8—11)% to Chaos Resistance",
+        "text_plain": "30 +(8-11)% to Chaos Resistance",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of Ruin",
         "tier_level": 56,
-        "text_plain": "56 +(16—19)% to Chaos Resistance",
+        "text_plain": "56 +(16-19)% to Chaos Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2026,7 +2331,7 @@
     "category": "Shields_str_int",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "# to Strength, Dexterity or Intelligence",
+    "text_plain": "+# to Strength, Dexterity or Intelligence",
     "tier": 3,
     "ilvl": 55,
     "weight": 0,
@@ -2039,21 +2344,21 @@
       {
         "tier_name": "Lesser Essence of the Infinite",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Strength, Dexterity or Intelligence",
+        "text_plain": "11 +(9-12) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of the Infinite",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Strength, Dexterity or Intelligence",
+        "text_plain": "33 +(17-20) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of the Infinite",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Strength, Dexterity or Intelligence",
+        "text_plain": "55 +(25-27) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2063,7 +2368,7 @@
     "category": "Shields_str_int",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "# to Strength, Dexterity or Intelligence",
+    "text_plain": "+# to Strength, Dexterity or Intelligence",
     "tier": 3,
     "ilvl": 55,
     "weight": 0,
@@ -2076,21 +2381,21 @@
       {
         "tier_name": "Lesser Essence of the Infinite",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Strength, Dexterity or Intelligence",
+        "text_plain": "11 +(9-12) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of the Infinite",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Strength, Dexterity or Intelligence",
+        "text_plain": "33 +(17-20) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of the Infinite",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Strength, Dexterity or Intelligence",
+        "text_plain": "55 +(25-27) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2100,7 +2405,7 @@
     "category": "Shields_str_int",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "# to Strength, Dexterity or Intelligence",
+    "text_plain": "+# to Strength, Dexterity or Intelligence",
     "tier": 3,
     "ilvl": 55,
     "weight": 0,
@@ -2113,21 +2418,21 @@
       {
         "tier_name": "Lesser Essence of the Infinite",
         "tier_level": 11,
-        "text_plain": "11 +(9—12) to Strength, Dexterity or Intelligence",
+        "text_plain": "11 +(9-12) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Essence of the Infinite",
         "tier_level": 33,
-        "text_plain": "33 +(17—20) to Strength, Dexterity or Intelligence",
+        "text_plain": "33 +(17-20) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Greater Essence of the Infinite",
         "tier_level": 55,
-        "text_plain": "55 +(25—27) to Strength, Dexterity or Intelligence",
+        "text_plain": "55 +(25-27) to Strength, Dexterity or Intelligence",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2136,6 +2441,194 @@
   {
     "category": "Shields_str_int",
     "domain": "essence",
+    "side": "suffix",
+    "text_plain": "+#% to Fire Resistance",
+    "tier": 3,
+    "ilvl": 60,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_resistance",
+      "fire_resistance",
+      "elemental",
+      "fire",
+      "resistance"
+    ],
+    "family": "FireResistance",
+    "tiers": [
+      {
+        "tier_name": "Lesser Essence of Insulation",
+        "tier_level": 12,
+        "text_plain": "12 +(11-15)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Insulation",
+        "tier_level": 36,
+        "text_plain": "36 +(21-25)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Greater Essence of Insulation",
+        "tier_level": 60,
+        "text_plain": "60 +(31-35)% to Fire Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "+#% to Cold Resistance",
+    "tier": 3,
+    "ilvl": 60,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "cold_resistance",
+      "elemental_resistance",
+      "elemental",
+      "cold",
+      "resistance"
+    ],
+    "family": "ColdResistance",
+    "tiers": [
+      {
+        "tier_name": "Lesser Essence of Thawing",
+        "tier_level": 14,
+        "text_plain": "14 +(11-15)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Thawing",
+        "tier_level": 38,
+        "text_plain": "38 +(21-25)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Greater Essence of Thawing",
+        "tier_level": 60,
+        "text_plain": "60 +(31-35)% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "+#% to Lightning Resistance",
+    "tier": 3,
+    "ilvl": 60,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "elemental_resistance",
+      "lightning_resistance",
+      "elemental",
+      "lightning",
+      "resistance"
+    ],
+    "family": "LightningResistance",
+    "tiers": [
+      {
+        "tier_name": "Lesser Essence of Grounding",
+        "tier_level": 13,
+        "text_plain": "13 +(11-15)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Essence of Grounding",
+        "tier_level": 37,
+        "text_plain": "37 +(21-25)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Greater Essence of Grounding",
+        "tier_level": 60,
+        "text_plain": "60 +(31-35)% to Lightning Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "perfect_essence",
+    "side": "prefix",
+    "text_plain": "(20-24)% increased Block chance",
+    "tier": 1,
+    "ilvl": 33,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "block"
+    ],
+    "family": "IncreasedShieldBlockPercentage",
+    "tiers": [
+      {
+        "tier_name": "Essence of Hysteria",
+        "tier_level": 33,
+        "text_plain": "33 (20-24)% increased Block chance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "perfect_essence",
+    "side": "prefix",
+    "text_plain": "Mark of the Abyssal Lord",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "EssenceAbyss",
+    "tiers": [
+      {
+        "tier_name": "Essence of the Abyss",
+        "tier_level": 1,
+        "text_plain": "1 Mark of the Abyssal Lord",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "perfect_essence",
+    "side": "prefix",
+    "text_plain": "(24-30)% increased Runic Ward",
+    "tier": 1,
+    "ilvl": 25,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LocalRunicWardPercent",
+    "tiers": [
+      {
+        "tier_name": "Sovereign Alloy",
+        "tier_level": 25,
+        "text_plain": "25 (24-30)% increased Runic Ward",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "perfect_essence",
     "side": "suffix",
     "text_plain": "Mark of the Abyssal Lord",
     "tier": 1,
@@ -2156,116 +2649,43 @@
   },
   {
     "category": "Shields_str_int",
-    "domain": "essence",
+    "domain": "perfect_essence",
     "side": "suffix",
-    "text_plain": "#% to Fire Resistance",
-    "tier": 3,
-    "ilvl": 60,
+    "text_plain": "Recover (10-15) Runic Ward when you Block",
+    "tier": 1,
+    "ilvl": 13,
     "weight": 0,
     "weight_pct": 0,
-    "tags": [
-      "elemental",
-      "fire",
-      "resistance"
-    ],
-    "family": "FireResistance",
+    "tags": [],
+    "family": "GainFlatLifeOnBlock",
     "tiers": [
       {
-        "tier_name": "Lesser Essence of Insulation",
-        "tier_level": 12,
-        "text_plain": "12 +(11—15)% to Fire Resistance",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Essence of Insulation",
-        "tier_level": 36,
-        "text_plain": "36 +(21—25)% to Fire Resistance",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Greater Essence of Insulation",
-        "tier_level": 60,
-        "text_plain": "60 +(31—35)% to Fire Resistance",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "essence",
-    "side": "suffix",
-    "text_plain": "#% to Cold Resistance",
-    "tier": 3,
-    "ilvl": 60,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "elemental",
-      "cold",
-      "resistance"
-    ],
-    "family": "ColdResistance",
-    "tiers": [
-      {
-        "tier_name": "Lesser Essence of Thawing",
-        "tier_level": 14,
-        "text_plain": "14 +(11—15)% to Cold Resistance",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Essence of Thawing",
-        "tier_level": 38,
-        "text_plain": "38 +(21—25)% to Cold Resistance",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Greater Essence of Thawing",
-        "tier_level": 60,
-        "text_plain": "60 +(31—35)% to Cold Resistance",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "essence",
-    "side": "suffix",
-    "text_plain": "#% to Lightning Resistance",
-    "tier": 3,
-    "ilvl": 60,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "elemental",
-      "lightning",
-      "resistance"
-    ],
-    "family": "LightningResistance",
-    "tiers": [
-      {
-        "tier_name": "Lesser Essence of Grounding",
+        "tier_name": "Protective Alloy",
         "tier_level": 13,
-        "text_plain": "13 +(11—15)% to Lightning Resistance",
+        "text_plain": "13 Recover (10-15) Runic Ward when you Block",
         "weight": 0,
         "weight_pct": 0
-      },
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "perfect_essence",
+    "side": "suffix",
+    "text_plain": "(30-49)% increased Totem Placement speed",
+    "tier": 1,
+    "ilvl": 45,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "speed"
+    ],
+    "family": "SummonTotemCastSpeed",
+    "tiers": [
       {
-        "tier_name": "Essence of Grounding",
-        "tier_level": 37,
-        "text_plain": "37 +(21—25)% to Lightning Resistance",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Greater Essence of Grounding",
-        "tier_level": 60,
-        "text_plain": "60 +(31—35)% to Lightning Resistance",
+        "tier_name": "Swift Alloy",
+        "tier_level": 45,
+        "text_plain": "45 (30-49)% increased Totem Placement speed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2275,7 +2695,7 @@
     "category": "Shields_str_int",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "Hits against you have 20% reduced Critical Damage Bonus",
+    "text_plain": "Hits against you have 50% reduced Critical Damage Bonus",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -2286,7 +2706,7 @@
       {
         "tier_name": "Soul Core of Ticaba",
         "tier_level": 1,
-        "text_plain": "1 Hits against you have 20% reduced Critical Damage Bonus",
+        "text_plain": "1 Hits against you have 50% reduced Critical Damage Bonus",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2296,112 +2716,7 @@
     "category": "Shields_str_int",
     "domain": "socketable",
     "side": "none",
-    "text_plain": "# to Strength",
-    "tier": 3,
-    "ilvl": 1,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [],
-    "family": "RobustRune",
-    "tiers": [
-      {
-        "tier_name": "Lesser Robust Rune",
-        "tier_level": 1,
-        "text_plain": "1 +6 to Strength",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Robust Rune",
-        "tier_level": 1,
-        "text_plain": "1 +8 to Strength",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Greater Robust Rune",
-        "tier_level": 1,
-        "text_plain": "1 +10 to Strength",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "socketable",
-    "side": "none",
-    "text_plain": "# to Dexterity",
-    "tier": 3,
-    "ilvl": 1,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [],
-    "family": "AdeptRune",
-    "tiers": [
-      {
-        "tier_name": "Lesser Adept Rune",
-        "tier_level": 1,
-        "text_plain": "1 +6 to Dexterity",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Adept Rune",
-        "tier_level": 1,
-        "text_plain": "1 +8 to Dexterity",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Greater Adept Rune",
-        "tier_level": 1,
-        "text_plain": "1 +10 to Dexterity",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "socketable",
-    "side": "none",
-    "text_plain": "# to Intelligence",
-    "tier": 3,
-    "ilvl": 1,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [],
-    "family": "ResolveRune",
-    "tiers": [
-      {
-        "tier_name": "Lesser Resolve Rune",
-        "tier_level": 1,
-        "text_plain": "1 +6 to Intelligence",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Resolve Rune",
-        "tier_level": 1,
-        "text_plain": "1 +8 to Intelligence",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Greater Resolve Rune",
-        "tier_level": 1,
-        "text_plain": "1 +10 to Intelligence",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "socketable",
-    "side": "none",
-    "text_plain": "10% increased Block chance",
+    "text_plain": "15% increased Block chance",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -2412,7 +2727,7 @@
       {
         "tier_name": "Ox Idol",
         "tier_level": 1,
-        "text_plain": "1 10% increased Block chance",
+        "text_plain": "1 15% increased Block chance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2420,9 +2735,261 @@
   },
   {
     "category": "Shields_str_int",
-    "domain": "unknown",
+    "domain": "socketable",
     "side": "none",
-    "text_plain": "10% chance for Damage of Enemies Hitting you to be Unlucky",
+    "text_plain": "15% increased Block chance while your Companion is in your Presence",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IdolofSilk",
+    "tiers": [
+      {
+        "tier_name": "Idol of Silk",
+        "tier_level": 1,
+        "text_plain": "1 15% increased Block chance while your Companion is in your Presence",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+4 to Stun Threshold per 10 maximum Runic Ward",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "WardingRuneofStability",
+    "tiers": [
+      {
+        "tier_name": "Warding Rune of Stability",
+        "tier_level": 1,
+        "text_plain": "1 +4 to Stun Threshold per 10 maximum Runic Ward",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "8% increased Attack Speed if you have Blocked Recently",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AncientRuneofRetaliation",
+    "tiers": [
+      {
+        "tier_name": "Ancient Rune of Retaliation",
+        "tier_level": 1,
+        "text_plain": "1 8% increased Attack Speed if you have Blocked Recently",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Recover 15 Life when you Block",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofVitality",
+    "tiers": [
+      {
+        "tier_name": "Rune of Vitality",
+        "tier_level": 1,
+        "text_plain": "1 Recover 15 Life when you Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Stun Threshold is Doubled while Blocking",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofDionadair",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Dionadair",
+        "tier_level": 1,
+        "text_plain": "1 Stun Threshold is Doubled while Blocking",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Intimidate Enemies on Block for 8 seconds",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofWulfsbane",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Wulfsbane",
+        "tier_level": 1,
+        "text_plain": "1 Intimidate Enemies on Block for 8 seconds",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Gain 1% of damage as Fire damage per 2% Chance to Block",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofChernobogsPillar",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Chernobog's Pillar",
+        "tier_level": 1,
+        "text_plain": "1 Gain 1% of damage as Fire damage per 2% Chance to Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "30% of damage Blocked is Recouped as Mana",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofAlkemEira",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Alkem Eira",
+        "tier_level": 1,
+        "text_plain": "1 30% of damage Blocked is Recouped as Mana",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "50% increased Life Regeneration rate",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofOaksworn",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Oaksworn",
+        "tier_level": 1,
+        "text_plain": "1 50% increased Life Regeneration rate",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Chance to Block Damage is Lucky / You take 20% of damage from Blocked Hits",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofSvalinn",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Svalinn",
+        "tier_level": 1,
+        "text_plain": "1 Chance to Block Damage is Lucky / You take 20% of damage from Blocked Hits",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "Off-hand Hits inflict Runefather's Challenge",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofEyesoftheRunefather",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Eyes of the Runefather",
+        "tier_level": 1,
+        "text_plain": "1 Off-hand Hits inflict Runefather's Challenge",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "socketable",
+    "side": "none",
+    "text_plain": "+5% Chance to Block",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofAegisAurora",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Aegis Aurora",
+        "tier_level": 1,
+        "text_plain": "1 +5% Chance to Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "15% chance for Damage of Enemies Hitting you to be Unlucky",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -2433,7 +3000,7 @@
       {
         "tier_name": "Ox Idol",
         "tier_level": 1,
-        "text_plain": "1 10% chance for Damage of Enemies Hitting you to be Unlucky",
+        "text_plain": "1 15% chance for Damage of Enemies Hitting you to be Unlucky",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2441,156 +3008,274 @@
   },
   {
     "category": "Shields_str_int",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "(15—25)% increased Armour and Energy Shield",
+    "text_plain": "12% increased Damage for each type of Elemental Ailment on Enemy",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 14.286,
-    "tags": [
-      "defences"
-    ],
-    "family": "DefencesPercent",
-    "tiers": [
-      {
-        "tier_name": "CorruptionLocalIncreasedArmourAndEnergyShield1",
-        "tier_level": 1,
-        "text_plain": "1 (15—25)% increased Armour and Energy Shield",
-        "weight": 1,
-        "weight_pct": 14.286
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "(10—20)% reduced Attribute Requirements",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 14.286,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
-    "family": "LocalAttributeRequirements",
+    "family": "IdolofGreust",
     "tiers": [
       {
-        "tier_name": "CorruptionReducedLocalAttributeRequirements1",
+        "tier_name": "Idol of Greust",
         "tier_level": 1,
-        "text_plain": "1 (10—20)% reduced Attribute Requirements",
-        "weight": 1,
-        "weight_pct": 14.286
+        "text_plain": "1 12% increased Damage for each type of Elemental Ailment on Enemy",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Shields_str_int",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "(40—50)% increased Thorns damage",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 14.286,
-    "tags": [
-      "damage"
-    ],
-    "family": "Thorns",
-    "tiers": [
-      {
-        "tier_name": "CorruptionThornsDamageIncrease1",
-        "tier_level": 1,
-        "text_plain": "1 (40—50)% increased Thorns damage",
-        "weight": 1,
-        "weight_pct": 14.286
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "(10—15)% increased Block chance",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 14.286,
-    "tags": [],
-    "family": "IncreasedShieldBlockPercentage",
-    "tiers": [
-      {
-        "tier_name": "CorruptionLocalBlockChance1",
-        "tier_level": 1,
-        "text_plain": "1 (10—15)% increased Block chance",
-        "weight": 1,
-        "weight_pct": 14.286
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_int",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
     "text_plain": "+3% to maximum Block chance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 14.286,
+    "weight": 0,
+    "weight_pct": 0,
     "tags": [],
-    "family": "MaximumBlockChance",
+    "family": "IdolofSilk",
     "tiers": [
       {
-        "tier_name": "CorruptionMaximumBlockChance1",
+        "tier_name": "Idol of Silk",
         "tier_level": 1,
         "text_plain": "1 +3% to maximum Block chance",
-        "weight": 1,
-        "weight_pct": 14.286
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Shields_str_int",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "(20—25) Life gained when you Block",
+    "text_plain": "15% increased Stun buildup while Shapeshifted",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 14.286,
-    "tags": [
-      "life"
-    ],
-    "family": "GainLifeOnBlock",
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "WardingRuneofStability",
     "tiers": [
       {
-        "tier_name": "CorruptionGainLifeOnBlock1",
+        "tier_name": "Warding Rune of Stability",
         "tier_level": 1,
-        "text_plain": "1 (20—25) Life gained when you Block",
-        "weight": 1,
-        "weight_pct": 14.286
+        "text_plain": "1 15% increased Stun buildup while Shapeshifted",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   },
   {
     "category": "Shields_str_int",
-    "domain": "corrupted",
+    "domain": "bonded",
     "side": "none",
-    "text_plain": "(10—15) Mana gained when you Block",
+    "text_plain": "+3% to maximum Block chance",
     "tier": 1,
     "ilvl": 1,
-    "weight": 1,
-    "weight_pct": 14.286,
-    "tags": [
-      "mana"
-    ],
-    "family": "GainManaOnBlock",
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AncientRuneofRetaliation",
     "tiers": [
       {
-        "tier_name": "CorruptionGainManaOnBlock1",
+        "tier_name": "Ancient Rune of Retaliation",
         "tier_level": 1,
-        "text_plain": "1 (10—15) Mana gained when you Block",
-        "weight": 1,
-        "weight_pct": 14.286
+        "text_plain": "1 +3% to maximum Block chance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "5% increased maximum Life",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "RuneofVitality",
+    "tiers": [
+      {
+        "tier_name": "Rune of Vitality",
+        "tier_level": 1,
+        "text_plain": "1 5% increased maximum Life",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "15% increased Stun Threshold",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofDionadair",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Dionadair",
+        "tier_level": 1,
+        "text_plain": "1 15% increased Stun Threshold",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "+25 to Strength",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofWulfsbane",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Wulfsbane",
+        "tier_level": 1,
+        "text_plain": "1 +25 to Strength",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "+30% to Chaos Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofChernobogsPillar",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Chernobog's Pillar",
+        "tier_level": 1,
+        "text_plain": "1 +30% to Chaos Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "20% of damage Blocked is Recouped as Mana",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofAlkemEira",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Alkem Eira",
+        "tier_level": 1,
+        "text_plain": "1 20% of damage Blocked is Recouped as Mana",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "50 Life Regeneration per second",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofOaksworn",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Oaksworn",
+        "tier_level": 1,
+        "text_plain": "1 50 Life Regeneration per second",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "+50 to maximum Runic Ward",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofSvalinn",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Svalinn",
+        "tier_level": 1,
+        "text_plain": "1 +50 to maximum Runic Ward",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "+45% to Cold Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofEyesoftheRunefather",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Eyes of the Runefather",
+        "tier_level": 1,
+        "text_plain": "1 +45% to Cold Resistance",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_int",
+    "domain": "bonded",
+    "side": "none",
+    "text_plain": "20% increased Energy Shield Recharge Rate",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LegacyofAegisAurora",
+    "tiers": [
+      {
+        "tier_name": "Legacy of Aegis Aurora",
+        "tier_level": 1,
+        "text_plain": "1 20% increased Energy Shield Recharge Rate",
+        "weight": 0,
+        "weight_pct": 0
       }
     ]
   }

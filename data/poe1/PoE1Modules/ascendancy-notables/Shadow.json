@@ -8,8 +8,8 @@
       "ascendancy": "Assassin",
       "mods": [
         "Poison you inflict with Critical Strikes deals 20% more Damage",
+        "5% increased Poison Duration for each Poison you have inflicted Recently, up to a maximum of 100%",
         "Recover 0.5% of Life per Poison affecting Enemies you Kill",
-        "5% increased Poison Duration for each Poison you have inflicted Recently, upto a maximum of 100%",
         "(Recently refers to the past 4 seconds)"
       ],
       "properties": {},
@@ -21,7 +21,9 @@
       "slug": "Mystical_Infusion",
       "ascendancy": "Assassin",
       "mods": [
-        "Base Spell Critical Strike Chance of Spells is equal to that of Main Hand Weapon"
+        "Spell Critical Strike Chance Bifurcates",
+        "30% less Spell Critical Strike Chance",
+        "(Roll Spell Critical Strike Chance twice. One success gives a Critical Strike. Two successes double the extra damage from the Critical Strike. Lucky and Unlucky apply to each roll separately. Guaranteed Critical Strikes do not roll)"
       ],
       "properties": {},
       "character": "Shadow",
@@ -61,7 +63,9 @@
       "slug": "Assassination_Style",
       "ascendancy": "Assassin",
       "mods": [
-        "(Choose one of the two attached options)"
+        "Choose one of the following",
+        "For the Jugular - +100% to Critical Strike Multiplier against Enemies that are not on Low Life. 100% more Critical Strike Chance against Enemies that are on Low Life. Critical Strikes have Culling Strike",
+        "Knife in the Back - 100% more Critical Strike Chance against Enemies that are not on Low Life. +100% to Critical Strike Multiplier against Enemies that are on Low Life. Critical Strikes have Culling Strike"
       ],
       "properties": {},
       "character": "Shadow",
@@ -96,9 +100,11 @@
       "slug": "Deathmarked",
       "ascendancy": "Assassin",
       "mods": [
-        "Trigger Level 30 Assassin's Mark on Attack Critical Strike againsta Rare or Unique Enemy and you have no Mark",
+        "Grants Level 30 Assassin's Mark",
+        "Trigger Level 30 Assassin's Mark on Attack Critical Strike against a Rare or Unique Enemy and you have no Mark",
         "Mark Skills Cost no Mana",
-        "Marked Enemy cannot Evade Attacks",
+        "10% increased Effect of your Marks per maximum Power Charge",
+        "3% of Leech is Instant per maximum Power Charge",
         "(Curses a single enemy, making them more vulnerable to Critical Strikes. Killing the cursed enemy will grant life and mana, and a power charge. You can only have one Mark at a time)"
       ],
       "properties": {},
@@ -110,9 +116,9 @@
       "slug": "Opportunistic",
       "ascendancy": "Assassin",
       "mods": [
-        "Damage from your Critical Strikes cannot be Reflected",
-        "25% more Damage while there is at most one Rare or Unique Enemy nearby",
-        "35% less Damage taken while there are at least two Rare or Unique Enemies nearby"
+        "25% more Damage while there is at most one Rare or Unique Enemy within 6 metres",
+        "Damage cannot be Reflected",
+        "35% less Damage taken while there are at least two Rare or Unique Enemies within 6 metres"
       ],
       "properties": {},
       "character": "Shadow",
@@ -123,8 +129,9 @@
       "slug": "Perfect_Crime",
       "ascendancy": "Saboteur",
       "mods": [
+        "Grants Level 20 Summon Triggerbots",
         "Triggers Level 20 Summon Triggerbots when Allocated",
-        "35% less Damage with Triggered Spells",
+        "30% less Damage with Triggered Spells",
         "(Summon two Triggerbots which follow you around and run towards enemies. Your Triggered Spells Trigger twice, once from each Triggerbot's location)"
       ],
       "properties": {},
@@ -137,7 +144,7 @@
       "ascendancy": "Saboteur",
       "mods": [
         "150% increased Effect of Auras from Mines",
-        "Mines Hinder Enemies near them for 2 seconds when they Land",
+        "Mines Hinder Enemies within 3 metres for 2 seconds when they Land",
         "(Hinder reduces movement speed by 30%)"
       ],
       "properties": {},
@@ -149,8 +156,8 @@
       "slug": "Chain_Reaction",
       "ascendancy": "Saboteur",
       "mods": [
-        "When your Traps Trigger, your nearby Traps also Trigger",
-        "Skills used by Traps have 50% increased Area of Effect"
+        "Skills used by Traps have 50% increased Area of Effect",
+        "When your Traps Trigger, your Traps within 2 metres also Trigger"
       ],
       "properties": {},
       "character": "Shadow",
@@ -201,11 +208,9 @@
       "mods": [
         "Cannot be Blinded",
         "15% reduced Damage taken from Blinded Enemies",
-        "Nearby Enemies are Blinded",
+        "Enemies within 3.5 metres are Blinded",
         "Blind Enemies on Hit",
-        "(Being Blinded causes 20% less Accuracy Rating and Evasion Rating, for 4 seconds)",
-        "(Being Blinded causes 20% less Accuracy Rating and Evasion Rating)",
-        "generic_buff_aura"
+        "(Blind causes 20% less Accuracy Rating and Evasion Rating. Blind inflicted on Hit lasts 4 seconds)"
       ],
       "properties": {
         "Radius": "35"
@@ -219,8 +224,10 @@
       "ascendancy": "Saboteur",
       "mods": [
         "Your Critical Strike Chance is Lucky",
+        "Damage of Enemies Hitting you is Unlucky",
         "Damage with Hits is Unlucky",
-        "(Lucky things are rolled twice and the best result used)"
+        "(Lucky things are rolled twice and the best result used)",
+        "(Unlucky things are rolled twice and the worst result used)"
       ],
       "properties": {},
       "character": "Shadow",
@@ -231,7 +238,7 @@
       "slug": "Like_Clockwork",
       "ascendancy": "Saboteur",
       "mods": [
-        "40% increased Cooldown Recovery Rate",
+        "50% increased Cooldown Recovery Rate",
         "Nearby Enemies have 10% reduced Cooldown Recovery Rate"
       ],
       "properties": {
@@ -258,7 +265,7 @@
       "slug": "Spellbreaker",
       "ascendancy": "Trickster",
       "mods": [
-        "Prevent +15% of Suppressed Spell Damage while on Full Energy Shield",
+        "Prevent +20% of Suppressed Spell Damage while on Full Energy Shield",
         "50% chance for Energy Shield Recharge to start when you Suppress Spell Damage",
         "(40% of Damage from Suppressed Hits and Ailments they inflict is prevented)"
       ],
@@ -271,7 +278,7 @@
       "slug": "One_Step_Ahead",
       "ascendancy": "Trickster",
       "mods": [
-        "Your Action Speed is at least 90% of base value",
+        "Your Action Speed is at least 105% of base value",
         "Nearby Enemy Monsters' Action Speed is at most 90% of base value"
       ],
       "properties": {
@@ -311,10 +318,10 @@
       "slug": "Heartstopper",
       "ascendancy": "Trickster",
       "mods": [
-        "Every 10 seconds:Take 50% less Damage from Hits for 5 secondsTake 50% less Damage over Time for 5 seconds",
-        "(These are consecutive)",
-        "trickster damage over time taken +% final [-50]",
-        "trickster hit damage taken +% final [-50]"
+        "Every 10 seconds:",
+        "Take 50% less Damage from Hits for 5 seconds",
+        "Take 75% less Damage over Time for 5 seconds",
+        "(These are consecutive)"
       ],
       "properties": {},
       "character": "Shadow",

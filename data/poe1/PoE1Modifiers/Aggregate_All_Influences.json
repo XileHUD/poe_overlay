@@ -20,6 +20,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1657,7 +1658,7 @@
     "category": "Body_Armours_dex",
     "domain": "shaper",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Elemental Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Elemental Damage",
     "tier": 2,
     "ilvl": 68,
     "weight": 200,
@@ -1669,14 +1670,14 @@
       {
         "tier_name": "The Shaper's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "68 You and your Minions prevent +100% of Reflected Elemental Damage",
         "weight": 200,
         "weight_pct": 6.667
       },
       {
         "tier_name": "Elevated Shaper's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Elemental Damage takenYou and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Elemental Damage(3–5)% reduced Elemental Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -3157,6 +3158,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3196,6 +3198,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3235,6 +3238,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4549,6 +4553,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4579,6 +4584,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4609,6 +4615,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4640,6 +4647,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4869,7 +4877,7 @@
     "category": "Staves",
     "domain": "shaper",
     "side": "suffix",
-    "text_plain": "+5% Chance to Block Attack Damage while wielding a Staff+(35–45)% to Critical Strike Multiplier if you have Blocked Recently",
+    "text_plain": "+5% Chance to Block Attack Damage+(35–45)% to Critical Strike Multiplier if you have Blocked Recently",
     "tier": 1,
     "ilvl": 68,
     "weight": 1000,
@@ -4882,7 +4890,7 @@
       {
         "tier_name": "of Shaping",
         "tier_level": 68,
-        "text_plain": "68 +5% Chance to Block Attack Damage while wielding a Staff+(35–45)% to Critical Strike Multiplier if you have Blocked Recently",
+        "text_plain": "68 +5% Chance to Block Attack Damage+(35–45)% to Critical Strike Multiplier if you have Blocked Recently",
         "weight": 1000,
         "weight_pct": 7.407
       }
@@ -5521,7 +5529,7 @@
     "category": "Helmets_dex",
     "domain": "shaper",
     "side": "suffix",
-    "text_plain": "Nearby Enemies take #% increased Elemental Damage",
+    "text_plain": "Enemies within 6 metres take #% increased Elemental Damage",
     "tier": 2,
     "ilvl": 85,
     "weight": 400,
@@ -5534,14 +5542,14 @@
       {
         "tier_name": "of Shaping",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies take 6% increased Elemental Damage",
+        "text_plain": "85 Enemies within 6 metres take 6% increased Elemental Damage",
         "weight": 400,
         "weight_pct": 3.604
       },
       {
         "tier_name": "of Elevated Shaping",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies take 9% increased Elemental Damage",
+        "text_plain": "95 Enemies within 6 metres take 9% increased Elemental Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6146,21 +6154,21 @@
       {
         "tier_name": "The Elder's",
         "tier_level": 68,
-        "text_plain": "68 Adds (22–31) to (46–53) Physical Damage to Spells",
+        "text_plain": "68 Adds (39–54) to (81–93) Physical Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       },
       {
         "tier_name": "The Elder's",
         "tier_level": 75,
-        "text_plain": "75 Adds (28–37) to (55–64) Physical Damage to Spells",
+        "text_plain": "75 Adds (49–65) to (96–112) Physical Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       },
       {
         "tier_name": "The Elder's",
         "tier_level": 84,
-        "text_plain": "84 Adds (32–44) to (66–76) Physical Damage to Spells",
+        "text_plain": "84 Adds (56–77) to (116–133) Physical Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       }
@@ -6191,21 +6199,21 @@
       {
         "tier_name": "The Elder's",
         "tier_level": 68,
-        "text_plain": "68 Adds (22–31) to (46–53) Chaos Damage to Spells",
+        "text_plain": "68 Adds (39–54) to (81–93) Chaos Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       },
       {
         "tier_name": "The Elder's",
         "tier_level": 75,
-        "text_plain": "75 Adds (28–37) to (55–64) Chaos Damage to Spells",
+        "text_plain": "75 Adds (49–65) to (96–112) Chaos Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       },
       {
         "tier_name": "The Elder's",
         "tier_level": 85,
-        "text_plain": "85 Adds (32–44) to (66–76) Chaos Damage to Spells",
+        "text_plain": "85 Adds (56–77) to (116–133) Chaos Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       }
@@ -6249,6 +6257,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6376,6 +6385,7 @@
       "Amulets",
       "Bone_Spirit_Shield",
       "Quivers",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6790,6 +6800,7 @@
     "sourceCategories": [
       "Belts",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -6904,6 +6915,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -7198,7 +7210,7 @@
     "category": "Body_Armours_dex",
     "domain": "elder",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Physical Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Physical Damage",
     "tier": 2,
     "ilvl": 68,
     "weight": 200,
@@ -7210,14 +7222,14 @@
       {
         "tier_name": "The Elder's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "68 You and your Minions prevent +100% of Reflected Physical Damage",
         "weight": 200,
         "weight_pct": 9.091
       },
       {
         "tier_name": "Elevated Elder's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Physical Damage takenYou and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Physical Damage(3–5)% reduced Physical Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7648,7 +7660,7 @@
     "category": "Bone_Spirit_Shield",
     "domain": "elder",
     "side": "suffix",
-    "text_plain": "#% Chance to Block Attack Damage if there are at least # nearby Enemies",
+    "text_plain": "#% Chance to Block Attack Damage if there are at least # Enemies within 6 metres",
     "tier": 2,
     "ilvl": 75,
     "weight": 1600,
@@ -7658,20 +7670,21 @@
       {
         "tier_name": "of the Elder",
         "tier_level": 68,
-        "text_plain": "68 +(2–3)% Chance to Block Attack Damage if there are at least 5 nearby Enemies",
+        "text_plain": "68 +(2–3)% Chance to Block Attack Damage if there are at least 5 Enemies within 6 metres",
         "weight": 800,
         "weight_pct": 33.333
       },
       {
         "tier_name": "of the Elder",
         "tier_level": 75,
-        "text_plain": "75 +(4–5)% Chance to Block Attack Damage if there are at least 5 nearby Enemies",
+        "text_plain": "75 +(4–5)% Chance to Block Attack Damage if there are at least 5 Enemies within 6 metres",
         "weight": 800,
         "weight_pct": 33.333
       }
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -8145,6 +8158,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -9506,6 +9520,42 @@
     ]
   },
   {
+    "category": "Staves",
+    "domain": "elder",
+    "side": "suffix",
+    "text_plain": "# metres to Weapon Range",
+    "tier": 2,
+    "ilvl": 85,
+    "weight": 2000,
+    "weight_pct": 10.526,
+    "tags": [
+      "attack"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of the Elder",
+        "tier_level": 75,
+        "text_plain": "75 +0.1 metres to Weapon Range",
+        "weight": 1000,
+        "weight_pct": 5.263
+      },
+      {
+        "tier_name": "of the Elder",
+        "tier_level": 85,
+        "text_plain": "85 +0.2 metres to Weapon Range",
+        "weight": 1000,
+        "weight_pct": 5.263
+      }
+    ],
+    "sourceCategories": [
+      "Staves",
+      "Two_Hand_Axes",
+      "Two_Hand_Maces",
+      "Two_Hand_Swords",
+      "Warstaves"
+    ]
+  },
+  {
     "category": "Amulets",
     "domain": "elder",
     "side": "suffix",
@@ -9639,42 +9689,6 @@
     ],
     "sourceCategories": [
       "Belts"
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "elder",
-    "side": "suffix",
-    "text_plain": "# metres to Weapon Range",
-    "tier": 2,
-    "ilvl": 85,
-    "weight": 2000,
-    "weight_pct": 10,
-    "tags": [
-      "attack"
-    ],
-    "tiers": [
-      {
-        "tier_name": "of the Elder",
-        "tier_level": 75,
-        "text_plain": "75 +0.1 metres to Weapon Range",
-        "weight": 1000,
-        "weight_pct": 5
-      },
-      {
-        "tier_name": "of the Elder",
-        "tier_level": 85,
-        "text_plain": "85 +0.2 metres to Weapon Range",
-        "weight": 1000,
-        "weight_pct": 5
-      }
-    ],
-    "sourceCategories": [
-      "Staves",
-      "Two_Hand_Axes",
-      "Two_Hand_Maces",
-      "Two_Hand_Swords",
-      "Warstaves"
     ]
   },
   {
@@ -9969,7 +9983,7 @@
     "tier": 2,
     "ilvl": 75,
     "weight": 1500,
-    "weight_pct": 7.5,
+    "weight_pct": 7.895,
     "tags": [
       "caster",
       "speed"
@@ -9980,14 +9994,14 @@
         "tier_level": 68,
         "text_plain": "68 (15–17)% increased Cast Speed(15–25)% chance to Ignore Stuns while Casting",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 5.263
       },
       {
         "tier_name": "of the Elder",
         "tier_level": 75,
         "text_plain": "75 (18–20)% increased Cast Speed(26–35)% chance to Ignore Stuns while Casting",
         "weight": 500,
-        "weight_pct": 2.5
+        "weight_pct": 2.632
       }
     ],
     "sourceCategories": [
@@ -10327,10 +10341,34 @@
     ]
   },
   {
+    "category": "Staves",
+    "domain": "elder",
+    "side": "suffix",
+    "text_plain": "+5% Chance to Block Attack Damage25% chance to gain a Power Charge when you Block",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 1000,
+    "weight_pct": 5.263,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of the Elder",
+        "tier_level": 68,
+        "text_plain": "68 +5% Chance to Block Attack Damage25% chance to gain a Power Charge when you Block",
+        "weight": 1000,
+        "weight_pct": 5.263
+      }
+    ],
+    "sourceCategories": [
+      "Staves",
+      "Warstaves"
+    ]
+  },
+  {
     "category": "Helmets_dex",
     "domain": "elder",
     "side": "suffix",
-    "text_plain": "Nearby Enemies take #% increased Physical Damage",
+    "text_plain": "Enemies within 6 metres take #% increased Physical Damage",
     "tier": 2,
     "ilvl": 85,
     "weight": 400,
@@ -10343,14 +10381,14 @@
       {
         "tier_name": "of the Elder",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies take 9% increased Physical Damage",
+        "text_plain": "85 Enemies within 6 metres take 9% increased Physical Damage",
         "weight": 400,
         "weight_pct": 5
       },
       {
         "tier_name": "of the Elevated Elder",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies take 12% increased Physical Damage",
+        "text_plain": "95 Enemies within 6 metres take 12% increased Physical Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -10363,54 +10401,6 @@
       "Helmets_str_dex",
       "Helmets_str_int",
       "Runic_Crown"
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "elder",
-    "side": "suffix",
-    "text_plain": "+5% Chance to Block Attack Damage while wielding a Staff25% chance to gain a Power Charge when you Block",
-    "tier": 1,
-    "ilvl": 68,
-    "weight": 1000,
-    "weight_pct": 5,
-    "tags": [],
-    "tiers": [
-      {
-        "tier_name": "of the Elder",
-        "tier_level": 68,
-        "text_plain": "68 +5% Chance to Block Attack Damage while wielding a Staff25% chance to gain a Power Charge when you Block",
-        "weight": 1000,
-        "weight_pct": 5
-      }
-    ],
-    "sourceCategories": [
-      "Staves",
-      "Warstaves"
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "elder",
-    "side": "suffix",
-    "text_plain": "+5% Chance to Block Attack Damage while wielding a Staff(8–12)% Chance to Block Spell Damage",
-    "tier": 1,
-    "ilvl": 68,
-    "weight": 1000,
-    "weight_pct": 5,
-    "tags": [],
-    "tiers": [
-      {
-        "tier_name": "of the Elder",
-        "tier_level": 68,
-        "text_plain": "68 +5% Chance to Block Attack Damage while wielding a Staff(8–12)% Chance to Block Spell Damage",
-        "weight": 1000,
-        "weight_pct": 5
-      }
-    ],
-    "sourceCategories": [
-      "Staves",
-      "Warstaves"
     ]
   },
   {
@@ -10745,6 +10735,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -11635,35 +11626,35 @@
       {
         "tier_name": "Crusader's",
         "tier_level": 68,
-        "text_plain": "68 Adds (1–2) to (21–22) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
+        "text_plain": "68 Adds (2–3) to (32–33) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
         "weight": 500,
         "weight_pct": 5.714
       },
       {
         "tier_name": "Crusader's",
         "tier_level": 71,
-        "text_plain": "71 Adds (1–3) to (33–35) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
+        "text_plain": "71 Adds (2–5) to (50–53) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
         "weight": 500,
         "weight_pct": 5.714
       },
       {
         "tier_name": "Crusader's",
         "tier_level": 74,
-        "text_plain": "74 Adds (1–4) to (46–49) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
+        "text_plain": "74 Adds (2–6) to (69–74) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
         "weight": 500,
         "weight_pct": 5.714
       },
       {
         "tier_name": "Crusader's",
         "tier_level": 77,
-        "text_plain": "77 Adds (2–5) to (58–61) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
+        "text_plain": "77 Adds (3–8) to (87–92) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
         "weight": 400,
         "weight_pct": 4.571
       },
       {
         "tier_name": "Crusader's",
         "tier_level": 80,
-        "text_plain": "80 Adds (2–6) to (73–77) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
+        "text_plain": "80 Adds (3–9) to (110–116) Lightning Damage to SpellsDamage Penetrates 4% Lightning Resistance",
         "weight": 300,
         "weight_pct": 3.429
       }
@@ -13625,6 +13616,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -13664,6 +13656,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -13705,6 +13698,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -13742,6 +13736,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -13777,6 +13772,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -14420,7 +14416,7 @@
     "category": "Helmets_dex",
     "domain": "crusader",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Lightning Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Lightning Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -14435,14 +14431,14 @@
       {
         "tier_name": "of the Crusade",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Lightning Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Lightning Resistance",
         "weight": 250,
         "weight_pct": 5.405
       },
       {
         "tier_name": "of the Elevated Crusade",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Lightning Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Lightning Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -14481,6 +14477,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -14600,6 +14597,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -15112,35 +15110,35 @@
       {
         "tier_name": "Redeemer's",
         "tier_level": 68,
-        "text_plain": "68 Adds (5–7) to (10–12) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "68 Adds (8–11) to (15–18) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 500,
         "weight_pct": 6.098
       },
       {
         "tier_name": "Redeemer's",
         "tier_level": 71,
-        "text_plain": "71 Adds (8–10) to (16–18) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "71 Adds (12–15) to (24–27) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 500,
         "weight_pct": 6.098
       },
       {
         "tier_name": "Redeemer's",
         "tier_level": 74,
-        "text_plain": "74 Adds (11–15) to (22–25) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "74 Adds (17–23) to (33–38) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 500,
         "weight_pct": 6.098
       },
       {
         "tier_name": "Redeemer's",
         "tier_level": 77,
-        "text_plain": "77 Adds (14–18) to (27–32) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "77 Adds (21–27) to (41–48) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 400,
         "weight_pct": 4.878
       },
       {
         "tier_name": "Redeemer's",
         "tier_level": 80,
-        "text_plain": "80 Adds (17–23) to (34–40) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
+        "text_plain": "80 Adds (26–35) to (51–60) Cold Damage to SpellsDamage Penetrates 4% Cold Resistance",
         "weight": 300,
         "weight_pct": 3.659
       }
@@ -15346,7 +15344,7 @@
     "category": "Body_Armours_dex",
     "domain": "redeemer",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Elemental Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Elemental Damage",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -15358,14 +15356,14 @@
       {
         "tier_name": "Redeemer's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "75 You and your Minions prevent +100% of Reflected Elemental Damage",
         "weight": 500,
         "weight_pct": 22.222
       },
       {
         "tier_name": "Elevated Redeemer's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Elemental Damage takenYou and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Elemental Damage(3–5)% reduced Elemental Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -15384,7 +15382,7 @@
     "category": "Body_Armours_dex",
     "domain": "redeemer",
     "side": "prefix",
-    "text_plain": "Nearby Enemies are Blinded",
+    "text_plain": "Enemies within 3.5 metres are Blinded",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -15394,14 +15392,14 @@
       {
         "tier_name": "Redeemer's",
         "tier_level": 75,
-        "text_plain": "75 Nearby Enemies are Blinded",
+        "text_plain": "75 Enemies within 3.5 metres are Blinded",
         "weight": 500,
         "weight_pct": 22.222
       },
       {
         "tier_name": "Elevated Redeemer's",
         "tier_level": 85,
-        "text_plain": "85 Cannot be BlindedNearby Enemies are Blinded",
+        "text_plain": "85 Cannot be BlindedEnemies within 3.5 metres are Blinded",
         "weight": 0,
         "weight_pct": 0
       }
@@ -16841,6 +16839,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -16879,6 +16878,7 @@
     "sourceCategories": [
       "Bone_Spirit_Shield",
       "Quivers",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -16916,6 +16916,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -17534,14 +17535,14 @@
       {
         "tier_name": "of Redemption",
         "tier_level": 68,
-        "text_plain": "68 +(10–12)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
+        "text_plain": "68 +(15–18)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
         "weight": 500,
         "weight_pct": 6.757
       },
       {
         "tier_name": "of Redemption",
         "tier_level": 73,
-        "text_plain": "73 +(13–15)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
+        "text_plain": "73 +(19–22)% Chance to Block Attack Damage if you were Damaged by a Hit Recently",
         "weight": 500,
         "weight_pct": 6.757
       }
@@ -17565,14 +17566,14 @@
       {
         "tier_name": "of Redemption",
         "tier_level": 68,
-        "text_plain": "68 +(10–12)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
+        "text_plain": "68 +(15–18)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
         "weight": 500,
         "weight_pct": 6.757
       },
       {
         "tier_name": "of Redemption",
         "tier_level": 73,
-        "text_plain": "73 +(13–15)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
+        "text_plain": "73 +(19–22)% Chance to Block Spell Damage if you were Damaged by a Hit Recently",
         "weight": 500,
         "weight_pct": 6.757
       }
@@ -17693,6 +17694,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -17819,6 +17821,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -18036,6 +18039,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -18047,7 +18051,7 @@
     "category": "Helmets_dex",
     "domain": "redeemer",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Cold Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Cold Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -18062,14 +18066,14 @@
       {
         "tier_name": "of Redemption",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Cold Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Cold Resistance",
         "weight": 250,
         "weight_pct": 4.762
       },
       {
         "tier_name": "of Elevated Redemption",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Cold Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Cold Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -18227,7 +18231,7 @@
     "category": "Bone_Ring",
     "domain": "hunter",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Physical DamageYou and your Minions take #% reduced Reflected Elemental Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Physical DamageYou and your Minions prevent #% of Reflected Elemental Damage",
     "tier": 4,
     "ilvl": 75,
     "weight": 2000,
@@ -18239,28 +18243,28 @@
       {
         "tier_name": "Hunter's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take (31–45)% reduced Reflected Physical Damage",
+        "text_plain": "68 You and your Minions prevent +(40–55)% of Reflected Physical Damage",
         "weight": 500,
         "weight_pct": 10.989
       },
       {
         "tier_name": "Hunter's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take (46–55)% reduced Reflected Physical Damage",
+        "text_plain": "75 You and your Minions prevent +(56–75)% of Reflected Physical Damage",
         "weight": 500,
         "weight_pct": 10.989
       },
       {
         "tier_name": "Hunter's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take (31–45)% reduced Reflected Elemental Damage",
+        "text_plain": "68 You and your Minions prevent +(40–55)% of Reflected Elemental Damage",
         "weight": 500,
         "weight_pct": 10.989
       },
       {
         "tier_name": "Hunter's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take (46–55)% reduced Reflected Elemental Damage",
+        "text_plain": "75 You and your Minions prevent +(56–75)% of Reflected Elemental Damage",
         "weight": 500,
         "weight_pct": 10.989
       }
@@ -18393,6 +18397,7 @@
     "sourceCategories": [
       "Belts",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -20503,6 +20508,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -20540,6 +20546,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -20576,6 +20583,7 @@
     "sourceCategories": [
       "Bone_Spirit_Shield",
       "One_Hand_Axes",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -21535,7 +21543,7 @@
     "category": "Helmets_dex",
     "domain": "hunter",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Chaos Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Chaos Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -21549,14 +21557,14 @@
       {
         "tier_name": "of the Hunt",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Chaos Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Chaos Resistance",
         "weight": 250,
         "weight_pct": 9.091
       },
       {
         "tier_name": "of the Elevated Hunt",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Chaos Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Chaos Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -21592,6 +21600,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -22043,6 +22052,7 @@
       "Bone_Spirit_Shield",
       "Quivers",
       "Rings",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -22107,7 +22117,7 @@
     "category": "Body_Armours_dex",
     "domain": "warlord",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Physical Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Physical Damage",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -22119,14 +22129,14 @@
       {
         "tier_name": "Warlord's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "75 You and your Minions prevent +100% of Reflected Physical Damage",
         "weight": 500,
         "weight_pct": 28.571
       },
       {
         "tier_name": "Elevated Warlord's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Physical Damage takenYou and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Physical Damage(3–5)% reduced Physical Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -22328,35 +22338,35 @@
       {
         "tier_name": "Warlord's",
         "tier_level": 68,
-        "text_plain": "68 Adds (6–8) to (12–14) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "68 Adds (9–12) to (18–21) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 500,
         "weight_pct": 5.747
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 71,
-        "text_plain": "71 Adds (10–13) to (19–22) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "71 Adds (15–20) to (29–33) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 500,
         "weight_pct": 5.747
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 74,
-        "text_plain": "74 Adds (13–18) to (27–31) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "74 Adds (20–27) to (41–47) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 500,
         "weight_pct": 5.747
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 77,
-        "text_plain": "77 Adds (17–22) to (33–39) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "77 Adds (26–33) to (50–59) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 400,
         "weight_pct": 4.598
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 80,
-        "text_plain": "80 Adds (21–28) to (42–49) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
+        "text_plain": "80 Adds (32–42) to (63–74) Fire Damage to SpellsDamage Penetrates 4% Fire Resistance",
         "weight": 300,
         "weight_pct": 3.448
       }
@@ -24745,6 +24755,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -24783,6 +24794,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -24821,6 +24833,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -24856,6 +24869,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -24891,6 +24905,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -25395,7 +25410,7 @@
     "category": "Helmets_dex",
     "domain": "warlord",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Fire Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Fire Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -25410,14 +25425,14 @@
       {
         "tier_name": "of the Conquest",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Fire Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Fire Resistance",
         "weight": 250,
         "weight_pct": 5.263
       },
       {
         "tier_name": "of the Elevated Conquest",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Fire Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Fire Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -25491,6 +25506,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",

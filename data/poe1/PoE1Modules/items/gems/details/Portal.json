@@ -1,103 +1,79 @@
 {
   "name": "Portal",
   "slug": "Portal",
-  "metadata": {},
+  "metadata": {
+    "Tags": "Spell",
+    "Level": "1",
+    "Cast Time": "2.50 sec",
+    "Requires Level": "10",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Drop level": "10",
+    "Item class": "Skill Gem",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemPortal"
+  },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "2",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "3",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "4",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "5",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "6",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "7",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "8",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "9",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "10",
       "Requires Level": "10",
-      "Str": "0",
-      "Int": "0",
-      "Dex": "0",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     }
   ],
-  "description": "",
-  "stats": [],
+  "description": "Creates a portal to the current area's town.",
+  "stats": [
+    "Damage you deal to yourself does not interrupt the cast."
+  ],
   "gemDescription": "Creates a portal to the current area's town.",
   "explicitMods": [],
   "modDescriptions": [],
-  "qualityMods": []
+  "qualityMods": [
+    {
+      "text": "(0-60)% increased Cast Speed",
+      "values": []
+    }
+  ]
 }

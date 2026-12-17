@@ -2,92 +2,80 @@
   "name": "Vaal Breach",
   "slug": "Vaal_Breach",
   "metadata": {
-    "Tags": "Spell, Vaal",
+    "Tags": "Spell, Vaal, Legacy",
     "Level": "1",
     "Souls Per Use": "100",
-    "Can Store": "1 Use(s)",
+    "Can Store": "1 use",
     "Soul Gain Prevention": "40 sec",
     "Cast Time": "2.50 sec",
     "Requires Level": "10",
-    "Info 8": "Corrupted",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted; Can drop from Breachlords in Flawless Breachstones or rarely from Breach rewards. This item is drop disabled in Keepers league .",
-    "Drop level": "10",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Item class": "Skill Gem",
+    "Acquisition": "Temporarily disabled since 3.28, including existing copies.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemVaalPortal"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "2",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "3",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "4",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "5",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "6",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "7",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "8",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "9",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     },
     {
       "Level": "10",
       "Requires Level": "10",
-      "Base Damage": "100%, 100%",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "This skill is temporarily disabled and cannot be used.",
   "stats": [
     "Monsters from the Breach do not grant Experience or drop Items"
   ],
-  "gemDescription": "Creates a breach, making you vulnerable to its powerful inhabitants.",
+  "gemDescription": "This skill is temporarily disabled and cannot be used.",
   "explicitMods": [],
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "(3-60)% increased Cast Speed",
+      "text": "(0-60)% increased Cast Speed",
       "values": []
     }
   ]

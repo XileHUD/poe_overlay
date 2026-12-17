@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../../shared/catalogError";
 // PoE1 Essences module
 import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
 import { bindImageFallback } from "../../utils/imageFallback";
@@ -60,17 +61,18 @@ export async function show(): Promise<void> {
   setCraftingTabActive();
   const panel = ensurePanel();
   panel.style.display='';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Essences...</div>`;
+  panel.innerHTML = `<div class='no-mods'>Loading Essences...</div>`;
   setTimeout(()=>{ panel.scrollTop=0; }, 10);
   try {
     const data = await (window as any).electronAPI.getPoe1Essences();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Essences (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Essences. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Essences: ${e}</div>`;
+    console.error('[PoE1 Essences] Load error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Essences. ${catalogHelp()}</div>`;
   }
 }
 
@@ -88,33 +90,33 @@ export function render(list: EssenceItem[]): void {
     const add = (label: string) => tags.add(label);
     
     // What the essences actually do based on their mods and name patterns
-    if (/life|health/.test(blob)) add('Life');
-    if (/mana/.test(blob)) add('Mana');
-    if (/armour/.test(blob)) add('Armour');
-    if (/evasion/.test(blob)) add('Evasion');
-    if (/energy shield|es/.test(blob)) add('Energy Shield');
-    if (/resistance|resist/.test(blob)) add('Resistance');
-    if (/physical/.test(blob)) add('Physical');
-    if (/fire/.test(blob)) add('Fire');
-    if (/cold/.test(blob)) add('Cold');
-    if (/lightning/.test(blob)) add('Lightning');
-    if (/chaos/.test(blob)) add('Chaos');
-    if (/attack|weapon/.test(blob)) add('Attack');
-    if (/spell|cast/.test(blob)) add('Spell');
-    if (/critical|crit/.test(blob)) add('Critical');
-    if (/damage/.test(blob)) add('Damage');
-    if (/speed|faster|attack speed|cast speed/.test(blob)) add('Speed');
-    if (/accuracy/.test(blob)) add('Accuracy');
-    if (/attribute|strength|dexterity|intelligence/.test(blob)) add('Attributes');
-    if (/minion|summon/.test(blob)) add('Minion');
-    if (/flask/.test(blob)) add('Flask');
-    if (/curse/.test(blob)) add('Curse');
-    if (/area/.test(blob)) add('Area');
-    if (/duration/.test(blob)) add('Duration');
+    if (/\b(?:life|health)\b/.test(blob)) add('Life');
+    if (/\bmana\b/.test(blob)) add('Mana');
+    if (/\barmour\b/.test(blob)) add('Armour');
+    if (/\bevasion\b/.test(blob)) add('Evasion');
+    if (/\b(?:energy shield|es)\b/.test(blob)) add('Energy Shield');
+    if (/\bresist(?:ance|ances)?\b/.test(blob)) add('Resistance');
+    if (/\bphysical\b/.test(blob)) add('Physical');
+    if (/\bfire\b/.test(blob)) add('Fire');
+    if (/\bcold\b/.test(blob)) add('Cold');
+    if (/\blightning\b/.test(blob)) add('Lightning');
+    if (/\bchaos\b/.test(blob)) add('Chaos');
+    if (/\b(?:attacks?|weapons?)\b/.test(blob)) add('Attack');
+    if (/\b(?:spells?|cast(?:ing)?)\b/.test(blob)) add('Spell');
+    if (/\b(?:critical|crit)\b/.test(blob)) add('Critical');
+    if (/\bdamage\b/.test(blob)) add('Damage');
+    if (/\b(?:speed|faster|attack speed|cast speed)\b/.test(blob)) add('Speed');
+    if (/\baccuracy\b/.test(blob)) add('Accuracy');
+    if (/\b(?:attributes?|strength|dexterity|intelligence)\b/.test(blob)) add('Attributes');
+    if (/\b(?:minions?|summon)\b/.test(blob)) add('Minion');
+    if (/\bflasks?\b/.test(blob)) add('Flask');
+    if (/\bcurses?\b/.test(blob)) add('Curse');
+    if (/\barea\b/.test(blob)) add('Area');
+    if (/\bduration\b/.test(blob)) add('Duration');
     
     // Special essence types
-    if (/corruption|delirium|horror|insanity|hysteria/.test(blob)) add('Special');
-    if (/remnant/.test(blob)) add('Remnant');
+    if (/\b(?:corruption|delirium|horror|insanity|hysteria)\b/.test(blob)) add('Special');
+    if (/\bremnant\b/.test(blob)) add('Remnant');
     
     return Array.from(tags);
   };
@@ -239,7 +241,7 @@ export function render(list: EssenceItem[]): void {
   function apply(filter='') {
     if (!wrap) return;
     wrap.innerHTML='';
-    const search = filter.toLowerCase();
+    const search = filter.trim().toLowerCase();
     state.filtered = state.cache.filter(e => {
       const name = (e.name||'').toLowerCase();
       const modMatch = (e.mods||[]).some(m => m.toLowerCase().includes(search));
@@ -266,12 +268,13 @@ export function render(list: EssenceItem[]): void {
       const orig = e.imageLocal ? `poe1/${e.imageLocal}` : '';
       const imgHtml = orig ? `<img class='essence-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${orig}' decoding='async' style='width:26px; height:26px; object-fit:contain;'>` : '';
       
+      const metaLine = [stackSize ? `Stack: ${stackSize}` : '', itemLevel ? `Item Level: ${itemLevel}` : ''].filter(Boolean).join(' • ');
       card.innerHTML = `
         <div style='display:flex; align-items:center; gap:6px;'>
           ${imgHtml}
           <div style='font-weight:600;'>${e.name}</div>
         </div>
-        <div style='font-size:11px; color:var(--text-muted);'>${stackSize ? `Stack: ${stackSize}` : ''}${itemLevel ? ` • Item Level: ${itemLevel}` : ''}</div>
+        ${metaLine ? `<div style='font-size:11px; color:var(--text-muted);'>${metaLine}</div>` : ''}
         <div style='font-size:11px;'>${modsHtml}</div>`;
       wrap.appendChild(card);
     });
@@ -304,11 +307,12 @@ export async function reload(): Promise<void> {
   try {
     const data = await (window as any).electronAPI.getPoe1Essences();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload PoE1 Essences (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Essences. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed: ${e}</div>`;
+    console.error('[PoE1 Essences] Reload error:', e);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Essences. ${catalogHelp()}</div>`;
   }
 }

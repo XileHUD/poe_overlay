@@ -1,0 +1,437 @@
+{
+  "name": "Searing Bond of Detonation",
+  "slug": "Searing_Bond_of_Detonation",
+  "metadata": {
+    "Tags": "Spell, Totem, Fire, AoE, Duration",
+    "Level": "(1-20)",
+    "Cost": "(18-51) Mana",
+    "Cast Time": "1.00 sec",
+    "Requires Level": "12",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Item class": "Skill Gem",
+    "Acquisition": "Transfigured gem from the Divine Font in the Labyrinth.",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemSearingBond"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "12",
+      "Str": "21",
+      "Int": "14",
+      "Mana": "18",
+      "Base Fire DPS": "24.6",
+      "Base radius (m)": "2.3",
+      "Experience": "15249"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "15",
+      "Str": "25",
+      "Int": "17",
+      "Mana": "19",
+      "Base Fire DPS": "33.5",
+      "Base radius (m)": "2.3",
+      "Experience": "41517"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "19",
+      "Str": "30",
+      "Int": "21",
+      "Mana": "20",
+      "Base Fire DPS": "49.5",
+      "Base radius (m)": "2.3",
+      "Experience": "81983"
+    },
+    {
+      "Level": "4",
+      "Requires Level": "23",
+      "Str": "35",
+      "Int": "24",
+      "Mana": "21",
+      "Base Fire DPS": "71.8",
+      "Base radius (m)": "2.4",
+      "Experience": "147968"
+    },
+    {
+      "Level": "5",
+      "Requires Level": "27",
+      "Str": "41",
+      "Int": "28",
+      "Mana": "23",
+      "Base Fire DPS": "102.5",
+      "Base radius (m)": "2.4",
+      "Experience": "250557"
+    },
+    {
+      "Level": "6",
+      "Requires Level": "31",
+      "Str": "46",
+      "Int": "32",
+      "Mana": "25",
+      "Base Fire DPS": "144.7",
+      "Base radius (m)": "2.4",
+      "Experience": "405086"
+    },
+    {
+      "Level": "7",
+      "Requires Level": "35",
+      "Str": "51",
+      "Int": "36",
+      "Mana": "27",
+      "Base Fire DPS": "202.2",
+      "Base radius (m)": "2.4",
+      "Experience": "447718"
+    },
+    {
+      "Level": "8",
+      "Requires Level": "38",
+      "Str": "55",
+      "Int": "38",
+      "Mana": "29",
+      "Base Fire DPS": "258.6",
+      "Base radius (m)": "2.4",
+      "Experience": "615318"
+    },
+    {
+      "Level": "9",
+      "Requires Level": "41",
+      "Str": "59",
+      "Int": "41",
+      "Mana": "31",
+      "Base Fire DPS": "329.4",
+      "Base radius (m)": "2.5",
+      "Experience": "834639"
+    },
+    {
+      "Level": "10",
+      "Requires Level": "44",
+      "Str": "63",
+      "Int": "44",
+      "Mana": "33",
+      "Base Fire DPS": "418.1",
+      "Base radius (m)": "2.5",
+      "Experience": "1570760"
+    },
+    {
+      "Level": "11",
+      "Requires Level": "47",
+      "Str": "67",
+      "Int": "47",
+      "Mana": "35",
+      "Base Fire DPS": "529",
+      "Base radius (m)": "2.5",
+      "Experience": "1633987"
+    },
+    {
+      "Level": "12",
+      "Requires Level": "50",
+      "Str": "71",
+      "Int": "49",
+      "Mana": "37",
+      "Base Fire DPS": "667.5",
+      "Base radius (m)": "2.5",
+      "Experience": "2151030"
+    },
+    {
+      "Level": "13",
+      "Requires Level": "53",
+      "Str": "75",
+      "Int": "52",
+      "Mana": "39",
+      "Base Fire DPS": "840",
+      "Base radius (m)": "2.6",
+      "Experience": "2812189"
+    },
+    {
+      "Level": "14",
+      "Requires Level": "56",
+      "Str": "79",
+      "Int": "55",
+      "Mana": "40",
+      "Base Fire DPS": "1054.9",
+      "Base radius (m)": "2.6",
+      "Experience": "5099360"
+    },
+    {
+      "Level": "15",
+      "Requires Level": "59",
+      "Str": "83",
+      "Int": "58",
+      "Mana": "42",
+      "Base Fire DPS": "1321.8",
+      "Base radius (m)": "2.6",
+      "Experience": "9400731"
+    },
+    {
+      "Level": "16",
+      "Requires Level": "62",
+      "Str": "87",
+      "Int": "60",
+      "Mana": "44",
+      "Base Fire DPS": "1653.3",
+      "Base radius (m)": "2.6",
+      "Experience": "15273366"
+    },
+    {
+      "Level": "17",
+      "Requires Level": "64",
+      "Str": "90",
+      "Int": "62",
+      "Mana": "46",
+      "Base Fire DPS": "1917.3",
+      "Base radius (m)": "2.6",
+      "Experience": "26286582"
+    },
+    {
+      "Level": "18",
+      "Requires Level": "66",
+      "Str": "92",
+      "Int": "64",
+      "Mana": "48",
+      "Base Fire DPS": "2221.9",
+      "Base radius (m)": "2.7",
+      "Experience": "62890590"
+    },
+    {
+      "Level": "19",
+      "Requires Level": "68",
+      "Str": "95",
+      "Int": "66",
+      "Mana": "50",
+      "Base Fire DPS": "2573",
+      "Base radius (m)": "2.7",
+      "Experience": "212046017"
+    },
+    {
+      "Level": "20",
+      "Requires Level": "70",
+      "Str": "98",
+      "Int": "68",
+      "Mana": "51",
+      "Base Fire DPS": "2977.7",
+      "Base radius (m)": "2.7",
+      "Experience": ""
+    },
+    {
+      "Level": "21",
+      "Requires Level": "72",
+      "Str": "100",
+      "Int": "70",
+      "Mana": "53",
+      "Base Fire DPS": "3443.8",
+      "Base radius (m)": "2.7",
+      "Experience": ""
+    },
+    {
+      "Level": "22",
+      "Requires Level": "74",
+      "Str": "103",
+      "Int": "72",
+      "Mana": "53",
+      "Base Fire DPS": "3980.6",
+      "Base radius (m)": "2.7",
+      "Experience": ""
+    },
+    {
+      "Level": "23",
+      "Requires Level": "76",
+      "Str": "106",
+      "Int": "73",
+      "Mana": "54",
+      "Base Fire DPS": "4598.4",
+      "Base radius (m)": "2.8",
+      "Experience": ""
+    },
+    {
+      "Level": "24",
+      "Requires Level": "78",
+      "Str": "108",
+      "Int": "75",
+      "Mana": "56",
+      "Base Fire DPS": "5309.2",
+      "Base radius (m)": "2.8",
+      "Experience": ""
+    },
+    {
+      "Level": "25",
+      "Requires Level": "80",
+      "Str": "111",
+      "Int": "77",
+      "Mana": "58",
+      "Base Fire DPS": "6126.7",
+      "Base radius (m)": "2.8",
+      "Experience": ""
+    },
+    {
+      "Level": "26",
+      "Requires Level": "82",
+      "Str": "113",
+      "Int": "79",
+      "Mana": "59",
+      "Base Fire DPS": "7066.5",
+      "Base radius (m)": "2.8",
+      "Experience": ""
+    },
+    {
+      "Level": "27",
+      "Requires Level": "84",
+      "Str": "116",
+      "Int": "81",
+      "Mana": "59",
+      "Base Fire DPS": "8146.7",
+      "Base radius (m)": "2.8",
+      "Experience": ""
+    },
+    {
+      "Level": "28",
+      "Requires Level": "86",
+      "Str": "119",
+      "Int": "83",
+      "Mana": "61",
+      "Base Fire DPS": "9387.6",
+      "Base radius (m)": "2.9",
+      "Experience": ""
+    },
+    {
+      "Level": "29",
+      "Requires Level": "88",
+      "Str": "121",
+      "Int": "85",
+      "Mana": "62",
+      "Base Fire DPS": "10813",
+      "Base radius (m)": "2.9",
+      "Experience": ""
+    },
+    {
+      "Level": "30",
+      "Requires Level": "90",
+      "Str": "124",
+      "Int": "86",
+      "Mana": "62",
+      "Base Fire DPS": "12449.4",
+      "Base radius (m)": "2.9",
+      "Experience": ""
+    },
+    {
+      "Level": "31",
+      "Requires Level": "91",
+      "Str": "125",
+      "Int": "87",
+      "Mana": "63",
+      "Base Fire DPS": "13356.3",
+      "Base radius (m)": "2.9",
+      "Experience": ""
+    },
+    {
+      "Level": "32",
+      "Requires Level": "92",
+      "Str": "127",
+      "Int": "88",
+      "Mana": "64",
+      "Base Fire DPS": "14327.9",
+      "Base radius (m)": "2.9",
+      "Experience": ""
+    },
+    {
+      "Level": "33",
+      "Requires Level": "93",
+      "Str": "128",
+      "Int": "89",
+      "Mana": "65",
+      "Base Fire DPS": "15368.6",
+      "Base radius (m)": "2.9",
+      "Experience": ""
+    },
+    {
+      "Level": "34",
+      "Requires Level": "94",
+      "Str": "129",
+      "Int": "90",
+      "Mana": "65",
+      "Base Fire DPS": "16483.3",
+      "Base radius (m)": "3",
+      "Experience": ""
+    },
+    {
+      "Level": "35",
+      "Requires Level": "95",
+      "Str": "131",
+      "Int": "91",
+      "Mana": "66",
+      "Base Fire DPS": "17677.3",
+      "Base radius (m)": "3",
+      "Experience": ""
+    },
+    {
+      "Level": "36",
+      "Requires Level": "96",
+      "Str": "132",
+      "Int": "92",
+      "Mana": "67",
+      "Base Fire DPS": "18956",
+      "Base radius (m)": "3",
+      "Experience": ""
+    },
+    {
+      "Level": "37",
+      "Requires Level": "97",
+      "Str": "133",
+      "Int": "93",
+      "Mana": "67",
+      "Base Fire DPS": "20325.4",
+      "Base radius (m)": "3",
+      "Experience": ""
+    },
+    {
+      "Level": "38",
+      "Requires Level": "98",
+      "Str": "135",
+      "Int": "94",
+      "Mana": "68",
+      "Base Fire DPS": "21791.8",
+      "Base radius (m)": "3",
+      "Experience": ""
+    },
+    {
+      "Level": "39",
+      "Requires Level": "99",
+      "Str": "136",
+      "Int": "95",
+      "Mana": "69",
+      "Base Fire DPS": "23362",
+      "Base radius (m)": "3",
+      "Experience": ""
+    },
+    {
+      "Level": "40",
+      "Requires Level": "100",
+      "Str": "137",
+      "Int": "96",
+      "Mana": "70",
+      "Base Fire DPS": "25043.2",
+      "Base radius (m)": "3",
+      "Experience": ""
+    }
+  ],
+  "description": "Summons a totem that casts a beam of fire at you and each other totem you control, dealing burning damage to enemies caught in the beam. Enemies near either end of a beam also suffer burning damage. Reaching maximum active totem count will cause all totems from this skill to detonate, applying the same burning damage for a duration.",
+  "stats": [
+    "+1 to maximum number of Summoned Totems per maximum Power Charge",
+    "Totem lasts 8 seconds",
+    "Deals (24.6-2977.7) Base Fire Damage per second",
+    "Base duration is 4.00 seconds",
+    "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
+    "Summons a Totem which uses this Skill",
+    "Base radius is (2.3-2.7) metres",
+    "Burning Damage applied by Detonation deals 30% more Damage per Totem Detonated"
+  ],
+  "gemDescription": "Summons a totem that casts a beam of fire at you and each other totem you control, dealing burning damage to enemies caught in the beam. Enemies near either end of a beam also suffer burning damage. Reaching maximum active totem count will cause all totems from this skill to detonate, applying the same burning damage for a duration.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": [
+    {
+      "text": "Burning Damage applied by Detonation deals +(0-10)% more Damage per Totem Detonated",
+      "values": []
+    }
+  ]
+}

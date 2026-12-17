@@ -1,5 +1,303 @@
 {
   "slug": "Ascendancy_Notables_Scion",
   "character": "Scion",
-  "notables": []
+  "notables": [
+    {
+      "name": "Marauder Ascendancy",
+      "slug": "Marauder_Ascendancy",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Choose one of the following",
+        "Berserker - 5% increased Damage taken. 15% more Damage. 2% of Attack Damage Leeched as Life and Mana if you've Killed Recently. Cannot be Stunned while you have at least 25 Rage. Inherent Rage Loss starts 1 second later",
+        "Chieftain - 20% chance to Cover Rare or Unique Enemies in Ash for 10 Seconds on Hit. Unaffected by Ignite. 20% increased Warcry Buff Effect. 10% increased Strength",
+        "Juggernaut - +1000 to Accuracy Rating. Cannot be Chilled. Cannot be Stunned. 5% increased Damage per Endurance Charge. Gain 1 Endurance Charge every second if you've been Hit Recently"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/ascendant_choice.webp"
+    },
+    {
+      "name": "Path of the Marauder",
+      "slug": "Path_of_the_Marauder",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Can Allocate Passives from the Marauder's starting point",
+        "Grants 2 Passive Skill Points"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/path_of_the_marauder.webp"
+    },
+    {
+      "name": "Ranger Ascendancy",
+      "slug": "Ranger_Ascendancy",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Choose one of the following",
+        "Deadeye - 25% increased Effect of your Marks. Gain a Frenzy Charge every 3 seconds while Moving. Skills fire an additional Projectile. You and nearby Allies have Tailwind",
+        "Pathfinder - 10% increased Movement Speed during any Flask Effect. 10% increased Attack Speed during any Flask Effect. Removes Bleeding when you use a Flask. Flasks gain 3 Charges every 3 seconds. 25% chance for Flasks you use to not consume Charges",
+        "Warden - +20% chance to Suppress Spell Damage. Attack Damage Penetrates 8% of Enemy Elemental Resistances. You can have an additional Tincture active"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/ascendant_choice.webp"
+    },
+    {
+      "name": "Path of the Ranger",
+      "slug": "Path_of_the_Ranger",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Can Allocate Passives from the Ranger's starting point",
+        "Grants 2 Passive Skill Points"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/path_of_the_ranger.webp"
+    },
+    {
+      "name": "Witch Ascendancy",
+      "slug": "Witch_Ascendancy",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Choose one of the following",
+        "Elementalist - Shocks from your Hits always increase Damage taken by at least 10%. Cannot take Reflected Elemental Damage. Exposure you inflict applies an extra -20% to the affected Resistance. +1 to maximum number of Summoned Golems",
+        "Necromancer - Your Offering Skills also affect you. Your Offerings have 50% reduced Effect on you. Minions deal 30% increased Damage. Auras from your Skills grant 2% increased Attack and Cast Speed to you and Allies. If you've Consumed a corpse Recently, you and your Minions have 30% increased Area of Effect",
+        "Occultist - You can apply an additional Curse. 10% increased Effect of your Curses. Regenerate 1.5% of Energy Shield per second. Cannot Be Stunned while you have Energy Shield"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/ascendant_choice.webp"
+    },
+    {
+      "name": "Path of the Witch",
+      "slug": "Path_of_the_Witch",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Can Allocate Passives from the Witch's starting point",
+        "Grants 2 Passive Skill Points"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/path_of_the_witch.webp"
+    },
+    {
+      "name": "Duelist Ascendancy",
+      "slug": "Duelist_Ascendancy",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Choose one of the following",
+        "Champion - Melee Hits have 50% chance to Fortify. Taunt on Hit. 15% increased effect of Non-Curse Auras from your Skills. Your Hits permanently Intimidate Enemies that are on Full Life. Enemies Taunted by you take 10% increased Damage",
+        "Gladiator - 25% chance to Aggravate Bleeding on targets you Hit with Attacks. Gain 50% Chance to Block from Equipped Shield instead of the Shield's value. Inherent Bonuses from Dual Wielding are doubled. Deal 1% more Damage with Hits and Ailments to Rare and Unique Enemies for every 2 seconds they've ever been in your Presence, up to a maximum of 50%",
+        "Slayer - Culling Strike. Life Leech effects are not removed when Unreserved Life is Filled. 30% increased Area of Effect if you've Killed Recently. Cannot take Reflected Physical Damage"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/ascendant_choice.webp"
+    },
+    {
+      "name": "Path of the Duelist",
+      "slug": "Path_of_the_Duelist",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Can Allocate Passives from the Duelist's starting point",
+        "Grants 2 Passive Skill Points"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/path_of_the_duelist.webp"
+    },
+    {
+      "name": "Templar Ascendancy",
+      "slug": "Templar_Ascendancy",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Choose one of the following",
+        "Guardian - 25% increased Reservation Efficiency of Skills. Every 4 seconds, Regenerate 50% of Life over one second. If you've Attacked Recently, you and Allies within 6 metres have +10% Chance to Block Attack Damage. If you've Cast a Spell Recently, you and Allies within 6 metres have +10% Chance to Block Spell Damage",
+        "Hierophant - 25% increased maximum Mana. +1 to maximum number of Summoned Totems. 8% of Damage is taken from Mana before Life. Arcane Surge also grants 10% more Spell Damage to you. Gain Arcane Surge when you or your Totems Hit an Enemy with a Spell",
+        "Inquisitor - Damage Penetrates 8% of Enemy Elemental Resistances. 10% chance to create Consecrated Ground when you Hit a Rare or Unique Enemy, lasting 8 seconds. Effects of Consecrated Ground you create Linger for 4 seconds. Nearby Enemies take 10% increased Elemental Damage"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/ascendant_choice.webp"
+    },
+    {
+      "name": "Path of the Templar",
+      "slug": "Path_of_the_Templar",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Can Allocate Passives from the Templar's starting point",
+        "Grants 2 Passive Skill Points"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/path_of_the_templar.webp"
+    },
+    {
+      "name": "Shadow Ascendancy",
+      "slug": "Shadow_Ascendancy",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Choose one of the following",
+        "Assassin - +0.75% to Critical Strike Chance. 10% chance to gain a Power Charge on Critical Strike. 10% chance to gain Elusive on Critical Strike. Damage cannot be Reflected",
+        "Saboteur - 30% increased Area of Effect. 15% increased Cooldown Recovery Rate. Hits have 20% chance to deal 50% more Area Damage. 25% chance to Blind Enemies on Hit",
+        "Trickster - Prevent +6% of Suppressed Spell Damage while on Full Energy Shield. 2% more Damage for each different type of Mastery you have Allocated. 2% of Damage Leeched as Energy Shield. Nearby Enemy Monsters' Action Speed is at most 90% of base value"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/ascendant_choice.webp"
+    },
+    {
+      "name": "Path of the Shadow",
+      "slug": "Path_of_the_Shadow",
+      "ascendancy": "Ascendant",
+      "mods": [
+        "Can Allocate Passives from the Shadow's starting point",
+        "Grants 2 Passive Skill Points"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/path_of_the_shadow.webp"
+    },
+    {
+      "name": "Armour Display",
+      "slug": "Armour_Display",
+      "ascendancy": "Reliquarian",
+      "mods": [
+        "Choose one of the following",
+        "Crown of the Inward Eye - 20% increased maximum Life, Mana and Global Energy Shield. Transfiguration of Soul. Transfiguration of Body. Transfiguration of Mind",
+        "Death's Door - 25% increased Movement Speed. Bleeding cannot be inflicted on you. +1 to Maximum Endurance Charges",
+        "Shadowstitch - 10% increased Maximum Life for each Corrupted Item Equipped. 15% increased Maximum Energy Shield for each Corrupted Item Equipped. -2% to all Resistances for each Corrupted Item Equipped",
+        "The Brass Dome - +5% to all maximum Elemental Resistances. Strength provides no bonus to Maximum Life. Take no Extra Damage from Critical Strikes",
+        "The Scales of Justice - 4 to 8 added Fire Damage per 100 of Maximum Life or Maximum Mana, whichever is lower. Unaffected by Ignite or Shock if Maximum Life and Maximum Mana are within 500"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/reliquarian_display.webp"
+    },
+    {
+      "name": "Martial Weapon Display",
+      "slug": "Martial_Weapon_Display",
+      "ascendancy": "Reliquarian",
+      "mods": [
+        "Choose one of the following",
+        "Essentia Sanguis - Energy Shield Leech Effects from Attacks are not removed at Full Energy Shield. Maximum Recovery per Energy Shield Leech is Doubled. Leech Energy Shield instead of Life. Maximum total Energy Shield Recovery per second from Leech is doubled. Cannot Recharge Energy Shield",
+        "Rigwald's Quills - Projectiles from Attacks Fork. Projectiles from Attacks can Fork 1 additional time",
+        "Starcaller - Grants Level 20 Starfall. Trigger Level 20 Starfall on Melee Critical Strike. Gain 25% of Weapon Physical Damage as Extra Damage of a random Element",
+        "The Living Blade - Cannot be Poisoned. You can have 2 additional Tinctures active. 10% chance to remove 1 Mana Burn on Kill",
+        "The Monastery Bell - Count as Blocking Attack Damage from the first target Hit with each Shield Attack",
+        "Tidebreaker - Gain an Endurance Charge when you Stun an Enemy with a Melee Hit. 6% increased Damage per Endurance Charge. 50% chance to gain a Brine Charge instead of an Endurance Charge"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/reliquarian_display.webp"
+    },
+    {
+      "name": "Caster Weapon Display",
+      "slug": "Caster_Weapon_Display",
+      "ascendancy": "Reliquarian",
+      "mods": [
+        "Choose one of the following",
+        "Festering Resentment - Triggered Spells Poison on Hit. All Damage with Triggered Spells can Poison",
+        "Foulborn Tremor Rod - Mines can be Detonated an additional time. 50% increased Effect of Auras from Mines",
+        "Shade of Solaris - Critical Strikes deal no Damage. 200% increased Spell Damage if you've dealt a Critical Strike in the past 8 seconds",
+        "The Crustacean's Call - Totems have 100% increased Movement Speed. +1 to maximum number of Summoned Totems. Skills Supported by Spell Totem are Crab Totems",
+        "The Draugur's Lantern - Draugurflames burn enemies around you for 8 seconds after you Ignite a target",
+        "United in Dream - Grants Level 25 Envy. Minions have 60% chance to Poison Enemies on Hit"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/reliquarian_display.webp"
+    },
+    {
+      "name": "Jewellery Display",
+      "slug": "Jewellery_Display",
+      "ascendancy": "Reliquarian",
+      "mods": [
+        "Choose one of the following",
+        "Blackflame - Enemies Ignited by you take Chaos Damage instead of Fire Damage from Ignite. Withered does not expire on Enemies Ignited by you",
+        "Box of Jewels - Modifiers to Chance to Avoid being Shocked apply to all Elemental Ailments. Modifiers to Ignite Duration on you apply to all Elemental Ailments. When you Kill an Enemy Cursed with a Non-Aura Hex, become Immune to Curses for remaining Hex Duration",
+        "Choir of the Storm - Grants Level 30 Lightning Bolt. Trigger Level 30 Lightning Bolt when you deal a Critical Strike. Critical Strike Chance is increased by Overcapped Lightning Resistance",
+        "Natural Hierarchy - Gain 5% of Physical Damage as Extra Lightning Damage. Gain 10% of Lightning Damage as Extra Cold Damage. Gain 15% of Cold Damage as Extra Fire Damage. Gain 20% of Fire Damage as Extra Chaos Damage",
+        "Praxis - Regenerate 12 Mana per second. -8 to Total Mana Cost of Skills. 16% of Damage taken Recouped as Mana. 50% increased Mana Cost Efficiency",
+        "The Arkhon's Tools - Summon Skitterbots also summons a Scorching Skitterbot. 100% increased Effect of Non-Damaging Ailments inflicted by Summoned Skitterbots"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/reliquarian_display.webp"
+    },
+    {
+      "name": "Noble Blood",
+      "slug": "Noble_Blood",
+      "ascendancy": "Luminary",
+      "mods": [
+        "You can hire a Mercenary permanently",
+        "(While you have this passive allocated, you will have the option to permanently hire Mercenaries found in the wild. Permanently hired Mercenaries and their Minions deal less Damage than temporarily hired Mercenaries, but you can change what gear they have equipped. Passives that affect your Mercenary do not affect temporarily hired Mercenaries. Permanently hired Mercenaries will only follow Luminaries with this passive allocated)"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/noble_blood.webp"
+    },
+    {
+      "name": "Golden Glory",
+      "slug": "Golden_Glory",
+      "ascendancy": "Luminary",
+      "mods": [
+        "Increases and Reductions to Light Radius also apply to Effect of your Link Skill Buffs on your Mercenary at 50% of their value"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/golden_glory.webp"
+    },
+    {
+      "name": "Oath of Fealty",
+      "slug": "Oath_of_Fealty",
+      "ascendancy": "Luminary",
+      "mods": [
+        "50% less Cost of Link Skills",
+        "Link Skills have infinite Attachment Duration",
+        "If your Linked Mercenary dies, the Link owner does not also die"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/oath_of_fealty.webp"
+    },
+    {
+      "name": "Loyal Bodyguard",
+      "slug": "Loyal_Bodyguard",
+      "ascendancy": "Luminary",
+      "mods": [
+        "If your Mercenary's Life is higher than your own, 20% of Damage from Hits is taken from your Mercenary's Life before you",
+        "If your Mercenary's Life is lower than your own, 40% of Damage they take is Recouped as Life",
+        "(Only Damage from Hits can be Recouped, over 4 seconds following the Hit)"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/loyal_bodyguard.webp"
+    },
+    {
+      "name": "Bestowed Knighthood",
+      "slug": "Bestowed_Knighthood",
+      "ascendancy": "Luminary",
+      "mods": [
+        "Your Mercenary Taunts on Hit",
+        "Your Mercenary has 50% increased effect of Non-Curse Auras from Skills",
+        "(Enemies you Taunt can only target you, and deal 10% less damage to anyone else. Taunt lasts for 3 seconds)"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/bestowed_knighthood.webp"
+    },
+    {
+      "name": "Legendary Arms",
+      "slug": "Legendary_Arms",
+      "ascendancy": "Luminary",
+      "mods": [
+        "Your Mercenary can equip Unique Weapons, Shields and Quivers",
+        "Your Mercenary and their Minions deal 8% more Damage for each Unique item they have equipped"
+      ],
+      "properties": {},
+      "character": "Scion",
+      "imageLocal": "ascendancy-notables/scion/legendary_arms.webp"
+    }
+  ]
 }

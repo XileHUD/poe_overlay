@@ -1,5 +1,6 @@
+import { catalogHelp } from "../../../shared/catalogError";
 // PoE1 Tattoos module
-import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
+import { applyFilterChipChrome, type ChipChrome, escapeHtml } from "../../../utils";
 import { bindImageFallback } from "../../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../../../crafting/utils/imagePlaceholder";
 import { resolveLocalImage } from "../../../crafting/utils/localImage";
@@ -68,12 +69,12 @@ export async function show(): Promise<void> {
   try {
     const data = await (window as any).electronAPI.getPoe1Tattoos?.();
     if (!data || data.error) { 
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Tattoos (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Tattoos. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     render(data.items || []);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Tattoos: ${e}</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Tattoos. ${catalogHelp(e)}</div>`;
   }
 }
 
@@ -315,8 +316,8 @@ export function render(list: Tattoo[]): void {
         ${imgHtml}
         <div style='flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;'>
           <div style='font-weight:600; font-size:13px;'>${item.name||''}</div>
-          ${stackSize ? `<div style='font-size:11px; color:var(--text-secondary);'>${stackSize}</div>` : ''}
-          ${limitedTo ? `<div style='font-size:11px; color:var(--accent-blue);'>${limitedTo}</div>` : ''}
+          ${stackSize ? `<div style='font-size:11px; color:var(--text-secondary);'>Stack Size: ${stackSize}</div>` : ''}
+          ${limitedTo ? `<div style='font-size:11px; color:var(--accent-blue);'>Limited to: ${limitedTo}</div>` : ''}
           ${mods ? mods : ''}
           ${tagsHtml ? `<div style='margin-top:4px;'>${tagsHtml}</div>` : ''}
         </div>`;

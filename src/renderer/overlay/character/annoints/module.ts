@@ -1,4 +1,5 @@
-import { applyFilterChipChrome, type ChipChrome, sanitizeCraftingHtml } from "../../utils";
+import { catalogHelp } from "../../shared/catalogError";
+import { applyFilterChipChrome, type ChipChrome, escapeHtml, sanitizeCraftingHtml } from "../../utils";
 import { bindImageFallback } from "../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../../crafting/utils/imagePlaceholder";
 import { prepareCharacterPanel } from "../utils";
@@ -260,7 +261,7 @@ export async function show(): Promise<void> {
     console.log('[Annoints] Render complete');
   } catch (err) {
     console.error('[Annoints] Error:', err);
-    panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Annoints (${(err as Error).message})</div>`;
+    panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Anoints. ${catalogHelp(err)}</div>`;
   }
 }
 
@@ -288,12 +289,12 @@ function render(panel: HTMLElement): void {
 
   const countEl = document.createElement("span");
   countEl.id = "annointsCount";
-  countEl.textContent = `Annoints (${state.data.length})`;
+  countEl.textContent = `Anoints (${state.data.length})`;
 
   const searchInput = document.createElement("input");
   searchInput.id = "annointsSearch";
   searchInput.type = "text";
-  searchInput.placeholder = "Search annoints...";
+  searchInput.placeholder = "Search anoints...";
   searchInput.style.flex = "1 1 240px";
   searchInput.style.minWidth = "200px";
   searchInput.style.padding = "3px 8px";
@@ -382,7 +383,7 @@ export function applyFilter(): void {
   });
   const countEl = state.panelEl?.querySelector<HTMLSpanElement>("#annointsCount");
   const total = state.data.length;
-  const label = !query && !tags.length ? `Annoints (${total})` : `Annoints (${shown} / ${total})`;
+  const label = !query && !tags.length ? `Anoints (${total})` : `Anoints (${shown} / ${total})`;
   if (countEl) {
     countEl.textContent = label;
   }
@@ -408,6 +409,6 @@ export async function reload(): Promise<void> {
     render(panel);
     applyFilter();
   } catch (err) {
-    panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Reload failed (${(err as Error).message})</div>`;
+    panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Reload failed. ${catalogHelp(err)}</div>`;
   }
 }

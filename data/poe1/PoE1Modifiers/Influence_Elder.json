@@ -564,21 +564,21 @@
       {
         "tier_name": "The Elder's",
         "tier_level": 68,
-        "text_plain": "68 Adds (22–31) to (46–53) Physical Damage to Spells",
+        "text_plain": "68 Adds (39–54) to (81–93) Physical Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       },
       {
         "tier_name": "The Elder's",
         "tier_level": 75,
-        "text_plain": "75 Adds (28–37) to (55–64) Physical Damage to Spells",
+        "text_plain": "75 Adds (49–65) to (96–112) Physical Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       },
       {
         "tier_name": "The Elder's",
         "tier_level": 84,
-        "text_plain": "84 Adds (32–44) to (66–76) Physical Damage to Spells",
+        "text_plain": "84 Adds (56–77) to (116–133) Physical Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       }
@@ -609,21 +609,21 @@
       {
         "tier_name": "The Elder's",
         "tier_level": 68,
-        "text_plain": "68 Adds (22–31) to (46–53) Chaos Damage to Spells",
+        "text_plain": "68 Adds (39–54) to (81–93) Chaos Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       },
       {
         "tier_name": "The Elder's",
         "tier_level": 75,
-        "text_plain": "75 Adds (28–37) to (55–64) Chaos Damage to Spells",
+        "text_plain": "75 Adds (49–65) to (96–112) Chaos Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       },
       {
         "tier_name": "The Elder's",
         "tier_level": 85,
-        "text_plain": "85 Adds (32–44) to (66–76) Chaos Damage to Spells",
+        "text_plain": "85 Adds (56–77) to (116–133) Chaos Damage to Spells",
         "weight": 1000,
         "weight_pct": 9.259
       }
@@ -667,6 +667,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -794,6 +795,7 @@
       "Amulets",
       "Bone_Spirit_Shield",
       "Quivers",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1208,6 +1210,7 @@
     "sourceCategories": [
       "Belts",
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1322,6 +1325,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1616,7 +1620,7 @@
     "category": "Body_Armours_dex",
     "domain": "elder",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Physical Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Physical Damage",
     "tier": 2,
     "ilvl": 68,
     "weight": 200,
@@ -1628,14 +1632,14 @@
       {
         "tier_name": "The Elder's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "68 You and your Minions prevent +100% of Reflected Physical Damage",
         "weight": 200,
         "weight_pct": 9.091
       },
       {
         "tier_name": "Elevated Elder's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Physical Damage takenYou and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Physical Damage(3–5)% reduced Physical Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2066,7 +2070,7 @@
     "category": "Bone_Spirit_Shield",
     "domain": "elder",
     "side": "suffix",
-    "text_plain": "#% Chance to Block Attack Damage if there are at least # nearby Enemies",
+    "text_plain": "#% Chance to Block Attack Damage if there are at least # Enemies within 6 metres",
     "tier": 2,
     "ilvl": 75,
     "weight": 1600,
@@ -2076,20 +2080,21 @@
       {
         "tier_name": "of the Elder",
         "tier_level": 68,
-        "text_plain": "68 +(2–3)% Chance to Block Attack Damage if there are at least 5 nearby Enemies",
+        "text_plain": "68 +(2–3)% Chance to Block Attack Damage if there are at least 5 Enemies within 6 metres",
         "weight": 800,
         "weight_pct": 33.333
       },
       {
         "tier_name": "of the Elder",
         "tier_level": 75,
-        "text_plain": "75 +(4–5)% Chance to Block Attack Damage if there are at least 5 nearby Enemies",
+        "text_plain": "75 +(4–5)% Chance to Block Attack Damage if there are at least 5 Enemies within 6 metres",
         "weight": 800,
         "weight_pct": 33.333
       }
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -2563,6 +2568,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3924,6 +3930,42 @@
     ]
   },
   {
+    "category": "Staves",
+    "domain": "elder",
+    "side": "suffix",
+    "text_plain": "# metres to Weapon Range",
+    "tier": 2,
+    "ilvl": 85,
+    "weight": 2000,
+    "weight_pct": 10.526,
+    "tags": [
+      "attack"
+    ],
+    "tiers": [
+      {
+        "tier_name": "of the Elder",
+        "tier_level": 75,
+        "text_plain": "75 +0.1 metres to Weapon Range",
+        "weight": 1000,
+        "weight_pct": 5.263
+      },
+      {
+        "tier_name": "of the Elder",
+        "tier_level": 85,
+        "text_plain": "85 +0.2 metres to Weapon Range",
+        "weight": 1000,
+        "weight_pct": 5.263
+      }
+    ],
+    "sourceCategories": [
+      "Staves",
+      "Two_Hand_Axes",
+      "Two_Hand_Maces",
+      "Two_Hand_Swords",
+      "Warstaves"
+    ]
+  },
+  {
     "category": "Amulets",
     "domain": "elder",
     "side": "suffix",
@@ -4057,42 +4099,6 @@
     ],
     "sourceCategories": [
       "Belts"
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "elder",
-    "side": "suffix",
-    "text_plain": "# metres to Weapon Range",
-    "tier": 2,
-    "ilvl": 85,
-    "weight": 2000,
-    "weight_pct": 10,
-    "tags": [
-      "attack"
-    ],
-    "tiers": [
-      {
-        "tier_name": "of the Elder",
-        "tier_level": 75,
-        "text_plain": "75 +0.1 metres to Weapon Range",
-        "weight": 1000,
-        "weight_pct": 5
-      },
-      {
-        "tier_name": "of the Elder",
-        "tier_level": 85,
-        "text_plain": "85 +0.2 metres to Weapon Range",
-        "weight": 1000,
-        "weight_pct": 5
-      }
-    ],
-    "sourceCategories": [
-      "Staves",
-      "Two_Hand_Axes",
-      "Two_Hand_Maces",
-      "Two_Hand_Swords",
-      "Warstaves"
     ]
   },
   {
@@ -4387,7 +4393,7 @@
     "tier": 2,
     "ilvl": 75,
     "weight": 1500,
-    "weight_pct": 7.5,
+    "weight_pct": 7.895,
     "tags": [
       "caster",
       "speed"
@@ -4398,14 +4404,14 @@
         "tier_level": 68,
         "text_plain": "68 (15–17)% increased Cast Speed(15–25)% chance to Ignore Stuns while Casting",
         "weight": 1000,
-        "weight_pct": 5
+        "weight_pct": 5.263
       },
       {
         "tier_name": "of the Elder",
         "tier_level": 75,
         "text_plain": "75 (18–20)% increased Cast Speed(26–35)% chance to Ignore Stuns while Casting",
         "weight": 500,
-        "weight_pct": 2.5
+        "weight_pct": 2.632
       }
     ],
     "sourceCategories": [
@@ -4745,10 +4751,34 @@
     ]
   },
   {
+    "category": "Staves",
+    "domain": "elder",
+    "side": "suffix",
+    "text_plain": "+5% Chance to Block Attack Damage25% chance to gain a Power Charge when you Block",
+    "tier": 1,
+    "ilvl": 68,
+    "weight": 1000,
+    "weight_pct": 5.263,
+    "tags": [],
+    "tiers": [
+      {
+        "tier_name": "of the Elder",
+        "tier_level": 68,
+        "text_plain": "68 +5% Chance to Block Attack Damage25% chance to gain a Power Charge when you Block",
+        "weight": 1000,
+        "weight_pct": 5.263
+      }
+    ],
+    "sourceCategories": [
+      "Staves",
+      "Warstaves"
+    ]
+  },
+  {
     "category": "Helmets_dex",
     "domain": "elder",
     "side": "suffix",
-    "text_plain": "Nearby Enemies take #% increased Physical Damage",
+    "text_plain": "Enemies within 6 metres take #% increased Physical Damage",
     "tier": 2,
     "ilvl": 85,
     "weight": 400,
@@ -4761,14 +4791,14 @@
       {
         "tier_name": "of the Elder",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies take 9% increased Physical Damage",
+        "text_plain": "85 Enemies within 6 metres take 9% increased Physical Damage",
         "weight": 400,
         "weight_pct": 5
       },
       {
         "tier_name": "of the Elevated Elder",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies take 12% increased Physical Damage",
+        "text_plain": "95 Enemies within 6 metres take 12% increased Physical Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -4781,54 +4811,6 @@
       "Helmets_str_dex",
       "Helmets_str_int",
       "Runic_Crown"
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "elder",
-    "side": "suffix",
-    "text_plain": "+5% Chance to Block Attack Damage while wielding a Staff25% chance to gain a Power Charge when you Block",
-    "tier": 1,
-    "ilvl": 68,
-    "weight": 1000,
-    "weight_pct": 5,
-    "tags": [],
-    "tiers": [
-      {
-        "tier_name": "of the Elder",
-        "tier_level": 68,
-        "text_plain": "68 +5% Chance to Block Attack Damage while wielding a Staff25% chance to gain a Power Charge when you Block",
-        "weight": 1000,
-        "weight_pct": 5
-      }
-    ],
-    "sourceCategories": [
-      "Staves",
-      "Warstaves"
-    ]
-  },
-  {
-    "category": "Staves",
-    "domain": "elder",
-    "side": "suffix",
-    "text_plain": "+5% Chance to Block Attack Damage while wielding a Staff(8–12)% Chance to Block Spell Damage",
-    "tier": 1,
-    "ilvl": 68,
-    "weight": 1000,
-    "weight_pct": 5,
-    "tags": [],
-    "tiers": [
-      {
-        "tier_name": "of the Elder",
-        "tier_level": 68,
-        "text_plain": "68 +5% Chance to Block Attack Damage while wielding a Staff(8–12)% Chance to Block Spell Damage",
-        "weight": 1000,
-        "weight_pct": 5
-      }
-    ],
-    "sourceCategories": [
-      "Staves",
-      "Warstaves"
     ]
   },
   {

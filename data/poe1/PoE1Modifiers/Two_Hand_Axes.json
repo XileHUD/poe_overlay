@@ -1366,21 +1366,21 @@
       {
         "tier_name": "of Radiance",
         "tier_level": 30,
-        "text_plain": "30 (16–20)% increased Global Accuracy Rating15% increased Light Radius",
+        "text_plain": "30 (16–20)% increased Global Accuracy Rating(10–15)% increased Light Radius",
         "weight": 500,
         "weight_pct": 0.81
       },
       {
         "tier_name": "of Shining",
         "tier_level": 8,
-        "text_plain": "8 (9–11)% increased Global Accuracy Rating5% increased Light Radius",
+        "text_plain": "8 (9–11)% increased Global Accuracy Rating(16–20)% increased Light Radius",
         "weight": 500,
         "weight_pct": 0.81
       },
       {
         "tier_name": "of Light",
         "tier_level": 15,
-        "text_plain": "15 (12–15)% increased Global Accuracy Rating10% increased Light Radius",
+        "text_plain": "15 (12–15)% increased Global Accuracy Rating(21–30)% increased Light Radius",
         "weight": 500,
         "weight_pct": 0.81
       }
@@ -3519,28 +3519,28 @@
       {
         "tier_name": "Warlord's",
         "tier_level": 68,
-        "text_plain": "68 (100–109)% increased Physical Damage over Time",
+        "text_plain": "68 (105–122)% increased Physical Damage over Time",
         "weight": 400,
         "weight_pct": 6.299
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 71,
-        "text_plain": "71 (110–119)% increased Physical Damage over Time",
+        "text_plain": "71 (123–139)% increased Physical Damage over Time",
         "weight": 300,
         "weight_pct": 4.724
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 75,
-        "text_plain": "75 (120–129)% increased Physical Damage over Time",
+        "text_plain": "75 (140–157)% increased Physical Damage over Time",
         "weight": 200,
         "weight_pct": 3.15
       },
       {
         "tier_name": "Warlord's",
         "tier_level": 78,
-        "text_plain": "78 (130–134)% increased Physical Damage over Time",
+        "text_plain": "78 (158–165)% increased Physical Damage over Time",
         "weight": 100,
         "weight_pct": 1.575
       }
@@ -4599,42 +4599,42 @@
       {
         "tier_name": "Chosen",
         "tier_level": 60,
-        "text_plain": "60 (100–109)% increased Fire Damage(35–40)% chance to Ignite",
+        "text_plain": "60 (123–138)% increased Fire Damage(35–40)% chance to Ignite",
         "weight": 100,
         "weight_pct": 1.429
       },
       {
         "tier_name": "Chosen",
         "tier_level": 60,
-        "text_plain": "60 (100–109)% increased Cold Damage(35–40)% chance to Freeze",
+        "text_plain": "60 (123–138)% increased Cold Damage(35–40)% chance to Freeze",
         "weight": 100,
         "weight_pct": 1.429
       },
       {
         "tier_name": "Chosen",
         "tier_level": 60,
-        "text_plain": "60 (100–109)% increased Lightning Damage(35–40)% chance to Shock",
+        "text_plain": "60 (123–138)% increased Lightning Damage(35–40)% chance to Shock",
         "weight": 100,
         "weight_pct": 1.429
       },
       {
         "tier_name": "Chosen",
         "tier_level": 60,
-        "text_plain": "60 (90–99)% increased Chaos DamageChaos Skills have (26–30)% increased Skill Effect Duration",
+        "text_plain": "60 (105–120)% increased Chaos DamageChaos Skills have (26–30)% increased Skill Effect Duration",
         "weight": 100,
         "weight_pct": 1.429
       },
       {
         "tier_name": "Chosen",
         "tier_level": 60,
-        "text_plain": "60 (100–109)% increased Spell Damage(36–40)% increased Mana Regeneration Rate",
+        "text_plain": "60 (123–138)% increased Spell Damage(36–40)% increased Mana Regeneration Rate",
         "weight": 100,
         "weight_pct": 1.429
       },
       {
         "tier_name": "Chosen",
         "tier_level": 60,
-        "text_plain": "60 (90–99)% increased Spell DamageGain (9–10)% of Non-Chaos Damage as extra Chaos Damage",
+        "text_plain": "60 (105–120)% increased Spell DamageGain (9–10)% of Non-Chaos Damage as extra Chaos Damage",
         "weight": 100,
         "weight_pct": 1.429
       },
@@ -4782,7 +4782,7 @@
     "category": "Two_Hand_Axes",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "+(54–60)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+    "text_plain": "+(54–60)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
@@ -4796,7 +4796,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 +(54–60)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 +(54–60)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 1000,
         "weight_pct": 7.813
       }
@@ -4806,7 +4806,7 @@
     "category": "Two_Hand_Axes",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "(27–30)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+    "text_plain": "(27–30)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
@@ -4820,7 +4820,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 (27–30)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 (27–30)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 1000,
         "weight_pct": 7.813
       }
@@ -5146,112 +5146,112 @@
       {
         "tier_name": "Upgraded",
         "tier_level": 20,
-        "text_plain": "20 (37–51)% increased Spell Damage",
+        "text_plain": "20 (44–60)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 40,
-        "text_plain": "40 (52–66)% increased Spell Damage",
+        "text_plain": "40 (61–78)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 60,
-        "text_plain": "60 (67–81)% increased Spell Damage",
+        "text_plain": "60 (79–95)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 80,
-        "text_plain": "80 (82–99)% increased Spell Damage",
+        "text_plain": "80 (96–115)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 20,
-        "text_plain": "20 (37–51)% increased Fire Damage",
+        "text_plain": "20 (44–60)% increased Fire Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 40,
-        "text_plain": "40 (52–66)% increased Fire Damage",
+        "text_plain": "40 (61–78)% increased Fire Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 (67–81)% increased Fire Damage",
+        "text_plain": "68 (79–95)% increased Fire Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 20,
-        "text_plain": "20 (37–51)% increased Cold Damage",
+        "text_plain": "20 (44–60)% increased Cold Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 40,
-        "text_plain": "40 (52–66)% increased Cold Damage",
+        "text_plain": "40 (61–78)% increased Cold Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 (67–81)% increased Cold Damage",
+        "text_plain": "68 (79–95)% increased Cold Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 20,
-        "text_plain": "20 (37–51)% increased Lightning Damage",
+        "text_plain": "20 (44–60)% increased Lightning Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 40,
-        "text_plain": "40 (52–66)% increased Lightning Damage",
+        "text_plain": "40 (61–78)% increased Lightning Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 (67–81)% increased Lightning Damage",
+        "text_plain": "68 (79–95)% increased Lightning Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 20,
-        "text_plain": "20 (37–51)% increased Chaos Damage",
+        "text_plain": "20 (44–60)% increased Chaos Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 40,
-        "text_plain": "40 (52–66)% increased Chaos Damage",
+        "text_plain": "40 (61–78)% increased Chaos Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 (67–81)% increased Chaos Damage",
+        "text_plain": "68 (79–95)% increased Chaos Damage",
         "weight": 0,
         "weight_pct": 0
       },
@@ -5279,154 +5279,154 @@
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 (52–66)% increased Trap Damage",
+        "text_plain": "50 (61–78)% increased Trap Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 (67–81)% increased Trap Damage",
+        "text_plain": "68 (79–95)% increased Trap Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 (52–66)% increased Mine Damage",
+        "text_plain": "50 (61–78)% increased Mine Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 (67–81)% increased Mine Damage",
+        "text_plain": "68 (79–95)% increased Mine Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 60,
-        "text_plain": "60 (60–64)% increased Fire Damage(21–24)% chance to Ignite",
+        "text_plain": "60 (63–73)% increased Fire Damage(21–24)% chance to Ignite",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 72,
-        "text_plain": "72 (65–72)% increased Fire Damage(25–28)% chance to Ignite",
+        "text_plain": "72 (74–88)% increased Fire Damage(25–28)% chance to Ignite",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 81,
-        "text_plain": "81 (73–80)% increased Fire Damage(29–34)% chance to Ignite",
+        "text_plain": "81 (89–105)% increased Fire Damage(29–34)% chance to Ignite",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 60,
-        "text_plain": "60 (60–64)% increased Cold Damage(21–24)% chance to Freeze",
+        "text_plain": "60 (63–73)% increased Cold Damage(21–24)% chance to Freeze",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 72,
-        "text_plain": "72 (65–72)% increased Cold Damage(25–28)% chance to Freeze",
+        "text_plain": "72 (74–88)% increased Cold Damage(25–28)% chance to Freeze",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 81,
-        "text_plain": "81 (73–80)% increased Cold Damage(29–34)% chance to Freeze",
+        "text_plain": "81 (89–105)% increased Cold Damage(29–34)% chance to Freeze",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 60,
-        "text_plain": "60 (60–64)% increased Lightning Damage(21–24)% chance to Shock",
+        "text_plain": "60 (63–73)% increased Lightning Damage(21–24)% chance to Shock",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 72,
-        "text_plain": "72 (65–72)% increased Lightning Damage(25–28)% chance to Shock",
+        "text_plain": "72 (74–88)% increased Lightning Damage(25–28)% chance to Shock",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 81,
-        "text_plain": "81 (73–80)% increased Lightning Damage(29–34)% chance to Shock",
+        "text_plain": "81 (89–105)% increased Lightning Damage(29–34)% chance to Shock",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 60,
-        "text_plain": "60 (53–60)% increased Chaos DamageChaos Skills have (15–17)% increased Skill Effect Duration",
+        "text_plain": "60 (60–69)% increased Chaos DamageChaos Skills have (15–17)% increased Skill Effect Duration",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 72,
-        "text_plain": "72 (61–68)% increased Chaos DamageChaos Skills have (18–20)% increased Skill Effect Duration",
+        "text_plain": "72 (70–79)% increased Chaos DamageChaos Skills have (18–20)% increased Skill Effect Duration",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 81,
-        "text_plain": "81 (69–75)% increased Chaos DamageChaos Skills have (21–23)% increased Skill Effect Duration",
+        "text_plain": "81 (80–89)% increased Chaos DamageChaos Skills have (21–23)% increased Skill Effect Duration",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 60,
-        "text_plain": "60 (60–64)% increased Spell Damage(16–20)% increased Mana Regeneration Rate",
+        "text_plain": "60 (63–73)% increased Spell Damage(16–20)% increased Mana Regeneration Rate",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 72,
-        "text_plain": "72 (65–72)% increased Spell Damage(21–25)% increased Mana Regeneration Rate",
+        "text_plain": "72 (74–88)% increased Spell Damage(21–25)% increased Mana Regeneration Rate",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 81,
-        "text_plain": "81 (73–80)% increased Spell Damage(26–30)% increased Mana Regeneration Rate",
+        "text_plain": "81 (89–105)% increased Spell Damage(26–30)% increased Mana Regeneration Rate",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 60,
-        "text_plain": "60 (53–58)% increased Spell DamageGain (3–4)% of Non-Chaos Damage as extra Chaos Damage",
+        "text_plain": "60 (60–69)% increased Spell DamageGain (3–4)% of Non-Chaos Damage as extra Chaos Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 72,
-        "text_plain": "72 (59–66)% increased Spell DamageGain (5–6)% of Non-Chaos Damage as extra Chaos Damage",
+        "text_plain": "72 (70–79)% increased Spell DamageGain (5–6)% of Non-Chaos Damage as extra Chaos Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 81,
-        "text_plain": "81 (67–75)% increased Spell DamageGain (7–8)% of Non-Chaos Damage as extra Chaos Damage",
+        "text_plain": "81 (80–89)% increased Spell DamageGain (7–8)% of Non-Chaos Damage as extra Chaos Damage",
         "weight": 0,
         "weight_pct": 0
       },
@@ -5708,63 +5708,63 @@
       {
         "tier_name": "Upgraded",
         "tier_level": 30,
-        "text_plain": "30 Adds (16–21) to (31–36) Fire Damage to Spells",
+        "text_plain": "30 Adds (22–29) to (42–49) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 Adds (28–38) to (57–66) Fire Damage to Spells",
+        "text_plain": "50 Adds (38–52) to (78–90) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 Adds (41–55) to (83–96) Fire Damage to Spells",
+        "text_plain": "68 Adds (56–75) to (114–132) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 30,
-        "text_plain": "30 Adds (14–19) to (28–33) Cold Damage to Spells",
+        "text_plain": "30 Adds (19–26) to (38–45) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 Adds (26–34) to (52–60) Cold Damage to Spells",
+        "text_plain": "50 Adds (36–47) to (71–82) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 Adds (38–50) to (75–88) Cold Damage to Spells",
+        "text_plain": "68 Adds (52–69) to (103–121) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 30,
-        "text_plain": "30 Adds (1–5) to (59–63) Lightning Damage to Spells",
+        "text_plain": "30 Adds (1–7) to (81–86) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 50,
-        "text_plain": "50 Adds (3–9) to (109–115) Lightning Damage to Spells",
+        "text_plain": "50 Adds (4–12) to (149–158) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Upgraded",
         "tier_level": 68,
-        "text_plain": "68 Adds (4–13) to (159–168) Lightning Damage to Spells",
+        "text_plain": "68 Adds (5–18) to (218–230) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6010,8 +6010,8 @@
     "category": "Two_Hand_Axes",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -6021,7 +6021,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6412,133 +6426,6 @@
     "category": "Two_Hand_Axes",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "#% increased Fire Damage",
-    "tier": 2,
-    "ilvl": 40,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "damage",
-      "elemental",
-      "fire"
-    ],
-    "family": "FireDamagePercentage",
-    "tiers": [
-      {
-        "tier_name": "of Craft",
-        "tier_level": 20,
-        "text_plain": "20 (9–12)% increased Fire Damage",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "of Craft",
-        "tier_level": 40,
-        "text_plain": "40 (13–16)% increased Fire Damage",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Two_Hand_Axes",
-    "domain": "master",
-    "side": "suffix",
-    "text_plain": "#% increased Cold Damage",
-    "tier": 2,
-    "ilvl": 40,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "damage",
-      "elemental",
-      "cold"
-    ],
-    "family": "ColdDamagePercentage",
-    "tiers": [
-      {
-        "tier_name": "of Craft",
-        "tier_level": 20,
-        "text_plain": "20 (9–12)% increased Cold Damage",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "of Craft",
-        "tier_level": 40,
-        "text_plain": "40 (13–16)% increased Cold Damage",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Two_Hand_Axes",
-    "domain": "master",
-    "side": "suffix",
-    "text_plain": "#% increased Lightning Damage",
-    "tier": 2,
-    "ilvl": 40,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "damage",
-      "elemental",
-      "lightning"
-    ],
-    "family": "LightningDamagePercentage",
-    "tiers": [
-      {
-        "tier_name": "of Craft",
-        "tier_level": 20,
-        "text_plain": "20 (9–12)% increased Lightning Damage",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "of Craft",
-        "tier_level": 40,
-        "text_plain": "40 (13–16)% increased Lightning Damage",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Two_Hand_Axes",
-    "domain": "master",
-    "side": "suffix",
-    "text_plain": "#% increased Chaos Damage",
-    "tier": 2,
-    "ilvl": 50,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [
-      "damage",
-      "chaos"
-    ],
-    "family": "IncreasedChaosDamage",
-    "tiers": [
-      {
-        "tier_name": "of Craft",
-        "tier_level": 30,
-        "text_plain": "30 (9–12)% increased Chaos Damage",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "of Craft",
-        "tier_level": 50,
-        "text_plain": "50 (13–16)% increased Chaos Damage",
-        "weight": 0,
-        "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Two_Hand_Axes",
-    "domain": "master",
-    "side": "suffix",
     "text_plain": "# to Accuracy Rating# to Strength and Dexterity# to Accuracy Rating",
     "tier": 5,
     "ilvl": 75,
@@ -6694,14 +6581,14 @@
       {
         "tier_name": "of Craft",
         "tier_level": 40,
-        "text_plain": "40 (45–75)% increased Spell Critical Strike Chance",
+        "text_plain": "40 (70–89)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 (76–105)% increased Spell Critical Strike Chance",
+        "text_plain": "60 (90–120)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6943,7 +6830,7 @@
     "category": "Two_Hand_Axes",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "#% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+    "text_plain": "#% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
     "tier": 3,
     "ilvl": 81,
     "weight": 0,
@@ -6957,21 +6844,21 @@
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 +(25–31)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 +(25–31)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 72,
-        "text_plain": "72 +(32–38)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "72 +(32–38)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 81,
-        "text_plain": "81 +(39–45)% Critical Strike Multiplier while a Rare or Unique Enemy is Nearby",
+        "text_plain": "81 +(39–45)% Critical Strike Multiplier while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6981,7 +6868,7 @@
     "category": "Two_Hand_Axes",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "#% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+    "text_plain": "#% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
     "tier": 3,
     "ilvl": 81,
     "weight": 0,
@@ -6995,21 +6882,21 @@
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 (14–16)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 (14–16)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 72,
-        "text_plain": "72 (17–19)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "72 (17–19)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 81,
-        "text_plain": "81 (20–22)% increased Attack Speed while a Rare or Unique Enemy is Nearby",
+        "text_plain": "81 (20–22)% increased Attack Speed while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7056,8 +6943,8 @@
     "category": "Two_Hand_Axes",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -7067,7 +6954,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7131,6 +7032,62 @@
         "tier_name": "of Weaponcraft",
         "tier_level": 1,
         "text_plain": "1 Cannot roll Caster Modifiers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Two_Hand_Axes",
+    "domain": "master",
+    "side": "suffix",
+    "text_plain": "#% Chance to Block Attack Damage",
+    "tier": 2,
+    "ilvl": 68,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AdditionalBlock",
+    "tiers": [
+      {
+        "tier_name": "of Craft",
+        "tier_level": 50,
+        "text_plain": "50 +(8–10)% Chance to Block Attack Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Craft",
+        "tier_level": 68,
+        "text_plain": "68 +(11–13)% Chance to Block Attack Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Two_Hand_Axes",
+    "domain": "master",
+    "side": "suffix",
+    "text_plain": "#% Chance to Block Spell Damage",
+    "tier": 2,
+    "ilvl": 68,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "SpellBlockPercentage",
+    "tiers": [
+      {
+        "tier_name": "of Craft",
+        "tier_level": 50,
+        "text_plain": "50 +(8–10)% Chance to Block Spell Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Craft",
+        "tier_level": 68,
+        "text_plain": "68 +(11–13)% Chance to Block Spell Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7222,49 +7179,49 @@
       {
         "tier_name": "Whispering Essence of Woe",
         "tier_level": 2,
-        "text_plain": "2 (15–29)% increased Spell Damage",
+        "text_plain": "2 (18–34)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Muttering Essence of Woe",
         "tier_level": 11,
-        "text_plain": "11 (30–44)% increased Spell Damage",
+        "text_plain": "11 (35–52)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Weeping Essence of Woe",
         "tier_level": 23,
-        "text_plain": "23 (45–59)% increased Spell Damage",
+        "text_plain": "23 (53–69)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Wailing Essence of Woe",
         "tier_level": 35,
-        "text_plain": "35 (60–84)% increased Spell Damage",
+        "text_plain": "35 (70–95)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Screaming Essence of Woe",
         "tier_level": 58,
-        "text_plain": "58 (85–106)% increased Spell Damage",
+        "text_plain": "58 (88–116)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Woe",
         "tier_level": 74,
-        "text_plain": "74 (107–122)% increased Spell Damage",
+        "text_plain": "74 (117–144)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Woe",
         "tier_level": 82,
-        "text_plain": "82 (123–144)% increased Spell Damage",
+        "text_plain": "82 (145–165)% increased Spell Damage",
         "weight": 0,
         "weight_pct": 0
       },
@@ -7520,105 +7477,105 @@
       {
         "tier_name": "Muttering Essence of Torment",
         "tier_level": 11,
-        "text_plain": "11 Adds (1–3) to (32–34) Lightning Damage to Spells",
+        "text_plain": "11 Adds (1–4) to (43–45) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Weeping Essence of Torment",
         "tier_level": 26,
-        "text_plain": "26 Adds (2–5) to (69–73) Lightning Damage to Spells",
+        "text_plain": "26 Adds (3–8) to (96–103) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Wailing Essence of Torment",
         "tier_level": 42,
-        "text_plain": "42 Adds (3–10) to (126–133) Lightning Damage to Spells",
+        "text_plain": "42 Adds (5–15) to (186–196) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Screaming Essence of Torment",
         "tier_level": 51,
-        "text_plain": "51 Adds (5–12) to (164–173) Lightning Damage to Spells",
+        "text_plain": "51 Adds (8–19) to (248–261) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Torment",
         "tier_level": 62,
-        "text_plain": "62 Adds (5–17) to (204–216) Lightning Damage to Spells",
+        "text_plain": "62 Adds (8–26) to (316–335) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Torment",
         "tier_level": 74,
-        "text_plain": "74 Adds (7–20) to (255–270) Lightning Damage to Spells",
+        "text_plain": "74 Adds (11–31) to (405–429) Lightning Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Weeping Essence of Suffering",
         "tier_level": 26,
-        "text_plain": "26 Adds (16–22) to (33–38) Cold Damage to Spells",
+        "text_plain": "26 Adds (23–31) to (46–54) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Wailing Essence of Suffering",
         "tier_level": 42,
-        "text_plain": "42 Adds (30–40) to (59–69) Cold Damage to Spells",
+        "text_plain": "42 Adds (44–59) to (88–101) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Screaming Essence of Suffering",
         "tier_level": 51,
-        "text_plain": "51 Adds (39–52) to (77–90) Cold Damage to Spells",
+        "text_plain": "51 Adds (59–79) to (116–136) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Suffering",
         "tier_level": 62,
-        "text_plain": "62 Adds (49–64) to (96–113) Cold Damage to Spells",
+        "text_plain": "62 Adds (76–99) to (149–175) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Suffering",
         "tier_level": 74,
-        "text_plain": "74 Adds (61–81) to (120–140) Cold Damage to Spells",
+        "text_plain": "74 Adds (96–129) to (190–223) Cold Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Wailing Essence of Anguish",
         "tier_level": 42,
-        "text_plain": "42 Adds (32–44) to (65–76) Fire Damage to Spells",
+        "text_plain": "42 Adds (48–65) to (96–113) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Screaming Essence of Anguish",
         "tier_level": 51,
-        "text_plain": "51 Adds (42–56) to (85–99) Fire Damage to Spells",
+        "text_plain": "51 Adds (64–85) to (129–150) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Anguish",
         "tier_level": 62,
-        "text_plain": "62 Adds (53–70) to (107–123) Fire Damage to Spells",
+        "text_plain": "62 Adds (83–109) to (166–191) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Anguish",
         "tier_level": 74,
-        "text_plain": "74 Adds (66–88) to (132–155) Fire Damage to Spells",
+        "text_plain": "74 Adds (105–140) to (210–246) Fire Damage to Spells",
         "weight": 0,
         "weight_pct": 0
       }
@@ -8117,21 +8074,21 @@
       {
         "tier_name": "Screaming Essence of Scorn",
         "tier_level": 59,
-        "text_plain": "59 (80–99)% increased Spell Critical Strike Chance",
+        "text_plain": "59 (80–89)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Scorn",
         "tier_level": 76,
-        "text_plain": "76 (100–109)% increased Spell Critical Strike Chance",
+        "text_plain": "76 (90–109)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Deafening Essence of Scorn",
         "tier_level": 82,
-        "text_plain": "82 (110–119)% increased Spell Critical Strike Chance",
+        "text_plain": "82 (165–179)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -8223,6 +8180,29 @@
         "tier_name": "Essence of Delirium",
         "tier_level": 63,
         "text_plain": "63 Your Hits inflict Decay, dealing 700 Chaos Damage per second for 8 seconds",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Two_Hand_Axes",
+    "domain": "essence",
+    "side": "suffix",
+    "text_plain": "2% chance to deal Double Damage against Enemies for each type of Ailment you have inflicted on them",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "damage"
+    ],
+    "family": "DoubleDamage",
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 2% chance to deal Double Damage against Enemies for each type of Ailment you have inflicted on them",
         "weight": 0,
         "weight_pct": 0
       }
@@ -8506,7 +8486,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [
       "damage",
       "physical",
@@ -8520,7 +8500,7 @@
         "tier_level": 1,
         "text_plain": "1 20% chance to cause Bleeding on Hit(30–40)% increased Attack Damage against Bleeding Enemies",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8532,7 +8512,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [],
     "family": "AreaOfEffect",
     "tiers": [
@@ -8541,7 +8521,7 @@
         "tier_level": 1,
         "text_plain": "1 (25–30)% increased Area of Effect",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8551,9 +8531,9 @@
     "side": "none",
     "text_plain": "Adds # to # Physical Damage",
     "tier": 3,
-    "ilvl": 84,
+    "ilvl": 82,
     "weight": 2250,
-    "weight_pct": 16.981,
+    "weight_pct": 13.043,
     "tags": [
       "damage",
       "physical",
@@ -8566,21 +8546,21 @@
         "tier_level": 1,
         "text_plain": "1 Adds 1 to (2–3) Physical Damage",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       },
       {
         "tier_name": "V2LocalAddedPhysicalDamage2hCorrupted2__",
         "tier_level": 31,
         "text_plain": "31 Adds (4–5) to (6–8) Physical Damage",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       },
       {
         "tier_name": "V2LocalAddedPhysicalDamage2hCorrupted3",
-        "tier_level": 84,
-        "text_plain": "84 Adds (8–9) to (11–13) Physical Damage",
+        "tier_level": 82,
+        "text_plain": "82 Adds (8–9) to (11–13) Physical Damage",
         "weight": 250,
-        "weight_pct": 1.887
+        "weight_pct": 1.449
       }
     ]
   },
@@ -8592,7 +8572,7 @@
     "tier": 1,
     "ilvl": 70,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [
       "attack",
       "speed"
@@ -8604,7 +8584,7 @@
         "tier_level": 70,
         "text_plain": "70 (5–7)% increased Attack Speed",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8616,7 +8596,7 @@
     "tier": 2,
     "ilvl": 85,
     "weight": 2000,
-    "weight_pct": 15.094,
+    "weight_pct": 11.594,
     "tags": [
       "damage",
       "physical",
@@ -8629,14 +8609,14 @@
         "tier_level": 1,
         "text_plain": "1 (10–15)% increased Physical Damage",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       },
       {
         "tier_name": "V2LocalIncreasedPhysicalDamageCorrupted2",
         "tier_level": 85,
         "text_plain": "85 (16–20)% increased Physical Damage",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8644,11 +8624,11 @@
     "category": "Two_Hand_Axes",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(0.1–0.2) metres to Weapon Range",
+    "text_plain": "+(0.2–0.4) metres to Weapon Range",
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [
       "attack"
     ],
@@ -8657,9 +8637,9 @@
       {
         "tier_name": "V2LocalMeleeWeaponRangeCorrupted",
         "tier_level": 1,
-        "text_plain": "1 +(0.1–0.2) metres to Weapon Range",
+        "text_plain": "1 +(0.2–0.4) metres to Weapon Range",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8671,7 +8651,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [
       "gem"
     ],
@@ -8682,7 +8662,7 @@
         "tier_level": 1,
         "text_plain": "1 Socketed Gems are Supported by Level 1 Lifetap",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8694,7 +8674,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [
       "gem"
     ],
@@ -8705,7 +8685,7 @@
         "tier_level": 1,
         "text_plain": "1 Socketed Gems are Supported by Level 10 Fortify",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8713,11 +8693,11 @@
     "category": "Two_Hand_Axes",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "Socketed Gems are Supported by Level 10 Life Gain On Hit",
+    "text_plain": "Socketed Gems are Supported by Level 15 Life Gain on Hit Support",
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [
       "gem"
     ],
@@ -8726,9 +8706,9 @@
       {
         "tier_name": "V2SupportedByLifeGainOnHitCorrupted",
         "tier_level": 1,
-        "text_plain": "1 Socketed Gems are Supported by Level 10 Life Gain On Hit",
+        "text_plain": "1 Socketed Gems are Supported by Level 15 Life Gain on Hit Support",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8740,7 +8720,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [
       "gem"
     ],
@@ -8751,7 +8731,7 @@
         "tier_level": 1,
         "text_plain": "1 Socketed Gems are Supported by Level 10 Momentum",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
       }
     ]
   },
@@ -8763,7 +8743,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 7.547,
+    "weight_pct": 5.797,
     "tags": [
       "gem"
     ],
@@ -8774,7 +8754,99 @@
         "tier_level": 1,
         "text_plain": "1 Socketed Gems are Supported by Level 10 Inspiration",
         "weight": 1000,
-        "weight_pct": 7.547
+        "weight_pct": 5.797
+      }
+    ]
+  },
+  {
+    "category": "Two_Hand_Axes",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(5–10)% to Quality of Socketed Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 5.797,
+    "tags": [
+      "gem"
+    ],
+    "family": "SocketedGemQuality",
+    "tiers": [
+      {
+        "tier_name": "V2GemQualityCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(5–10)% to Quality of Socketed Gems",
+        "weight": 1000,
+        "weight_pct": 5.797
+      }
+    ]
+  },
+  {
+    "category": "Two_Hand_Axes",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Socketed Gems are Supported by Level 10 Cruelty Support",
+    "tier": 1,
+    "ilvl": 57,
+    "weight": 1000,
+    "weight_pct": 5.797,
+    "tags": [
+      "gem"
+    ],
+    "family": "SupportedByCruelty",
+    "tiers": [
+      {
+        "tier_name": "V2SupportedByCrueltyCorrupted",
+        "tier_level": 57,
+        "text_plain": "57 Socketed Gems are Supported by Level 10 Cruelty Support",
+        "weight": 1000,
+        "weight_pct": 5.797
+      }
+    ]
+  },
+  {
+    "category": "Two_Hand_Axes",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Socketed Gems are Supported by Level 10 Rage Support",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 5.797,
+    "tags": [
+      "gem"
+    ],
+    "family": "SupportedByMelee",
+    "tiers": [
+      {
+        "tier_name": "V2SupportedByRageCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 Socketed Gems are Supported by Level 10 Rage Support",
+        "weight": 1000,
+        "weight_pct": 5.797
+      }
+    ]
+  },
+  {
+    "category": "Two_Hand_Axes",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Socketed Gems are Supported by Level 10 Impale Support",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 5.797,
+    "tags": [
+      "gem"
+    ],
+    "family": "SupportedByImpale",
+    "tiers": [
+      {
+        "tier_name": "V2SupportedByImpaleCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 Socketed Gems are Supported by Level 10 Impale Support",
+        "weight": 1000,
+        "weight_pct": 5.797
       }
     ]
   },

@@ -1,0 +1,440 @@
+{
+  "name": "Reap of Butchery",
+  "slug": "Reap_of_Butchery",
+  "metadata": {
+    "Tags": "Spell, Physical, AoE, Duration",
+    "Level": "(1-20)",
+    "Cost": "(31-58) Life",
+    "Cast Time": "1.00 sec",
+    "Critical Strike Chance": "6.00%",
+    "Effectiveness of Added Damage": "130%",
+    "Requires Level": "28",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Item class": "Skill Gem",
+    "Acquisition": "Transfigured gem from the Divine Font in the Labyrinth.",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemBloodreap"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "28",
+      "Str": "42",
+      "Int": "29",
+      "Life": "31",
+      "Physical hit": "34, 51",
+      "Base Physical DPS": "173.7",
+      "Experience": "199345"
+    },
+    {
+      "Level": "2",
+      "Requires Level": "31",
+      "Str": "46",
+      "Int": "32",
+      "Life": "33",
+      "Physical hit": "42, 63",
+      "Base Physical DPS": "217.1",
+      "Experience": "285815"
+    },
+    {
+      "Level": "3",
+      "Requires Level": "34",
+      "Str": "50",
+      "Int": "35",
+      "Life": "35",
+      "Physical hit": "53, 79",
+      "Base Physical DPS": "269.8",
+      "Experience": "401344"
+    },
+    {
+      "Level": "4",
+      "Requires Level": "37",
+      "Str": "54",
+      "Int": "37",
+      "Life": "38",
+      "Physical hit": "65, 97",
+      "Base Physical DPS": "333.9",
+      "Experience": "554379"
+    },
+    {
+      "Level": "5",
+      "Requires Level": "40",
+      "Str": "58",
+      "Int": "40",
+      "Life": "39",
+      "Physical hit": "80, 120",
+      "Base Physical DPS": "411.4",
+      "Experience": "477437"
+    },
+    {
+      "Level": "6",
+      "Requires Level": "42",
+      "Str": "60",
+      "Int": "42",
+      "Life": "40",
+      "Physical hit": "92, 138",
+      "Base Physical DPS": "471.9",
+      "Experience": "583786"
+    },
+    {
+      "Level": "7",
+      "Requires Level": "44",
+      "Str": "63",
+      "Int": "44",
+      "Life": "41",
+      "Physical hit": "105, 158",
+      "Base Physical DPS": "540.4",
+      "Experience": "710359"
+    },
+    {
+      "Level": "8",
+      "Requires Level": "46",
+      "Str": "66",
+      "Int": "46",
+      "Life": "43",
+      "Physical hit": "120, 180",
+      "Base Physical DPS": "618.1",
+      "Experience": "1355511"
+    },
+    {
+      "Level": "9",
+      "Requires Level": "48",
+      "Str": "68",
+      "Int": "48",
+      "Life": "44",
+      "Physical hit": "137, 206",
+      "Base Physical DPS": "706",
+      "Experience": "1138877"
+    },
+    {
+      "Level": "10",
+      "Requires Level": "50",
+      "Str": "71",
+      "Int": "49",
+      "Life": "45",
+      "Physical hit": "157, 235",
+      "Base Physical DPS": "805.5",
+      "Experience": "1368233"
+    },
+    {
+      "Level": "11",
+      "Requires Level": "52",
+      "Str": "74",
+      "Int": "51",
+      "Life": "46",
+      "Physical hit": "179, 268",
+      "Base Physical DPS": "917.9",
+      "Experience": "1638338"
+    },
+    {
+      "Level": "12",
+      "Requires Level": "54",
+      "Str": "76",
+      "Int": "53",
+      "Life": "48",
+      "Physical hit": "203, 305",
+      "Base Physical DPS": "1045",
+      "Experience": "1956648"
+    },
+    {
+      "Level": "13",
+      "Requires Level": "56",
+      "Str": "79",
+      "Int": "55",
+      "Life": "49",
+      "Physical hit": "231, 347",
+      "Base Physical DPS": "1188.4",
+      "Experience": "3655184"
+    },
+    {
+      "Level": "14",
+      "Requires Level": "58",
+      "Str": "82",
+      "Int": "57",
+      "Life": "50",
+      "Physical hit": "263, 394",
+      "Base Physical DPS": "1350.3",
+      "Experience": "3017327"
+    },
+    {
+      "Level": "15",
+      "Requires Level": "60",
+      "Str": "84",
+      "Int": "59",
+      "Life": "51",
+      "Physical hit": "298, 447",
+      "Base Physical DPS": "1533",
+      "Experience": "7759995"
+    },
+    {
+      "Level": "16",
+      "Requires Level": "62",
+      "Str": "87",
+      "Int": "60",
+      "Life": "53",
+      "Physical hit": "338, 508",
+      "Base Physical DPS": "1738.9",
+      "Experience": "15138193"
+    },
+    {
+      "Level": "17",
+      "Requires Level": "64",
+      "Str": "90",
+      "Int": "62",
+      "Life": "54",
+      "Physical hit": "384, 575",
+      "Base Physical DPS": "1970.9",
+      "Experience": "26083825"
+    },
+    {
+      "Level": "18",
+      "Requires Level": "66",
+      "Str": "92",
+      "Int": "64",
+      "Life": "55",
+      "Physical hit": "434, 652",
+      "Base Physical DPS": "2232.2",
+      "Experience": "62620247"
+    },
+    {
+      "Level": "19",
+      "Requires Level": "68",
+      "Str": "95",
+      "Int": "66",
+      "Life": "56",
+      "Physical hit": "492, 737",
+      "Base Physical DPS": "2526.5",
+      "Experience": "211708088"
+    },
+    {
+      "Level": "20",
+      "Requires Level": "70",
+      "Str": "98",
+      "Int": "68",
+      "Life": "58",
+      "Physical hit": "556, 834",
+      "Base Physical DPS": "2857.6",
+      "Experience": ""
+    },
+    {
+      "Level": "21",
+      "Requires Level": "72",
+      "Str": "100",
+      "Int": "70",
+      "Life": "59",
+      "Physical hit": "629, 943",
+      "Base Physical DPS": "3230.1",
+      "Experience": ""
+    },
+    {
+      "Level": "22",
+      "Requires Level": "74",
+      "Str": "103",
+      "Int": "72",
+      "Life": "60",
+      "Physical hit": "710, 1065",
+      "Base Physical DPS": "3649",
+      "Experience": ""
+    },
+    {
+      "Level": "23",
+      "Requires Level": "76",
+      "Str": "106",
+      "Int": "73",
+      "Life": "61",
+      "Physical hit": "802, 1203",
+      "Base Physical DPS": "4119.8",
+      "Experience": ""
+    },
+    {
+      "Level": "24",
+      "Requires Level": "78",
+      "Str": "108",
+      "Int": "75",
+      "Life": "63",
+      "Physical hit": "905, 1357",
+      "Base Physical DPS": "4648.9",
+      "Experience": ""
+    },
+    {
+      "Level": "25",
+      "Requires Level": "80",
+      "Str": "111",
+      "Int": "77",
+      "Life": "64",
+      "Physical hit": "1020, 1530",
+      "Base Physical DPS": "5243.1",
+      "Experience": ""
+    },
+    {
+      "Level": "26",
+      "Requires Level": "82",
+      "Str": "113",
+      "Int": "79",
+      "Life": "65",
+      "Physical hit": "1150, 1725",
+      "Base Physical DPS": "5910.4",
+      "Experience": ""
+    },
+    {
+      "Level": "27",
+      "Requires Level": "84",
+      "Str": "116",
+      "Int": "81",
+      "Life": "66",
+      "Physical hit": "1296, 1944",
+      "Base Physical DPS": "6659.5",
+      "Experience": ""
+    },
+    {
+      "Level": "28",
+      "Requires Level": "86",
+      "Str": "119",
+      "Int": "83",
+      "Life": "68",
+      "Physical hit": "1459, 2189",
+      "Base Physical DPS": "7500.1",
+      "Experience": ""
+    },
+    {
+      "Level": "29",
+      "Requires Level": "88",
+      "Str": "121",
+      "Int": "85",
+      "Life": "69",
+      "Physical hit": "1643, 2464",
+      "Base Physical DPS": "8443.1",
+      "Experience": ""
+    },
+    {
+      "Level": "30",
+      "Requires Level": "90",
+      "Str": "124",
+      "Int": "86",
+      "Life": "70",
+      "Physical hit": "1849, 2773",
+      "Base Physical DPS": "9500.8",
+      "Experience": ""
+    },
+    {
+      "Level": "31",
+      "Requires Level": "91",
+      "Str": "125",
+      "Int": "87",
+      "Life": "71",
+      "Physical hit": "1961, 2941",
+      "Base Physical DPS": "10076.7",
+      "Experience": ""
+    },
+    {
+      "Level": "32",
+      "Requires Level": "92",
+      "Str": "127",
+      "Int": "88",
+      "Life": "73",
+      "Physical hit": "2080, 3119",
+      "Base Physical DPS": "10686.6",
+      "Experience": ""
+    },
+    {
+      "Level": "33",
+      "Requires Level": "93",
+      "Str": "128",
+      "Int": "89",
+      "Life": "73",
+      "Physical hit": "2205, 3308",
+      "Base Physical DPS": "11332.2",
+      "Experience": ""
+    },
+    {
+      "Level": "34",
+      "Requires Level": "94",
+      "Str": "129",
+      "Int": "90",
+      "Life": "73",
+      "Physical hit": "2338, 3507",
+      "Base Physical DPS": "12015.8",
+      "Experience": ""
+    },
+    {
+      "Level": "35",
+      "Requires Level": "95",
+      "Str": "131",
+      "Int": "91",
+      "Life": "75",
+      "Physical hit": "2479, 3719",
+      "Base Physical DPS": "12739.3",
+      "Experience": ""
+    },
+    {
+      "Level": "36",
+      "Requires Level": "96",
+      "Str": "132",
+      "Int": "92",
+      "Life": "75",
+      "Physical hit": "2628, 3942",
+      "Base Physical DPS": "13505.2",
+      "Experience": ""
+    },
+    {
+      "Level": "37",
+      "Requires Level": "97",
+      "Str": "133",
+      "Int": "93",
+      "Life": "75",
+      "Physical hit": "2786, 4179",
+      "Base Physical DPS": "14315.9",
+      "Experience": ""
+    },
+    {
+      "Level": "38",
+      "Requires Level": "98",
+      "Str": "135",
+      "Int": "94",
+      "Life": "75",
+      "Physical hit": "2953, 4429",
+      "Base Physical DPS": "15173.9",
+      "Experience": ""
+    },
+    {
+      "Level": "39",
+      "Requires Level": "99",
+      "Str": "136",
+      "Int": "95",
+      "Life": "76",
+      "Physical hit": "3129, 4694",
+      "Base Physical DPS": "16081.9",
+      "Experience": ""
+    },
+    {
+      "Level": "40",
+      "Requires Level": "100",
+      "Str": "137",
+      "Int": "96",
+      "Life": "76",
+      "Physical hit": "3316, 4975",
+      "Base Physical DPS": "17042.9",
+      "Experience": ""
+    }
+  ],
+  "description": "A bloody scythe swipes around you, applying a physical damage over time debuff and hitting enemies with physical damage. If any survive, you gain a blood charge which raises the damage and cost of the skill. Players can have 5 maximum blood charges.",
+  "stats": [
+    "Deals (34-556) to (51-834) Physical Damage",
+    "Deals (173.7-2857.6) Base Physical Damage per second",
+    "Base duration is 2.00 seconds",
+    "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
+    "Base radius is 3.2 metres",
+    "Gain a Blood Charge if this Skill Hits Enemies and none of them Die",
+    "Lose a Blood Charge when an Enemy Dies while affected by this Skill's Debuff",
+    "Costs 20% more Life per Blood Charge",
+    "Deals 25% more Damage per Blood Charge"
+  ],
+  "gemDescription": "A bloody scythe swipes around you, applying a physical damage over time debuff and hitting enemies with physical damage. If any survive, you gain a blood charge which raises the damage and cost of the skill. Players can have 5 maximum blood charges.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": [
+    {
+      "text": "Deals +(0-5)% more Damage per Blood Charge",
+      "values": []
+    }
+  ]
+}

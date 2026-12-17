@@ -5,391 +5,339 @@
     "Tags": "Totem, Aura, Spell, AoE, Vaal",
     "Level": "(1-20)",
     "Souls Per Use": "50",
-    "Can Store": "1 Use(s)",
+    "Can Store": "1 use",
     "Soul Gain Prevention": "12 sec",
-    "Cast Time": "0.60 sec",
+    "Cast Time": "0.10 sec",
     "Requires Level": "4",
-    "Info 8": "Corrupted",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "5",
-    "Vaal Rejuvenation Totem can drop from the Vaal Vessels found in Vaal side areas , or by corrupting Rejuvenation TotemRejuvenation TotemTotem, Aura, Spell, AoELevel": "(1-20)Cost: (9-32) ManaCast Time: 0.60 secAoE Radius: 10Requires Level 4Summons a totem that has an aura which regenerates life for you and your nearby allies.Totem lasts 8 secondsSupported Skills have (0-76)% increased Totem LifeSummons a Totem which uses this SkillRegenerate (8.6-317.5) Life per second Additional Effects From 1-20% Quality: (1-20)% more Totem LifePlace into an item socket of the right colour to gain this skill. Right click to remove from a socket. .",
-    "Info 13": "Totem , Aura , Spell , AoE",
-    "Cost": "(9-32) Mana",
-    "AoE Radius": "10",
-    "Info 16": "Summons a totem that has an aura which regenerates life for you and your nearby allies.",
-    "Info 17": "Totem lasts 8 seconds",
-    "Info 18": "Supported Skills have (0-76)% increased Totem Life",
-    "Info 19": "Summons a Totem which uses this Skill",
-    "Info 20": "Regenerate (8.6-317.5) Life per second",
-    "Additional Effects From 1-20% Quality": "(1-20)% more Totem Life",
-    "Info 22": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
     "Item class": "Skill Gem",
+    "Acquisition": "Vaal gem. Obtainable from Vaal Vessels in Vaal side areas.",
     "Metadata ID": "Metadata/Items/Gems/SkillGemVaalRejuvenationTotem"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "4",
-      "Mana": "9",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "8.6",
-      "Supported Skills have #% increased Totem Life": "",
-      "Experience": ""
+      "Str": "16",
+      "Increased Totem Life (%)": "50",
+      "Life regen per second": "19.3",
+      "Experience": "841"
     },
     {
       "Level": "2",
       "Requires Level": "6",
-      "Mana": "9",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "13.1",
-      "Supported Skills have #% increased Totem Life": "4",
-      "Experience": ""
+      "Str": "20",
+      "Increased Totem Life (%)": "56",
+      "Life regen per second": "29.5",
+      "Experience": "3099"
     },
     {
       "Level": "3",
       "Requires Level": "9",
-      "Mana": "10",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "17.8",
-      "Supported Skills have #% increased Totem Life": "8",
-      "Experience": ""
+      "Str": "27",
+      "Increased Totem Life (%)": "62",
+      "Life regen per second": "40",
+      "Experience": "7433"
     },
     {
       "Level": "4",
       "Requires Level": "12",
-      "Mana": "11",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "24.2",
-      "Supported Skills have #% increased Totem Life": "12",
-      "Experience": ""
+      "Str": "33",
+      "Increased Totem Life (%)": "68",
+      "Life regen per second": "54.5",
+      "Experience": "22895"
     },
     {
       "Level": "5",
       "Requires Level": "16",
-      "Mana": "13",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "32.3",
-      "Supported Skills have #% increased Totem Life": "16",
-      "Experience": ""
+      "Str": "41",
+      "Increased Totem Life (%)": "74",
+      "Life regen per second": "72.8",
+      "Experience": "49725"
     },
     {
       "Level": "6",
       "Requires Level": "20",
-      "Mana": "14",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "40.8",
-      "Supported Skills have #% increased Totem Life": "20",
-      "Experience": ""
+      "Str": "50",
+      "Increased Totem Life (%)": "80",
+      "Life regen per second": "91.7",
+      "Experience": "95714"
     },
     {
       "Level": "7",
       "Requires Level": "24",
-      "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "51.1",
-      "Supported Skills have #% increased Totem Life": "24",
-      "Experience": ""
+      "Str": "58",
+      "Increased Totem Life (%)": "86",
+      "Life regen per second": "114.9",
+      "Experience": "169595"
     },
     {
       "Level": "8",
       "Requires Level": "28",
-      "Mana": "17",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "63.3",
-      "Supported Skills have #% increased Totem Life": "28",
-      "Experience": ""
+      "Str": "67",
+      "Increased Totem Life (%)": "92",
+      "Life regen per second": "142.5",
+      "Experience": "283759"
     },
     {
       "Level": "9",
       "Requires Level": "32",
-      "Mana": "18",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "76",
-      "Supported Skills have #% increased Totem Life": "32",
-      "Experience": ""
+      "Str": "75",
+      "Increased Totem Life (%)": "98",
+      "Life regen per second": "171",
+      "Experience": "453996"
     },
     {
       "Level": "10",
       "Requires Level": "36",
-      "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "90.7",
-      "Supported Skills have #% increased Totem Life": "36",
-      "Experience": ""
+      "Str": "83",
+      "Increased Totem Life (%)": "104",
+      "Life regen per second": "204.1",
+      "Experience": "703128"
     },
     {
       "Level": "11",
       "Requires Level": "40",
-      "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "105.9",
-      "Supported Skills have #% increased Totem Life": "40",
-      "Experience": ""
+      "Str": "92",
+      "Increased Totem Life (%)": "110",
+      "Life regen per second": "238.3",
+      "Experience": "1061223"
     },
     {
       "Level": "12",
       "Requires Level": "44",
-      "Mana": "23",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "126.7",
-      "Supported Skills have #% increased Totem Life": "44",
-      "Experience": ""
+      "Str": "100",
+      "Increased Totem Life (%)": "116",
+      "Life regen per second": "285.1",
+      "Experience": "2065870"
     },
     {
       "Level": "13",
       "Requires Level": "48",
-      "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "146.4",
-      "Supported Skills have #% increased Totem Life": "48",
-      "Experience": ""
+      "Str": "109",
+      "Increased Totem Life (%)": "122",
+      "Life regen per second": "329.4",
+      "Experience": "2507110"
     },
     {
       "Level": "14",
       "Requires Level": "52",
-      "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "166.7",
-      "Supported Skills have #% increased Totem Life": "52",
-      "Experience": ""
+      "Str": "117",
+      "Increased Totem Life (%)": "128",
+      "Life regen per second": "375",
+      "Experience": "2573731"
     },
     {
       "Level": "15",
       "Requires Level": "55",
-      "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "187.5",
-      "Supported Skills have #% increased Totem Life": "56",
-      "Experience": ""
+      "Str": "123",
+      "Increased Totem Life (%)": "134",
+      "Life regen per second": "421.8",
+      "Experience": "7611351"
     },
     {
       "Level": "16",
       "Requires Level": "58",
-      "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "210.7",
-      "Supported Skills have #% increased Totem Life": "60",
-      "Experience": ""
+      "Str": "130",
+      "Increased Totem Life (%)": "140",
+      "Life regen per second": "474",
+      "Experience": "13437908"
     },
     {
       "Level": "17",
       "Requires Level": "61",
-      "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "230.8",
-      "Supported Skills have #% increased Totem Life": "64",
-      "Experience": ""
+      "Str": "136",
+      "Increased Totem Life (%)": "146",
+      "Life regen per second": "519.2",
+      "Experience": "25052147"
     },
     {
       "Level": "18",
       "Requires Level": "64",
-      "Mana": "29",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "259",
-      "Supported Skills have #% increased Totem Life": "68",
-      "Experience": ""
+      "Str": "142",
+      "Increased Totem Life (%)": "152",
+      "Life regen per second": "582.6",
+      "Experience": "43869436"
     },
     {
       "Level": "19",
       "Requires Level": "67",
-      "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "287.9",
-      "Supported Skills have #% increased Totem Life": "72",
-      "Experience": ""
+      "Str": "148",
+      "Increased Totem Life (%)": "158",
+      "Life regen per second": "647.7",
+      "Experience": "242081178"
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Mana": "32",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "317.5",
-      "Supported Skills have #% increased Totem Life": "76",
+      "Str": "155",
+      "Increased Totem Life (%)": "164",
+      "Life regen per second": "714.4",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Mana": "32",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "336",
-      "Supported Skills have #% increased Totem Life": "80",
+      "Str": "159",
+      "Increased Totem Life (%)": "170",
+      "Life regen per second": "755.9",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Mana": "33",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "356.8",
-      "Supported Skills have #% increased Totem Life": "84",
+      "Str": "163",
+      "Increased Totem Life (%)": "176",
+      "Life regen per second": "802.9",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Mana": "34",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "372",
-      "Supported Skills have #% increased Totem Life": "88",
+      "Str": "167",
+      "Increased Totem Life (%)": "182",
+      "Life regen per second": "837",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Mana": "34",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "395.8",
-      "Supported Skills have #% increased Totem Life": "92",
+      "Str": "172",
+      "Increased Totem Life (%)": "188",
+      "Life regen per second": "890.5",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Mana": "35",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "422.1",
-      "Supported Skills have #% increased Totem Life": "96",
+      "Str": "176",
+      "Increased Totem Life (%)": "194",
+      "Life regen per second": "949.7",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Mana": "36",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "438.4",
-      "Supported Skills have #% increased Totem Life": "100",
+      "Str": "180",
+      "Increased Totem Life (%)": "200",
+      "Life regen per second": "986.3",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Mana": "36",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "467.9",
-      "Supported Skills have #% increased Totem Life": "104",
+      "Str": "184",
+      "Increased Totem Life (%)": "206",
+      "Life regen per second": "1052.7",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Mana": "37",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "498",
-      "Supported Skills have #% increased Totem Life": "108",
+      "Str": "188",
+      "Increased Totem Life (%)": "212",
+      "Life regen per second": "1120.4",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Mana": "38",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "533.1",
-      "Supported Skills have #% increased Totem Life": "112",
+      "Str": "193",
+      "Increased Totem Life (%)": "218",
+      "Life regen per second": "1199.5",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Mana": "39",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "566.7",
-      "Supported Skills have #% increased Totem Life": "116",
+      "Str": "197",
+      "Increased Totem Life (%)": "224",
+      "Life regen per second": "1275.1",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Mana": "39",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "589.7",
-      "Supported Skills have #% increased Totem Life": "118",
+      "Str": "199",
+      "Increased Totem Life (%)": "227",
+      "Life regen per second": "1326.8",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Mana": "39",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "613",
-      "Supported Skills have #% increased Totem Life": "120",
+      "Str": "201",
+      "Increased Totem Life (%)": "230",
+      "Life regen per second": "1379.3",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Mana": "40",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "634.5",
-      "Supported Skills have #% increased Totem Life": "122",
+      "Str": "203",
+      "Increased Totem Life (%)": "233",
+      "Life regen per second": "1427.5",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Mana": "40",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "658.6",
-      "Supported Skills have #% increased Totem Life": "124",
+      "Str": "205",
+      "Increased Totem Life (%)": "236",
+      "Life regen per second": "1481.8",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Mana": "40",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "683.1",
-      "Supported Skills have #% increased Totem Life": "126",
+      "Str": "207",
+      "Increased Totem Life (%)": "239",
+      "Life regen per second": "1536.9",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Mana": "41",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "708",
-      "Supported Skills have #% increased Totem Life": "128",
+      "Str": "209",
+      "Increased Totem Life (%)": "242",
+      "Life regen per second": "1592.9",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Mana": "41",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "730.8",
-      "Supported Skills have #% increased Totem Life": "130",
+      "Str": "211",
+      "Increased Totem Life (%)": "245",
+      "Life regen per second": "1644.3",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Mana": "41",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "756.5",
-      "Supported Skills have #% increased Totem Life": "132",
+      "Str": "214",
+      "Increased Totem Life (%)": "248",
+      "Life regen per second": "1702",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Mana": "42",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "782.5",
-      "Supported Skills have #% increased Totem Life": "134",
+      "Str": "216",
+      "Increased Totem Life (%)": "251",
+      "Life regen per second": "1760.6",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Mana": "42",
-      "Base Damage": "100%, 100%",
-      "Regenerate 8.6 Life per second": "806.4",
-      "Supported Skills have #% increased Totem Life": "136",
+      "Str": "218",
+      "Increased Totem Life (%)": "254",
+      "Life regen per second": "1814.4",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Summons a totem that has an aura which regenerates life for you and your nearby allies. When things affected by the aura are hit, the totem's life is removed instead for some of the damage.",
   "stats": [
     "+1 to maximum number of Summoned Totems",
     "Totem lasts 4 seconds",
@@ -405,7 +353,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "(1-20)% more Totem Life",
+      "text": "+(0-20)% more Totem Life",
       "values": []
     }
   ]

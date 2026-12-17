@@ -1,5 +1,15 @@
 // Extracted utility functions from inline overlay.html (no behavior changes)
 
+// Known repeated phrase boundaries that should always start a new line (except at start)
+const START_PATTERNS = [
+  'Area contains', 'Monsters deal', 'Monsters have', 'Monsters are', 'Monsters gain', 'Monsters take', 'Monsters cannot',
+  'Removes', 'Adds', 'Gains', 'Gain', 'Grants',
+  'Minions deal', 'Minions have', 'Minions gain', 'Minions take',
+  'Socketed Gems', 'Gems in this item',
+  'While ', 'During ', 'Skills ', 'Attacks ', 'Projectiles ',
+  'You have', 'You gain'
+].map(pat => new RegExp(`(?!^)(?<!\\n)${pat.replace(/ /g, '\\s?')}`, 'g'));
+
 export function formatJoinedModText(raw: any): string {
   if (!raw) return '';
   let s = String(raw).trim();
@@ -11,19 +21,8 @@ export function formatJoinedModText(raw: any): string {
   // Treat each <hr class="mod-same-family"> as a hard newline boundary
   s = s.replace(/<hr[^>]*mod-same-family[^>]*>/gi, '\n');
 
-  // Known repeated phrase boundaries that should always start a new line (except at start)
-  const START_PATTERNS = [
-    'Area contains', 'Monsters deal', 'Monsters have', 'Monsters are', 'Monsters gain', 'Monsters take', 'Monsters cannot',
-    'Removes', 'Adds', 'Gains', 'Gain', 'Grants',
-    'Minions deal', 'Minions have', 'Minions gain', 'Minions take',
-    'Socketed Gems', 'Gems in this item',
-    'While ', 'During ', 'Skills ', 'Attacks ', 'Projectiles ',
-    'You have', 'You gain'
-  ];
-
   const applyStartPatternNewlines = () => {
-    for (const pat of START_PATTERNS) {
-      const re = new RegExp(`(?!^)(?<!\\n)${pat.replace(/ /g, '\\s?')}`, 'g');
+    for (const re of START_PATTERNS) {
       s = s.replace(re, m => `\n${m}`);
     }
   };

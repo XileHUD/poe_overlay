@@ -1,6 +1,8 @@
+import { translateStats } from './statText';
 import { escapeHtml, applyFilterChipChrome, type ChipChrome } from '../utils';
 import { buildPoe2ChipChrome, buildPoe2ExcludeChrome } from '../shared/filterChips';
-import { getDomainToggles, getPrimaryToggles, getOverflowToggles, domainMatchesToggle, isBaseDomain, type OverlayGameVersion } from './versionConfig';
+import { getDomainToggles, isBaseDomain, type OverlayGameVersion } from './versionConfig';
+export { getPrimaryToggles, getOverflowToggles } from './versionConfig';
 import { renderModifierVirtualList, cleanupModifierVirtualScroll, type ModSection as VirtualModSection } from './virtualScroll';
 
 // Modifier panel controller + render pipeline extracted from overlay.html
@@ -26,7 +28,11 @@ export type ModifierData = {
 
 // Simple helpers delegated from OverlayUtils if available
 function highlightText(s: string){ return (window as any).OverlayUtils?.highlightText?.(s) ?? s; }
-function formatJoinedModText(s: string){ return (window as any).OverlayUtils?.formatJoinedModText?.(s) ?? s; }
+function formatJoinedModText(s: string){
+  const format = (window as any).OverlayUtils?.formatJoinedModText;
+  const formatted = format ? s.split('\n').map(line => format(line)).join('\n') : s;
+  return typeof formatted === 'string' ? formatted.replace(/\bAo E\b/g, 'AoE') : formatted;
+}
 
 type SearchToken = {
   value: string;
@@ -113,6 +119,10 @@ function collectModSearchSegments(mod: any, section: any, data: any): string[] {
   const segments: string[] = [];
   pushSearchSegment(segments, mod?.text);
   pushSearchSegment(segments, mod?.text_plain);
+  const heading = mod?.text_plain ?? mod?.text;
+  if (typeof heading === 'string' && heading.includes('[')) {
+    pushSearchSegment(segments, stripHiddenEngineStats(heading));
+  }
   pushSearchSegment(segments, mod?.text_html);
   pushSearchSegment(segments, mod?.name);
   pushSearchSegment(segments, mod?.category);
@@ -125,6 +135,7 @@ function collectModSearchSegments(mod: any, section: any, data: any): string[] {
       pushSearchSegment(segments, tier?.text_plain);
       pushSearchSegment(segments, tier?.text);
       pushSearchSegment(segments, tier?.tier_name);
+      if (tier?.tier_name) pushSearchSegment(segments, formatTierName(tier.tier_name));
       pushSearchSegment(segments, tier?.name);
       pushSearchSegment(segments, tier?.attributes);
     });
@@ -179,14 +190,191 @@ function groupKeyForTierText(text: string): string {
   return 'default';
 }
 
-// Normalize tier plain text for display: remove leading numbering ("iLvl 83 -", "T1 -", etc.),
-// drop stray numeric-only lines and standalone labels like "Skills" that sometimes leak from data.
-function sanitizeTierPlainText(raw: string): string {
+const HIDDEN_ENGINE_STAT_PATTERNS: RegExp[] = [
+  /(?:^|\s*\/\s*|\s*)(?:grant focus skill|local maximum mods allowed \+|display additional socketable mods for idols|chest play warning sound|chest delay drops until daemons finish|local jewel effect base radius|ground (?:fire|ice|lightning) art variation|map ground effect (?:patches per (?:\d+|#) tiles|radius)|map extra content weighting|map rare monsters have nemesis mod|map magic pack mod rules|map chance to spawn t17 pack %|essence buff elemental damage taken \+%|base max adaptations)\s*\[[^\]]+\]/gi
+];
+
+const TAG_DISPLAY_OVERRIDES: Record<string, string> = {
+  flat_life_regen: 'life regen',
+  map_item_rarity: 'item rarity',
+  map_pack_size: 'pack size',
+  map_monster_potency: 'monster potency',
+  map_monster_rarity: 'monster rarity',
+  blue_herring: 'hinder immunity',
+  chaos_warband: 'chaos spell',
+  strongbox_can_roll_vase_mods: 'vase mods',
+};
+
+const CATEGORY_DISPLAY_OVERRIDES: Record<string, string> = {
+  ELDRITCH_EATER: 'Eater of Worlds',
+  ELDRITCH_SEARING: 'Searing Exarch',
+  MASTER_CRAFTING: 'Crafting Bench',
+  UNIQUE_MAPS: 'Unique Maps',
+  STRONGBOX_UNIQUES: 'Unique Strongboxes',
+};
+
+const EXPEDITION_DOMAIN_LABELS: Record<string, string> = {
+  berserking: 'Expedition (Berserking)',
+  chronomancy: 'Expedition (Chronomancy)',
+  decay: 'Expedition (Decay)',
+  destruction: 'Expedition (Destruction)',
+  marksman: 'Expedition (Marksman)',
+  soul: 'Expedition (Soul)',
+};
+
+function humanizeTechnicalIdentifier(raw: string): string {
+  return String(raw || '')
+    .replace(/_+$/g, '')
+    .replace(/_+/g, ' ')
+    .replace(/AoE/g, '__AOE__')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/([A-Za-z])(\d+)/g, '$1 $2')
+    .replace(/__AOE__/g, 'AoE')
+    .replace(/\bAOE\b/g, 'AoE')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function formatTagLabel(tag: string): string {
+  const key = String(tag || '').trim();
+  if (!key) return '';
+  const lower = key.toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(TAG_DISPLAY_OVERRIDES, lower)) {
+    return TAG_DISPLAY_OVERRIDES[lower];
+  }
+  return key.replace(/_/g, ' ');
+}
+
+export function formatCategoryDisplayName(category: string): string {
+  if (!category) return '';
+  let decoded = String(category);
   try {
+    decoded = decodeURIComponent(decoded);
+  } catch {}
+  const upper = decoded.toUpperCase();
+  if (Object.prototype.hasOwnProperty.call(CATEGORY_DISPLAY_OVERRIDES, upper)) {
+    return CATEGORY_DISPLAY_OVERRIDES[upper];
+  }
+  const parts = decoded.split('_');
+  const attrs: string[] = [];
+  while (parts.length > 1) {
+    const tail = parts[parts.length - 1].toLowerCase();
+    if (tail === 'str' || tail === 'dex' || tail === 'int') {
+      attrs.unshift(tail.toUpperCase());
+      parts.pop();
+    } else {
+      break;
+    }
+  }
+  let base = parts.join(' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+  if (base && base === base.toUpperCase() && /[A-Z]/.test(base)) {
+    base = titleCase(base);
+  }
+  base = base
+    .replace(/\bPoe1\b/gi, 'PoE1')
+    .replace(/\bPoe2\b/gi, 'PoE2')
+    .replace(/\bMavens\b/i, "Maven's")
+    .replace(/\bProsperos\b/i, "Prospero's");
+  return attrs.length ? `${base} (${attrs.join('/')})` : base;
+}
+
+const TIER_LABELS: Array<[RegExp, (body: string) => string]> = [
+  [/^SynthesisImplicit(.+?)(?:\d+_*|_+)?$/, (b) => `Synthesised: ${humanizeTechnicalIdentifier(b)}`],
+  [/^HellscapeUpside(.+?)(?:\d+_*|_+)?$/, (b) => `Scourge Upside: ${humanizeTechnicalIdentifier(b)}`],
+  [/^HellscapeDownside(.+?)(?:\d+_*|_+)?$/, (b) => `Scourge Downside: ${humanizeTechnicalIdentifier(b)}`],
+  [/^V2(.+?)(?:(?:Corr|Curr)upt(?:ed|ion))?(?:\d+_*|_+)?$/, (b) => `Corrupted: ${humanizeTechnicalIdentifier(b).replace(/\bAtack\b/g, 'Attack')}`],
+  [/^CorruptionUpgrade(.+?)(?:\d+_*|_+)?$/, (b) => `Orb of Sacrifice: ${humanizeTechnicalIdentifier(b)}`],
+  [/^SanctumCorruption(.+?)(?:\d+_*|_+)?$/, (b) => `Corrupted: ${currentOverlayVersionMode === 'poe2' ? humanizeTechnicalIdentifier(b).replace(/\bResolve\b/g, 'Honour') : humanizeTechnicalIdentifier(b)}`],
+  [/^Corruption(.+?)(?:\d+_*|_+)?$/, (b) => `Corrupted: ${humanizeTechnicalIdentifier(b)}`],
+  [/^StrongboxConstructHas_?Monster(.+?)(?:\d+_*|_+)?$/, (b) => `Construct: ${humanizeTechnicalIdentifier(b)}`],
+  [/^StrongboxVase(.+?)(?:\d+_*|_+)?$/, (b) => `Strongbox: ${humanizeTechnicalIdentifier(b)}`],
+  [/^TowerIncursion(.+?)(?:\d+_*|_+)?$/, (b) => `Vaal Beacon: ${humanizeTechnicalIdentifier(b)}`],
+];
+
+export function formatTierName(raw: string | null | undefined): string {
+  const name = String(raw || '').replace(/^\s*(?:iLvl\s*\d+|T\d+)\s*[-:]\s*/i, '').trim();
+  if (!name) return '';
+
+  for (const [regex, formatter] of TIER_LABELS) {
+    const match = name.match(regex);
+    if (match && match[1]) {
+      return formatter(match[1]);
+    }
+  }
+
+  return name;
+}
+
+export function formatFamilyName(raw: string | null | undefined): string {
+  const value = String(raw || '').trim();
+  if (!value || /^(?:null|undefined)$/i.test(value)) return '';
+  if (!value.includes('_') && !/[a-z0-9][A-Z]/.test(value)) {
+    return value;
+  }
+  const hellscapeUp = value.match(/^HellscapeUpside(.+)$/);
+  if (hellscapeUp) {
+    return `Scourge Upside: ${humanizeTechnicalIdentifier(hellscapeUp[1])}`;
+  }
+  const hellscapeDown = value.match(/^HellscapeDownside(.+)$/);
+  if (hellscapeDown) {
+    return `Scourge Downside: ${humanizeTechnicalIdentifier(hellscapeDown[1])}`;
+  }
+  const sanctum = value.match(/^Sanctum(.+)$/);
+  if (sanctum && currentOverlayVersionMode === 'poe2') {
+    return `Sekhemas: ${humanizeTechnicalIdentifier(sanctum[1]).replace(/\bResolve\b/g, 'Honour')}`;
+  }
+  const humanized = humanizeTechnicalIdentifier(value);
+  return currentOverlayVersionMode === 'poe2'
+    ? humanized.replace(/\bSanctum\b/g, 'Sekhemas')
+    : humanized;
+}
+
+function stripHiddenEngineStats(raw: string): string {
+  if (!raw.includes('[')) return raw;
+  let cleaned = raw;
+  for (const pattern of HIDDEN_ENGINE_STAT_PATTERNS) {
+    cleaned = cleaned.replace(pattern, (match: string, offset: number, full: string) => {
+      const before = offset > 0 ? full[offset - 1] : '';
+      const after = offset + match.length < full.length ? full[offset + match.length] : '';
+      if (before && after && !/\s/.test(before) && !/\s/.test(after) && before !== '/' && after !== '/') {
+        return '\n';
+      }
+      return before && after && !/\s/.test(after) && after !== '/' ? ' ' : '';
+    });
+  }
+  cleaned = cleaned
+    .replace(/\s*\/\s*(?=\s*\/)/g, '')
+    .replace(/^\s*\/\s*|\s*\/\s*$/g, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\[([A-Z][A-Za-z\s'-]+)\]/g, '$1')
+    .trim();
+  return translateStats(cleaned) || cleaned || raw;
+}
+
+// Normalize mod/tier plain text for display: strip explicit "iLvl 83 -" / "T1:" markers,
+// remove leading tier_level numbers only for tier rows, strip scraped engine-only stats,
+// and drop stray numeric-only lines and standalone labels like "Skills".
+export function sanitizeTierPlainText(
+  raw: string,
+  options?: { stripLeadingLevel?: boolean; tierLevel?: number | null }
+): string {
+  try {
+    const stripLeadingLevel = Boolean(options?.stripLeadingLevel);
+    const tierLevel = typeof options?.tierLevel === 'number' && Number.isFinite(options.tierLevel) && options.tierLevel > 0
+      ? Math.trunc(options.tierLevel)
+      : null;
     const lines = String(raw || '').split(/\r?\n/);
-    const cleaned = lines.map(line => {
-      // Strip leading markers like "iLvl 83 -" or "T1:"
-      let L = line.replace(/^\s*(?:i?l?v?l?\s*\d+|T?\d+)\s*[-:]?\s*/i, '').trim();
+    const cleaned = lines.map((line, index) => {
+      let L = line.replace(/^\s*(?:iLvl\s*\d+|T\d+)\s*[-:]\s*/i, '').trim();
+      if (stripLeadingLevel && index === 0) {
+        if (tierLevel != null) {
+          L = L.replace(new RegExp(`^${tierLevel}\\s+`), '').trim();
+        } else {
+          L = L.replace(/^\d+\s+(?!to\b)/i, '').trim();
+        }
+      }
+      L = stripHiddenEngineStats(L);
       // Remove lines that become empty, numeric only, or just the word "Skills"/"Skill"/"Spells"
       if (!L) return '';
       if (/^[0-9]+$/.test(L)) return '';
@@ -474,7 +662,53 @@ function syncManualSelectionHint(): void {
   hint.style.display = manualSelectionMode ? 'block' : 'none';
 }
 
-// --- Helpers for multimod rendering ---
+// Tier rows are collapsed on every new result. Only build the rows the user opens.
+function renderTierRows(mod: any): string {
+  let lastKey: string | null = null;
+  let html = '';
+
+  mod.tiers.forEach((tier:any, index:number)=>{
+    const key = groupKeyForTierText(String(tier.text_plain||tier.text||''));
+    const tierNum = typeof tier.__originalTierNumber === 'number' ? tier.__originalTierNumber : (mod.tiers.length - index);
+    const label = `T${tierNum}`;
+
+    if (lastKey !== null && lastKey !== key) {
+      html += `<div class="tier-group-divider" style="border-top: 2px solid var(--accent-blue); margin: 8px 0; opacity: 0.4;"></div>`;
+    }
+    lastKey = key;
+
+    const badgesHtml = `
+      ${tier.tier_level ? `<span class="tier-badge tier-ilvl">iLvl ${tier.tier_level}</span>` : ''}
+      <span class="tier-badge tier-number">${label}</span>
+      ${tier.weight > 0 ? `<span class="tier-badge tier-weight" title="${(mod.weight && mod.weight>0 ? ((tier.weight/mod.weight)*100).toFixed(1) : '0.0')}% of mod">${tier.weight}</span>` : ''}
+    `;
+
+    const displayTierName = formatTierName(tier.tier_name);
+    const tierLevelVal = Number(tier.tier_level ?? tier.ilvl ?? tier.level ?? 0) || null;
+    html += `
+      <div class="tier-item" title="${escapeHtml(displayTierName)}">
+        <div class="tier-line">
+          <span class="tier-name">${escapeHtml(displayTierName)}</span>
+          <div class="tier-badges tier-badges-normal">${badgesHtml}</div>
+        </div>
+        <div class="tier-text">
+          <span class="tier-text-content">${highlightText(formatJoinedModText(sanitizeTierPlainText(String(tier.text_plain || tier.text || ''), { stripLeadingLevel: true, tierLevel: tierLevelVal })))}</span>
+          <span class="tier-badges-compact" style="display:none;">${badgesHtml}</span>
+        </div>
+      </div>`;
+  });
+
+  const family = formatFamilyName(mod.family);
+  if (family) {
+    html += `
+      <div class="tier-family">
+        <span class="tier-family-label">Family:</span>
+        <span class="tier-family-value">${escapeHtml(family)}</span>
+      </div>`;
+  }
+
+  return html;
+}
 
 function renderSection(section: any, domainId?: string){
   const side = section.side || section.type || 'none';
@@ -494,7 +728,7 @@ function renderSection(section: any, domainId?: string){
     <div class="section-header" ${domainId?`onclick=\"window.OverlayModifiers&&window.OverlayModifiers.toggleDomainFromSection&&window.OverlayModifiers.toggleDomainFromSection('${domainId}', '${arrowId}')\"`:''}>
       <div class="section-title">
         <span class="collapse-arrow" id="${arrowId}">▼</span>
-        ${formatDomainName(section.domain)} ${side && side!=='none' ? '- ' + formatSideName(side) : ''}
+        ${escapeHtml(formatSectionDomainName(section))} ${side && side!=='none' && side!=='unknown' ? '- ' + escapeHtml(formatSideName(side)) : ''}
       </div>
       <div class="section-actions" style="display:flex; align-items:center; gap:6px;">
         <button class="pin-section-btn" title="Pop out this mod group" data-domain="${section.domain}" data-side="${side}" style="background:transparent; border:1px solid var(--border-color); width:18px; height:18px; border-radius:4px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:11px; color:var(--text-secondary);">📌</button>
@@ -509,6 +743,8 @@ function renderSection(section: any, domainId?: string){
           const hasManyTiers = mod.tiers && mod.tiers.length > 15; // Threshold for "many"
           
           let displayText = mod.text || mod.text_plain;
+          let displayTierLevel: number | null = null;
+          let displayUsesTierText = false;
           let variantBadge = '';
           const selectionKey = getModSelectionKey(section, mod, modIndex);
           const onItem = Boolean((mod as any).__isOnItem);
@@ -527,19 +763,21 @@ function renderSection(section: any, domainId?: string){
           if (isEldritch && hasManyTiers && mod.tiers.length > 0) {
             // Show only first tier's text for Eldritch mods with many variants
             displayText = mod.tiers[0].text_plain || mod.tiers[0].text || displayText;
+            displayTierLevel = Number(mod.tiers[0].tier_level ?? mod.tiers[0].ilvl ?? mod.tiers[0].level ?? 0) || null;
+            displayUsesTierText = true;
             variantBadge = `<span class="mod-badge badge-variants" style="background:var(--accent-purple);color:#fff;margin-left:6px;padding:2px 6px;border-radius:3px;font-weight:600;font-size:0.85em;" title="${mod.tiers.length} total variants">${mod.tiers.length} variants</span>`;
           }
           
           return `
           <div ${modAttributes.join(' ')}>
             <div class="mod-text" style="cursor:pointer;">
-              ${highlightText(formatJoinedModText(sanitizeTierPlainText(displayText)))}
+              ${highlightText(formatJoinedModText(sanitizeTierPlainText(displayText, { stripLeadingLevel: displayUsesTierText, tierLevel: displayTierLevel })))}
               ${variantBadge}
               ${mod.tiers && mod.tiers.length > 0 ? '<span class="expand-icon">▼</span>' : ''} 
             </div>
             <div class="mod-meta">
-              ${isAggregatedCategory() && mod.category ? `<span class="tag category-tag" data-tag="${mod.category}" style="user-select:none; cursor:pointer;">${mod.category.replace(/_/g, ' ').toUpperCase()}</span>` : ''}
-              ${(()=>{ const explicit = Array.isArray(mod.tags)? mod.tags: []; const derived = deriveTagsFromMod(mod); const all = Array.from(new Set([...(explicit||[]), ...derived])); return all.map((t:string)=>`<span class="tag" data-tag="${t}" style="user-select:none; cursor:pointer;">${t}</span>`).join(''); })()}
+              ${isAggregatedCategory() && mod.category ? `<span class="tag category-tag" data-tag="${escapeHtml(mod.category)}" style="user-select:none; cursor:pointer;">${escapeHtml(formatCategoryDisplayName(mod.category).toUpperCase())}</span>` : ''}
+              ${(()=>{ const explicit = Array.isArray(mod.tags)? mod.tags: []; const derived = deriveTagsFromMod(mod); const all = Array.from(new Set([...(explicit||[]), ...derived])); return all.map((t:string)=>`<span class="tag" data-tag="${escapeHtml(t)}" style="user-select:none; cursor:pointer;">${escapeHtml(formatTagLabel(t))}</span>`).join(''); })()}
               ${onItem ? '<span class="mod-badge badge-my-mod" title="Modifier currently on your item">MY MOD</span>' : ''}
               <span class="spacer"></span>
               ${mod.ilvl ? `<span class="mod-badge badge-ilvl">iLvl ${mod.ilvl}</span>` : ''}
@@ -547,63 +785,7 @@ function renderSection(section: any, domainId?: string){
               ${mod.weight > 0 ? `<span class="mod-badge badge-weight" title="${totalWeight>0?((mod.weight/totalWeight)*100).toFixed(1):'0.0'}% of section">${mod.weight}</span>` : ''}
             </div>
             ${mod.tiers && mod.tiers.length > 0 ? `
-              <div class="tier-list" id="tiers-${section.domain}-${side}-${modIndex}" style="display:none;">
-                ${(()=>{
-                  // Use preserved original tier numbers instead of recalculating from filtered array
-                  // This ensures that when filters hide some tiers, the remaining ones keep their true tier numbers
-                  
-                  // Check if this is a multi-mod (has more than one distinct group)
-                  const groupKeys = new Set<string>();
-                  mod.tiers.forEach((t:any)=>{ groupKeys.add(groupKeyForTierText(String(t.text_plain||t.text||''))); });
-                  const isMultiMod = groupKeys.size > 1;
-                  
-                  let lastKey: string | null = null;
-                  let html = '';
-                  
-                  mod.tiers.forEach((tier:any, index:number)=>{
-                    const key = groupKeyForTierText(String(tier.text_plain||tier.text||''));
-                    // Use the preserved original tier number, not a recalculated one
-                    const tierNum = typeof tier.__originalTierNumber === 'number' ? tier.__originalTierNumber : (mod.tiers.length - index);
-                    const label = `T${tierNum}`;
-                    
-                    // Add divider between different groups for multi-mods
-                    if (isMultiMod && lastKey !== null && lastKey !== key) {
-                      html += `<div class="tier-group-divider" style="border-top: 2px solid var(--accent-blue); margin: 8px 0; opacity: 0.4;"></div>`;
-                    }
-                    lastKey = key;
-                    
-                    // Generate badges HTML (used in both normal and compact modes)
-                    const badgesHtml = `
-                      ${tier.tier_level ? `<span class="tier-badge tier-ilvl">iLvl ${tier.tier_level}</span>` : ''}
-                      <span class="tier-badge tier-number">${label}</span>
-                      ${tier.weight > 0 ? `<span class="tier-badge tier-weight" title="${(mod.weight && mod.weight>0 ? ((tier.weight/mod.weight)*100).toFixed(1) : '0.0')}% of mod">${tier.weight}</span>` : ''}
-                    `;
-                    
-                    html += `
-                      <div class="tier-item" title="${String(tier.tier_name||'').replace(/^\s*(?:i?l?v?l?\s*\d+|T?\d+)\s*[-:]?\s*/i,'')}">
-                        <div class="tier-line">
-                          <span class="tier-name">${String(tier.tier_name||'').replace(/^\s*(?:i?l?v?l?\s*\d+|T?\d+)\s*[-:]?\s*/i,'')}</span>
-                          <div class="tier-badges tier-badges-normal">${badgesHtml}</div>
-                        </div>
-                        <div class="tier-text">
-                          <span class="tier-text-content">${highlightText(formatJoinedModText(sanitizeTierPlainText(String(tier.text_plain || tier.text || ''))))}</span>
-                          <span class="tier-badges-compact" style="display:none;">${badgesHtml}</span>
-                        </div>
-                      </div>`;
-                  });
-                  
-                  // Add family display at the end if available
-                  if (mod.family) {
-                    html += `
-                      <div class="tier-family">
-                        <span class="tier-family-label">Family:</span>
-                        <span class="tier-family-value">${mod.family}</span>
-                      </div>`;
-                  }
-                  
-                  return html;
-                })()}
-              </div>
+              <div class="tier-list" id="tiers-${section.domain}-${side}-${modIndex}" style="display:none;"></div>
             `: ''}
           </div>
         `;
@@ -1311,12 +1493,12 @@ function selectCandidate(entry: ParsedItemMod, canonical: string, index: TierInd
 
 function buildWhittlingMeta(mod: WhittlingMod): string {
   const meta: string[] = [];
-  if (mod.tierName) meta.push(mod.tierName);
+  if (mod.tierName) meta.push(formatTierName(mod.tierName));
   const tierForDisplay = mod.headerTierNumber ?? mod.tierNumber;
   if (tierForDisplay != null) meta.push(`T${tierForDisplay}`);
   if (typeof mod.ilvl === 'number' && Number.isFinite(mod.ilvl)) meta.push(`iLvl ${mod.ilvl}`);
   if (mod.side && mod.side !== 'none') meta.push(titleCase(mod.side));
-  if (mod.domain && mod.domain !== 'normal' && mod.domain !== 'none') meta.push(titleCase(mod.domain.replace(/_/g, ' ')));
+  if (mod.domain && mod.domain !== 'normal' && mod.domain !== 'none') meta.push(formatDomainName(mod.domain));
   if (mod.isVeiled) meta.push('Veiled');
   if (mod.isDesecrated) meta.push('Desecrated');
   if (mod.isSanctified) meta.push('Sanctified');
@@ -2094,7 +2276,7 @@ export function renderFilteredContent(data: any){
   const attrButtons = attributeMetaAvailable ? ['str','dex','int'] : [];
   // Colored chip helpers similar to other panels
   const tagRGB = (tag: string): [number, number, number] => {
-    const t=(tag||'').toLowerCase();
+    const t=(tag||'').toLowerCase().replace(/_/g, ' ');
     // Elemental damage types
     if (t==='fire') return [220,68,61];           // Red
     if (t==='cold') return [66,165,245];          // Blue
@@ -2166,7 +2348,7 @@ export function renderFilteredContent(data: any){
     applyFilterChipChrome(chip, chrome, { padding: '3px 10px', fontWeight: mode === 'include' ? '600' : '500' });
     chip.style.margin = '0 4px 4px 0';
     chip.setAttribute('data-filter-mode', mode);
-    chip.textContent = `${mode === 'exclude' ? 'NOT ' : ''}${tag} (${count})`;
+    chip.textContent = `${mode === 'exclude' ? 'NOT ' : ''}${formatTagLabel(tag)} (${count})`;
     chip.classList.toggle('active', mode === 'include');
     chip.classList.toggle('exclude', mode === 'exclude');
   };
@@ -2770,28 +2952,56 @@ interface PopoutSectionPayload {
   mods: PopoutSectionPayloadMod[];
 }
 
-function buildSectionPopoutPayload(domain: string, side: string): PopoutSectionPayload {
+function formatPopoutModText(
+  raw: string,
+  options?: { stripLeadingLevel?: boolean; tierLevel?: number | null }
+): string {
+  const sanitized = sanitizeTierPlainText(raw, options);
+  const joined = formatJoinedModText(sanitized);
+  return String(joined || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .trim();
+}
+
+function filteredSection(domain: string, side: string) {
   const sections: any[] = (window as any).__lastFilteredSections || [];
+  return sections.find(s => s.domain === domain && (s.side || s.type || 'none') === side);
+}
+
+function buildSectionPopoutPayload(domain: string, side: string): PopoutSectionPayload {
   const catRaw = (window as any).currentModifierCategory || '';
-  const catDisplay = catRaw ? String(catRaw).replace(/_/g,' ').replace(/\s+/g,' ').trim() : '';
-  // For prefix/suffix grouping we stored each section individually; we just need those matching domain & side
-  const matched = sections.filter(s => s.domain === domain && (s.side || s.type || 'none') === side);
-  let modsRaw: any[] = [];
-  if (matched.length > 0) modsRaw = matched[0].mods || [];
-  const mods = modsRaw.map(m => ({
-    text: m.text || m.text_plain || '',
-    tags: m.tags || [],
-    category: (window as any).currentModifierCategory || undefined,
-    tiers: (m.tiers||[]).map((t:any, idx:number, arr:any[]) => ({
-      tier: (arr.length - idx),
-      text: t.text_plain || t.text || '',
-      level: t.tier_level || t.level || t.ilvl,
-      ilvl: t.ilvl || t.tier_level || t.level,
-      weight: t.weight
-    }))
-  }));
+  const catDisplay = catRaw ? formatCategoryDisplayName(String(catRaw)) : '';
+  const matchedSection = filteredSection(domain, side) || { domain, side, mods: [] };
+  const modsRaw: any[] = matchedSection.mods || [];
+  const isEldritch = Boolean(domain && (domain.toLowerCase().includes('eldritch_eater') || domain.toLowerCase().includes('eldritch_searing')));
+  const mods = modsRaw.map(m => {
+    const hasManyTiers = Array.isArray(m.tiers) && m.tiers.length > 15;
+    const useFirstTier = isEldritch && hasManyTiers && m.tiers.length > 0;
+    const rawHead = useFirstTier
+      ? (m.tiers[0].text_plain || m.tiers[0].text || m.text || m.text_plain || '')
+      : (m.text || m.text_plain || '');
+    const headTierLevel = useFirstTier
+      ? (Number(m.tiers[0].tier_level ?? m.tiers[0].ilvl ?? m.tiers[0].level ?? 0) || null)
+      : null;
+    return {
+      text: formatPopoutModText(rawHead, { stripLeadingLevel: useFirstTier, tierLevel: headTierLevel }),
+      tags: m.tags || [],
+      category: (window as any).currentModifierCategory || undefined,
+      tiers: (m.tiers||[]).map((t:any, idx:number, arr:any[]) => {
+        const tierLevel = Number(t.tier_level ?? t.level ?? t.ilvl ?? 0) || null;
+        return {
+          tier: typeof t.__originalTierNumber === 'number' ? t.__originalTierNumber : (arr.length - idx),
+          text: formatPopoutModText(t.text_plain || t.text || '', { stripLeadingLevel: true, tierLevel }),
+          level: t.tier_level || t.level || t.ilvl,
+          ilvl: t.ilvl || t.tier_level || t.level,
+          weight: t.weight
+        };
+      })
+    };
+  });
   return {
-    title: `${catDisplay ? catDisplay + ' - ' : ''}${formatDomainName(domain)}${side && side !== 'none' ? ' - ' + formatSideName(side) : ''}`,
+    title: `${catDisplay ? catDisplay + ' - ' : ''}${formatSectionDomainName(matchedSection)}${side && side !== 'none' && side !== 'unknown' ? ' - ' + formatSideName(side) : ''}`,
     domain,
     side,
     category: catRaw || undefined,
@@ -2892,9 +3102,22 @@ export function clearAllFilters(){
 export function formatDomainName(domain: string){
   if(!domain) return 'Other';
   const d = String(domain).toLowerCase();
+  if(d==='unknown') return 'Other';
   if(d==='prefix') return 'Prefix'; if(d==='suffix') return 'Suffix';
   if(d==='local') return 'Local'; if(d==='explicit') return 'Explicit'; if(d==='implicit') return 'Implicit';
+  if(d==='master') return 'Crafting Bench';
   if(d==='socketable') return 'Augment';
+  if(d==='bonded') return 'Bonded';
+  if(d==='bloodmark') return 'Bloodmarks';
+  if(d==='corruption_upgrade') return 'Orb of Sacrifice';
+  if(d==='perfect_essence') return 'Perfect Essence / Alloy';
+  if(d==='liquid') return 'Liquid Emotions';
+  if(d==='breach_otherworldly') return 'Breach (Otherworldly)';
+  if(d==='breach_caster') return 'Breach (Caster)';
+  if(d==='breach_minion') return 'Breach (Minion)';
+  if(Object.prototype.hasOwnProperty.call(EXPEDITION_DOMAIN_LABELS, d)) {
+    return EXPEDITION_DOMAIN_LABELS[d];
+  }
   
   // Handle Eldritch domains
   if(d.includes('eldritch')) {
@@ -2905,10 +3128,29 @@ export function formatDomainName(domain: string){
   // Clean up underscores and capitalize
   return d.replace(/_/g, ' ').split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 }
+function formatSectionDomainName(section: any): string {
+  const domain = String(section?.domain || '').toLowerCase();
+  if (domain === 'unknown' && Array.isArray(section?.mods) && section.mods.length > 0) {
+    const tierNames = new Set<string>();
+    section.mods.forEach((mod: any) => {
+      if (Array.isArray(mod?.tiers)) {
+        mod.tiers.forEach((t: any) => {
+          if (t?.tier_name) tierNames.add(String(t.tier_name));
+        });
+      }
+    });
+    if (tierNames.size > 0 && Array.from(tierNames).every((name) =>
+      name === 'Horticrafting Station' || name === 'Enkindling Orb' || name === 'Instilling Orb'
+    )) {
+      return 'Enchantment';
+    }
+  }
+  return formatDomainName(section?.domain || '');
+}
 export function formatSideName(side: string){
   if(!side) return 'None';
   const s = String(side).toLowerCase();
-  if(s==='prefix') return 'Prefix'; if(s==='suffix') return 'Suffix'; if(s==='none') return 'Other';
+  if(s==='prefix') return 'Prefix'; if(s==='suffix') return 'Suffix'; if(s==='none' || s==='unknown') return 'Other';
   return s.charAt(0).toUpperCase()+s.slice(1);
 }
 export function toggleDomainFromSection(domainId: string, arrowId: string){
@@ -2928,7 +3170,12 @@ export function toggleTiers(domain: string, side: string, modIndex: number){
   }
   const id = `tiers-${domain}-${side}-${modIndex}`;
   const el = document.getElementById(id) as HTMLElement | null; if(!el) return;
-  const isHidden = el.style.display==='none';
+  const isHidden = el.style.display === 'none';
+  if (isHidden && !el.firstElementChild) {
+    const mod = filteredSection(domain, side)?.mods?.[modIndex];
+    if (!mod?.tiers?.length) return;
+    el.innerHTML = renderTierRows(mod);
+  }
   el.style.display = isHidden ? '' : 'none';
 }
 

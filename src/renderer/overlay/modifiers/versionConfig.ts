@@ -1,3 +1,5 @@
+import { POE2_PRIMARY_TOGGLES, POE2_OVERFLOW_TOGGLES } from '../../../shared/poe2Domains';
+
 /**
  * Renderer-side version configuration for modifier domains and toggles.
  * Lightweight copy of main process config for use in overlay UI.
@@ -15,11 +17,8 @@ export interface DomainToggle {
 
 // ===== PoE2 Configuration =====
 const POE2_TOGGLES: DomainToggle[] = [
-  { id: 'toggleAll', label: 'All', domain: 'all', isPrimary: true },
-  { id: 'toggleBase', label: 'Base', domain: 'normal', isPrimary: true },
-  { id: 'toggleDesecrated', label: 'Desecrated', domain: 'desecrated', isPrimary: true },
-  { id: 'toggleEssence', label: 'Essence', domain: 'essence', isPrimary: true },
-  { id: 'toggleCorrupted', label: 'Corrupted', domain: 'corrupted', isPrimary: true }
+  ...POE2_PRIMARY_TOGGLES.map(toggle => ({ ...toggle, isPrimary: true })),
+  ...POE2_OVERFLOW_TOGGLES.map(toggle => ({ ...toggle, isPrimary: false }))
 ];
 
 // ===== PoE1 Configuration =====
@@ -80,6 +79,7 @@ export function domainMatchesToggle(domain: string, toggle: DomainToggle): boole
  * Check if a domain should be shown for "base"/"normal" filter.
  */
 export function isBaseDomain(version: OverlayGameVersion, domain: string): boolean {
+  if (version === 'poe2') return domain.toLowerCase() === 'normal';
   const normalizedDomain = domain.toLowerCase();
   const allToggles = getDomainToggles(version);
   

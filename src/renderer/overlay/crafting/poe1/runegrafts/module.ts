@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../../shared/catalogError";
 import { applyFilterChipChrome, type ChipChrome } from '../../../utils';
 import { bindImageFallback } from '../../utils/imageFallback';
 import { TRANSPARENT_PLACEHOLDER } from '../../utils/imagePlaceholder';
@@ -20,27 +21,27 @@ type State = {
 };
 
 const TAG_RULES: Array<{ tag: string; pattern: RegExp }> = [
-  { tag: 'Warcry', pattern: /warcry/i },
-  { tag: 'Curse', pattern: /curse|hex/i },
-  { tag: 'Aura', pattern: /aura|reservation/i },
-  { tag: 'Totem', pattern: /totem/i },
-  { tag: 'Trap', pattern: /trap/i },
-  { tag: 'Mine', pattern: /mine/i },
-  { tag: 'Brand', pattern: /brand/i },
-  { tag: 'Minion', pattern: /minion|golem|sentinel/i },
-  { tag: 'Projectile', pattern: /projectile|arrow|bolt/i },
-  { tag: 'Attack', pattern: /attack|melee|strike|bow/i },
-  { tag: 'Spell', pattern: /spell|cast|incant/i },
-  { tag: 'Critical', pattern: /critical|crit/i },
-  { tag: 'Charge', pattern: /frenzy|endurance|power charge/i },
-  { tag: 'Flask', pattern: /flask/i },
-  { tag: 'Defence', pattern: /block|guard|defen[cs]e|armour|evasion/i },
-  { tag: 'Movement', pattern: /movement|travel|dash|blink/i },
-  { tag: 'Elemental', pattern: /elemental|fire|cold|lightning/i },
-  { tag: 'Chaos', pattern: /chaos|poison/i },
-  { tag: 'Physical', pattern: /physical|bleed/i },
-  { tag: 'Dot', pattern: /damage over time|ignite|burn/i },
-  { tag: 'Support', pattern: /support gem/i }
+  { tag: 'Warcry', pattern: /\bwarcry\b|\bwarcried\b/i },
+  { tag: 'Curse', pattern: /\b(?:curses?|cursed|hex(?:es)?)\b/i },
+  { tag: 'Aura', pattern: /\b(?:auras?|reservation)\b/i },
+  { tag: 'Totem', pattern: /\btotems?\b/i },
+  { tag: 'Trap', pattern: /\btraps?\b/i },
+  { tag: 'Mine', pattern: /\bmines?\b/i },
+  { tag: 'Brand', pattern: /\bbrands?\b/i },
+  { tag: 'Minion', pattern: /\b(?:minions?|golems?|sentinels?)\b/i },
+  { tag: 'Projectile', pattern: /\b(?:projectiles?|arrows?|bolts?)\b/i },
+  { tag: 'Attack', pattern: /\b(?:attacks?|melee|bows?)\b|(?<!critical\s)\bstrikes?\b/i },
+  { tag: 'Spell', pattern: /\b(?:spells?|cast(?:ing)?|incant(?:ation)?)\b/i },
+  { tag: 'Critical', pattern: /\b(?:critical|crit)\b/i },
+  { tag: 'Charge', pattern: /\b(?:frenzy|endurance|power)\s+charges?\b/i },
+  { tag: 'Flask', pattern: /\bflasks?\b/i },
+  { tag: 'Defence', pattern: /\b(?:block|guard|defen[cs]es?|armour|evasion)\b/i },
+  { tag: 'Movement', pattern: /\b(?:movement|travel|dash|blink)\b/i },
+  { tag: 'Elemental', pattern: /\b(?:elemental|cold|lightning)\b|\bfire\b(?!\s+(?:at\s+most|an?\s+additional|additional|\d+\s+(?:additional\s+)?projectiles?|projectiles?))/i },
+  { tag: 'Chaos', pattern: /\b(?:chaos|poison(?:ed|ing)?)\b/i },
+  { tag: 'Physical', pattern: /\b(?:physical|bleed(?:ing)?)\b/i },
+  { tag: 'Dot', pattern: /\b(?:damage over time|ignite(?:d|s)?|burn(?:ing)?)\b/i },
+  { tag: 'Support', pattern: /\bsupport gems?\b/i }
 ];
 
 const state: State = { panelEl: null, cache: [], filtered: [], input: null, selectedTags: new Set(), tagCounts: {} };
@@ -129,22 +130,27 @@ function highlight(text: string): string {
     .replace(/(?<![\w>])([+\-]?\d+(?:\.\d+)?)(?![\w<])/g, '<span class="mod-value">$1</span>');
 }
 
+function formatTagLabel(tag: string): string {
+  return tag === 'Dot' ? 'Damage over Time' : tag;
+}
+
 export async function show(): Promise<void> {
   setCraftingTabActive();
   const panel = ensurePanel();
   (window as any).__lastPanel = 'poe1_runegrafts';
   panel.style.display = '';
-  panel.innerHTML = `<div class='no-mods'>Loading PoE1 Runegrafts...</div>`;
+  panel.innerHTML = `<div class='no-mods'>Loading Runegrafts...</div>`;
   setTimeout(() => { panel.scrollTop = 0; }, 10);
   try {
     const data = await (window as any).electronAPI?.getPoe1Runegrafts?.();
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load PoE1 Runegrafts (${data?.error || 'unknown'})<br><span style='color:var(--text-muted); font-size:11px;'>Run: npm --workspace packages/collector run poe1:runegrafts</span></div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Runegrafts. ${catalogHelp(data?.error)}</div>`;
       return;
     }
     render(Array.isArray(data.items) ? data.items : []);
   } catch (error) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading PoE1 Runegrafts: ${error}</div>`;
+    console.error('[PoE1 Runegrafts] Load error:', error);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not load Runegrafts. ${catalogHelp()}</div>`;
   }
 }
 
@@ -186,7 +192,8 @@ export function render(list: RunegraftItem[]): void {
     allTags.forEach((tag) => {
       const active = state.selectedTags.has(tag);
       const el = document.createElement('div');
-      el.textContent = state.tagCounts[tag] ? `${tag} (${state.tagCounts[tag]})` : tag;
+      const label = formatTagLabel(tag);
+      el.textContent = state.tagCounts[tag] ? `${label} (${state.tagCounts[tag]})` : label;
       applyFilterChipChrome(el, chipChrome(tag, active), { padding: '3px 10px', fontWeight: active ? '600' : '500' });
       el.style.margin = '0 4px 4px 0';
       el.addEventListener('click', () => {
@@ -221,8 +228,8 @@ export function render(list: RunegraftItem[]): void {
   }
 
   function matchesSearch(item: RunegraftItem, query: string): boolean {
-    if (!query) return true;
-    const f = query.toLowerCase();
+    const f = query.trim().toLowerCase();
+    if (!f) return true;
     if ((item.name || '').toLowerCase().includes(f)) return true;
     if ((item.slug || '').toLowerCase().includes(f)) return true;
     if ((item.mods || []).some((mod) => mod.toLowerCase().includes(f))) return true;
@@ -267,7 +274,7 @@ export function render(list: RunegraftItem[]): void {
         return true;
       });
 
-      const tags = ((item as any)._tags as string[] || []).join(', ');
+      const tags = ((item as any)._tags as string[] || []).map(formatTagLabel).join(', ');
 
       card.innerHTML = `
         <div style='display:flex; align-items:center; gap:8px;'>
@@ -315,11 +322,12 @@ export async function reload(): Promise<void> {
   try {
     const data = await (window as any).electronAPI?.getPoe1Runegrafts?.();
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to reload PoE1 Runegrafts (${data?.error || 'unknown'})</div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Runegrafts. ${catalogHelp(data?.error)}</div>`;
       return;
     }
     render(Array.isArray(data.items) ? data.items : []);
   } catch (error) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed: ${error}</div>`;
+    console.error('[PoE1 Runegrafts] Reload error:', error);
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Could not reload Runegrafts. ${catalogHelp()}</div>`;
   }
 }

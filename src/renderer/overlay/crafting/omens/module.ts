@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../shared/catalogError";
 // Omens module: encapsulates Omens crafting UI
 import { applyFilterChipChrome, type ChipChrome } from "../../utils";
 import { buildPoe2ChipChrome } from "../../shared/filterChips";
@@ -77,58 +78,64 @@ export async function show(): Promise<void> {
   try {
     const data = await (window as any).electronAPI.getOmens();
     if (!data || data.error) {
-      panel.innerHTML = `<div style="color:var(--accent-red);">Failed to load Omens (${data?.error||'unknown'})</div>`;
+      panel.innerHTML = `<div style="color:var(--accent-red);">Failed to load Omens. ${catalogHelp()}</div>`;
       return;
     }
     render(data.omens || []);
   } catch (e) {
-    panel.innerHTML = `<div style="color:var(--accent-red);">Exception loading Omens</div>`;
+    panel.innerHTML = `<div style="color:var(--accent-red);">Failed to load Omens. ${catalogHelp()}</div>`;
   }
 }
 
 export function render(list: Omen[]): void {
   const panel = ensurePanel();
   state.cache = [...(list||[])];
+  if (!state.selectedTags) state.selectedTags = new Set<string>();
+  state.selectedTags.clear();
   // Curated tag set similar to Essences, adapted to common Omen effects
   const curated = [
     'Damage','Ailments','Attributes','Life','Mana','Energy Shield','Armour','Evasion','Resistances',
     'Fire','Cold','Lightning','Chaos','Spell','Attack','Minion','Projectile','Area','Critical','Speed','Curse','DoT',
     'Exalt','Divine','Regal','Essence','Desecrate'
   ];
-  // Build tag counts scanning explicit mods and names
-  const lowerInc = (k: string) => { (state.tagCounts as any)[k] = ((state.tagCounts as any)[k] || 0) + 1; };
-  state.tagCounts = Object.fromEntries(curated.map(t => [t, 0]));
-  const addTagsFor = (e: Omen) => {
+  const deriveTags = (e: Omen): string[] => {
     const blob = `${e.name||''} ${(e.explicitMods||[]).join(' ')}`.toLowerCase();
-    if (/strength|dexterity|intelligence|attribute/.test(blob)) lowerInc('Attributes');
-    if (/life/.test(blob)) lowerInc('Life');
-    if (/mana/.test(blob)) lowerInc('Mana');
-    if (/energy\s*shield|\bes\b/.test(blob)) lowerInc('Energy Shield');
-    if (/armour|armor/.test(blob)) lowerInc('Armour');
-    if (/evasion/.test(blob)) lowerInc('Evasion');
-    if (/resist/.test(blob)) lowerInc('Resistances');
-    if (/fire/.test(blob)) lowerInc('Fire');
-    if (/cold|freeze|chill/.test(blob)) lowerInc('Cold');
-    if (/lightning|shock|electrocute/.test(blob)) lowerInc('Lightning');
-    if (/chaos|poison/.test(blob)) lowerInc('Chaos');
-    if (/spell/.test(blob)) lowerInc('Spell');
-    if (/attack|weapon/.test(blob)) lowerInc('Attack');
-    if (/minion/.test(blob)) lowerInc('Minion');
-    if (/projectile/.test(blob)) lowerInc('Projectile');
-    if (/area/.test(blob)) lowerInc('Area');
-    if (/critical|crit/.test(blob)) lowerInc('Critical');
-    if (/speed|attack speed|cast speed|movement/.test(blob)) lowerInc('Speed');
-    if (/curse/.test(blob)) lowerInc('Curse');
-    if (/damage over time|degeneration|bleed|ignite/.test(blob)) lowerInc('DoT');
-    if (/damage|increased|more/.test(blob)) lowerInc('Damage');
-    if (/ailment|impale|bleed|ignite|poison|shock|chill|freeze|electrocute/.test(blob)) lowerInc('Ailments');
-    if (/exalt/.test(blob)) lowerInc('Exalt');
-    if (/divine/.test(blob)) lowerInc('Divine');
-    if (/regal/.test(blob)) lowerInc('Regal');
-    if (/essence/.test(blob)) lowerInc('Essence');
-    if (/desec/.test(blob)) lowerInc('Desecrate');
+    const tags = new Set<string>();
+    if (/\b(?:strength|dexterity|intelligence|attributes?)\b/.test(blob)) tags.add('Attributes');
+    if (/\blife\b/.test(blob)) tags.add('Life');
+    if (/\bmana\b/.test(blob)) tags.add('Mana');
+    if (/\benergy\s*shield\b|\bes\b/.test(blob)) tags.add('Energy Shield');
+    if (/\b(?:armour|armor)\b/.test(blob)) tags.add('Armour');
+    if (/\bevasion\b/.test(blob)) tags.add('Evasion');
+    if (/\bresist(?:ance|ances|s|ed|ing)?\b/.test(blob)) tags.add('Resistances');
+    if (/\bfire\b/.test(blob)) tags.add('Fire');
+    if (/\b(?:cold|freez(?:e|es|ing)|frozen|chill(?:ed|ing|s)?)\b/.test(blob)) tags.add('Cold');
+    if (/\b(?:lightning|shock(?:ed|ing|s)?|electrocut(?:e|ed|es|ing))\b/.test(blob)) tags.add('Lightning');
+    if (/\b(?:chaos|poison(?:ed|ing|s)?)\b/.test(blob)) tags.add('Chaos');
+    if (/\bspells?\b/.test(blob)) tags.add('Spell');
+    if (/\battacks?\b/.test(blob)) tags.add('Attack');
+    if (/\bminions?\b/.test(blob)) tags.add('Minion');
+    if (/\bprojectiles?\b/.test(blob)) tags.add('Projectile');
+    if (/\barea of effect\b/.test(blob)) tags.add('Area');
+    if (/\bcritical(?:ly)?\b|\bcrit\b/.test(blob)) tags.add('Critical');
+    if (/\b(?:speed|movement)\b/.test(blob)) tags.add('Speed');
+    if (/\bcurses?\b/.test(blob)) tags.add('Curse');
+    if (/\b(?:damage over time|degeneration|bleed(?:ing|s)?|ignit(?:e|ed|es|ing))\b/.test(blob)) tags.add('DoT');
+    if (/\bdamage\b/.test(blob)) tags.add('Damage');
+    if (/\b(?:ailments?|impale|bleed(?:ing|s)?|ignit(?:e|ed|es|ing)|poison(?:ed|ing|s)?|shock(?:ed|ing|s)?|chill(?:ed|ing|s)?|freez(?:e|es|ing)|frozen|electrocut(?:e|ed|es|ing))\b/.test(blob)) tags.add('Ailments');
+    if (/\bexalt/.test(blob)) tags.add('Exalt');
+    if (/\bdivine\b/.test(blob)) tags.add('Divine');
+    if (/\bregal\b/.test(blob)) tags.add('Regal');
+    if (/\bessences?\b/.test(blob)) tags.add('Essence');
+    if (/\bdesecrat/.test(blob)) tags.add('Desecrate');
+    return [...tags];
   };
-  state.cache.forEach(addTagsFor);
+  state.tagCounts = Object.fromEntries(curated.map(t => [t, 0]));
+  state.cache.forEach((o) => {
+    const tags = deriveTags(o);
+    (o as any).__tags = tags;
+    tags.forEach((t) => { (state.tagCounts as any)[t] = ((state.tagCounts as any)[t] || 0) + 1; });
+  });
 
   panel.innerHTML = `
     <div style='display:flex; gap:6px; align-items:center; margin-bottom:6px;'>
@@ -190,7 +197,7 @@ export function render(list: Omen[]): void {
       const reset=document.createElement('div');
       reset.textContent='Reset';
       applyFilterChipChrome(reset, { border: '1px solid var(--accent-red)', background: 'var(--accent-red)', color: '#fff' }, { fontWeight: '600' });
-      reset.addEventListener('click', ()=>{ (state.selectedTags as Set<string>).clear(); apply(''); renderTagFilters(); });
+      reset.addEventListener('click', ()=>{ (state.selectedTags as Set<string>).clear(); apply(state.input?.value || ''); renderTagFilters(); });
       tagWrap.appendChild(reset);
     }
   }
@@ -205,21 +212,12 @@ export function render(list: Omen[]): void {
   function apply(filter = ""): void {
     if (!wrap) return;
     wrap.innerHTML = '';
-    const f = filter.toLowerCase();
+    const f = filter.toLowerCase().trim();
     const hasTags = (state.selectedTags as Set<string>).size > 0;
     const matchesTags = (o: Omen) => {
       if (!hasTags) return true;
-      const blob = `${o.name||''} ${(o.explicitMods||[]).join(' ')}`.toLowerCase();
-      return [...(state.selectedTags as Set<string>)].every(t =>
-        blob.includes(t) ||
-        (
-          t==='energy shield' && /energy\s*shield|\bes\b/.test(blob)
-        ) || (
-          t==='dot' && /damage over time|degeneration|bleed|ignite/.test(blob)
-        ) || (
-          t==='desecrate' && /desec/.test(blob)
-        )
-      );
+      const tags = ((o as any).__tags || []).map((t: string) => t.toLowerCase());
+      return [...(state.selectedTags as Set<string>)].every(t => tags.includes(t));
     };
     state.filtered = state.cache.filter(o => (!f || (o.name||'').toLowerCase().includes(f) || (o.explicitMods||[]).some(m => (m||'').toLowerCase().includes(f))) && matchesTags(o));
     state.filtered.forEach(o => {
@@ -232,7 +230,8 @@ export function render(list: Omen[]): void {
       card.style.flexDirection = 'column';
       card.style.gap = '4px';
   const orig = o.imageLocal || o.image || '';
-  card.innerHTML = `<div style='display:flex; align-items:center; gap:6px;'>${o.imageLocal || o.image?`<img class='omen-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${orig}' decoding='async' style='width:28px; height:28px; object-fit:contain;'>`:''}<div style='font-weight:600;'>${o.name}</div></div><div style='font-size:11px; color:var(--text-muted);'>Stack: ${o.stack_current??'?'} / ${o.stack_max??'?'}</div><div style='font-size:11px;'>${(o.explicitMods||[]).map(m=>highlight(m)).join('<br>')}</div>`;
+  const stackInfo = (o.stack_current != null || o.stack_max != null) ? `<div style='font-size:11px; color:var(--text-muted);'>Stack: ${o.stack_current??'?'} / ${o.stack_max??'?'}</div>` : '';
+  card.innerHTML = `<div style='display:flex; align-items:center; gap:6px;'>${o.imageLocal || o.image?`<img class='omen-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${orig}' decoding='async' style='width:28px; height:28px; object-fit:contain;'>`:''}<div style='font-weight:600;'>${o.name}</div></div>${stackInfo}<div style='font-size:11px;'>${(o.explicitMods||[]).map(m=>highlight(m)).join('<br>')}</div>`;
       wrap.appendChild(card);
     });
     bindImageFallback(panel, '.omen-img', '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="4" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="8" font-family="sans-serif">?</text></svg>', 0.5);
@@ -240,7 +239,13 @@ export function render(list: Omen[]): void {
 
   state.input?.addEventListener('input', () => apply(state.input?.value || ''));
   const clearBtn = panel.querySelector('#omenClear');
-  clearBtn?.addEventListener('click', () => { if (state.input) { state.input.value=''; apply(''); state.input.focus(); } });
+  clearBtn?.addEventListener('click', () => {
+    if (state.input) state.input.value='';
+    (state.selectedTags as Set<string>).clear();
+    apply('');
+    renderTagFilters();
+    state.input?.focus();
+  });
   renderTagFilters();
   apply('');
 }
@@ -251,7 +256,7 @@ export async function reload(): Promise<void> {
   const loader = document.createElement('div'); loader.className = 'no-mods'; loader.textContent = 'Reloading...'; panel.appendChild(loader);
   try {
     const data = await (window as any).electronAPI.getOmens();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Omens (${data?.error||'unknown'})</div>`; return; }
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Omens. ${catalogHelp(data?.error)}</div>`; return; }
     render(data.omens || []);
-  } catch { panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed</div>`; }
+  } catch { panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed. ${catalogHelp()}</div>`; }
 }

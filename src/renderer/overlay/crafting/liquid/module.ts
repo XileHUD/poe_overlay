@@ -1,3 +1,4 @@
+import { catalogHelp } from "../../shared/catalogError";
 // Liquid Emotions module: renders the Liquid Emotions crafting panel and exposes an imperative API
 import { TRANSPARENT_PLACEHOLDER } from "../utils/imagePlaceholder";
 import { applyFilterChipChrome, type ChipChrome, sanitizeCraftingHtml } from "../../utils";
@@ -82,13 +83,13 @@ export async function show(): Promise<void> {
   try {
     const data = await (window as any).electronAPI.getLiquidEmotions();
     if (!data || data.error) {
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Liquid Emotions (${data?.error||'unknown'})<br><span style='color:var(--text-muted); font-size:11px;'>Run collector scraper to generate Liquid_Emotions.json</span></div>`;
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Liquid Emotions. ${catalogHelp()}</div>`;
       return;
     }
     state.items = (data.emotions || []) as LiquidEmotionItem[];
     render(state.items);
   } catch (e) {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Liquid Emotions</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Liquid Emotions. ${catalogHelp()}</div>`;
   }
 }
 
@@ -116,16 +117,17 @@ export async function reload(): Promise<void> {
   const loader = document.createElement("div"); loader.className = "no-mods"; loader.textContent = "Reloading..."; panel.appendChild(loader);
   try {
     const data = await (window as any).electronAPI.getLiquidEmotions();
-    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Liquid Emotions (${data?.error||'unknown'})</div>`; return; }
+    if (!data || data.error) { panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Liquid Emotions. ${catalogHelp(data?.error)}</div>`; return; }
     state.items = (data.emotions || []) as LiquidEmotionItem[];
     render(state.items);
   } catch {
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Reload failed. ${catalogHelp()}</div>`;
   }
 }
 
 export function render(items: LiquidEmotionItem[]): void {
   const panel = ensurePanel();
+  state.selectedTags.clear();
   // Defensive filtering (dedupe + drop empties)
   const seen = new Set<string>();
   items = (items || [])
@@ -149,17 +151,36 @@ export function render(items: LiquidEmotionItem[]): void {
 
   const tagCounts: Record<string, number> = Object.fromEntries(fixedChips.map(label => [label.toLowerCase(), 0]));
 
+  const formatEmotionMod = (raw: string): string =>
+    (raw || '').replace(/\s+local jewel effect base radius\s*\[\d+\]\s*$/i, '').trim();
+
+  const chipMatchers: Record<string, RegExp> = {
+    'additional modifier': /\badditional\s+(?:rare\s+)?modifiers?\b/,
+    'rarity of items': /\brarity of items\b/,
+    'pack size': /\bpack size\b/,
+    'magic monsters': /\bmagic monsters\b/,
+    'splinters': /\bsplinters?\b/,
+    'tablets': /\btablets?\b/,
+    'waystones found': /\bwaystones found\b/,
+    'rare monsters': /\brare monsters\b/,
+  };
+
   const cards: string[] = [];
+  const cardModText: string[] = [];
   for (const item of items) {
-    const haystack = [
-      item.name,
-      ...(item.enchantMods || []),
-      ...(item.explicitMods || [])
-    ].join(' ').toLowerCase();
+    const cleanEnchants = (item.enchantMods || []).map(formatEmotionMod).filter(Boolean);
+    const cleanExplicits = (item.explicitMods || []).map(formatEmotionMod).filter(Boolean);
+    const enchantText = cleanEnchants.join(' ').toLowerCase();
+    const visibleModText = [...cleanEnchants, ...cleanExplicits]
+      .map((m) => m.replace(/<[^>]+>/g, ' '))
+      .join(' ')
+      .toLowerCase();
+    cardModText.push(visibleModText);
     const tagsForItem: string[] = [];
     fixedChips.forEach(label => {
       const key = label.toLowerCase();
-      if (haystack.includes(key)) {
+      const matcher = chipMatchers[key];
+      if (matcher ? matcher.test(enchantText) : enchantText.includes(key)) {
         tagsForItem.push(key);
         tagCounts[key] = (tagCounts[key] || 0) + 1;
       }
@@ -170,9 +191,9 @@ export function render(items: LiquidEmotionItem[]): void {
           ${(item.imageLocal || item.image) ? `<img class='currency-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${item.imageLocal || item.image}' alt='' loading='lazy' decoding='async' style='width:28px; height:28px; object-fit:contain;'>` : ''}
           <div style='font-weight:600; line-height:1.2;'>${item.name}</div>
         </div>
-        <div style='font-size:11px; color:var(--text-muted);'>Stack: ${item.stack_current ?? '?'} / ${item.stack_max ?? '?'}</div>
-        ${item.enchantMods && item.enchantMods.length ? `<div style='font-size:11px; color:#9ecbff;'>${(item.enchantMods||[]).map((m)=>sanitizeCraftingHtml(m)).join('<br>')}</div>` : ''}
-        ${item.explicitMods && item.explicitMods.length ? `<div style='font-size:11px;'>${(item.explicitMods||[]).map((m)=>sanitizeCraftingHtml(m)).join('<br>')}</div>` : ''}
+        ${(item.stack_current != null || item.stack_max != null) ? `<div style='font-size:11px; color:var(--text-muted);'>Stack: ${item.stack_current ?? '?'} / ${item.stack_max ?? '?'}</div>` : ''}
+        ${cleanEnchants.length ? `<div style='font-size:11px; color:#9ecbff;'>${cleanEnchants.map((m)=>sanitizeCraftingHtml(m)).filter(Boolean).join('<br>')}</div>` : ''}
+        ${cleanExplicits.length ? `<div style='font-size:11px;'>${cleanExplicits.map((m)=>sanitizeCraftingHtml(m)).filter(Boolean).join('<br>')}</div>` : ''}
       </div>`);
   }
 
@@ -230,20 +251,30 @@ export function render(items: LiquidEmotionItem[]): void {
   const apply = (q: string) => {
     const f = (q||'').toLowerCase().trim();
     if (!listEl) return;
+    const modRe = f ? new RegExp(`(?:^|[^a-z0-9])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`) : null;
     const cards = Array.from(listEl.querySelectorAll('.liquid-emotion-card')) as HTMLElement[];
-    cards.forEach((card) => {
+    cards.forEach((card, idx) => {
       const name = (card.getAttribute('data-name')||'').toLowerCase();
       const slug = (card.getAttribute('data-slug')||'').toLowerCase();
+      const mods = cardModText[idx] || '';
       const cardTags = new Set((card.getAttribute('data-tags') || '').split('|').filter(Boolean));
       const tagsOk = !state.selectedTags.size || [...state.selectedTags].every(t => cardTags.has(t));
-      card.style.display = ((!f || name.includes(f) || slug.includes(f)) && tagsOk) ? '' : 'none';
+      const searchOk = !f || name.includes(f) || slug.includes(f) || (modRe ? modRe.test(mods) : false);
+      card.style.display = (searchOk && tagsOk) ? '' : 'none';
     });
   };
   searchEl?.addEventListener('input', ()=> apply(searchEl.value));
-  clearBtn?.addEventListener('click', ()=> { if (searchEl) { searchEl.value=''; apply(''); searchEl.focus(); } });
+  clearBtn?.addEventListener('click', ()=> {
+    if (searchEl) searchEl.value='';
+    state.selectedTags.clear();
+    apply('');
+    renderFixedChips();
+    searchEl?.focus();
+  });
   
   // Bind image fallback to handle loading
   bindImageFallback(panel, 'img.currency-img', `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="4" fill="#222"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-size="8" font-family="sans-serif">?</text></svg>`, 0.55);
   
   renderFixedChips();
+  apply('');
 }

@@ -1367,7 +1367,7 @@
     "category": "Body_Armours_str_int",
     "domain": "shaper",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Elemental Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Elemental Damage",
     "tier": 2,
     "ilvl": 68,
     "weight": 200,
@@ -1380,14 +1380,14 @@
       {
         "tier_name": "The Shaper's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "68 You and your Minions prevent +100% of Reflected Elemental Damage",
         "weight": 200,
         "weight_pct": 6.667
       },
       {
         "tier_name": "Elevated Shaper's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Elemental Damage takenYou and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Elemental Damage(3–5)% reduced Elemental Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -1691,7 +1691,7 @@
     "category": "Body_Armours_str_int",
     "domain": "elder",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Physical Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Physical Damage",
     "tier": 2,
     "ilvl": 68,
     "weight": 200,
@@ -1704,14 +1704,14 @@
       {
         "tier_name": "The Elder's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "68 You and your Minions prevent +100% of Reflected Physical Damage",
         "weight": 200,
         "weight_pct": 9.091
       },
       {
         "tier_name": "Elevated Elder's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Physical Damage takenYou and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Physical Damage(3–5)% reduced Physical Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2261,7 +2261,7 @@
     "category": "Body_Armours_str_int",
     "domain": "redeemer",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Elemental Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Elemental Damage",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -2274,14 +2274,14 @@
       {
         "tier_name": "Redeemer's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "75 You and your Minions prevent +100% of Reflected Elemental Damage",
         "weight": 500,
         "weight_pct": 22.222
       },
       {
         "tier_name": "Elevated Redeemer's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Elemental Damage takenYou and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Elemental Damage(3–5)% reduced Elemental Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2291,7 +2291,7 @@
     "category": "Body_Armours_str_int",
     "domain": "redeemer",
     "side": "prefix",
-    "text_plain": "Nearby Enemies are Blinded",
+    "text_plain": "Enemies within 3.5 metres are Blinded",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -2302,14 +2302,14 @@
       {
         "tier_name": "Redeemer's",
         "tier_level": 75,
-        "text_plain": "75 Nearby Enemies are Blinded",
+        "text_plain": "75 Enemies within 3.5 metres are Blinded",
         "weight": 500,
         "weight_pct": 22.222
       },
       {
         "tier_name": "Elevated Redeemer's",
         "tier_level": 85,
-        "text_plain": "85 Cannot be BlindedNearby Enemies are Blinded",
+        "text_plain": "85 Cannot be BlindedEnemies within 3.5 metres are Blinded",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2811,7 +2811,7 @@
     "category": "Body_Armours_str_int",
     "domain": "warlord",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Physical Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Physical Damage",
     "tier": 2,
     "ilvl": 75,
     "weight": 500,
@@ -2824,14 +2824,14 @@
       {
         "tier_name": "Warlord's",
         "tier_level": 75,
-        "text_plain": "75 You and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "75 You and your Minions prevent +100% of Reflected Physical Damage",
         "weight": 500,
         "weight_pct": 28.571
       },
       {
         "tier_name": "Elevated Warlord's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Physical Damage takenYou and your Minions take 100% reduced Reflected Physical Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Physical Damage(3–5)% reduced Physical Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -4048,7 +4048,7 @@
     "category": "Body_Armours_str_int",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+    "text_plain": "Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1500,
@@ -4062,7 +4062,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 1500,
         "weight_pct": 11.45
       }
@@ -4903,8 +4903,8 @@
     "category": "Body_Armours_str_int",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -4914,7 +4914,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5547,7 +5561,7 @@
     "category": "Body_Armours_str_int",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Regenerate # Energy Shield per second while a Rare or Unique Enemy is Nearby",
+    "text_plain": "Regenerate # Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
     "tier": 3,
     "ilvl": 81,
     "weight": 0,
@@ -5561,21 +5575,21 @@
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 Regenerate 90 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 Regenerate 90 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 72,
-        "text_plain": "72 Regenerate 120 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "72 Regenerate 120 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 81,
-        "text_plain": "81 Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "81 Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5856,8 +5870,8 @@
     "category": "Body_Armours_str_int",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -5867,7 +5881,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6221,6 +6249,29 @@
         "tier_name": "Deafening Essence of Misery",
         "tier_level": 82,
         "text_plain": "82 +(69–77) to maximum Mana",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Body_Armours_str_int",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "(70–90)% increased Global Defences if there are no Defence Modifiers on other Equipped Items",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "defences"
+    ],
+    "family": "GlobalDefencesNoOtherDefences",
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 (70–90)% increased Global Defences if there are no Defence Modifiers on other Equipped Items",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7776,7 +7827,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "physical"
     ],
@@ -7787,7 +7838,7 @@
         "tier_level": 1,
         "text_plain": "1 (3–5)% additional Physical Damage Reduction while stationary",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7799,7 +7850,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "gem"
     ],
@@ -7810,7 +7861,7 @@
         "tier_level": 1,
         "text_plain": "1 +1 to Level of Socketed Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7822,7 +7873,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "damage"
     ],
@@ -7833,7 +7884,7 @@
         "tier_level": 1,
         "text_plain": "1 (40–50)% increased Damage",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7845,7 +7896,7 @@
     "tier": 1,
     "ilvl": 80,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "resistance"
     ],
@@ -7856,7 +7907,7 @@
         "tier_level": 80,
         "text_plain": "80 +1% to all maximum Resistances",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7868,7 +7919,7 @@
     "tier": 1,
     "ilvl": 45,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "chaos"
     ],
@@ -7879,7 +7930,7 @@
         "tier_level": 45,
         "text_plain": "45 (4–6)% reduced Chaos Damage taken",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7891,7 +7942,7 @@
     "tier": 1,
     "ilvl": 45,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "elemental",
       "cold"
@@ -7903,7 +7954,7 @@
         "tier_level": 45,
         "text_plain": "45 (4–6)% reduced Cold Damage taken",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7915,7 +7966,7 @@
     "tier": 1,
     "ilvl": 45,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "elemental",
       "fire"
@@ -7927,7 +7978,7 @@
         "tier_level": 45,
         "text_plain": "45 (4–6)% reduced Fire Damage taken",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7939,7 +7990,7 @@
     "tier": 1,
     "ilvl": 45,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "elemental",
       "lightning"
@@ -7951,7 +8002,7 @@
         "tier_level": 45,
         "text_plain": "45 (4–6)% reduced Lightning Damage taken",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7963,7 +8014,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "damage",
       "critical"
@@ -7975,7 +8026,7 @@
         "tier_level": 20,
         "text_plain": "20 You take 50% reduced Extra Damage from Critical Strikes",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -7987,7 +8038,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "gem"
     ],
@@ -7998,7 +8049,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Duration Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8010,7 +8061,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "gem"
     ],
@@ -8021,7 +8072,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed AoE Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8033,7 +8084,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "aura",
       "gem"
@@ -8045,7 +8096,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Aura Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8057,7 +8108,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "caster",
       "gem",
@@ -8070,7 +8121,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Curse Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8082,7 +8133,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "gem"
     ],
@@ -8093,7 +8144,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Trap or Mine Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8105,7 +8156,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "minion",
       "gem"
@@ -8117,7 +8168,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Minion Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8129,7 +8180,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "gem"
     ],
@@ -8140,7 +8191,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Warcry Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8152,7 +8203,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "gem"
     ],
@@ -8163,7 +8214,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Projectile Gems",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8175,7 +8226,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "life"
     ],
@@ -8186,7 +8237,7 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Life",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
       }
     ]
   },
@@ -8198,7 +8249,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.263,
+    "weight_pct": 4.878,
     "tags": [
       "defences",
       "energy_shield"
@@ -8210,7 +8261,55 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Energy Shield",
         "weight": 1000,
-        "weight_pct": 5.263
+        "weight_pct": 4.878
+      }
+    ]
+  },
+  {
+    "category": "Body_Armours_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(14–16)% to all Elemental Resistances",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 4.878,
+    "tags": [
+      "elemental",
+      "resistance"
+    ],
+    "family": "AllResistancesCorrupted",
+    "tiers": [
+      {
+        "tier_name": "V2AllResistancesCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(14–16)% to all Elemental Resistances",
+        "weight": 1000,
+        "weight_pct": 4.878
+      }
+    ]
+  },
+  {
+    "category": "Body_Armours_str_int",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(19–29)% to Chaos Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 500,
+    "weight_pct": 2.439,
+    "tags": [
+      "chaos",
+      "resistance"
+    ],
+    "family": "ChaosResistance",
+    "tiers": [
+      {
+        "tier_name": "V2ChaosResistanceCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(19–29)% to Chaos Resistance",
+        "weight": 500,
+        "weight_pct": 2.439
       }
     ]
   },
@@ -12311,7 +12410,7 @@
     "category": "Body_Armours_str_int",
     "domain": "eldritch_eater",
     "side": "none",
-    "text_plain": "#% reduced Reflected Damage takenWhile a Unique Enemy is in your Presence, #% reduced Reflected Damage takenWhile a Pinnacle Atlas Boss is in your Presence, #% reduced Reflected Damage takenMinions take #% reduced Reflected DamageWhile a Unique Enemy is in your Presence, Minions take #% reduced Reflected DamageWhile a Pinnacle Atlas Boss is in your Presence, Minions take #% reduced Reflected Damage",
+    "text_plain": "Prevent #% of Reflected DamageWhile a Unique Enemy is in your Presence, Prevent #% of Reflected DamageWhile a Pinnacle Atlas Boss is in your Presence, Prevent #% of Reflected DamageMinions prevent #% of Reflected Damage they would takeWhile a Unique Enemy is in your Presence, Minions prevent #% of Reflected Damage they would takeWhile a Pinnacle Atlas Boss is in your Presence, Minions prevent #% of Reflected Damage they would take",
     "tier": 30,
     "ilvl": 75,
     "weight": 13020,
@@ -12322,210 +12421,210 @@
       {
         "tier_name": "Lesser Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 45% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +45% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Greater Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 50% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +50% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 55% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +55% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 60% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +60% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 65% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +65% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 70% reduced Reflected Damage taken",
+        "text_plain": "75 Prevent +70% of Reflected Damage",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Greater Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 65% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +65% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 70% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +70% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 75% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +75% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 80% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +80% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, 85% reduced Reflected Damage taken",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Prevent +85% of Reflected Damage",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, 85% reduced Reflected Damage taken",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Prevent +85% of Reflected Damage",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, 90% reduced Reflected Damage taken",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Prevent +90% of Reflected Damage",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, 95% reduced Reflected Damage taken",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Prevent +95% of Reflected Damage",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, 100% reduced Reflected Damage taken",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Prevent +100% of Reflected Damage",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Lesser Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 Minions take 45% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +45% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Greater Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 Minions take 50% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +50% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 Minions take 55% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +55% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 Minions take 60% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +60% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 Minions take 65% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +65% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 Minions take 70% reduced Reflected Damage",
+        "text_plain": "75 Minions prevent +70% of Reflected Damage they would take",
         "weight": 700,
         "weight_pct": 0.44
       },
       {
         "tier_name": "Greater Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 65% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +65% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 70% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +70% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 75% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +75% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 80% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +80% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, Minions take 85% reduced Reflected Damage",
+        "text_plain": "75 While a Unique Enemy is in your Presence, Minions prevent +85% of Reflected Damage they would take",
         "weight": 350,
         "weight_pct": 0.22
       },
       {
         "tier_name": "Grand Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions take 85% reduced Reflected Damage",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions prevent +85% of Reflected Damage they would take",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Exceptional Eldritch Ichor",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions take 90% reduced Reflected Damage",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions prevent +90% of Reflected Damage they would take",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions take 95% reduced Reflected Damage",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions prevent +95% of Reflected Damage they would take",
         "weight": 140,
         "weight_pct": 0.088
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions take 100% reduced Reflected Damage",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, Minions prevent +100% of Reflected Damage they would take",
         "weight": 140,
         "weight_pct": 0.088
       }

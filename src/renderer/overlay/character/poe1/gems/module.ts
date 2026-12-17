@@ -1,5 +1,6 @@
+import { catalogHelp } from "../../../shared/catalogError";
 // PoE1 Gems module with list and detail views
-import { applyFilterChipChrome, type ChipChrome } from "../../../utils";
+import { applyFilterChipChrome, type ChipChrome, escapeHtml } from "../../../utils";
 import { bindImageFallback } from "../../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../../../crafting/utils/imagePlaceholder";
 import { resolveLocalImage } from "../../../crafting/utils/localImage";
@@ -116,7 +117,86 @@ function showLoadingOverlay(message = 'Loading...') {
   `;
 }
 
-export async function showList(): Promise<void> {
+function getAllGemsFromCache(): Gem[] {
+  if (Array.isArray(state.cache)) return state.cache;
+  if (state.cache && (state.cache.SkillGemsGem || state.cache.SupportGemsGem || state.cache.AwakenedGem)) {
+    return [
+      ...(state.cache.SkillGemsGem || []),
+      ...(state.cache.SupportGemsGem || []),
+      ...(state.cache.AwakenedGem || [])
+    ];
+  }
+  return [];
+}
+
+function isAwakenedGemName(name: string): boolean {
+  return name.startsWith('Awakened ');
+}
+
+function isSupportGemName(name: string): boolean {
+  return name.endsWith(' Support') || name.includes(' Support ');
+}
+
+function buildBaseSkillNameSet(gems: Gem[]): Set<string> {
+  const names = new Set<string>();
+  gems.forEach(gem => {
+    const name = (gem.name || '').trim();
+    if (!name || isAwakenedGemName(name) || isSupportGemName(name)) return;
+    names.add(name.toLowerCase());
+  });
+  return names;
+}
+
+function hasBaseSkillPrefix(name: string, baseSkillNames: Set<string>): boolean {
+  const lower = name.trim().toLowerCase();
+  let idx = lower.indexOf(' of ');
+  while (idx > 0) {
+    if (baseSkillNames.has(lower.slice(0, idx))) return true;
+    idx = lower.indexOf(' of ', idx + 4);
+  }
+  return false;
+}
+
+function getGemType(gem: Gem, baseSkillNames: Set<string>): string {
+  const name = gem.name || '';
+  if (typeof gem.isTransfigured === 'boolean') {
+    if (gem.isTransfigured) return 'Transfigured';
+  } else if (!isAwakenedGemName(name) && !isSupportGemName(name) && hasBaseSkillPrefix(name, baseSkillNames)) {
+    return 'Transfigured';
+  }
+  if (isAwakenedGemName(name)) return 'Awakened';
+  if (isSupportGemName(name)) return 'Support';
+  return 'Skill';
+}
+
+function normalizeGemLookup(text: string): string {
+  return (text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’`]/g, '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function cleanGemLookupName(gemName: string): string {
+  return (gemName || '')
+    .trim()
+    .replace(/^Support:\s*/i, '')
+    .replace(/^(?:Superior|Anomalous|Divergent|Phantasmal)\s+/i, '')
+    .trim();
+}
+
+function formatGemSlugForDisplay(slug: string): string {
+  const raw = (slug || '').trim();
+  if (!raw) return 'this gem';
+  let decoded = raw;
+  try { decoded = decodeURIComponent(raw); } catch {}
+  return decoded.replace(/_/g, ' ').replace(/\s+/g, ' ').trim() || 'this gem';
+}
+
+export async function showList(initialQuery?: string): Promise<void> {
   (window as any).__lastPanel = 'poe1-gems-list';
   setCharacterTabActive();
   showLoadingOverlay('Loading Gems...');
@@ -125,14 +205,14 @@ export async function showList(): Promise<void> {
     const data = await (window as any).electronAPI.getPoe1Gems?.();
     if (!data || data.error) { 
       const panel = ensurePanel();
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Gems (${data?.error||'unknown'})</div>`; 
+      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Gems. ${catalogHelp(data?.error)}</div>`;
       return; 
     }
     state.cache = data.gems || {};
-    renderList();
+    renderList(typeof initialQuery === 'string' ? initialQuery : undefined);
   } catch (e) {
     const panel = ensurePanel();
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading Gems: ${e}</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load Gems. ${catalogHelp(e)}</div>`;
   }
 }
 
@@ -142,44 +222,44 @@ export async function showDetail(gemSlug: string): Promise<void> {
   showLoadingOverlay(`Loading gem details...`);
   setTimeout(()=>{ ensurePanel().scrollTop=0; }, 10);
   try {
-    const detail = await (window as any).electronAPI.getPoe1GemDetail?.(gemSlug);
+    let resolvedSlug = gemSlug;
+    let detail = await (window as any).electronAPI.getPoe1GemDetail?.(resolvedSlug);
+    if ((!detail || detail.error) && gemSlug) {
+      const fallbackSlug = await findGemSlugByName(gemSlug);
+      if (fallbackSlug && fallbackSlug !== resolvedSlug) {
+        const retryDetail = await (window as any).electronAPI.getPoe1GemDetail?.(fallbackSlug);
+        if (retryDetail && !retryDetail.error) {
+          resolvedSlug = fallbackSlug;
+          detail = retryDetail;
+        }
+      }
+    }
     if (!detail || detail.error) {
       const panel = ensurePanel();
-      panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load gem detail for ${gemSlug} (${detail?.error||'unknown'})</div>`; 
+      const displayGemName = formatGemSlugForDisplay(gemSlug);
+      panel.innerHTML = `
+        <div style='display:flex; gap:6px; align-items:center; margin-bottom:12px;'>
+          <button id='gemDetailBackBtn' class='pin-btn' style='padding:4px 8px;'>← Back to List</button>
+        </div>
+        <div style='color:var(--accent-red);'>Failed to load gem details for ${escapeHtml(displayGemName)}. ${catalogHelp(detail?.error)}</div>`;
+      panel.querySelector('#gemDetailBackBtn')?.addEventListener('click', () => showList());
       return; 
     }
-    state.currentGemSlug = gemSlug;
+    state.currentGemSlug = resolvedSlug;
     state.currentGemDetail = detail;
     renderDetail();
   } catch (e) {
     const panel = ensurePanel();
-    panel.innerHTML = `<div style='color:var(--accent-red);'>Exception loading gem detail: ${e}</div>`;
+    panel.innerHTML = `<div style='color:var(--accent-red);'>Failed to load gem details. ${catalogHelp(e)}</div>`;
   }
 }
 
-function renderList(): void {
+function renderList(initialQuery?: string): void {
   const panel = ensurePanel();
   if (!state.cache) return;
 
-  // Handle multiple structure formats:
-  // state.cache should be either:
-  // 1. Array of gem objects (current structure after IPC loads data.gems)
-  // 2. Object with SkillGemsGem/SupportGemsGem/AwakenedGem (old legacy structure)
-  let allGems: Gem[] = [];
-  if (Array.isArray(state.cache)) {
-    // Direct array of gems (current structure)
-    allGems = state.cache;
-  } else if (state.cache.SkillGemsGem || state.cache.SupportGemsGem || state.cache.AwakenedGem) {
-    // Old structure: gems organized by type
-    allGems = [
-      ...(state.cache.SkillGemsGem || []),
-      ...(state.cache.SupportGemsGem || []),
-      ...(state.cache.AwakenedGem || [])
-    ];
-  } else {
-    // Fallback: empty
-    allGems = [];
-  }
+  const allGems = getAllGemsFromCache();
+  const baseSkillNames = buildBaseSkillNameSet(allGems);
 
   console.log('[Gems] Total gems loaded:', allGems.length);
   console.log('[Gems] Sample gem:', allGems[0]);
@@ -257,15 +337,6 @@ function renderList(): void {
   // Gem type filters - start with none selected (show all by default)
   const selectedGemTypes = new Set<string>();
   let tagsExpanded = false; // Track Show More/Less state for gem tags
-
-  function getGemType(gem: Gem): string {
-    const name = gem.name || '';
-    // Check for isTransfigured property OR name pattern " of "
-    if (gem.isTransfigured || / of /.test(name)) return 'Transfigured';
-    if (name.startsWith('Awakened ')) return 'Awakened';
-    if (name.endsWith(' Support') || name.includes(' Support ')) return 'Support';
-    return 'Skill';
-  }
 
   // Color mapping for tags (matches Bases pattern)
   function tagRGB(tag: string): [number,number,number] {
@@ -427,31 +498,26 @@ function renderList(): void {
 
   function applyFilter() {
     const query = (state.input?.value || '').toLowerCase().trim();
+    const normalizedQuery = normalizeGemLookup(query);
     
     // Get all gems from cache
-    let allGems: Gem[] = [];
-    if (Array.isArray(state.cache)) {
-      allGems = state.cache;
-    } else if (state.cache && (state.cache.SkillGemsGem || state.cache.SupportGemsGem || state.cache.AwakenedGem)) {
-      // Old structure with separate arrays
-      allGems = [
-        ...(state.cache.SkillGemsGem || []),
-        ...(state.cache.SupportGemsGem || []),
-        ...(state.cache.AwakenedGem || [])
-      ];
-    }
+    const currentGems = getAllGemsFromCache();
+    const currentSkillNames = currentGems === allGems ? baseSkillNames : buildBaseSkillNameSet(currentGems);
     
     // Filter by gem type (if any selected; otherwise show all)
-    const filtered: Gem[] = allGems.filter(gem => {
+    const filtered: Gem[] = currentGems.filter(gem => {
       if (selectedGemTypes.size === 0) return true; // Show all if none selected
-      const gemType = getGemType(gem);
+      const gemType = getGemType(gem, currentSkillNames);
       return selectedGemTypes.has(gemType);
     });
 
     state.filtered = filtered.filter(gem => {
       const tags = Array.isArray(gem.tags) ? gem.tags : [];
       const matchTags = state.selectedTags.size === 0 || Array.from(state.selectedTags).every(tag => tags.includes(tag));
-      const matchSearch = !query || (gem.name||'').toLowerCase().includes(query) || tags.some(t => t.toLowerCase().includes(query));
+      const matchSearch = !query
+        || (gem.name || '').toLowerCase().includes(query)
+        || (normalizedQuery.length > 0 && normalizeGemLookup(gem.name || '').includes(normalizedQuery))
+        || tags.some(t => t.toLowerCase().includes(query));
       return matchTags && matchSearch;
     });
     renderGems();
@@ -619,6 +685,10 @@ function renderList(): void {
     });
   }
 
+  if (state.input && initialQuery) {
+    state.input.value = initialQuery;
+  }
+
   renderTypeFilters();
   renderTagFilters();
   applyFilter();
@@ -629,20 +699,74 @@ function renderDetail(): void {
   const detail = state.currentGemDetail;
   if (!detail) return;
 
-  // Helper to remove leading numbers and % from column names
+  // Helper to clean scraped progression column names for table headers and chart titles
   function cleanColumnName(name: string): string {
-    // Match pattern like "20% increased..." or "5 to 10 added..." and remove the leading number part
-    let cleaned = name.replace(/^[\d.]+%?\s+(?:to\s+[\d.]+\s+)?/, '').trim();
-    
-    // If the text contains only ONE number (safe to remove placeholder), remove it
-    // This handles cases like "equal to 5% of Flask's Recovery" -> "equal to % of Flask's Recovery"
-    const numberMatches = cleaned.match(/\d+/g);
-    if (numberMatches && numberMatches.length === 1) {
-      // Only one number found - safe to remove it (it's likely a placeholder value)
-      cleaned = cleaned.replace(/\d+/g, '').replace(/\s+/g, ' ').trim();
+    let cleaned = (name || '')
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    // Normalize duration/radius template sentences into concise unit headers
+    if (/\bis\s+[\d.]+\s+seconds?$/i.test(cleaned)) {
+      cleaned = cleaned.replace(/\s+is\s+[\d.]+\s+seconds?$/i, ' (s)');
+    } else if (/\bis\s+[\d.]+\s+metres?$/i.test(cleaned)) {
+      cleaned = cleaned.replace(/\s+is\s+[\d.]+\s+metres?$/i, ' (m)');
     }
-    
+
+    // Remove leading value or '#' placeholders (e.g. "20% increased...", "# metres to radius", "#% to maximum...")
+    cleaned = cleaned
+      .replace(/^#%\s+to\s+/i, '')
+      .replace(/^#\s+to\s+/i, '')
+      .replace(/^#%\s+/, '')
+      .replace(/^#\s+/, '')
+      .replace(/^[+\-]?[\d.]+%?\s+(?:to\s+[\d.]+\s+)?/, '')
+      .replace(/#%/g, '%')
+      .replace(/#/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    // Remove a single inline percentage placeholder (e.g. "equal to 5% of..." -> "equal to % of...")
+    const percentMatches = cleaned.match(/\d+(?:\.\d+)?%/g);
+    if (percentMatches && percentMatches.length === 1) {
+      cleaned = cleaned.replace(/\d+(?:\.\d+)?%/, '%').replace(/\s+/g, ' ').trim();
+    }
+
+    if (/^[a-z]/.test(cleaned)) {
+      cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+
     return cleaned;
+  }
+
+  function formatProgressionHeader(name: string): string {
+    const cleanName = cleanColumnName(name);
+    const lowerName = cleanName.toLowerCase();
+    if (/^#%/.test((name || '').trim()) && !cleanName.includes('%')) {
+      return cleanName + ' %';
+    }
+    if (lowerName.includes('damage') && !lowerName.includes('added') && !cleanName.includes('%') && !/\bdps\b/i.test(cleanName)) {
+      return cleanName + ' %';
+    }
+    if ((lowerName.includes('increased') || lowerName.includes('more') || lowerName.includes('reduced')) && !cleanName.includes('%')) {
+      return cleanName + ' %';
+    }
+    return cleanName;
+  }
+
+  function formatMetadataEntry(key: string, value: string): [string, string] {
+    let displayKey = key;
+    let displayValue = String(value || '');
+
+    if (/^Info\s+\d+$/i.test(key)) {
+      displayKey = displayValue.trim().toLowerCase() === 'corrupted' ? 'Status' : 'Note';
+    }
+
+    // Clean scraper '_Flat' suffix on flat mana reservation (e.g. "6% Mana_Flat" -> "6 Mana")
+    displayValue = displayValue
+      .replace(/^(\(?[\d.\-–]+\)?)%\s+([A-Za-z]+)_Flat$/, '$1 $2')
+      .replace(/_Flat\b/g, '');
+
+    return [displayKey, displayValue];
   }
 
   // Helper to deduplicate array items and filter out internal game mods
@@ -705,14 +829,14 @@ function renderDetail(): void {
   if (levelProgression.length === 0) {
     // Create a helpful message with a wiki link
     const gemName = detail.name || 'this gem';
-    const wikiUrl = `https://www.poewiki.net/wiki/${encodeURIComponent(detail.slug || detail.name || '')}`;
+    const wikiUrl = `https://www.poewiki.net/wiki/${encodeURIComponent(detail.slug || detail.name || '').replace(/'/g, '%27')}`;
     panel.innerHTML = `
       <div style='padding:20px;text-align:center;color:var(--text-secondary);'>
         <div style='margin-bottom:12px;font-size:14px;'>
           <strong>No level progression data available</strong>
         </div>
         <div style='margin-bottom:16px;font-size:12px;opacity:0.8;'>
-          The level progression data for <strong>${gemName}</strong> has not been collected yet.
+          Level progression data for <strong>${escapeHtml(gemName)}</strong> is not available yet.
         </div>
         <a href='${wikiUrl}' 
            target='_blank' 
@@ -727,7 +851,11 @@ function renderDetail(): void {
   }
 
   const firstRow = levelProgression[0];
-  const skipKeys = new Set(['itemtype', 'activeskillscode', 'reference', 'basetype', 'BaseType', 'ItemType', 'ActiveSkillsCode', 'Reference']);
+  const skipKeys = new Set([
+    'itemtype', 'activeskillscode', 'reference', 'basetype',
+    'BaseType', 'ItemType', 'ActiveSkillsCode', 'Reference',
+    'Metadata ID', 'metadata id', 'metadataid'
+  ]);
   const skipChartKeys = new Set([
     'Level', 'Requires Level', 'Experience', 'Cost', 
     'Str', 'Dex', 'Int', 'Strength', 'Dexterity', 'Intelligence',
@@ -789,10 +917,11 @@ function renderDetail(): void {
   const headerMetaEntries: Array<[string, string]> = [];
   const bodyMetaEntries: Array<[string, string]> = [];
   Object.entries(filteredMetadata).forEach(([k, v]) => {
+    const [displayKey, displayValue] = formatMetadataEntry(k, v);
     if (headerMetaKeys.includes(k)) {
-      headerMetaEntries.push([k, v]);
+      headerMetaEntries.push([displayKey, displayValue]);
     } else {
-      bodyMetaEntries.push([k, v]);
+      bodyMetaEntries.push([displayKey, displayValue]);
     }
   });
 
@@ -809,7 +938,7 @@ function renderDetail(): void {
 
   const metadataGridHtml = bodyMetaEntries.length > 0 ? `
     <div style='background:var(--bg-secondary); padding:12px; border-radius:6px; margin-bottom:12px;'>
-      <div style='font-weight:600; margin-bottom:8px;'>Metadata</div>
+      <div style='font-weight:600; margin-bottom:8px;'>Gem Details</div>
       <div style='display:grid; grid-template-columns: auto 1fr; gap:6px 12px; font-size:12px;'>
         ${bodyMetaEntries.map(([k, v]) => `
           <div style='color:var(--text-secondary);'>${k}:</div>
@@ -820,15 +949,7 @@ function renderDetail(): void {
   ` : '';
 
   // Get image
-  let gemImg: Gem | undefined;
-  if (Array.isArray(state.cache)) {
-    gemImg = state.cache.find((g: Gem) => g.slug === state.currentGemSlug);
-  } else if (state.cache && !Array.isArray(state.cache)) {
-    // Old structure with separate arrays
-    gemImg = state.cache.SkillGemsGem?.find((g: Gem) => g.slug === state.currentGemSlug) ||
-             state.cache.SupportGemsGem?.find((g: Gem) => g.slug === state.currentGemSlug) ||
-             state.cache.AwakenedGem?.find((g: Gem) => g.slug === state.currentGemSlug);
-  }
+  const gemImg = getAllGemsFromCache().find((g: Gem) => g.slug === state.currentGemSlug);
   const orig = gemImg?.imageLocal ? `poe1/${gemImg.imageLocal}` : '';
   const imgHtml = orig ? `<img class='gem-detail-img' src='${TRANSPARENT_PLACEHOLDER}' data-orig-src='${orig}' decoding='async' style='width:64px; height:64px; object-fit:contain; margin-right:12px;'>` : '';
 
@@ -951,10 +1072,10 @@ function renderDetail(): void {
         <a class='external-link' data-href='https://poe.ninja/' style='cursor:pointer; color:var(--accent-blue); text-decoration:none; font-size:12px; display:flex; align-items:center; gap:4px;'>
           <span>📊</span> poe.ninja
         </a>
-        <a class='external-link' data-href='https://www.poewiki.net/wiki/${encodeURIComponent(detail.name.replace(/ /g, '_'))}' style='cursor:pointer; color:var(--accent-blue); text-decoration:none; font-size:12px; display:flex; align-items:center; gap:4px;'>
+        <a class='external-link' data-href='https://www.poewiki.net/wiki/${encodeURIComponent(detail.name.replace(/ /g, '_')).replace(/'/g, '%27')}' style='cursor:pointer; color:var(--accent-blue); text-decoration:none; font-size:12px; display:flex; align-items:center; gap:4px;'>
           <span>📖</span> Community Wiki
         </a>
-        <a class='external-link' data-href='https://poedb.tw/us/${gemSlug}' style='cursor:pointer; color:var(--accent-blue); text-decoration:none; font-size:12px; display:flex; align-items:center; gap:4px;'>
+        <a class='external-link' data-href='https://poedb.tw/us/${gemSlug.replace(/'/g, '%27')}' style='cursor:pointer; color:var(--accent-blue); text-decoration:none; font-size:12px; display:flex; align-items:center; gap:4px;'>
           <span>🔍</span> PoEDB
         </a>
       </div>
@@ -1016,8 +1137,8 @@ function renderDetail(): void {
           <thead>
             <tr style='background:var(--bg-tertiary);'>
               ${Object.keys(firstRow).filter(k => !skipKeys.has(k)).map(k => {
-                const cleanName = cleanColumnName(k);
-                const lowerName = cleanName.toLowerCase();
+                const displayName = formatProgressionHeader(k);
+                const lowerName = displayName.toLowerCase();
                 
                 // Determine header color based on content
                 let headerColor = 'var(--text-primary)';
@@ -1029,14 +1150,6 @@ function renderDetail(): void {
                   headerColor = '#a78bfa';
                 } else if (lowerName.includes('speed') || lowerName.includes('cast time')) {
                   headerColor = '#51cf66';
-                }
-                
-                // Add % or other units to headers where appropriate
-                let displayName = cleanName;
-                if (lowerName.includes('damage') && !lowerName.includes('added') && !cleanName.includes('%')) {
-                  displayName = cleanName + ' %';
-                } else if ((lowerName.includes('increased') || lowerName.includes('more') || lowerName.includes('reduced')) && !cleanName.includes('%')) {
-                  displayName = cleanName + ' %';
                 }
                 
                 // SIMPLE: Let browser auto-size. Headers wrap to max 2 lines, data cells stay single line
@@ -1164,11 +1277,11 @@ function renderDetail(): void {
   chartColumns.forEach((col, idx) => {
     const canvas = panel.querySelector(`#gemChart${idx}`) as HTMLCanvasElement | null;
     if (!canvas) return;
-    renderChart(canvas, col, levelProgression);
+    renderChart(canvas, col, levelProgression, formatProgressionHeader(col));
   });
 }
 
-function renderChart(canvas: HTMLCanvasElement, columnName: string, levelProgression: Array<Record<string, string>>): void {
+function renderChart(canvas: HTMLCanvasElement, columnName: string, levelProgression: Array<Record<string, string>>, displayTitle?: string): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
@@ -1320,8 +1433,9 @@ function renderChart(canvas: HTMLCanvasElement, columnName: string, levelProgres
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
+  const titleBase = displayTitle || columnName;
   const titleSuffix = validSeries.length > 1 ? ` (${validSeries.length} values)` : '';
-  let titleText = columnName + titleSuffix;
+  let titleText = titleBase + titleSuffix;
   
   // Truncate with ellipsis if text is too wide
   const maxTitleWidth = width - 40; // Leave 20px padding on each side
@@ -1330,16 +1444,16 @@ function renderChart(canvas: HTMLCanvasElement, columnName: string, levelProgres
   if (titleWidth > maxTitleWidth) {
     // Binary search for the right length
     let low = 0;
-    let high = columnName.length;
-    let bestFit = columnName;
+    let high = titleBase.length;
+    let bestFit = titleBase;
     
     while (low <= high) {
       const mid = Math.floor((low + high) / 2);
-      const testText = columnName.substring(0, mid) + '...' + titleSuffix;
+      const testText = titleBase.substring(0, mid) + '...' + titleSuffix;
       const testWidth = ctx.measureText(testText).width;
       
       if (testWidth <= maxTitleWidth) {
-        bestFit = columnName.substring(0, mid);
+        bestFit = titleBase.substring(0, mid);
         low = mid + 1;
       } else {
         high = mid - 1;
@@ -1362,8 +1476,9 @@ function renderChart(canvas: HTMLCanvasElement, columnName: string, levelProgres
 function gemNameToSlug(gemName: string): string {
   if (!gemName) return '';
   return gemName
-    .toLowerCase()
     .trim()
+    .replace(/['’]/g, '')
+    .toLowerCase()
     .replace(/\s+/g, '_');
 }
 
@@ -1373,6 +1488,9 @@ function gemNameToSlug(gemName: string): string {
  * because gems might have special naming conventions.
  */
 async function findGemSlugByName(gemName: string): Promise<string | null> {
+  const cleaned = cleanGemLookupName(gemName);
+  if (!cleaned) return null;
+
   try {
     // Ensure we have the gems cache loaded
     if (!state.cache) {
@@ -1381,51 +1499,51 @@ async function findGemSlugByName(gemName: string): Promise<string | null> {
       state.cache = data.gems || {};
     }
 
-    // Get all gems
-    let allGems: Gem[] = [];
-    if (Array.isArray(state.cache)) {
-      allGems = state.cache;
-    } else if (state.cache && (state.cache.SkillGemsGem || state.cache.SupportGemsGem || state.cache.AwakenedGem)) {
-      // Old structure with separate arrays
-      allGems = [
-        ...(state.cache.SkillGemsGem || []),
-        ...(state.cache.SupportGemsGem || []),
-        ...(state.cache.AwakenedGem || [])
-      ];
+    const allGems = getAllGemsFromCache();
+    if (allGems.length === 0) {
+      return gemNameToSlug(cleaned);
     }
 
-    // Try to find exact match first
-    const exactMatch = allGems.find(gem => gem.name === gemName);
-    if (exactMatch && exactMatch.slug) {
-      return exactMatch.slug;
-    }
+    const matchInCatalog = (candidate: string): string | null => {
+      const exact = allGems.find(gem => gem.name === candidate || gem.slug === candidate);
+      if (exact?.slug) return exact.slug;
 
-    // Try case-insensitive match
-    const lowerGemName = gemName.toLowerCase();
-    const caseInsensitiveMatch = allGems.find(gem => 
-      gem.name?.toLowerCase() === lowerGemName
-    );
-    if (caseInsensitiveMatch && caseInsensitiveMatch.slug) {
-      return caseInsensitiveMatch.slug;
-    }
+      const lower = candidate.toLowerCase();
+      const ci = allGems.find(gem => gem.name?.toLowerCase() === lower || gem.slug?.toLowerCase() === lower);
+      if (ci?.slug) return ci.slug;
+
+      const norm = normalizeGemLookup(candidate);
+      if (norm) {
+        const normalized = allGems.find(gem => {
+          if (gem.name && normalizeGemLookup(gem.name) === norm) return true;
+          if (!gem.slug) return false;
+          let decodedSlug = gem.slug;
+          try { decodedSlug = decodeURIComponent(gem.slug); } catch {}
+          return normalizeGemLookup(decodedSlug) === norm;
+        });
+        if (normalized?.slug) return normalized.slug;
+      }
+
+      return null;
+    };
+
+    const directMatch = matchInCatalog(cleaned);
+    if (directMatch) return directMatch;
 
     // Try matching with " Support" suffix added (for support gems in leveling data that may omit it)
-    if (!gemName.toLowerCase().endsWith(' support')) {
-      const withSupport = gemName + ' Support';
-      const supportMatch = allGems.find(gem => 
-        gem.name?.toLowerCase() === withSupport.toLowerCase()
-      );
-      if (supportMatch && supportMatch.slug) {
+    if (!cleaned.toLowerCase().endsWith(' support')) {
+      const withSupport = cleaned + ' Support';
+      const supportMatch = matchInCatalog(withSupport);
+      if (supportMatch) {
         console.log('[Gems] Found support gem by adding suffix:', withSupport);
-        return supportMatch.slug;
+        return supportMatch;
       }
     }
 
-    // Fallback: convert name to slug format
-    return gemNameToSlug(gemName);
+    return null;
   } catch (e) {
     console.error('[Gems] Error finding gem slug:', e);
-    return gemNameToSlug(gemName);
+    return gemNameToSlug(cleaned);
   }
 }
 
@@ -1448,8 +1566,8 @@ export async function showDetailByName(gemName: string): Promise<void> {
   
   if (!slug) {
     console.error('[Gems] Could not find slug for gem:', gemName);
-    // Fallback: show the list
-    await showList();
+    // Fallback: show the list filtered by the lookup query
+    await showList(cleanGemLookupName(gemName) || gemName.trim());
     return;
   }
 

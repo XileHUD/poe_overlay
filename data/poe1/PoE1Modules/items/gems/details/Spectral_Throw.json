@@ -8,7 +8,9 @@
     "Attack Speed": "120% of base",
     "Attack Damage": "(100-150)% of base",
     "Effectiveness of Added Damage": "(100-150)%",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
+    "Requires Level": "1",
+    "Requires": "Claw, Dagger, One Hand Sword, Thrusting One Hand Sword, One Hand Axe, One Hand Mace, Sceptre, Staff, Two Hand Sword, Two Hand Axe, Two Hand Mace, Warstaff, Rune Dagger",
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
     "Drop level": "5",
     "Item class": "Skill Gem",
     "Metadata ID": "Metadata/Items/Gems/SkillGemThrownWeapon"
@@ -20,7 +22,7 @@
       "Str": "0",
       "Dex": "0",
       "Mana": "5",
-      "Base Damage": "100%, 100%",
+      "Base Damage (%)": "100",
       "Experience": "70"
     },
     {
@@ -29,7 +31,7 @@
       "Str": "0",
       "Dex": "0",
       "Mana": "5",
-      "Base Damage": "102.6%, 102.6%",
+      "Base Damage (%)": "102.6",
       "Experience": "308"
     },
     {
@@ -38,8 +40,8 @@
       "Str": "0",
       "Dex": "0",
       "Mana": "5",
-      "Base Damage": "105.3%, 105.3%",
-      "Experience": "1,554"
+      "Base Damage (%)": "105.3",
+      "Experience": "1554"
     },
     {
       "Level": "4",
@@ -47,17 +49,17 @@
       "Str": "0",
       "Dex": "14",
       "Mana": "5",
-      "Base Damage": "107.9%, 107.9%",
-      "Experience": "6,667"
+      "Base Damage (%)": "107.9",
+      "Experience": "6667"
     },
     {
       "Level": "5",
       "Requires Level": "11",
-      "Str": "14",
+      "Str": "0",
       "Dex": "19",
       "Mana": "6",
-      "Base Damage": "110.5%, 110.5%",
-      "Experience": "26,047"
+      "Base Damage (%)": "110.5",
+      "Experience": "26047"
     },
     {
       "Level": "6",
@@ -65,8 +67,8 @@
       "Str": "18",
       "Dex": "26",
       "Mana": "6",
-      "Base Damage": "113.2%, 113.2%",
-      "Experience": "49,725"
+      "Base Damage (%)": "113.2",
+      "Experience": "49725"
     },
     {
       "Level": "7",
@@ -74,8 +76,8 @@
       "Str": "22",
       "Dex": "31",
       "Mana": "6",
-      "Base Damage": "115.8%, 115.8%",
-      "Experience": "95,714"
+      "Base Damage (%)": "115.8",
+      "Experience": "95714"
     },
     {
       "Level": "8",
@@ -83,8 +85,8 @@
       "Str": "25",
       "Dex": "37",
       "Mana": "6",
-      "Base Damage": "118.4%, 118.4%",
-      "Experience": "169,595"
+      "Base Damage (%)": "118.4",
+      "Experience": "169595"
     },
     {
       "Level": "9",
@@ -92,8 +94,8 @@
       "Str": "29",
       "Dex": "42",
       "Mana": "7",
-      "Base Damage": "121.1%, 121.1%",
-      "Experience": "283,759"
+      "Base Damage (%)": "121.1",
+      "Experience": "283759"
     },
     {
       "Level": "10",
@@ -101,17 +103,17 @@
       "Str": "33",
       "Dex": "47",
       "Mana": "7",
-      "Base Damage": "123.7%, 123.7%",
-      "Experience": "453,996"
+      "Base Damage (%)": "123.7",
+      "Experience": "453996"
     },
     {
       "Level": "11",
       "Requires Level": "36",
-      "Str": "37",
-      "Dex": "53",
+      "Str": "36",
+      "Dex": "52",
       "Mana": "7",
-      "Base Damage": "126.3%, 126.3%",
-      "Experience": "703,128"
+      "Base Damage (%)": "126.3",
+      "Experience": "703128"
     },
     {
       "Level": "12",
@@ -119,8 +121,8 @@
       "Str": "40",
       "Dex": "58",
       "Mana": "7",
-      "Base Damage": "128.9%, 128.9%",
-      "Experience": "1,061,223"
+      "Base Damage (%)": "128.9",
+      "Experience": "1061223"
     },
     {
       "Level": "13",
@@ -128,17 +130,17 @@
       "Str": "44",
       "Dex": "63",
       "Mana": "8",
-      "Base Damage": "131.6%, 131.6%",
-      "Experience": "2,065,870"
+      "Base Damage (%)": "131.6",
+      "Experience": "2065870"
     },
     {
       "Level": "14",
       "Requires Level": "48",
       "Str": "48",
-      "Dex": "69",
+      "Dex": "68",
       "Mana": "8",
-      "Base Damage": "134.2%, 134.2%",
-      "Experience": "2,507,110"
+      "Base Damage (%)": "134.2",
+      "Experience": "2507110"
     },
     {
       "Level": "15",
@@ -146,8 +148,8 @@
       "Str": "51",
       "Dex": "74",
       "Mana": "8",
-      "Base Damage": "136.8%, 136.8%",
-      "Experience": "5,798,936"
+      "Base Damage (%)": "136.8",
+      "Experience": "5798936"
     },
     {
       "Level": "16",
@@ -155,8 +157,8 @@
       "Str": "55",
       "Dex": "79",
       "Mana": "8",
-      "Base Damage": "139.5%, 139.5%",
-      "Experience": "15,083,919"
+      "Base Damage (%)": "139.5",
+      "Experience": "15083919"
     },
     {
       "Level": "17",
@@ -164,8 +166,8 @@
       "Str": "59",
       "Dex": "84",
       "Mana": "9",
-      "Base Damage": "142.1%, 142.1%",
-      "Experience": "27,792,735"
+      "Base Damage (%)": "142.1",
+      "Experience": "27792735"
     },
     {
       "Level": "18",
@@ -173,8 +175,8 @@
       "Str": "62",
       "Dex": "90",
       "Mana": "9",
-      "Base Damage": "144.7%, 144.7%",
-      "Experience": "43,869,739"
+      "Base Damage (%)": "144.7",
+      "Experience": "43869739"
     },
     {
       "Level": "19",
@@ -182,8 +184,8 @@
       "Str": "65",
       "Dex": "94",
       "Mana": "9",
-      "Base Damage": "147.4%, 147.4%",
-      "Experience": "242,081,556"
+      "Base Damage (%)": "147.4",
+      "Experience": "242081556"
     },
     {
       "Level": "20",
@@ -191,198 +193,200 @@
       "Str": "68",
       "Dex": "98",
       "Mana": "9",
-      "Base Damage": "150%, 150%",
+      "Base Damage (%)": "150",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Str": "",
-      "Dex": "",
+      "Str": "70",
+      "Dex": "100",
       "Mana": "9",
-      "Base Damage": "152.6%, 152.6%",
+      "Base Damage (%)": "152.6",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Str": "",
-      "Dex": "",
+      "Str": "72",
+      "Dex": "103",
       "Mana": "9",
-      "Base Damage": "155.3%, 155.3%",
+      "Base Damage (%)": "155.3",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Str": "",
-      "Dex": "",
+      "Str": "73",
+      "Dex": "106",
       "Mana": "9",
-      "Base Damage": "157.9%, 157.9%",
+      "Base Damage (%)": "157.9",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Str": "",
-      "Dex": "",
+      "Str": "75",
+      "Dex": "108",
       "Mana": "10",
-      "Base Damage": "160.5%, 160.5%",
+      "Base Damage (%)": "160.5",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Str": "",
-      "Dex": "",
+      "Str": "77",
+      "Dex": "111",
       "Mana": "10",
-      "Base Damage": "163.2%, 163.2%",
+      "Base Damage (%)": "163.2",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Str": "",
-      "Dex": "",
+      "Str": "79",
+      "Dex": "113",
       "Mana": "10",
-      "Base Damage": "165.8%, 165.8%",
+      "Base Damage (%)": "165.8",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Str": "",
-      "Dex": "",
+      "Str": "81",
+      "Dex": "116",
       "Mana": "10",
-      "Base Damage": "168.4%, 168.4%",
+      "Base Damage (%)": "168.4",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Str": "",
-      "Dex": "",
+      "Str": "83",
+      "Dex": "119",
       "Mana": "10",
-      "Base Damage": "171.1%, 171.1%",
+      "Base Damage (%)": "171.1",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Str": "",
-      "Dex": "",
+      "Str": "85",
+      "Dex": "121",
       "Mana": "10",
-      "Base Damage": "173.7%, 173.7%",
+      "Base Damage (%)": "173.7",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Str": "",
-      "Dex": "",
+      "Str": "86",
+      "Dex": "124",
       "Mana": "10",
-      "Base Damage": "176.3%, 176.3%",
+      "Base Damage (%)": "176.3",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Str": "",
-      "Dex": "",
+      "Str": "87",
+      "Dex": "125",
       "Mana": "10",
-      "Base Damage": "177.6%, 177.6%",
+      "Base Damage (%)": "177.6",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Str": "",
-      "Dex": "",
+      "Str": "88",
+      "Dex": "127",
       "Mana": "10",
-      "Base Damage": "178.9%, 178.9%",
+      "Base Damage (%)": "178.9",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Str": "",
-      "Dex": "",
+      "Str": "89",
+      "Dex": "128",
       "Mana": "10",
-      "Base Damage": "180.3%, 180.3%",
+      "Base Damage (%)": "180.3",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Str": "",
-      "Dex": "",
+      "Str": "90",
+      "Dex": "129",
       "Mana": "11",
-      "Base Damage": "181.6%, 181.6%",
+      "Base Damage (%)": "181.6",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Str": "",
-      "Dex": "",
+      "Str": "91",
+      "Dex": "131",
       "Mana": "11",
-      "Base Damage": "182.9%, 182.9%",
+      "Base Damage (%)": "182.9",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Str": "",
-      "Dex": "",
+      "Str": "92",
+      "Dex": "132",
       "Mana": "11",
-      "Base Damage": "184.2%, 184.2%",
+      "Base Damage (%)": "184.2",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Str": "",
-      "Dex": "",
+      "Str": "93",
+      "Dex": "133",
       "Mana": "11",
-      "Base Damage": "185.5%, 185.5%",
+      "Base Damage (%)": "185.5",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Str": "",
-      "Dex": "",
+      "Str": "94",
+      "Dex": "135",
       "Mana": "11",
-      "Base Damage": "186.8%, 186.8%",
+      "Base Damage (%)": "186.8",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Str": "",
-      "Dex": "",
+      "Str": "95",
+      "Dex": "136",
       "Mana": "11",
-      "Base Damage": "188.2%, 188.2%",
+      "Base Damage (%)": "188.2",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Str": "",
-      "Dex": "",
+      "Str": "96",
+      "Dex": "137",
       "Mana": "11",
-      "Base Damage": "189.5%, 189.5%",
+      "Base Damage (%)": "189.5",
       "Experience": ""
     }
   ],
-  "description": "",
-  "stats": [],
+  "description": "Throws a spectral copy of your melee weapon. It flies out and then returns to you, in a spinning attack that damages enemies in its path.",
+  "stats": [
+    "The projectile travels out and returns, hitting enemies along its path. Attack Damage is (100-150)% of base."
+  ],
   "gemDescription": "Throws a spectral copy of your melee weapon. It flies out and then returns to you, in a spinning attack that damages enemies in its path.",
   "explicitMods": [],
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "Projectiles that have Pierced deal (1-20)% more Damage",
+      "text": "Projectiles that have Pierced deal +(0-20)% more Damage",
       "values": []
     }
   ]

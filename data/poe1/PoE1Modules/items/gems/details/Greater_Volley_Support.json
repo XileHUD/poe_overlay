@@ -342,7 +342,9 @@
   ],
   "gemDescription": "Supports skills that fire projectiles from the user. Does not affect projectiles fired from other locations as secondary effects. Does not support skills that fire projectiles in a spiral.",
   "explicitMods": [],
-  "modDescriptions": [],
+  "modDescriptions": [
+    "If this support and Volley Support both support the same skill, only the Greater version applies."
+  ],
   "qualityMods": [
     {
       "text": "Supported Skills deal (1-20)% increased Projectile Damage",

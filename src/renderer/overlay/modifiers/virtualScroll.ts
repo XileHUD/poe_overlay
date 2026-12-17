@@ -26,7 +26,6 @@ interface VirtualScrollState {
   cumulativeHeights: number[]; // Cache cumulative positions for fast lookup
   resizeObserver: ResizeObserver | null; // Observe dynamic height changes
   firstRenderDone?: boolean; // Apply an initial overscan on fresh mount to avoid first-scroll hitch
-  hasPrimedScroll?: boolean; // Ensure we warm the scroll pipeline before user interacts
 }
 
 // Re-enable virtual scrolling with a safer, dynamic-height strategy
@@ -51,7 +50,6 @@ const virtualState: VirtualScrollState = {
   cumulativeHeights: [], // Cache for fast position lookup
   resizeObserver: null,
   firstRenderDone: false,
-  hasPrimedScroll: false,
 };
 
 let scrollThrottleTimer: number | null = null;
@@ -76,7 +74,7 @@ export function initModifierVirtualScroll(scrollContainer: HTMLElement): void {
           const idxAttr = el.getAttribute('data-vs-index');
           if (!idxAttr) continue;
           const index = parseInt(idxAttr, 10);
-          if (Number.isNaN(index)) continue;
+          if (virtualState.items[index]?.element !== el) continue;
           const newHeight = Math.round(entry.contentRect.height);
           onSectionMeasured(index, newHeight);
         }
@@ -215,9 +213,7 @@ function renderVisibleSections(): void {
     }
 
     // Observe dynamic height changes
-    if (virtualState.resizeObserver) {
-      virtualState.resizeObserver.observe(element);
-    }
+    virtualState.resizeObserver?.observe(element);
   }
 
   // Calculate bottom spacer using total height - top - visible content
@@ -237,34 +233,7 @@ function renderVisibleSections(): void {
     virtualState.afterRender(visibleSections);
   }
 
-  // CRITICAL FIX: If this was the first render, use requestAnimationFrame to measure heights
-  // in the NEXT frame AFTER the browser has committed the layout. This ensures measurements
-  // happen before the user can scroll, avoiding the first-scroll hitch.
-  if (!virtualState.firstRenderDone && virtualState.visibleStart === 0) {
-    virtualState.firstRenderDone = true;
-    
-    // Double-rAF: ensures we measure AFTER browser has fully committed layout and paint
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (!virtualState.itemsWrapper) return;
-        const wrapperChildren = virtualState.itemsWrapper.children;
-        for (let i = 0; i < wrapperChildren.length; i++) {
-          const el = wrapperChildren[i] as HTMLElement;
-          const idxAttr = el.getAttribute('data-vs-index');
-          const index = idxAttr ? parseInt(idxAttr, 10) : (virtualState.visibleStart + i);
-          if (Number.isFinite(index)) {
-            const h = Math.round(el.getBoundingClientRect().height);
-            if (h > 0) onSectionMeasured(index, h);
-          }
-        }
-        // Update spacers after measuring
-        updateSpacers();
-
-        // Warm the scroll pipeline now that measurements are stable
-        primeInitialScroll();
-      });
-    });
-  }
+  virtualState.firstRenderDone = true;
 }
 
 // Update cumulative heights when a section's measured height changes
@@ -316,36 +285,6 @@ function updateSpacers(): void {
   virtualState.bottomSpacer.style.height = `${Math.max(0, bottomSpacerHeight)}px`;
 }
 
-function primeInitialScroll(): void {
-  if (virtualState.hasPrimedScroll || !virtualState.scrollContainer) return;
-  const sc = virtualState.scrollContainer;
-  const originalTop = sc.scrollTop;
-
-  // If there isn't enough content to scroll, nothing to prime
-  if (sc.scrollHeight <= sc.clientHeight + 1) {
-    virtualState.hasPrimedScroll = true;
-    return;
-  }
-
-  virtualState.hasPrimedScroll = true;
-
-  // Programmatically nudge the scroll position to exercise the scroll pipeline ahead of user input
-  const scrolledMax = sc.scrollHeight - sc.clientHeight;
-  const target = Math.min(scrolledMax, originalTop + Math.max(1, Math.min(2, scrolledMax - originalTop)));
-  if (target !== originalTop) {
-    sc.scrollTop = target;
-    updateVisibleRange();
-    renderVisibleSections();
-  }
-
-  requestAnimationFrame(() => {
-    if (!virtualState.scrollContainer) return;
-    virtualState.scrollContainer.scrollTop = originalTop;
-    updateVisibleRange();
-    renderVisibleSections();
-  });
-}
-
 export function renderModifierVirtualList(
   sections: ModSection[],
   resultsWrapper: HTMLElement,
@@ -371,11 +310,11 @@ export function renderModifierVirtualList(
     return;
   }
 
+  virtualState.resizeObserver?.disconnect();
   virtualState.items = sections;
   virtualState.renderCallback = renderCallback;
   virtualState.afterRender = afterRender ?? null;
   virtualState.firstRenderDone = false;
-  virtualState.hasPrimedScroll = false;
   // Initialize cumulative heights with estimates; they will refine via ResizeObserver
   virtualState.cumulativeHeights = new Array(sections.length);
   let cum = 0;
@@ -444,12 +383,15 @@ export function renderModifierVirtualList(
   updateVisibleRange();
   renderVisibleSections();
 
-  // REMOVED: Force reflow is redundant; double-rAF in renderVisibleSections handles timing better
 }
 
 export function cleanupModifierVirtualScroll(): void {
   if (virtualState.scrollContainer) {
     virtualState.scrollContainer.removeEventListener('scroll', handleScroll);
+  }
+  if (scrollThrottleTimer !== null) {
+    window.clearTimeout(scrollThrottleTimer);
+    scrollThrottleTimer = null;
   }
   virtualState.isInitialized = false;
   virtualState.container = null;

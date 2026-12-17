@@ -1,4 +1,5 @@
-import { applyFilterChipChrome, type ChipChrome, sanitizeCraftingHtml } from "../../utils";
+import { catalogHelp } from "../../shared/catalogError";
+import { applyFilterChipChrome, type ChipChrome, escapeHtml, sanitizeCraftingHtml } from "../../utils";
 import { bindImageFallback } from "../../crafting/utils/imageFallback";
 import { TRANSPARENT_PLACEHOLDER } from "../../crafting/utils/imagePlaceholder";
 import { resolveLocalImage } from "../../crafting/utils/localImage";
@@ -130,8 +131,17 @@ function ensurePanel(): HTMLElement {
   return panel;
 }
 
+function formatKeystoneLines(raw: string): string {
+  return String(raw || "")
+    .replace(/\s*•\s*/g, "\n• ")
+    .replace(/([a-z0-9])([A-Z])/g, "$1\n$2")
+    .replace(/([a-z])([+-]?\d+(?:\.\d+)?%?)/g, "$1\n$2")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+}
+
 function computeSearchBlob(entry: Keystone): string {
-  return [entry.name, entry.description]
+  return [entry.name, formatKeystoneLines(entry.description || "").replace(/\n/g, " ")]
     .filter(Boolean)
     .map(value => String(value).toLowerCase())
     .join(" ");
@@ -298,7 +308,7 @@ function buildCard(entry: KeystoneEntry): HTMLElement {
 
   const body = document.createElement("div");
   body.style.fontSize = "11px";
-  body.innerHTML = sanitizeCraftingHtml(entry.description || "");
+  body.innerHTML = sanitizeCraftingHtml(formatKeystoneLines(entry.description || "")).replace(/\n/g, "<br>");
 
   card.append(header, body);
   return card;
@@ -348,7 +358,7 @@ export async function show(): Promise<void> {
     renderTagFilters();
     applyFilter();
   } catch (err) {
-    panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Keystones (${(err as Error).message})</div>`;
+    panel.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to load Keystones. ${catalogHelp(err)}</div>`;
   }
 }
 
@@ -362,7 +372,7 @@ export async function reload(): Promise<void> {
     renderTagFilters();
     applyFilter();
   } catch (err) {
-    state.panelEl.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to reload Keystones (${(err as Error).message})</div>`;
+    state.panelEl.innerHTML = `<div class='no-mods' style='color:var(--accent-red);'>Failed to reload Keystones. ${catalogHelp(err)}</div>`;
   }
 }
 

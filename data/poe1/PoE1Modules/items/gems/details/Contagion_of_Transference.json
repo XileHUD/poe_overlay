@@ -7,339 +7,419 @@
     "Cost": "(9-32) Mana",
     "Cast Time": "0.85 sec",
     "Requires Level": "4",
-    "Usage": "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.",
-    "Acquisition": "Drop restricted; This item is a transfigured gem . It can be obtained through the use of the Divine Font in the Lord's Labyrinth .",
-    "Drop level": "5",
-    "Item class": "Skill Gem"
+    "Usage": "Place into an item socket to gain this skill. Right click to remove from a socket.",
+    "Item class": "Skill Gem",
+    "Acquisition": "Transfigured gem from the Divine Font in the Labyrinth.",
+    "Metadata ID": "Metadata/Items/Gems/SkillGemContagion"
   },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "4",
+      "Dex": "0",
+      "Int": "0",
       "Mana": "9",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "5.4",
-      "Experience": ""
+      "Base Chaos DPS": "6.6",
+      "Base radius (m)": "2",
+      "Experience": "841"
     },
     {
       "Level": "2",
       "Requires Level": "6",
+      "Dex": "0",
+      "Int": "0",
       "Mana": "10",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "6.8",
-      "Experience": ""
+      "Base Chaos DPS": "8.4",
+      "Base radius (m)": "2",
+      "Experience": "3099"
     },
     {
       "Level": "3",
       "Requires Level": "9",
+      "Dex": "0",
+      "Int": "17",
       "Mana": "11",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "9.4",
-      "Experience": ""
+      "Base Chaos DPS": "11.6",
+      "Base radius (m)": "2",
+      "Experience": "7433"
     },
     {
       "Level": "4",
       "Requires Level": "12",
+      "Dex": "14",
+      "Int": "21",
       "Mana": "13",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "12.7",
-      "Experience": ""
+      "Base Chaos DPS": "15.7",
+      "Base radius (m)": "2.1",
+      "Experience": "22895"
     },
     {
       "Level": "5",
       "Requires Level": "16",
+      "Dex": "18",
+      "Int": "26",
       "Mana": "14",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "18.3",
-      "Experience": ""
+      "Base Chaos DPS": "22.8",
+      "Base radius (m)": "2.1",
+      "Experience": "49725"
     },
     {
       "Level": "6",
       "Requires Level": "20",
+      "Dex": "22",
+      "Int": "31",
       "Mana": "15",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "25.8",
-      "Experience": ""
+      "Base Chaos DPS": "32.3",
+      "Base radius (m)": "2.1",
+      "Experience": "95714"
     },
     {
       "Level": "7",
       "Requires Level": "24",
+      "Dex": "25",
+      "Int": "37",
       "Mana": "16",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "35.6",
-      "Experience": ""
+      "Base Chaos DPS": "45",
+      "Base radius (m)": "2.1",
+      "Experience": "169595"
     },
     {
       "Level": "8",
       "Requires Level": "28",
+      "Dex": "29",
+      "Int": "42",
       "Mana": "17",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "48.6",
-      "Experience": ""
+      "Base Chaos DPS": "61.7",
+      "Base radius (m)": "2.1",
+      "Experience": "283759"
     },
     {
       "Level": "9",
       "Requires Level": "32",
+      "Dex": "33",
+      "Int": "47",
       "Mana": "19",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "65.5",
-      "Experience": ""
+      "Base Chaos DPS": "83.8",
+      "Base radius (m)": "2.2",
+      "Experience": "453996"
     },
     {
       "Level": "10",
       "Requires Level": "36",
+      "Dex": "36",
+      "Int": "52",
       "Mana": "20",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "87.5",
-      "Experience": ""
+      "Base Chaos DPS": "112.6",
+      "Base radius (m)": "2.2",
+      "Experience": "703128"
     },
     {
       "Level": "11",
       "Requires Level": "40",
+      "Dex": "40",
+      "Int": "58",
       "Mana": "21",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "116",
-      "Experience": ""
+      "Base Chaos DPS": "150.3",
+      "Base radius (m)": "2.2",
+      "Experience": "1061223"
     },
     {
       "Level": "12",
       "Requires Level": "44",
+      "Dex": "44",
+      "Int": "63",
       "Mana": "22",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "152.7",
-      "Experience": ""
+      "Base Chaos DPS": "199.2",
+      "Base radius (m)": "2.2",
+      "Experience": "2065870"
     },
     {
       "Level": "13",
       "Requires Level": "48",
+      "Dex": "48",
+      "Int": "68",
       "Mana": "24",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "200.1",
-      "Experience": ""
+      "Base Chaos DPS": "262.6",
+      "Base radius (m)": "2.3",
+      "Experience": "2507110"
     },
     {
       "Level": "14",
       "Requires Level": "52",
+      "Dex": "51",
+      "Int": "74",
       "Mana": "25",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "260.8",
-      "Experience": ""
+      "Base Chaos DPS": "344.6",
+      "Base radius (m)": "2.3",
+      "Experience": "2573731"
     },
     {
       "Level": "15",
       "Requires Level": "55",
+      "Dex": "54",
+      "Int": "78",
       "Mana": "26",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "317.3",
-      "Experience": ""
+      "Base Chaos DPS": "421.2",
+      "Base radius (m)": "2.3",
+      "Experience": "7611351"
     },
     {
       "Level": "16",
       "Requires Level": "58",
+      "Dex": "57",
+      "Int": "82",
       "Mana": "27",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "385.2",
-      "Experience": ""
+      "Base Chaos DPS": "513.9",
+      "Base radius (m)": "2.3",
+      "Experience": "13437908"
     },
     {
       "Level": "17",
       "Requires Level": "61",
+      "Dex": "60",
+      "Int": "86",
       "Mana": "28",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "466.7",
-      "Experience": ""
+      "Base Chaos DPS": "625.7",
+      "Base radius (m)": "2.3",
+      "Experience": "25052147"
     },
     {
       "Level": "18",
       "Requires Level": "64",
+      "Dex": "62",
+      "Int": "90",
       "Mana": "30",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "564.5",
-      "Experience": ""
+      "Base Chaos DPS": "760.4",
+      "Base radius (m)": "2.4",
+      "Experience": "43869436"
     },
     {
       "Level": "19",
       "Requires Level": "67",
+      "Dex": "65",
+      "Int": "94",
       "Mana": "31",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "681.6",
-      "Experience": ""
+      "Base Chaos DPS": "922.6",
+      "Base radius (m)": "2.4",
+      "Experience": "242081178"
     },
     {
       "Level": "20",
       "Requires Level": "70",
+      "Dex": "68",
+      "Int": "98",
       "Mana": "32",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "821.7",
+      "Base Chaos DPS": "1117.7",
+      "Base radius (m)": "2.4",
       "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
+      "Dex": "70",
+      "Int": "100",
       "Mana": "33",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "930.1",
+      "Base Chaos DPS": "1269.2",
+      "Base radius (m)": "2.4",
       "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
+      "Dex": "72",
+      "Int": "103",
       "Mana": "34",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "1052.1",
+      "Base Chaos DPS": "1440.3",
+      "Base radius (m)": "2.4",
       "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
+      "Dex": "73",
+      "Int": "106",
       "Mana": "36",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "1189.4",
+      "Base Chaos DPS": "1633.6",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
+      "Dex": "75",
+      "Int": "108",
       "Mana": "37",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "1344",
+      "Base Chaos DPS": "1851.8",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
+      "Dex": "77",
+      "Int": "111",
       "Mana": "38",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "1517.8",
+      "Base Chaos DPS": "2098.1",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
+      "Dex": "79",
+      "Int": "113",
       "Mana": "39",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "1713.3",
+      "Base Chaos DPS": "2376",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
+      "Dex": "81",
+      "Int": "116",
       "Mana": "40",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "1933",
+      "Base Chaos DPS": "2689.3",
+      "Base radius (m)": "2.5",
       "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
+      "Dex": "83",
+      "Int": "119",
       "Mana": "42",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "2179.9",
+      "Base Chaos DPS": "3042.7",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
+      "Dex": "85",
+      "Int": "121",
       "Mana": "43",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "2457.2",
+      "Base Chaos DPS": "3440.9",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
+      "Dex": "86",
+      "Int": "124",
       "Mana": "44",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "2768.7",
+      "Base Chaos DPS": "3889.7",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
+      "Dex": "87",
+      "Int": "125",
       "Mana": "45",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "2938.5",
+      "Base Chaos DPS": "4134.9",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
+      "Dex": "88",
+      "Int": "127",
       "Mana": "45",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "3118.4",
+      "Base Chaos DPS": "4395.2",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
+      "Dex": "89",
+      "Int": "128",
       "Mana": "46",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "3309",
+      "Base Chaos DPS": "4671.4",
+      "Base radius (m)": "2.6",
       "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
+      "Dex": "90",
+      "Int": "129",
       "Mana": "47",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "3511",
+      "Base Chaos DPS": "4964.4",
+      "Base radius (m)": "2.7",
       "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
+      "Dex": "91",
+      "Int": "131",
       "Mana": "47",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "3724.9",
+      "Base Chaos DPS": "5275.4",
+      "Base radius (m)": "2.7",
       "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
+      "Dex": "92",
+      "Int": "132",
       "Mana": "48",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "3951.5",
+      "Base Chaos DPS": "5605.4",
+      "Base radius (m)": "2.7",
       "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
+      "Dex": "93",
+      "Int": "133",
       "Mana": "48",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "4191.4",
+      "Base Chaos DPS": "5955.4",
+      "Base radius (m)": "2.7",
       "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
+      "Dex": "94",
+      "Int": "135",
       "Mana": "49",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "4445.6",
+      "Base Chaos DPS": "6326.8",
+      "Base radius (m)": "2.7",
       "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
+      "Dex": "95",
+      "Int": "136",
       "Mana": "50",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "4714.8",
+      "Base Chaos DPS": "6720.7",
+      "Base radius (m)": "2.7",
       "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
+      "Dex": "96",
+      "Int": "137",
       "Mana": "50",
-      "Base Damage": "100%, 100%",
-      "Deals 5.4 Base Chaos Damage per second": "4999.8",
+      "Base Chaos DPS": "7138.6",
+      "Base radius (m)": "2.7",
       "Experience": ""
     }
   ],
-  "description": "",
+  "description": "Unleashes a vile contagion on enemies, dealing chaos damage over time. If an enemy is hit while affected by Contagion, the debuff spreads to other enemies.",
   "stats": [
-    "Deals (5.4-821.7) Base Chaos Damage per second",
+    "Deals (6.6-1117.7) Base Chaos Damage per second",
     "Base duration is 5.00 seconds",
     "Modifiers to Spell Damage apply to this Skill's Damage Over Time effect",
-    "Base radius is 2 metres",
+    "Base radius is (2-2.4) metres",
     "Spreads when affected Enemy is Hit"
   ],
   "gemDescription": "Unleashes a vile contagion on enemies, dealing chaos damage over time. If an enemy is hit while affected by Contagion, the debuff spreads to other enemies.",
@@ -347,7 +427,7 @@
   "modDescriptions": [],
   "qualityMods": [
     {
-      "text": "Base radius is (0.01-0.2) metres",
+      "text": "+(0-0.2) metres to base radius",
       "values": []
     }
   ]

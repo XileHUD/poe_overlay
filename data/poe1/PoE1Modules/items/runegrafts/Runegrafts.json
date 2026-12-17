@@ -6,7 +6,7 @@
       "slug": "Runegraft_of_Bellows",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Bellows"
       },
       "mods": [
@@ -19,7 +19,7 @@
       "slug": "Runegraft_of_Blasphemy",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Blasphemy"
       },
       "mods": [
@@ -28,11 +28,50 @@
       "imageLocal": "runegrafts/runegraft_of_blasphemy.webp"
     },
     {
+      "name": "Runegraft of Connection",
+      "slug": "Runegraft_of_Connection",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of Connection"
+      },
+      "mods": [
+        "Link Skills have 50% increased range"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_connection.webp"
+    },
+    {
+      "name": "Runegraft of Consecration",
+      "slug": "Runegraft_of_Consecration",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of Consecration"
+      },
+      "mods": [
+        "Consecrated Ground you create grants 30% increased Mana Regeneration Rate to you and Allies"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_consecration.webp"
+    },
+    {
+      "name": "Runegraft of Fury",
+      "slug": "Runegraft_of_Fury",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of Fury"
+      },
+      "mods": [
+        "Gain 3 Rage when you use a Life Flask"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_fury.webp"
+    },
+    {
       "name": "Runegraft of Gemcraft",
       "slug": "Runegraft_of_Gemcraft",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Gemcraft"
       },
       "mods": [
@@ -45,11 +84,11 @@
       "slug": "Runegraft_of_Loyalty",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Loyalty"
       },
       "mods": [
-        "40% chance for Elemental Ailments inflicted on you tobe inflicted on a nearby Minion instead"
+        "40% chance for Elemental Ailments inflicted on you to be inflicted on a Minion within 4 metres instead"
       ],
       "imageLocal": "runegrafts/runegraft_of_loyalty.webp"
     },
@@ -58,7 +97,7 @@
       "slug": "Runegraft_of_Quaffing",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Quaffing"
       },
       "mods": [
@@ -68,17 +107,30 @@
       "imageLocal": "runegrafts/runegraft_of_quaffing.webp"
     },
     {
+      "name": "Runegraft of Rallying",
+      "slug": "Runegraft_of_Rallying",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of Rallying"
+      },
+      "mods": [
+        "Gain 1 Fortification per 5 Valour consumed to place a Banner"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_rallying.webp"
+    },
+    {
       "name": "Runegraft of Refraction",
       "slug": "Runegraft_of_Refraction",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Refraction"
       },
       "mods": [
         "Fire at most 1 Projectile",
-        "Skills Chain +1 times",
-        "Projectiles Fork"
+        "Projectiles Fork",
+        "Projectiles Chain an additional time"
       ],
       "imageLocal": "runegrafts/runegraft_of_refraction.webp"
     },
@@ -87,7 +139,7 @@
       "slug": "Runegraft_of_Restitching",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Restitching"
       },
       "mods": [
@@ -96,11 +148,37 @@
       "imageLocal": "runegrafts/runegraft_of_restitching.webp"
     },
     {
+      "name": "Runegraft of Resurgence",
+      "slug": "Runegraft_of_Resurgence",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of Resurgence"
+      },
+      "mods": [
+        "Arcane Surge also grants 15% increased Life Regeneration Rate to you"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_resurgence.webp"
+    },
+    {
+      "name": "Runegraft of Rotblood",
+      "slug": "Runegraft_of_Rotblood",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of Rotblood"
+      },
+      "mods": [
+        "Enemies Poisoned by you have 10% of Physical Damage they deal converted to Chaos"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_rotblood.webp"
+    },
+    {
       "name": "Runegraft of Stability",
       "slug": "Runegraft_of_Stability",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Stability"
       },
       "mods": [
@@ -109,11 +187,38 @@
       "imageLocal": "runegrafts/runegraft_of_stability.webp"
     },
     {
+      "name": "Runegraft of Suffering",
+      "slug": "Runegraft_of_Suffering",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of Suffering"
+      },
+      "mods": [
+        "50% increased Damage with Damaging Ailments you inflict while you have that same Ailment on you",
+        "(Applies even if you are unaffected by the Ailment.)"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_suffering.webp"
+    },
+    {
+      "name": "Runegraft of the Agile",
+      "slug": "Runegraft_of_the_Agile",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of the Agile"
+      },
+      "mods": [
+        "Elusive's Effect on you is increased instead for the first 2 seconds"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_the_agile.webp"
+    },
+    {
       "name": "Runegraft of the Angler",
       "slug": "Runegraft_of_the_Angler",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Angler"
       },
       "mods": [
@@ -126,7 +231,7 @@
       "slug": "Runegraft_of_the_Bound",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Bound"
       },
       "mods": [
@@ -140,7 +245,7 @@
       "slug": "Runegraft_of_the_Combatant",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Combatant"
       },
       "mods": [
@@ -153,12 +258,12 @@
       "slug": "Runegraft_of_the_Fortress",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Fortress"
       },
       "mods": [
         "10% reduced Attributes",
-        "40% increased Global Defences"
+        "40% increased Defences"
       ],
       "imageLocal": "runegrafts/runegraft_of_the_fortress.webp"
     },
@@ -167,20 +272,33 @@
       "slug": "Runegraft_of_the_Gauche",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Gauche"
       },
       "mods": [
-        "Hit Damage with your Off Hand treats Enemy MonsterElemental Resistance values as inverted"
+        "Hit Damage with your Off Hand treats Enemy Monster Elemental Resistance values as inverted"
       ],
       "imageLocal": "runegrafts/runegraft_of_the_gauche.webp"
+    },
+    {
+      "name": "Runegraft of the Imbued",
+      "slug": "Runegraft_of_the_Imbued",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of the Imbued"
+      },
+      "mods": [
+        "Tinctures applied to you have 30% increased Effect while affected by no Flasks"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_the_imbued.webp"
     },
     {
       "name": "Runegraft of the Jeweller",
       "slug": "Runegraft_of_the_Jeweller",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Jeweller"
       },
       "mods": [
@@ -193,7 +311,7 @@
       "slug": "Runegraft_of_the_Novamark",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Novamark"
       },
       "mods": [
@@ -206,7 +324,7 @@
       "slug": "Runegraft_of_the_River",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the River"
       },
       "mods": [
@@ -219,7 +337,7 @@
       "slug": "Runegraft_of_the_Sinistral",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Sinistral"
       },
       "mods": [
@@ -232,7 +350,7 @@
       "slug": "Runegraft_of_the_Soulwick",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Soulwick"
       },
       "mods": [
@@ -241,11 +359,24 @@
       "imageLocal": "runegrafts/runegraft_of_the_soulwick.webp"
     },
     {
+      "name": "Runegraft of the Spellbound",
+      "slug": "Runegraft_of_the_Spellbound",
+      "properties": {
+        "Stack Size": "1 / 10",
+        "Replaces": "1 Mastery Passive Skill",
+        "Limited to": "1 Runegraft of the Spellbound"
+      },
+      "mods": [
+        "Spells have Added Spell Damage equal to 30% of Physical Damage of your Equipped Two handed Weapon"
+      ],
+      "imageLocal": "runegrafts/runegraft_of_the_spellbound.webp"
+    },
+    {
       "name": "Runegraft of the Warp",
       "slug": "Runegraft_of_the_Warp",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Warp"
       },
       "mods": [
@@ -259,7 +390,7 @@
       "slug": "Runegraft_of_the_Witchmark",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of the Witchmark"
       },
       "mods": [
@@ -273,7 +404,7 @@
       "slug": "Runegraft_of_Time",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Time"
       },
       "mods": [
@@ -286,7 +417,7 @@
       "slug": "Runegraft_of_Treachery",
       "properties": {
         "Stack Size": "1 / 10",
-        "Replaces a Mastery Passive Skill": "",
+        "Replaces": "1 Mastery Passive Skill",
         "Limited to": "1 Runegraft of Treachery"
       },
       "mods": [

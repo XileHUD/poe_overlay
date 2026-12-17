@@ -1,0 +1,30 @@
+{
+  "name": "Penance Support",
+  "slug": "Penance_Support",
+  "metadata": {
+    "Tags": "Support, Imbued",
+    "Level": "1",
+    "Icon": "!",
+    "Cost & Reservation Multiplier": "100%",
+    "Requires Level": "1",
+    "Usage": "A Soul Core can imbue a skill gem with this effect. It cannot be socketed separately.",
+    "Item class": "Imbued Support",
+    "Metadata ID": "Metadata/Items/Gems/SupportGemPenance"
+  },
+  "levelProgression": [
+    {
+      "Level": "1",
+      "Requires Level": "1",
+      "Cost & Reservation Multiplier (%)": "100",
+      "Experience": ""
+    }
+  ],
+  "description": "Imbued effect. Supported Skills Sacrifice all but 20% of your maximum Life and Energy Shield on Use. Supports any skill.",
+  "stats": [
+    "Supported Skills Sacrifice all but 20% of your maximum Life and Energy Shield on Use"
+  ],
+  "gemDescription": "Imbued effect. Supported Skills Sacrifice all but 20% of your maximum Life and Energy Shield on Use. Supports any skill.",
+  "explicitMods": [],
+  "modDescriptions": [],
+  "qualityMods": []
+}

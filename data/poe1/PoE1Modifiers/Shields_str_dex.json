@@ -2042,7 +2042,7 @@
     "category": "Shields_str_dex",
     "domain": "elder",
     "side": "suffix",
-    "text_plain": "#% Chance to Block Attack Damage if there are at least # nearby Enemies",
+    "text_plain": "#% Chance to Block Attack Damage if there are at least # Enemies within 6 metres",
     "tier": 2,
     "ilvl": 75,
     "weight": 1600,
@@ -2053,14 +2053,14 @@
       {
         "tier_name": "of the Elder",
         "tier_level": 68,
-        "text_plain": "68 +(2–3)% Chance to Block Attack Damage if there are at least 5 nearby Enemies",
+        "text_plain": "68 +(2–3)% Chance to Block Attack Damage if there are at least 5 Enemies within 6 metres",
         "weight": 800,
         "weight_pct": 33.333
       },
       {
         "tier_name": "of the Elder",
         "tier_level": 75,
-        "text_plain": "75 +(4–5)% Chance to Block Attack Damage if there are at least 5 nearby Enemies",
+        "text_plain": "75 +(4–5)% Chance to Block Attack Damage if there are at least 5 Enemies within 6 metres",
         "weight": 800,
         "weight_pct": 33.333
       }
@@ -4717,8 +4717,8 @@
     "category": "Shields_str_dex",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -4728,7 +4728,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5808,8 +5822,8 @@
     "category": "Shields_str_dex",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -5819,7 +5833,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6178,6 +6206,27 @@
         "tier_name": "Deafening Essence of Loathing",
         "tier_level": 77,
         "text_plain": "77 (70–75)% increased Chance to Block",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "(2–4)% of Armour applies to Fire, Cold and Lightning Damage taken from Hits if you have Blocked Recently",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ArmourAppliesElementalHitsIfBlockedRecently",
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 (2–4)% of Armour applies to Fire, Cold and Lightning Damage taken from Hits if you have Blocked Recently",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6828,14 +6877,14 @@
       {
         "tier_name": "Screaming Essence of Scorn",
         "tier_level": 59,
-        "text_plain": "59 (80–99)% increased Spell Critical Strike Chance",
+        "text_plain": "59 (80–89)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "Shrieking Essence of Scorn",
         "tier_level": 76,
-        "text_plain": "76 (100–109)% increased Spell Critical Strike Chance",
+        "text_plain": "76 (90–109)% increased Spell Critical Strike Chance",
         "weight": 0,
         "weight_pct": 0
       },
@@ -6936,7 +6985,7 @@
     "category": "Shields_str_dex",
     "domain": "essence",
     "side": "suffix",
-    "text_plain": "Chill Nearby Enemies when you Block",
+    "text_plain": "Chill Enemies within 3 metres when you Block",
     "tier": 1,
     "ilvl": 63,
     "weight": 0,
@@ -6951,7 +7000,7 @@
       {
         "tier_name": "Essence of Horror",
         "tier_level": 63,
-        "text_plain": "63 Chill Nearby Enemies when you Block",
+        "text_plain": "63 Chill Enemies within 3 metres when you Block",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7076,46 +7125,11 @@
     "category": "Shields_str_dex",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "Grants Level # Determination SkillGrants Level # Discipline SkillGrants Level # Grace Skill",
-    "tier": 3,
-    "ilvl": 56,
-    "weight": 999,
-    "weight_pct": 5.55,
-    "tags": [],
-    "family": "GrantedSkill",
-    "tiers": [
-      {
-        "tier_name": "V2DeterminationSkillCorrupted__",
-        "tier_level": 56,
-        "text_plain": "56 Grants Level 23 Determination Skill",
-        "weight": 333,
-        "weight_pct": 1.85
-      },
-      {
-        "tier_name": "V2DisciplineSkillCorrupted",
-        "tier_level": 56,
-        "text_plain": "56 Grants Level 23 Discipline Skill",
-        "weight": 333,
-        "weight_pct": 1.85
-      },
-      {
-        "tier_name": "V2GraceSkillCorrupted",
-        "tier_level": 56,
-        "text_plain": "56 Grants Level 23 Grace Skill",
-        "weight": 333,
-        "weight_pct": 1.85
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_dex",
-    "domain": "corrupted",
-    "side": "none",
     "text_plain": "+1 to Level of Socketed Gems",
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "gem"
     ],
@@ -7126,7 +7140,7 @@
         "tier_level": 1,
         "text_plain": "1 +1 to Level of Socketed Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7134,20 +7148,20 @@
     "category": "Shields_str_dex",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "+(4–5)% Chance to Block",
+    "text_plain": "(20–30)% increased Chance to Block",
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [],
     "family": "IncreasedShieldBlockPercentage",
     "tiers": [
       {
-        "tier_name": "V2LocalBlockChanceCorrupted",
+        "tier_name": "V2LocalInreasedBlockChanceCorrupted",
         "tier_level": 1,
-        "text_plain": "1 +(4–5)% Chance to Block",
+        "text_plain": "1 (20–30)% increased Chance to Block",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7159,7 +7173,7 @@
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [],
     "family": "MaximumBlockChance",
     "tiers": [
@@ -7168,7 +7182,7 @@
         "tier_level": 60,
         "text_plain": "60 +1% to maximum Chance to Block Attack Damage",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7180,7 +7194,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [],
     "family": "SpellBlockPercentage",
     "tiers": [
@@ -7189,49 +7203,7 @@
         "tier_level": 1,
         "text_plain": "1 (4–5)% Chance to Block Spell Damage",
         "weight": 1000,
-        "weight_pct": 5.556
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_dex",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "(4–6)% reduced Area Damage taken from Hits",
-    "tier": 1,
-    "ilvl": 20,
-    "weight": 1000,
-    "weight_pct": 5.556,
-    "tags": [],
-    "family": "ReducedDamageFromAreaOfEffect",
-    "tiers": [
-      {
-        "tier_name": "V2ReducedDamageFromAreaOfEffectCorrupted",
-        "tier_level": 20,
-        "text_plain": "20 (4–6)% reduced Area Damage taken from Hits",
-        "weight": 1000,
-        "weight_pct": 5.556
-      }
-    ]
-  },
-  {
-    "category": "Shields_str_dex",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "(4–6)% reduced Damage taken from Projectile Hits",
-    "tier": 1,
-    "ilvl": 20,
-    "weight": 1000,
-    "weight_pct": 5.556,
-    "tags": [],
-    "family": "ProjectileDamageTaken",
-    "tiers": [
-      {
-        "tier_name": "V2ReducedDamageFromProjectilesCorrupted",
-        "tier_level": 20,
-        "text_plain": "20 (4–6)% reduced Damage taken from Projectile Hits",
-        "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7243,7 +7215,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "damage",
       "critical"
@@ -7255,7 +7227,7 @@
         "tier_level": 20,
         "text_plain": "20 You take (20–30)% reduced Extra Damage from Critical Strikes",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7267,7 +7239,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "gem"
     ],
@@ -7278,7 +7250,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Duration Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7290,7 +7262,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "gem"
     ],
@@ -7301,7 +7273,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed AoE Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7313,7 +7285,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "aura",
       "gem"
@@ -7325,7 +7297,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Aura Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7337,7 +7309,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "caster",
       "gem",
@@ -7350,7 +7322,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Curse Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7362,7 +7334,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "gem"
     ],
@@ -7373,7 +7345,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Trap or Mine Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7385,7 +7357,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "minion",
       "gem"
@@ -7397,7 +7369,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Minion Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7409,7 +7381,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "gem"
     ],
@@ -7420,7 +7392,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Warcry Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7432,7 +7404,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "gem"
     ],
@@ -7443,7 +7415,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Projectile Gems",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7455,7 +7427,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "life"
     ],
@@ -7466,7 +7438,7 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Life",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
       }
     ]
   },
@@ -7478,7 +7450,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 5.556,
+    "weight_pct": 3.774,
     "tags": [
       "defences",
       "energy_shield"
@@ -7490,7 +7462,267 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Energy Shield",
         "weight": 1000,
-        "weight_pct": 5.556
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(5–10)% to Quality of Socketed Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [
+      "gem"
+    ],
+    "family": "SocketedGemQuality",
+    "tiers": [
+      {
+        "tier_name": "V2GemQualityCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(5–10)% to Quality of Socketed Gems",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1 to Minimum Endurance Charges",
+    "tier": 1,
+    "ilvl": 40,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [],
+    "family": "MinimumEnduranceCharges",
+    "tiers": [
+      {
+        "tier_name": "V2MinEnduranceChargesCorrupted",
+        "tier_level": 40,
+        "text_plain": "40 +1 to Minimum Endurance Charges",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1 to Minimum Frenzy Charges",
+    "tier": 1,
+    "ilvl": 40,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [],
+    "family": "MinimumFrenzyCharges",
+    "tiers": [
+      {
+        "tier_name": "V2MinFrenzyChargesCorrupted",
+        "tier_level": 40,
+        "text_plain": "40 +1 to Minimum Frenzy Charges",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1 to Minimum Power Charges",
+    "tier": 1,
+    "ilvl": 40,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [],
+    "family": "MinimumPowerCharges",
+    "tiers": [
+      {
+        "tier_name": "V2MinPowerChargesCorruptedNew",
+        "tier_level": 40,
+        "text_plain": "40 +1 to Minimum Power Charges",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+1% to all maximum Resistances",
+    "tier": 1,
+    "ilvl": 80,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [
+      "resistance"
+    ],
+    "family": "MaximumResistances",
+    "tiers": [
+      {
+        "tier_name": "V2MaximumResistanceCorrupted",
+        "tier_level": 80,
+        "text_plain": "80 +1% to all maximum Resistances",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+2% to maximum Fire Resistance",
+    "tier": 1,
+    "ilvl": 55,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [
+      "elemental",
+      "fire",
+      "resistance"
+    ],
+    "family": "MaximumFireResist",
+    "tiers": [
+      {
+        "tier_name": "V2MaximumFireResistanceCorrupted",
+        "tier_level": 55,
+        "text_plain": "55 +2% to maximum Fire Resistance",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+2% to maximum Cold Resistance",
+    "tier": 1,
+    "ilvl": 55,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [
+      "elemental",
+      "cold",
+      "resistance"
+    ],
+    "family": "MaximumColdResist",
+    "tiers": [
+      {
+        "tier_name": "V2MaximumColdResistanceCorrupted",
+        "tier_level": 55,
+        "text_plain": "55 +2% to maximum Cold Resistance",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+2% to maximum Lightning Resistance",
+    "tier": 1,
+    "ilvl": 55,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+    ],
+    "family": "MaximumLightningResistance",
+    "tiers": [
+      {
+        "tier_name": "V2MaximumLightningResistanceCorrupted",
+        "tier_level": 55,
+        "text_plain": "55 +2% to maximum Lightning Resistance",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Glancing BlowsVersatile Combatant",
+    "tier": 2,
+    "ilvl": 40,
+    "weight": 2000,
+    "weight_pct": 7.547,
+    "tags": [],
+    "family": "Keystone",
+    "tiers": [
+      {
+        "tier_name": "V2GlancingBlowsCorrupted",
+        "tier_level": 40,
+        "text_plain": "40 Glancing Blows",
+        "weight": 1000,
+        "weight_pct": 3.774
+      },
+      {
+        "tier_name": "V2VersatileCombatantCorrupted",
+        "tier_level": 40,
+        "text_plain": "40 Versatile Combatant",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(14–16)% to all Elemental Resistances",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 3.774,
+    "tags": [
+      "elemental",
+      "resistance"
+    ],
+    "family": "AllResistancesCorrupted",
+    "tiers": [
+      {
+        "tier_name": "V2AllResistancesCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(14–16)% to all Elemental Resistances",
+        "weight": 1000,
+        "weight_pct": 3.774
+      }
+    ]
+  },
+  {
+    "category": "Shields_str_dex",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(19–29)% to Chaos Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 500,
+    "weight_pct": 1.887,
+    "tags": [
+      "chaos",
+      "resistance"
+    ],
+    "family": "ChaosResistance",
+    "tiers": [
+      {
+        "tier_name": "V2ChaosResistanceCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(19–29)% to Chaos Resistance",
+        "weight": 500,
+        "weight_pct": 1.887
       }
     ]
   },

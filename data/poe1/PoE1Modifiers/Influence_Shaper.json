@@ -20,6 +20,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -1657,7 +1658,7 @@
     "category": "Body_Armours_dex",
     "domain": "shaper",
     "side": "prefix",
-    "text_plain": "You and your Minions take #% reduced Reflected Elemental Damage",
+    "text_plain": "You and your Minions prevent #% of Reflected Elemental Damage",
     "tier": 2,
     "ilvl": 68,
     "weight": 200,
@@ -1669,14 +1670,14 @@
       {
         "tier_name": "The Shaper's",
         "tier_level": 68,
-        "text_plain": "68 You and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "68 You and your Minions prevent +100% of Reflected Elemental Damage",
         "weight": 200,
         "weight_pct": 6.667
       },
       {
         "tier_name": "Elevated Shaper's",
         "tier_level": 85,
-        "text_plain": "85 (3–5)% reduced Elemental Damage takenYou and your Minions take 100% reduced Reflected Elemental Damage",
+        "text_plain": "85 You and your Minions prevent +100% of Reflected Elemental Damage(3–5)% reduced Elemental Damage taken",
         "weight": 0,
         "weight_pct": 0
       }
@@ -3157,6 +3158,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3196,6 +3198,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -3235,6 +3238,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4549,6 +4553,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4579,6 +4584,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4609,6 +4615,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4640,6 +4647,7 @@
     ],
     "sourceCategories": [
       "Bone_Spirit_Shield",
+      "Shields_dex",
       "Shields_dex_int",
       "Shields_int",
       "Shields_str",
@@ -4869,7 +4877,7 @@
     "category": "Staves",
     "domain": "shaper",
     "side": "suffix",
-    "text_plain": "+5% Chance to Block Attack Damage while wielding a Staff+(35–45)% to Critical Strike Multiplier if you have Blocked Recently",
+    "text_plain": "+5% Chance to Block Attack Damage+(35–45)% to Critical Strike Multiplier if you have Blocked Recently",
     "tier": 1,
     "ilvl": 68,
     "weight": 1000,
@@ -4882,7 +4890,7 @@
       {
         "tier_name": "of Shaping",
         "tier_level": 68,
-        "text_plain": "68 +5% Chance to Block Attack Damage while wielding a Staff+(35–45)% to Critical Strike Multiplier if you have Blocked Recently",
+        "text_plain": "68 +5% Chance to Block Attack Damage+(35–45)% to Critical Strike Multiplier if you have Blocked Recently",
         "weight": 1000,
         "weight_pct": 7.407
       }
@@ -5521,7 +5529,7 @@
     "category": "Helmets_dex",
     "domain": "shaper",
     "side": "suffix",
-    "text_plain": "Nearby Enemies take #% increased Elemental Damage",
+    "text_plain": "Enemies within 6 metres take #% increased Elemental Damage",
     "tier": 2,
     "ilvl": 85,
     "weight": 400,
@@ -5534,14 +5542,14 @@
       {
         "tier_name": "of Shaping",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies take 6% increased Elemental Damage",
+        "text_plain": "85 Enemies within 6 metres take 6% increased Elemental Damage",
         "weight": 400,
         "weight_pct": 3.604
       },
       {
         "tier_name": "of Elevated Shaping",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies take 9% increased Elemental Damage",
+        "text_plain": "95 Enemies within 6 metres take 9% increased Elemental Damage",
         "weight": 0,
         "weight_pct": 0
       }

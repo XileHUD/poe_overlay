@@ -89,7 +89,7 @@
     "category": "Runic_Crown",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "#% increased Rarity of Items found",
+    "text_plain": "#% to Item Rarity",
     "tier": 3,
     "ilvl": 62,
     "weight": 3000,
@@ -102,21 +102,21 @@
       {
         "tier_name": "Magpie's",
         "tier_level": 20,
-        "text_plain": "20 (8–12)% increased Rarity of Items found",
+        "text_plain": "20 +(8–12)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 2.546
       },
       {
         "tier_name": "Pirate's",
         "tier_level": 39,
-        "text_plain": "39 (13–18)% increased Rarity of Items found",
+        "text_plain": "39 +(13–18)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 2.546
       },
       {
         "tier_name": "Dragon's",
         "tier_level": 62,
-        "text_plain": "62 (19–24)% increased Rarity of Items found",
+        "text_plain": "62 +(19–24)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 2.546
       }
@@ -507,7 +507,7 @@
     "category": "Runic_Crown",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "#% increased Rarity of Items found",
+    "text_plain": "#% to Item Rarity",
     "tier": 4,
     "ilvl": 75,
     "weight": 4000,
@@ -520,28 +520,28 @@
       {
         "tier_name": "of Plunder",
         "tier_level": 3,
-        "text_plain": "3 (6–10)% increased Rarity of Items found",
+        "text_plain": "3 +(6–10)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 1.441
       },
       {
         "tier_name": "of Raiding",
         "tier_level": 30,
-        "text_plain": "30 (11–14)% increased Rarity of Items found",
+        "text_plain": "30 +(11–14)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 1.441
       },
       {
         "tier_name": "of Archaeology",
         "tier_level": 53,
-        "text_plain": "53 (15–20)% increased Rarity of Items found",
+        "text_plain": "53 +(15–20)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 1.441
       },
       {
         "tier_name": "of Excavation",
         "tier_level": 75,
-        "text_plain": "75 (21–26)% increased Rarity of Items found",
+        "text_plain": "75 +(21–26)% to Item Rarity",
         "weight": 1000,
         "weight_pct": 1.441
       }
@@ -1066,21 +1066,21 @@
       {
         "tier_name": "of Radiance",
         "tier_level": 30,
-        "text_plain": "30 (16–20)% increased Global Accuracy Rating15% increased Light Radius",
+        "text_plain": "30 (16–20)% increased Global Accuracy Rating(21–30)% increased Light Radius",
         "weight": 1000,
         "weight_pct": 1.441
       },
       {
         "tier_name": "of Shining",
         "tier_level": 8,
-        "text_plain": "8 (9–11)% increased Global Accuracy Rating5% increased Light Radius",
+        "text_plain": "8 (9–11)% increased Global Accuracy Rating(10–15)% increased Light Radius",
         "weight": 1000,
         "weight_pct": 1.441
       },
       {
         "tier_name": "of Light",
         "tier_level": 15,
-        "text_plain": "15 (12–15)% increased Global Accuracy Rating10% increased Light Radius",
+        "text_plain": "15 (12–15)% increased Global Accuracy Rating(16–20)% increased Light Radius",
         "weight": 1000,
         "weight_pct": 1.441
       }
@@ -1559,7 +1559,7 @@
     "category": "Runic_Crown",
     "domain": "shaper",
     "side": "suffix",
-    "text_plain": "Nearby Enemies take #% increased Elemental Damage",
+    "text_plain": "Enemies within 6 metres take #% increased Elemental Damage",
     "tier": 2,
     "ilvl": 85,
     "weight": 400,
@@ -1573,14 +1573,14 @@
       {
         "tier_name": "of Shaping",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies take 6% increased Elemental Damage",
+        "text_plain": "85 Enemies within 6 metres take 6% increased Elemental Damage",
         "weight": 400,
         "weight_pct": 3.604
       },
       {
         "tier_name": "of Elevated Shaping",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies take 9% increased Elemental Damage",
+        "text_plain": "95 Enemies within 6 metres take 9% increased Elemental Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2082,7 +2082,7 @@
     "category": "Runic_Crown",
     "domain": "elder",
     "side": "suffix",
-    "text_plain": "Nearby Enemies take #% increased Physical Damage",
+    "text_plain": "Enemies within 6 metres take #% increased Physical Damage",
     "tier": 2,
     "ilvl": 85,
     "weight": 400,
@@ -2096,14 +2096,14 @@
       {
         "tier_name": "of the Elder",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies take 9% increased Physical Damage",
+        "text_plain": "85 Enemies within 6 metres take 9% increased Physical Damage",
         "weight": 400,
         "weight_pct": 5
       },
       {
         "tier_name": "of the Elevated Elder",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies take 12% increased Physical Damage",
+        "text_plain": "95 Enemies within 6 metres take 12% increased Physical Damage",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2228,7 +2228,7 @@
     "category": "Runic_Crown",
     "domain": "crusader",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Lightning Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Lightning Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -2244,14 +2244,14 @@
       {
         "tier_name": "of the Crusade",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Lightning Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Lightning Resistance",
         "weight": 250,
         "weight_pct": 5.405
       },
       {
         "tier_name": "of the Elevated Crusade",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Lightning Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Lightning Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2494,7 +2494,7 @@
     "category": "Runic_Crown",
     "domain": "redeemer",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Cold Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Cold Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -2510,14 +2510,14 @@
       {
         "tier_name": "of Redemption",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Cold Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Cold Resistance",
         "weight": 250,
         "weight_pct": 4.762
       },
       {
         "tier_name": "of Elevated Redemption",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Cold Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Cold Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -2952,7 +2952,7 @@
     "category": "Runic_Crown",
     "domain": "hunter",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Chaos Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Chaos Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -2967,14 +2967,14 @@
       {
         "tier_name": "of the Hunt",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Chaos Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Chaos Resistance",
         "weight": 250,
         "weight_pct": 9.091
       },
       {
         "tier_name": "of the Elevated Hunt",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Chaos Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Chaos Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -3224,7 +3224,7 @@
     "category": "Runic_Crown",
     "domain": "warlord",
     "side": "suffix",
-    "text_plain": "Nearby Enemies have #% to Fire Resistance",
+    "text_plain": "Enemies within 6 metres have #% to Fire Resistance",
     "tier": 2,
     "ilvl": 85,
     "weight": 250,
@@ -3240,14 +3240,14 @@
       {
         "tier_name": "of the Conquest",
         "tier_level": 85,
-        "text_plain": "85 Nearby Enemies have -9% to Fire Resistance",
+        "text_plain": "85 Enemies within 6 metres have -9% to Fire Resistance",
         "weight": 250,
         "weight_pct": 5.263
       },
       {
         "tier_name": "of the Elevated Conquest",
         "tier_level": 95,
-        "text_plain": "95 Nearby Enemies have -12% to Fire Resistance",
+        "text_plain": "95 Enemies within 6 metres have -12% to Fire Resistance",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5333,8 +5333,8 @@
     "category": "Runic_Crown",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -5344,7 +5344,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6280,8 +6294,8 @@
     "category": "Runic_Crown",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -6291,7 +6305,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6704,6 +6732,29 @@
         "tier_name": "Deafening Essence of Misery",
         "tier_level": 82,
         "text_plain": "82 +(69–77) to maximum Mana",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Runic_Crown",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "+6 to Level of Socketed Gems while there is a single Gem Socketed in this Item",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "gem"
+    ],
+    "family": "GemLevelOnlySocketedGem",
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 +6 to Level of Socketed Gems while there is a single Gem Socketed in this Item",
         "weight": 0,
         "weight_pct": 0
       }
@@ -7956,7 +8007,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [],
     "family": "ImmunityToBlind",
     "tiers": [
@@ -7965,7 +8016,7 @@
         "tier_level": 1,
         "text_plain": "1 Cannot be Blinded",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -7977,7 +8028,7 @@
     "tier": 1,
     "ilvl": 50,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "life",
       "elemental",
@@ -7990,7 +8041,7 @@
         "tier_level": 50,
         "text_plain": "50 0.5% of Cold Damage Leeched as Life",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8002,7 +8053,7 @@
     "tier": 1,
     "ilvl": 50,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "life",
       "elemental",
@@ -8015,32 +8066,7 @@
         "tier_level": 50,
         "text_plain": "50 0.5% of Fire Damage Leeched as Life",
         "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Runic_Crown",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "(30–40)% increased Burning Damage",
-    "tier": 1,
-    "ilvl": 40,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "damage",
-      "elemental",
-      "fire"
-    ],
-    "family": "BurnDamage",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedBurningDamageCorrupted",
-        "tier_level": 40,
-        "text_plain": "40 (30–40)% increased Burning Damage",
-        "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8052,7 +8078,7 @@
     "tier": 1,
     "ilvl": 40,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "elemental",
       "cold",
@@ -8065,7 +8091,7 @@
         "tier_level": 40,
         "text_plain": "40 (25–30)% increased Effect of Cold Ailments",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8077,7 +8103,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "life"
     ],
@@ -8088,7 +8114,7 @@
         "tier_level": 1,
         "text_plain": "1 Regenerate (1.6–2)% of Life per second",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8100,7 +8126,7 @@
     "tier": 1,
     "ilvl": 40,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "elemental",
       "lightning",
@@ -8113,7 +8139,7 @@
         "tier_level": 40,
         "text_plain": "40 (25–30)% increased Effect of Shock",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8125,7 +8151,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "elemental",
       "cold",
@@ -8138,7 +8164,7 @@
         "tier_level": 1,
         "text_plain": "1 +2 to Level of Socketed Cold Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8150,7 +8176,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "elemental",
       "fire",
@@ -8163,7 +8189,7 @@
         "tier_level": 1,
         "text_plain": "1 +2 to Level of Socketed Fire Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8175,7 +8201,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "elemental",
       "lightning",
@@ -8188,7 +8214,7 @@
         "tier_level": 1,
         "text_plain": "1 +2 to Level of Socketed Lightning Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8200,7 +8226,7 @@
     "tier": 1,
     "ilvl": 50,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "life",
       "elemental",
@@ -8213,7 +8239,7 @@
         "tier_level": 50,
         "text_plain": "50 0.5% of Lightning Damage Leeched as Life",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8223,18 +8249,18 @@
     "side": "none",
     "text_plain": "+1 to Maximum Power Charges",
     "tier": 1,
-    "ilvl": 60,
+    "ilvl": 75,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [],
     "family": "IncreasedMaximumPowerCharges",
     "tiers": [
       {
         "tier_name": "V2MaxPowerChargesCorrupted",
-        "tier_level": 60,
-        "text_plain": "60 +1 to Maximum Power Charges",
+        "tier_level": 75,
+        "text_plain": "75 +1 to Maximum Power Charges",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8246,7 +8272,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "mana",
       "gem"
@@ -8258,7 +8284,7 @@
         "tier_level": 1,
         "text_plain": "1 Socketed Skill Gems get a 90% Cost & Reservation Multiplier",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8270,7 +8296,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "gem"
     ],
@@ -8281,7 +8307,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Duration Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8293,7 +8319,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "gem"
     ],
@@ -8304,7 +8330,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed AoE Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8316,7 +8342,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "aura",
       "gem"
@@ -8328,7 +8354,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Aura Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8340,7 +8366,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "caster",
       "gem",
@@ -8353,7 +8379,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Curse Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8365,7 +8391,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "gem"
     ],
@@ -8376,7 +8402,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Trap or Mine Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8388,7 +8414,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "minion",
       "gem"
@@ -8400,7 +8426,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Minion Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8412,7 +8438,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "gem"
     ],
@@ -8423,7 +8449,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Warcry Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8435,7 +8461,7 @@
     "tier": 1,
     "ilvl": 20,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "gem"
     ],
@@ -8446,7 +8472,7 @@
         "tier_level": 20,
         "text_plain": "20 +2 to Level of Socketed Projectile Gems",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8458,7 +8484,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "life"
     ],
@@ -8469,7 +8495,7 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Life",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
       }
     ]
   },
@@ -8481,7 +8507,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 3.604,
     "tags": [
       "defences",
       "energy_shield"
@@ -8493,7 +8519,172 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased maximum Energy Shield",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 3.604
+      }
+    ]
+  },
+  {
+    "category": "Runic_Crown",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(10–15)% to Damage over Time Multiplier",
+    "tier": 1,
+    "ilvl": 40,
+    "weight": 1000,
+    "weight_pct": 3.604,
+    "tags": [
+      "damage"
+    ],
+    "family": "GlobalDamageOverTimeMultiplier",
+    "tiers": [
+      {
+        "tier_name": "V2DamageOverTimeMultiplierCorrupted",
+        "tier_level": 40,
+        "text_plain": "40 +(10–15)% to Damage over Time Multiplier",
+        "weight": 1000,
+        "weight_pct": 3.604
+      }
+    ]
+  },
+  {
+    "category": "Runic_Crown",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(25–30)% increased Light Radius",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 3.604,
+    "tags": [],
+    "family": "LightRadius",
+    "tiers": [
+      {
+        "tier_name": "V2IncreasedLightRadiusCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 (25–30)% increased Light Radius",
+        "weight": 1000,
+        "weight_pct": 3.604
+      }
+    ]
+  },
+  {
+    "category": "Runic_Crown",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+2 to Level of Socketed Physical Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 750,
+    "weight_pct": 2.703,
+    "tags": [
+      "physical",
+      "gem"
+    ],
+    "family": "IncreaseSocketedPhysicalGemLevel",
+    "tiers": [
+      {
+        "tier_name": "V2LevelOfSocketedPhysicalGemsCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +2 to Level of Socketed Physical Gems",
+        "weight": 750,
+        "weight_pct": 2.703
+      }
+    ]
+  },
+  {
+    "category": "Runic_Crown",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+2 to Level of Socketed Chaos Gems",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 500,
+    "weight_pct": 1.802,
+    "tags": [
+      "chaos",
+      "gem"
+    ],
+    "family": "IncreaseSocketedChaosGemLevel",
+    "tiers": [
+      {
+        "tier_name": "V2LevelOfSocketedChaosGemsCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +2 to Level of Socketed Chaos Gems",
+        "weight": 500,
+        "weight_pct": 1.802
+      }
+    ]
+  },
+  {
+    "category": "Runic_Crown",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+2% to maximum Lightning Resistance",
+    "tier": 1,
+    "ilvl": 55,
+    "weight": 1000,
+    "weight_pct": 3.604,
+    "tags": [
+      "elemental",
+      "lightning",
+      "resistance"
+    ],
+    "family": "MaximumLightningResistance",
+    "tiers": [
+      {
+        "tier_name": "V2MaximumLightningResistanceCorrupted",
+        "tier_level": 55,
+        "text_plain": "55 +2% to maximum Lightning Resistance",
+        "weight": 1000,
+        "weight_pct": 3.604
+      }
+    ]
+  },
+  {
+    "category": "Runic_Crown",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(14–16)% to all Elemental Resistances",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 3.604,
+    "tags": [
+      "elemental",
+      "resistance"
+    ],
+    "family": "AllResistancesCorrupted",
+    "tiers": [
+      {
+        "tier_name": "V2AllResistancesCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(14–16)% to all Elemental Resistances",
+        "weight": 1000,
+        "weight_pct": 3.604
+      }
+    ]
+  },
+  {
+    "category": "Runic_Crown",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(19–29)% to Chaos Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 500,
+    "weight_pct": 1.802,
+    "tags": [
+      "chaos",
+      "resistance"
+    ],
+    "family": "ChaosResistance",
+    "tiers": [
+      {
+        "tier_name": "V2ChaosResistanceCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(19–29)% to Chaos Resistance",
+        "weight": 500,
+        "weight_pct": 1.802
       }
     ]
   },
@@ -10721,116 +10912,118 @@
     "category": "Runic_Crown",
     "domain": "eldritch_searing",
     "side": "none",
-    "text_plain": "#% reduced Mana Cost of AttacksWhile a Unique Enemy is in your Presence, #% reduced Mana Cost of AttacksWhile a Pinnacle Atlas Boss is in your Presence, #% reduced Mana Cost of Attacks",
+    "text_plain": "#% increased Mana Cost EfficiencyWhile a Unique Enemy is in your Presence, #% increased Mana Cost EfficiencyWhile a Pinnacle Atlas Boss is in your Presence, #% increased Mana Cost Efficiency",
     "tier": 15,
     "ilvl": 75,
     "weight": 6510,
     "weight_pct": 4.142,
-    "tags": [],
-    "family": "ManaCostReduction",
+    "tags": [
+      "mana"
+    ],
+    "family": "CostEfficiency",
     "tiers": [
       {
         "tier_name": "Lesser Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 (19–20)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (25–26)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Greater Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 (21–22)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (27–28)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Grand Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 (23–24)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (29–30)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Exceptional Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 (25–26)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (31–32)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 (27–28)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (33–34)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 (29–30)% reduced Mana Cost of Attacks",
+        "text_plain": "75 (35–36)% increased Mana Cost Efficiency",
         "weight": 700,
         "weight_pct": 0.445
       },
       {
         "tier_name": "Greater Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (27–28)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (37–38)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Grand Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (29–30)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (39–40)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Exceptional Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (31–32)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (41–42)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (33–34)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (43–44)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Unique Enemy is in your Presence, (35–36)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Unique Enemy is in your Presence, (45–46)% increased Mana Cost Efficiency",
         "weight": 350,
         "weight_pct": 0.223
       },
       {
         "tier_name": "Grand Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (35–36)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (48–49)% increased Mana Cost Efficiency",
         "weight": 140,
         "weight_pct": 0.089
       },
       {
         "tier_name": "Exceptional Eldritch Ember",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (37–38)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (50–51)% increased Mana Cost Efficiency",
         "weight": 140,
         "weight_pct": 0.089
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (39–40)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (52–53)% increased Mana Cost Efficiency",
         "weight": 140,
         "weight_pct": 0.089
       },
       {
         "tier_name": "Orb of Conflict",
         "tier_level": 75,
-        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (41–42)% reduced Mana Cost of Attacks",
+        "text_plain": "75 While a Pinnacle Atlas Boss is in your Presence, (54–55)% increased Mana Cost Efficiency",
         "weight": 140,
         "weight_pct": 0.089
       }

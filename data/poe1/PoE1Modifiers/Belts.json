@@ -3655,7 +3655,7 @@
     "category": "Belts",
     "domain": "veiled",
     "side": "suffix",
-    "text_plain": "Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+    "text_plain": "Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
     "tier": 1,
     "ilvl": 60,
     "weight": 1500,
@@ -3669,7 +3669,7 @@
       {
         "tier_name": "of the Order",
         "tier_level": 60,
-        "text_plain": "60 Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 Regenerate 200 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 1500,
         "weight_pct": 17.442
       }
@@ -4108,8 +4108,8 @@
     "category": "Belts",
     "domain": "master",
     "side": "prefix",
-    "text_plain": "Suffixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Suffix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -4119,7 +4119,21 @@
       {
         "tier_name": "Suffixed",
         "tier_level": 1,
-        "text_plain": "1 Suffixes Cannot Be Changed",
+        "text_plain": "1 1 Suffix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 2 Suffix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Suffixed",
+        "tier_level": 1,
+        "text_plain": "1 Suffix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -4590,7 +4604,7 @@
     "category": "Belts",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Regenerate # Energy Shield per second while a Rare or Unique Enemy is Nearby",
+    "text_plain": "Regenerate # Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
     "tier": 3,
     "ilvl": 81,
     "weight": 0,
@@ -4604,21 +4618,21 @@
       {
         "tier_name": "of Craft",
         "tier_level": 60,
-        "text_plain": "60 Regenerate 90 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "60 Regenerate 90 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 72,
-        "text_plain": "72 Regenerate 120 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "72 Regenerate 120 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       },
       {
         "tier_name": "of Craft",
         "tier_level": 81,
-        "text_plain": "81 Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is Nearby",
+        "text_plain": "81 Regenerate 150 Energy Shield per second while a Rare or Unique Enemy is within 6 metres",
         "weight": 0,
         "weight_pct": 0
       }
@@ -4808,8 +4822,8 @@
     "category": "Belts",
     "domain": "master",
     "side": "suffix",
-    "text_plain": "Prefixes Cannot Be Changed",
-    "tier": 1,
+    "text_plain": "1, 2 or all Prefix Modifiers cannot be changed",
+    "tier": 3,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -4819,7 +4833,21 @@
       {
         "tier_name": "of Prefixes",
         "tier_level": 1,
-        "text_plain": "1 Prefixes Cannot Be Changed",
+        "text_plain": "1 1 Prefix Modifier cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 2 Prefix Modifiers cannot be changed",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Prefixes",
+        "tier_level": 1,
+        "text_plain": "1 Prefix Modifiers cannot be changed",
         "weight": 0,
         "weight_pct": 0
       }
@@ -5191,6 +5219,48 @@
         "tier_name": "Deafening Essence of Dread",
         "tier_level": 82,
         "text_plain": "82 +(481–520) to Armour",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "Equipped Magic Flasks have 30% increased effect on you if no Flasks are Adjacent to them",
+    "tier": 1,
+    "ilvl": 63,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MagicFlaskEffectNoAdjacent",
+    "tiers": [
+      {
+        "tier_name": "Essence of Desolation",
+        "tier_level": 63,
+        "text_plain": "63 Equipped Magic Flasks have 30% increased effect on you if no Flasks are Adjacent to them",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "essence",
+    "side": "prefix",
+    "text_plain": "You are affected by Delirium Fog",
+    "tier": 1,
+    "ilvl": 85,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "PlayerIsDelirious",
+    "tiers": [
+      {
+        "tier_name": "Essence of Trickery",
+        "tier_level": 85,
+        "text_plain": "85 You are affected by Delirium Fog",
         "weight": 0,
         "weight_pct": 0
       }
@@ -6164,7 +6234,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [],
     "family": "AreaOfEffect",
     "tiers": [
@@ -6173,7 +6243,7 @@
         "tier_level": 1,
         "text_plain": "1 (8–10)% increased Area of Effect",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6185,7 +6255,7 @@
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [
       "damage",
       "critical"
@@ -6197,7 +6267,7 @@
         "tier_level": 60,
         "text_plain": "60 +(20–25)% to Critical Strike Multiplier during any Flask Effect",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6209,7 +6279,7 @@
     "tier": 2,
     "ilvl": 60,
     "weight": 2000,
-    "weight_pct": 8.696,
+    "weight_pct": 10.811,
     "tags": [
       "attack",
       "speed"
@@ -6221,14 +6291,14 @@
         "tier_level": 60,
         "text_plain": "60 (8–12)% increased Attack Speed during any Flask Effect",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       },
       {
         "tier_name": "V2IncreasedCastSpeedUnderFlaskEffectCorrupted",
         "tier_level": 60,
         "text_plain": "60 (8–12)% increased Cast Speed during any Flask Effect",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6240,7 +6310,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [
       "critical"
     ],
@@ -6251,7 +6321,7 @@
         "tier_level": 1,
         "text_plain": "1 (35–40)% increased Critical Strike Chance during any Flask Effect",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6263,7 +6333,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [],
     "family": "SkillEffectDuration",
     "tiers": [
@@ -6272,7 +6342,7 @@
         "tier_level": 1,
         "text_plain": "1 (12–15)% increased Skill Effect Duration",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6284,7 +6354,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [
       "defences",
       "energy_shield"
@@ -6296,7 +6366,7 @@
         "tier_level": 1,
         "text_plain": "1 (8–10)% increased maximum Energy Shield",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6304,11 +6374,11 @@
     "category": "Belts",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "(6–8)% increased maximum Life",
+    "text_plain": "(6–10)% increased maximum Life",
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [
       "life"
     ],
@@ -6317,9 +6387,9 @@
       {
         "tier_name": "V2IncreasedLifeCorrupted",
         "tier_level": 1,
-        "text_plain": "1 (6–8)% increased maximum Life",
+        "text_plain": "1 (6–10)% increased maximum Life",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6331,7 +6401,7 @@
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [
       "speed"
     ],
@@ -6342,7 +6412,7 @@
         "tier_level": 60,
         "text_plain": "60 (8–12)% increased Movement Speed during any Flask Effect",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6350,11 +6420,11 @@
     "category": "Belts",
     "domain": "corrupted",
     "side": "none",
-    "text_plain": "(20–30)% increased Rarity of Items found",
+    "text_plain": "+(20–30)% to Item Rarity",
     "tier": 1,
     "ilvl": 60,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [
       "drop"
     ],
@@ -6363,216 +6433,9 @@
       {
         "tier_name": "V2ItemRarityCorrupted_",
         "tier_level": 60,
-        "text_plain": "60 (20–30)% increased Rarity of Items found",
+        "text_plain": "60 +(20–30)% to Item Rarity",
         "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Wrath has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectWrathCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectWrathCorrupted",
-        "tier_level": 45,
-        "text_plain": "45 Wrath has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Anger has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectAngerCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectAngerCorrupted",
-        "tier_level": 45,
-        "text_plain": "45 Anger has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Hatred has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectHatredCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectHatredCorrupted",
-        "tier_level": 45,
-        "text_plain": "45 Hatred has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Determination has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectDeterminationCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectDeterminationCorrupted",
-        "tier_level": 45,
-        "text_plain": "45 Determination has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Discipline has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectDisciplineCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectDisciplineCorrupted",
-        "tier_level": 45,
-        "text_plain": "45 Discipline has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Grace has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectGraceCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectGraceCorrupted",
-        "tier_level": 45,
-        "text_plain": "45 Grace has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Malevolence has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectMalevolenceCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectMalevolenceCorrupted",
-        "tier_level": 45,
-        "text_plain": "45 Malevolence has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Zealotry has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectZealotryCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectZealotryCorrupted_",
-        "tier_level": 45,
-        "text_plain": "45 Zealotry has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
-      }
-    ]
-  },
-  {
-    "category": "Belts",
-    "domain": "corrupted",
-    "side": "none",
-    "text_plain": "Pride has (15–20)% increased Aura Effect",
-    "tier": 1,
-    "ilvl": 45,
-    "weight": 1000,
-    "weight_pct": 4.348,
-    "tags": [
-      "aura"
-    ],
-    "family": "IncreasedAuraEffectPrideCorrupted",
-    "tiers": [
-      {
-        "tier_name": "V2IncreasedAuraEffectPrideCorrupted",
-        "tier_level": 45,
-        "text_plain": "45 Pride has (15–20)% increased Aura Effect",
-        "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6584,7 +6447,7 @@
     "tier": 3,
     "ilvl": 1,
     "weight": 3000,
-    "weight_pct": 13.043,
+    "weight_pct": 16.216,
     "tags": [
       "attribute"
     ],
@@ -6595,21 +6458,21 @@
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased Dexterity(4–6)% increased Intelligence",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       },
       {
         "tier_name": "V2IncreasedDexterityStrengthCorrupted",
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased Strength(4–6)% increased Dexterity",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       },
       {
         "tier_name": "V2IncreasedStrengthIntelligenceCorrupted_",
         "tier_level": 1,
         "text_plain": "1 (4–6)% increased Strength(4–6)% increased Intelligence",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
       }
     ]
   },
@@ -6621,7 +6484,7 @@
     "tier": 1,
     "ilvl": 1,
     "weight": 1000,
-    "weight_pct": 4.348,
+    "weight_pct": 5.405,
     "tags": [
       "elemental",
       "resistance"
@@ -6633,7 +6496,124 @@
         "tier_level": 1,
         "text_plain": "1 +(14–16)% to all Elemental Resistances",
         "weight": 1000,
-        "weight_pct": 4.348
+        "weight_pct": 5.405
+      }
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Bleeding cannot be inflicted on you",
+    "tier": 1,
+    "ilvl": 60,
+    "weight": 1000,
+    "weight_pct": 5.405,
+    "tags": [
+      "physical",
+      "attack",
+      "ailment"
+    ],
+    "family": "BleedingImmunity",
+    "tiers": [
+      {
+        "tier_name": "V2CannotGainBleedingCorrupted_",
+        "tier_level": 60,
+        "text_plain": "60 Bleeding cannot be inflicted on you",
+        "weight": 1000,
+        "weight_pct": 5.405
+      }
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Cannot be Ignited",
+    "tier": 1,
+    "ilvl": 40,
+    "weight": 1000,
+    "weight_pct": 5.405,
+    "tags": [],
+    "family": "CannotBeIgnited",
+    "tiers": [
+      {
+        "tier_name": "V2AvoidIgniteCorrupted",
+        "tier_level": 40,
+        "text_plain": "40 Cannot be Ignited",
+        "weight": 1000,
+        "weight_pct": 5.405
+      }
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "Cannot be Poisoned",
+    "tier": 1,
+    "ilvl": 40,
+    "weight": 1000,
+    "weight_pct": 5.405,
+    "tags": [
+      "chaos",
+      "ailment"
+    ],
+    "family": "CannotBePoisoned",
+    "tiers": [
+      {
+        "tier_name": "V2CannotBePoisonedCorrupted",
+        "tier_level": 40,
+        "text_plain": "40 Cannot be Poisoned",
+        "weight": 1000,
+        "weight_pct": 5.405
+      }
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "(3–5)% increased Attributes",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 1000,
+    "weight_pct": 5.405,
+    "tags": [
+      "attribute"
+    ],
+    "family": "PercentageAllAttributes",
+    "tiers": [
+      {
+        "tier_name": "V2IncreasedAllAttributesCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 (3–5)% increased Attributes",
+        "weight": 1000,
+        "weight_pct": 5.405
+      }
+    ]
+  },
+  {
+    "category": "Belts",
+    "domain": "corrupted",
+    "side": "none",
+    "text_plain": "+(19–29)% to Chaos Resistance",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 500,
+    "weight_pct": 2.703,
+    "tags": [
+      "chaos",
+      "resistance"
+    ],
+    "family": "ChaosResistance",
+    "tiers": [
+      {
+        "tier_name": "V2ChaosResistanceCorrupted",
+        "tier_level": 1,
+        "text_plain": "1 +(19–29)% to Chaos Resistance",
+        "weight": 500,
+        "weight_pct": 2.703
       }
     ]
   },

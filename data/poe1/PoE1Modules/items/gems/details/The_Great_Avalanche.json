@@ -1,411 +1,345 @@
 {
   "name": "The Great Avalanche",
   "slug": "The_Great_Avalanche",
-  "metadata": {},
+  "metadata": {
+    "Tags": "Graft, Minion, Spell, Legacy",
+    "Level": "(1-40)",
+    "Cooldown Time": "18.00 sec",
+    "Requires Level": "1",
+    "Usage": "Granted by a Graft. The skill level is determined by the Graft.",
+    "Acquisition": "Legacy Graft skill. Grafts can no longer be grown on the Genesis Tree.",
+    "Item class": "Graft Skill",
+    "Metadata ID": "Metadata/Items/Chayula/TulGraftGem3"
+  },
   "levelProgression": [
     {
       "Level": "1",
       "Requires Level": "1",
-      "Int": "0",
       "Dex": "0",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "6",
-      "Minion Level": "2",
-      "Experience": "2"
+      "Int": "0",
+      "Hiveborn": "6",
+      "Experience": ""
     },
     {
       "Level": "2",
       "Requires Level": "2",
-      "Int": "0",
       "Dex": "0",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "6",
-      "Minion Level": "4",
-      "Experience": "1"
+      "Int": "0",
+      "Hiveborn": "6",
+      "Experience": ""
     },
     {
       "Level": "3",
       "Requires Level": "4",
-      "Int": "0",
       "Dex": "0",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "6",
-      "Minion Level": "6",
-      "Experience": "1"
+      "Int": "0",
+      "Hiveborn": "6",
+      "Experience": ""
     },
     {
       "Level": "4",
       "Requires Level": "7",
-      "Int": "14",
       "Dex": "0",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "6",
-      "Minion Level": "8",
-      "Experience": "1"
+      "Int": "14",
+      "Hiveborn": "6",
+      "Experience": ""
     },
     {
       "Level": "5",
       "Requires Level": "11",
+      "Dex": "0",
       "Int": "19",
-      "Dex": "14",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "7",
-      "Minion Level": "10",
-      "Experience": "1"
+      "Hiveborn": "7",
+      "Experience": ""
     },
     {
       "Level": "6",
       "Requires Level": "16",
-      "Int": "26",
       "Dex": "18",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "7",
-      "Minion Level": "12",
-      "Experience": "1"
+      "Int": "26",
+      "Hiveborn": "7",
+      "Experience": ""
     },
     {
       "Level": "7",
       "Requires Level": "20",
-      "Int": "31",
       "Dex": "22",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "7",
-      "Minion Level": "14",
-      "Experience": "1"
+      "Int": "31",
+      "Hiveborn": "7",
+      "Experience": ""
     },
     {
       "Level": "8",
       "Requires Level": "24",
-      "Int": "37",
       "Dex": "25",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "7",
-      "Minion Level": "16",
-      "Experience": "1"
+      "Int": "37",
+      "Hiveborn": "7",
+      "Experience": ""
     },
     {
       "Level": "9",
       "Requires Level": "28",
-      "Int": "42",
       "Dex": "29",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "7",
-      "Minion Level": "18",
-      "Experience": "1"
+      "Int": "42",
+      "Hiveborn": "7",
+      "Experience": ""
     },
     {
       "Level": "10",
       "Requires Level": "32",
-      "Int": "47",
       "Dex": "33",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "7",
-      "Minion Level": "20",
-      "Experience": "1"
+      "Int": "47",
+      "Hiveborn": "7",
+      "Experience": ""
     },
     {
       "Level": "11",
       "Requires Level": "36",
-      "Int": "53",
-      "Dex": "37",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "8",
-      "Minion Level": "22",
-      "Experience": "1"
+      "Dex": "36",
+      "Int": "52",
+      "Hiveborn": "8",
+      "Experience": ""
     },
     {
       "Level": "12",
       "Requires Level": "40",
-      "Int": "58",
       "Dex": "40",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "8",
-      "Minion Level": "24",
-      "Experience": "1"
+      "Int": "58",
+      "Hiveborn": "8",
+      "Experience": ""
     },
     {
       "Level": "13",
       "Requires Level": "44",
-      "Int": "63",
       "Dex": "44",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "8",
-      "Minion Level": "26",
-      "Experience": "1"
+      "Int": "63",
+      "Hiveborn": "8",
+      "Experience": ""
     },
     {
       "Level": "14",
       "Requires Level": "48",
-      "Int": "69",
       "Dex": "48",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "8",
-      "Minion Level": "28",
-      "Experience": "1"
+      "Int": "68",
+      "Hiveborn": "8",
+      "Experience": ""
     },
     {
       "Level": "15",
       "Requires Level": "52",
-      "Int": "74",
       "Dex": "51",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "8",
-      "Minion Level": "30",
-      "Experience": "1"
+      "Int": "74",
+      "Hiveborn": "8",
+      "Experience": ""
     },
     {
       "Level": "16",
       "Requires Level": "56",
-      "Int": "79",
       "Dex": "55",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "8",
-      "Minion Level": "32",
-      "Experience": "1"
+      "Int": "79",
+      "Hiveborn": "8",
+      "Experience": ""
     },
     {
       "Level": "17",
       "Requires Level": "60",
-      "Int": "84",
       "Dex": "59",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "8",
-      "Minion Level": "34",
-      "Experience": "1"
+      "Int": "84",
+      "Hiveborn": "8",
+      "Experience": ""
     },
     {
       "Level": "18",
       "Requires Level": "64",
-      "Int": "90",
       "Dex": "62",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "9",
-      "Minion Level": "36",
-      "Experience": "1"
+      "Int": "90",
+      "Hiveborn": "9",
+      "Experience": ""
     },
     {
       "Level": "19",
       "Requires Level": "67",
-      "Int": "94",
       "Dex": "65",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "9",
-      "Minion Level": "38",
-      "Experience": "1"
+      "Int": "94",
+      "Hiveborn": "9",
+      "Experience": ""
     },
     {
       "Level": "20",
       "Requires Level": "70",
-      "Int": "98",
       "Dex": "68",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "9",
-      "Minion Level": "40",
-      "Experience": "1"
+      "Int": "98",
+      "Hiveborn": "9",
+      "Experience": ""
     },
     {
       "Level": "21",
       "Requires Level": "72",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "9",
-      "Minion Level": "42",
-      "Experience": "1"
+      "Dex": "70",
+      "Int": "100",
+      "Hiveborn": "9",
+      "Experience": ""
     },
     {
       "Level": "22",
       "Requires Level": "74",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "9",
-      "Minion Level": "44",
-      "Experience": "1"
+      "Dex": "72",
+      "Int": "103",
+      "Hiveborn": "9",
+      "Experience": ""
     },
     {
       "Level": "23",
       "Requires Level": "76",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "9",
-      "Minion Level": "46",
-      "Experience": "1"
+      "Dex": "73",
+      "Int": "106",
+      "Hiveborn": "9",
+      "Experience": ""
     },
     {
       "Level": "24",
       "Requires Level": "78",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "9",
-      "Minion Level": "48",
-      "Experience": "1"
+      "Dex": "75",
+      "Int": "108",
+      "Hiveborn": "9",
+      "Experience": ""
     },
     {
       "Level": "25",
       "Requires Level": "80",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "10",
-      "Minion Level": "50",
-      "Experience": "1"
+      "Dex": "77",
+      "Int": "111",
+      "Hiveborn": "10",
+      "Experience": ""
     },
     {
       "Level": "26",
       "Requires Level": "82",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "10",
-      "Minion Level": "52",
-      "Experience": "1"
+      "Dex": "79",
+      "Int": "113",
+      "Hiveborn": "10",
+      "Experience": ""
     },
     {
       "Level": "27",
       "Requires Level": "84",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "10",
-      "Minion Level": "54",
-      "Experience": "1"
+      "Dex": "81",
+      "Int": "116",
+      "Hiveborn": "10",
+      "Experience": ""
     },
     {
       "Level": "28",
       "Requires Level": "86",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "10",
-      "Minion Level": "56",
-      "Experience": "1"
+      "Dex": "83",
+      "Int": "119",
+      "Hiveborn": "10",
+      "Experience": ""
     },
     {
       "Level": "29",
       "Requires Level": "88",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "10",
-      "Minion Level": "58",
-      "Experience": "1"
+      "Dex": "85",
+      "Int": "121",
+      "Hiveborn": "10",
+      "Experience": ""
     },
     {
       "Level": "30",
       "Requires Level": "90",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "10",
-      "Minion Level": "60",
-      "Experience": "1"
+      "Dex": "86",
+      "Int": "124",
+      "Hiveborn": "10",
+      "Experience": ""
     },
     {
       "Level": "31",
       "Requires Level": "91",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "11",
-      "Minion Level": "62",
-      "Experience": "1"
+      "Dex": "87",
+      "Int": "125",
+      "Hiveborn": "11",
+      "Experience": ""
     },
     {
       "Level": "32",
       "Requires Level": "92",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "11",
-      "Minion Level": "64",
-      "Experience": "1"
+      "Dex": "88",
+      "Int": "127",
+      "Hiveborn": "11",
+      "Experience": ""
     },
     {
       "Level": "33",
       "Requires Level": "93",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "11",
-      "Minion Level": "66",
-      "Experience": "1"
+      "Dex": "89",
+      "Int": "128",
+      "Hiveborn": "11",
+      "Experience": ""
     },
     {
       "Level": "34",
       "Requires Level": "94",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "11",
-      "Minion Level": "68",
-      "Experience": "1"
+      "Dex": "90",
+      "Int": "129",
+      "Hiveborn": "11",
+      "Experience": ""
     },
     {
       "Level": "35",
       "Requires Level": "95",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "11",
-      "Minion Level": "70",
-      "Experience": "1"
+      "Dex": "91",
+      "Int": "131",
+      "Hiveborn": "11",
+      "Experience": ""
     },
     {
       "Level": "36",
       "Requires Level": "96",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "11",
-      "Minion Level": "72",
-      "Experience": "1"
+      "Dex": "92",
+      "Int": "132",
+      "Hiveborn": "11",
+      "Experience": ""
     },
     {
       "Level": "37",
       "Requires Level": "97",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "11",
-      "Minion Level": "74",
-      "Experience": "1"
+      "Dex": "93",
+      "Int": "133",
+      "Hiveborn": "11",
+      "Experience": ""
     },
     {
       "Level": "38",
       "Requires Level": "98",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "12",
-      "Minion Level": "76",
-      "Experience": "1"
+      "Dex": "94",
+      "Int": "135",
+      "Hiveborn": "12",
+      "Experience": ""
     },
     {
       "Level": "39",
       "Requires Level": "99",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "12",
-      "Minion Level": "78",
-      "Experience": "1"
+      "Dex": "95",
+      "Int": "136",
+      "Hiveborn": "12",
+      "Experience": ""
     },
     {
       "Level": "40",
       "Requires Level": "100",
-      "Int": "",
-      "Dex": "",
-      "Base Damage": "100%, 100%",
-      "Summons 6 Hiveborn": "12",
-      "Minion Level": "80",
+      "Dex": "96",
+      "Int": "137",
+      "Hiveborn": "12",
       "Experience": ""
     }
   ],
-  "description": "",
-  "stats": [],
+  "description": "When you use an Offering skill, this Graft will summon an army of Hiveborn Breach Monsters to do your bidding. These summoned monsters have their Physical Damage converted to Cold, and have a chance to apply Brittle on Hit.",
+  "stats": [
+    "Base duration is 10.00 seconds",
+    "Maximum 30 Hiveborn",
+    "Base radius is 4.5 metres",
+    "Summons (6-12) Hiveborn"
+  ],
   "gemDescription": "When you use an Offering skill, this Graft will summon an army of Hiveborn Breach Monsters to do your bidding. These summoned monsters have their Physical Damage converted to Cold, and have a chance to apply Brittle on Hit.",
   "explicitMods": [],
   "modDescriptions": [],

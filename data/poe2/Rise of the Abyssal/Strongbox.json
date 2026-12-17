@@ -3,7 +3,7 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Summons Skeletonschest delay drops until daemons finish [1]",
+    "text_plain": "Summons Skeletons",
     "tier": 1,
     "ilvl": 2,
     "weight": 0,
@@ -14,7 +14,7 @@
       {
         "tier_name": "Ossified",
         "tier_level": 2,
-        "text_plain": "2 Summons Skeletonschest delay drops until daemons finish [1]",
+        "text_plain": "2 Summons Skeletons",
         "weight": 0,
         "weight_pct": 0
       }
@@ -24,9 +24,9 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Freezes you when activatedCasts a random Hex Curse Spell when activatedIgnites you when activated",
-    "tier": 3,
-    "ilvl": 15,
+    "text_plain": "(10-20)% more Rarity of Contained Items / Freezes you when activated",
+    "tier": 1,
+    "ilvl": 8,
     "weight": 0,
     "weight_pct": 0,
     "tags": [],
@@ -35,21 +35,7 @@
       {
         "tier_name": "Arctic",
         "tier_level": 8,
-        "text_plain": "8 Freezes you when activated",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Whispering",
-        "tier_level": 15,
-        "text_plain": "15 Casts a random Hex Curse Spell when activated",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Incandescent",
-        "tier_level": 1,
-        "text_plain": "1 Ignites you when activated",
+        "text_plain": "8 (10-20)% more Rarity of Contained Items / Freezes you when activated",
         "weight": 0,
         "weight_pct": 0
       }
@@ -59,9 +45,9 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Casts Ice Novachest play warning sound [#]Detonates nearby corpseschest play warning sound [#]Casts Firestormchest play warning sound [#]Summons Volatile Cragschest play warning sound [#]Casts Lightning Stormschest play warning sound [#]Casts Chaos Barrageschest play warning sound [#]Spreads Caustic Groundchest play warning sound [#]Explodeschest play warning sound [#]Cursed by Winter Hagschest play warning sound [#]",
-    "tier": 9,
-    "ilvl": 10,
+    "text_plain": "Casts Ice Nova",
+    "tier": 1,
+    "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
     "tags": [],
@@ -70,63 +56,7 @@
       {
         "tier_name": "Frigid",
         "tier_level": 1,
-        "text_plain": "1 Casts Ice Novachest play warning sound [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Putrifying",
-        "tier_level": 4,
-        "text_plain": "4 Detonates nearby corpseschest play warning sound [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Scorched",
-        "tier_level": 10,
-        "text_plain": "10 Casts Firestormchest play warning sound [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Scorched",
-        "tier_level": 1,
-        "text_plain": "1 Summons Volatile Cragschest play warning sound [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Vibrating",
-        "tier_level": 1,
-        "text_plain": "1 Casts Lightning Stormschest play warning sound [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Chaotic",
-        "tier_level": 1,
-        "text_plain": "1 Casts Chaos Barrageschest play warning sound [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Contaminated",
-        "tier_level": 8,
-        "text_plain": "8 Spreads Caustic Groundchest play warning sound [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Unstable",
-        "tier_level": 1,
-        "text_plain": "1 Explodeschest play warning sound [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Frosted",
-        "tier_level": 1,
-        "text_plain": "1 Cursed by Winter Hagschest play warning sound [1]",
+        "text_plain": "1 Casts Ice Nova",
         "weight": 0,
         "weight_pct": 0
       }
@@ -136,8 +66,8 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Guarded by a pack of Rare Monsterschest delay drops until daemons finish [#]Guarded by # packs of Magic Monsterschest delay drops until daemons finish [#]Guarded by # packs of Monsterschest delay drops until daemons finish [#]",
-    "tier": 3,
+    "text_plain": "Guarded by (1-2) packs of Rare Monsters",
+    "tier": 1,
     "ilvl": 35,
     "weight": 0,
     "weight_pct": 0,
@@ -147,21 +77,7 @@
       {
         "tier_name": "Menacing",
         "tier_level": 35,
-        "text_plain": "35 Guarded by a pack of Rare Monsterschest delay drops until daemons finish [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Intimidating",
-        "tier_level": 10,
-        "text_plain": "10 Guarded by (2—4) packs of Magic Monsterschest delay drops until daemons finish [1]",
-        "weight": 0,
-        "weight_pct": 0
-      },
-      {
-        "tier_name": "Crowded",
-        "tier_level": 1,
-        "text_plain": "1 Guarded by (4—8) packs of Monsterschest delay drops until daemons finish [1]",
+        "text_plain": "35 Guarded by (1-2) packs of Rare Monsters",
         "weight": 0,
         "weight_pct": 0
       }
@@ -171,7 +87,77 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "prefix",
-    "text_plain": "Guarded by a Rogue Exile",
+    "text_plain": "Guarded by # packs of Magic Monsters",
+    "tier": 3,
+    "ilvl": 70,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestMonsters",
+    "tiers": [
+      {
+        "tier_name": "Intimidating",
+        "tier_level": 10,
+        "text_plain": "10 Guarded by (1-2) packs of Magic Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Intimidating",
+        "tier_level": 50,
+        "text_plain": "50 Guarded by (2-3) packs of Magic Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Intimidating",
+        "tier_level": 70,
+        "text_plain": "70 Guarded by (3-4) packs of Magic Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Guarded by # packs of Monsters",
+    "tier": 3,
+    "ilvl": 70,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestMonsters",
+    "tiers": [
+      {
+        "tier_name": "Crowded",
+        "tier_level": 1,
+        "text_plain": "1 Guarded by (2-4) packs of Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Crowded",
+        "tier_level": 50,
+        "text_plain": "50 Guarded by (4-6) packs of Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "Crowded",
+        "tier_level": 70,
+        "text_plain": "70 Guarded by (6-8) packs of Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Guarded by 1 Rogue Exiles",
     "tier": 1,
     "ilvl": 12,
     "weight": 0,
@@ -182,7 +168,7 @@
       {
         "tier_name": "Contested",
         "tier_level": 12,
-        "text_plain": "12 Guarded by a Rogue Exile",
+        "text_plain": "12 Guarded by 1 Rogue Exiles",
         "weight": 0,
         "weight_pct": 0
       }
@@ -234,6 +220,27 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "prefix",
+    "text_plain": "Detonates nearby corpses",
+    "tier": 1,
+    "ilvl": 4,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestDelayedSkill",
+    "tiers": [
+      {
+        "tier_name": "Putrifying",
+        "tier_level": 4,
+        "text_plain": "4 Detonates nearby corpses",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
     "text_plain": "Guarded by camoflaged Monsters",
     "tier": 1,
     "ilvl": 1,
@@ -254,9 +261,1950 @@
   {
     "category": "Strongbox",
     "domain": "normal",
-    "side": "suffix",
-    "text_plain": "(25—50)% more Quantity of Contained Items",
+    "side": "prefix",
+    "text_plain": "Casts a random Hex Curse Spell when activated",
     "tier": 1,
+    "ilvl": 15,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestInstantSkill",
+    "tiers": [
+      {
+        "tier_name": "Whispering",
+        "tier_level": 15,
+        "text_plain": "15 Casts a random Hex Curse Spell when activated",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Ignites you when activated",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestInstantSkill",
+    "tiers": [
+      {
+        "tier_name": "Incandescent",
+        "tier_level": 1,
+        "text_plain": "1 Ignites you when activated",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Casts Firestorm",
+    "tier": 1,
+    "ilvl": 10,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestDelayedSkill",
+    "tiers": [
+      {
+        "tier_name": "Scorched",
+        "tier_level": 10,
+        "text_plain": "10 Casts Firestorm",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "(10-20)% more Rarity of Contained Items / Summons Volatile Crags",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestDelayedSkill",
+    "tiers": [
+      {
+        "tier_name": "Scorched",
+        "tier_level": 1,
+        "text_plain": "1 (10-20)% more Rarity of Contained Items / Summons Volatile Crags",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "(10-20)% more Rarity of Contained Items / Casts Lightning Storms",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestDelayedSkill",
+    "tiers": [
+      {
+        "tier_name": "Vibrating",
+        "tier_level": 1,
+        "text_plain": "1 (10-20)% more Rarity of Contained Items / Casts Lightning Storms",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "(10-20)% more Rarity of Contained Items / Casts Chaos Barrages",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestDelayedSkill",
+    "tiers": [
+      {
+        "tier_name": "Chaotic",
+        "tier_level": 1,
+        "text_plain": "1 (10-20)% more Rarity of Contained Items / Casts Chaos Barrages",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Spreads Caustic Ground",
+    "tier": 1,
+    "ilvl": 8,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestDelayedSkill",
+    "tiers": [
+      {
+        "tier_name": "Contaminated",
+        "tier_level": 8,
+        "text_plain": "8 Spreads Caustic Ground",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Explodes",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestDelayedSkill",
+    "tiers": [
+      {
+        "tier_name": "Unstable",
+        "tier_level": 1,
+        "text_plain": "1 Explodes",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Cursed by Winter Hags",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestDelayedSkill",
+    "tiers": [
+      {
+        "tier_name": "Frosted",
+        "tier_level": 1,
+        "text_plain": "1 Cursed by Winter Hags",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique Armour and Weapons will require Strength",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Marauder's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique Armour and Weapons will require Strength",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique Armour and Weapons will require Dexterity",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Ranger's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique Armour and Weapons will require Dexterity",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique Armour and Weapons will require Intelligence",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Witch's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique Armour and Weapons will require Intelligence",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique Armour and Weapons will only require Strength or Dexterity",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Duelist's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique Armour and Weapons will only require Strength or Dexterity",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique Armour and Weapons will only require Dexterity or Intelligence",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Shadow's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique Armour and Weapons will only require Dexterity or Intelligence",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique Armour and Weapons will only require Strength or Intelligence",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Templar's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique Armour and Weapons will only require Strength or Intelligence",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are always Wands",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Spellslinger's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are always Wands",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are always Staves",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Sorcerer's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are always Staves",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are always Sceptres",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Lich's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are always Sceptres",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are always Foci",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Disciple's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are always Foci",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are always Amulets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Necromancer's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are always Amulets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are always Rings",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Ritualist's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are always Rings",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained Magic and Rare items are always Jewels",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Royal",
+        "tier_level": 1,
+        "text_plain": "1 Contained Magic and Rare items are always Jewels",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contains 1 additional Breach Precursor Tablets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropsAdditionalTowerAugment",
+    "tiers": [
+      {
+        "tier_name": "Breach",
+        "tier_level": 1,
+        "text_plain": "1 Contains 1 additional Breach Precursor Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contains 1 additional Expedition Precursor Tablets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropsAdditionalTowerAugment",
+    "tiers": [
+      {
+        "tier_name": "Expedition",
+        "tier_level": 1,
+        "text_plain": "1 Contains 1 additional Expedition Precursor Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contains 1 additional Delirium Precursor Tablets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropsAdditionalTowerAugment",
+    "tiers": [
+      {
+        "tier_name": "Delirium",
+        "tier_level": 1,
+        "text_plain": "1 Contains 1 additional Delirium Precursor Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contains 1 additional Ritual Precursor Tablets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropsAdditionalTowerAugment",
+    "tiers": [
+      {
+        "tier_name": "Ritual",
+        "tier_level": 1,
+        "text_plain": "1 Contains 1 additional Ritual Precursor Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contains 1 additional Abyss Precursor Tablets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropsAdditionalTowerAugment",
+    "tiers": [
+      {
+        "tier_name": "Abyss",
+        "tier_level": 1,
+        "text_plain": "1 Contains 1 additional Abyss Precursor Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contains 1 additional Atziri's Temple Precursor Tablets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropsAdditionalTowerAugment",
+    "tiers": [
+      {
+        "tier_name": "Atziri's Temple",
+        "tier_level": 1,
+        "text_plain": "1 Contains 1 additional Atziri's Temple Precursor Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contains 1 additional Irradiated Precursor Tablets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropsAdditionalTowerAugment",
+    "tiers": [
+      {
+        "tier_name": "Irradiated",
+        "tier_level": 1,
+        "text_plain": "1 Contains 1 additional Irradiated Precursor Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contains 1 additional Overseer Precursor Tablets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropsAdditionalTowerAugment",
+    "tiers": [
+      {
+        "tier_name": "Overseer's",
+        "tier_level": 1,
+        "text_plain": "1 Contains 1 additional Overseer Precursor Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained Chaos Orbs have a 10% chance to be upgraded",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Chaos",
+        "tier_level": 1,
+        "text_plain": "1 Contained Chaos Orbs have a 10% chance to be upgraded",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained Orbs of Transmutation have a 10% chance to be upgraded",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Transmutation",
+        "tier_level": 1,
+        "text_plain": "1 Contained Orbs of Transmutation have a 10% chance to be upgraded",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained Orbs of Augmentation have a 10% chance to be upgraded",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Augmentation",
+        "tier_level": 1,
+        "text_plain": "1 Contained Orbs of Augmentation have a 10% chance to be upgraded",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained Exalted Orbs have a 10% chance to be upgraded",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Exalted",
+        "tier_level": 1,
+        "text_plain": "1 Contained Exalted Orbs have a 10% chance to be upgraded",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained Regal Orbs have a 10% chance to be upgraded",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Regal",
+        "tier_level": 1,
+        "text_plain": "1 Contained Regal Orbs have a 10% chance to be upgraded",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "vase monster add mod armour [1]",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [
+      "strongbox_can_roll_vase_mods"
+    ],
+    "family": "StrongboxVaseMod",
+    "tiers": [
+      {
+        "tier_name": "StrongboxVaseMonsterMod1",
+        "tier_level": 1,
+        "text_plain": "1 vase monster add mod armour [1]",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Guarding Rare Monsters have an additional Defensive Modifier",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "StrongboxRareMonstersHaveDefensiveMod",
+    "tiers": [
+      {
+        "tier_name": "Protected",
+        "tier_level": 1,
+        "text_plain": "1 Guarding Rare Monsters have an additional Defensive Modifier",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Guarding Rare Monsters have an additional Elemental Area Modifier",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "StrongboxRareMonstersHaveElementalGroundEffectMod",
+    "tiers": [
+      {
+        "tier_name": "Walker's",
+        "tier_level": 1,
+        "text_plain": "1 Guarding Rare Monsters have an additional Elemental Area Modifier",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Guarding Rare Monsters have an additional Ailment Modifier",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "StrongboxRareMonstersHaveAilmentMod",
+    "tiers": [
+      {
+        "tier_name": "Exploiter's",
+        "tier_level": 1,
+        "text_plain": "1 Guarding Rare Monsters have an additional Ailment Modifier",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Guarding Rare Monsters have an additional Extra Damage Modifier",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "StrongboxRareMonstersHaveDamageAsExtraMod",
+    "tiers": [
+      {
+        "tier_name": "Savage",
+        "tier_level": 1,
+        "text_plain": "1 Guarding Rare Monsters have an additional Extra Damage Modifier",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct periodically unleashes Fire",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModGroundEffect",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterBurningGroundOnDeath1",
+        "tier_level": 1,
+        "text_plain": "1 Construct periodically unleashes Fire",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct periodically unleashes Ice",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModGroundEffect",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterChilledGroundOnDeath1",
+        "tier_level": 1,
+        "text_plain": "1 Construct periodically unleashes Ice",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct periodically unleashes Lightning",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModGroundEffect",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterShockedGroundOnDeath1",
+        "tier_level": 1,
+        "text_plain": "1 Construct periodically unleashes Lightning",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Periodic Fire Explosions",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModMinionBeacon",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterFlameBeacons1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Periodic Fire Explosions",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Periodic Cold Explosions",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModMinionBeacon",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterFrostBeacons1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Periodic Cold Explosions",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Periodic Lightning Explosions",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModMinionBeacon",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterLightningBeacons1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Periodic Lightning Explosions",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Powerful Minions",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModStrongerMinions",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterStrongerMinions1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Powerful Minions",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Extra Physical Damage Aura",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterPhysicalDamageAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Extra Physical Damage Aura",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Haste Aura",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterIncreasedSpeedAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Haste Aura",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Energy Shield Aura",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterEnergyShieldAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Energy Shield Aura",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Elemental Resistance Aura",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterResistanceAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Elemental Resistance Aura",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Temporal Bubble",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterTemporalAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Temporal Bubble",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Hinder Aura",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterHinderAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Hinder Aura",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct Prevents Recovery Above 50%",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterPreventRecoveryAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Prevents Recovery Above 50%",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Periodic Invulnerability Aura",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterImmuneAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Periodic Invulnerability Aura",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "StrongboxConstructHas_MonsterImmuneAura2",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Empowered Periodic Invulnerability Aura",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct Siphons Mana and Deals Lightning Damage",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterManaSiphonAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Siphons Mana and Deals Lightning Damage",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "StrongboxConstructHas_MonsterManaSiphonAura2",
+        "tier_level": 1,
+        "text_plain": "1 Construct Siphons Mana and Deals Lightning Damage (Empowered)",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct Heals Allies and Suppresses Foe Recovery",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterHealingNova1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Heals Allies and Suppresses Foe Recovery",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct Siphons Flask Charges",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModSpecialAura",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterFlaskRemovalAura1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Siphons Flask Charges",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Reviving Minions",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModRevivesMinions",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterRevivesMinions1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Reviving Minions",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Damage Taken From Minions First",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterMinionsTakeLifeInstead",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterMinionsTakeLifeInstead1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Damage Taken From Minions First",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Shroud Walker",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModShroudWalker",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterShroudWalker1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Shroud Walker",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "StrongboxConstructHas_MonsterShroudWalker2",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Shroud Walker",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct Periodically Enrages",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModFrenzied",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterPeriodicEnrage1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Periodically Enrages",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "StrongboxConstructHas_MonsterPeriodicEnrage2",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Enraged",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct Explodes Nearby Corpses",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModDetonateCorpses",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterCorpseExploder1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Explodes Nearby Corpses",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Lightning Mirage When Hit",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModLightningMirage",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterLightningMirage1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Lightning Mirage When Hit",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "StrongboxConstructHas_MonsterLightningMirage2",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Lightning Mirages When Hit",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Magma Barrier",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModMagmaBarrier",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterMagmaBarrier1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Magma Barrier",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct Conjures Flamewalls",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModFlamewaller",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterFlamewaller1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Conjures Flamewalls",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct Conjures Lightning Storms",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModStormHerald",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterLightningStorms1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Conjures Lightning Storms",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Volatile Plants",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterVolatilePlants",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterVolatilePlants1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Volatile Plants",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "StrongboxConstructHas_MonsterVolatilePlants2",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Empowering Volatile Plants",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Volatile Crag",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterVolatileRocks",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterVolatileRocks1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Volatile Crag",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "StrongboxConstructHas_MonsterVolatileRocks2",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Empowering Volatile Crag",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Construct has Proximal Tangibility",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterProximalTangibility",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterProximalTangibility1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Proximal Tangibility",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items always have a Fire Granted Skill",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Scorched",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items always have a Fire Granted Skill",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items always have a Cold Granted Skill",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Frigid",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items always have a Cold Granted Skill",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items always have a Lightning Granted Skill",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Buzzing",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items always have a Lightning Granted Skill",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items always have a Physical Granted Skill",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Honed",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items always have a Physical Granted Skill",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items always have a Chaos Granted Skill",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Darkened",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items always have a Chaos Granted Skill",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items always have a Generic Granted Skill",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Humble",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items always have a Generic Granted Skill",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Maces",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Titan's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Maces",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Swords",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Bladesmith's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Swords",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Bows",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Deadeye's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Bows",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Crossbows",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Tactician's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Crossbows",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Quarterstaves",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Monk's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Quarterstaves",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Spears",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Huntress'",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Spears",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Talismans",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Druid's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Talismans",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Quivers",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Fletcher's",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Quivers",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Body Armour",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Body",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Body Armour",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Helmets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Helmet",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Helmets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Gloves",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Glove",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Gloves",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Boots",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Boot",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Boots",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Shields",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Shield",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Shields",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "prefix",
+    "text_plain": "Contained non-Unique items are Belts",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DropReplacementModifier",
+    "tiers": [
+      {
+        "tier_name": "Belt",
+        "tier_level": 1,
+        "text_plain": "1 Contained non-Unique items are Belts",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "#% more Quantity of Contained Items",
+    "tier": 2,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -266,7 +2214,14 @@
       {
         "tier_name": "of Bounty",
         "tier_level": 1,
-        "text_plain": "1 (25—50)% more Quantity of Contained Items",
+        "text_plain": "1 (25-50)% more Quantity of Contained Items",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Greater Bounty",
+        "tier_level": 1,
+        "text_plain": "1 (100-150)% more Quantity of Contained Items",
         "weight": 0,
         "weight_pct": 0
       }
@@ -276,8 +2231,8 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "(50—100)% more Rarity of Contained Items",
-    "tier": 1,
+    "text_plain": "#% more Rarity of Contained Items",
+    "tier": 2,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -287,7 +2242,14 @@
       {
         "tier_name": "of Treasures",
         "tier_level": 1,
-        "text_plain": "1 (50—100)% more Rarity of Contained Items",
+        "text_plain": "1 (50-100)% more Rarity of Contained Items",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Greater Treasures",
+        "tier_level": 1,
+        "text_plain": "1 (150-250)% more Rarity of Contained Items",
         "weight": 0,
         "weight_pct": 0
       }
@@ -297,8 +2259,8 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Contains an additional Unique Item",
-    "tier": 1,
+    "text_plain": "Contains # additional Unique Items",
+    "tier": 2,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -308,7 +2270,14 @@
       {
         "tier_name": "of Singularity",
         "tier_level": 1,
-        "text_plain": "1 Contains an additional Unique Item",
+        "text_plain": "1 Contains 1 additional Unique Items",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Greater Singularity",
+        "tier_level": 1,
+        "text_plain": "1 Contains (3-5) additional Unique Items",
         "weight": 0,
         "weight_pct": 0
       }
@@ -318,8 +2287,8 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "+(1—2) Chest level",
-    "tier": 1,
+    "text_plain": "+# Chest level",
+    "tier": 2,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -329,7 +2298,14 @@
       {
         "tier_name": "of Ascendance",
         "tier_level": 1,
-        "text_plain": "1 +(1—2) Chest level",
+        "text_plain": "1 +1 Chest level",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Greater Ascendance",
+        "tier_level": 1,
+        "text_plain": "1 +2 Chest level",
         "weight": 0,
         "weight_pct": 0
       }
@@ -340,7 +2316,7 @@
     "domain": "normal",
     "side": "suffix",
     "text_plain": "Contains Identified Items",
-    "tier": 1,
+    "tier": 2,
     "ilvl": 1,
     "weight": 0,
     "weight_pct": 0,
@@ -353,25 +2329,11 @@
         "text_plain": "1 Contains Identified Items",
         "weight": 0,
         "weight_pct": 0
-      }
-    ]
-  },
-  {
-    "category": "Strongbox",
-    "domain": "normal",
-    "side": "suffix",
-    "text_plain": "Contained Items have (5—15)% Quality",
-    "tier": 1,
-    "ilvl": 1,
-    "weight": 0,
-    "weight_pct": 0,
-    "tags": [],
-    "family": "ChestItemQuality",
-    "tiers": [
+      },
       {
-        "tier_name": "of Quality",
+        "tier_name": "of Greater Wisdom",
         "tier_level": 1,
-        "text_plain": "1 Contained Items have (5—15)% Quality",
+        "text_plain": "1 Contains Identified Items",
         "weight": 0,
         "weight_pct": 0
       }
@@ -381,7 +2343,35 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Contained Items have an additional Socket",
+    "text_plain": "Contained Items have #% Quality",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestItemQuality",
+    "tiers": [
+      {
+        "tier_name": "of Quality",
+        "tier_level": 1,
+        "text_plain": "1 Contained Items have (5-15)% Quality",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Greater Quality",
+        "tier_level": 1,
+        "text_plain": "1 Contained Items have (15-20)% Quality",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Contained Items have 1 additional Sockets",
     "tier": 1,
     "ilvl": 1,
     "weight": 0,
@@ -392,7 +2382,7 @@
       {
         "tier_name": "of Complexity",
         "tier_level": 1,
-        "text_plain": "1 Contained Items have an additional Socket",
+        "text_plain": "1 Contained Items have 1 additional Sockets",
         "weight": 0,
         "weight_pct": 0
       }
@@ -402,8 +2392,176 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Contains (1—2) additional Rune",
-    "tier": 1,
+    "text_plain": "Contains # additional Exceptional Items",
+    "tier": 2,
+    "ilvl": 75,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestAdditionalExceptionalItems",
+    "tiers": [
+      {
+        "tier_name": "of the Exceptional",
+        "tier_level": 75,
+        "text_plain": "75 Contains 1 additional Exceptional Items",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of the Greater Exceptional",
+        "tier_level": 75,
+        "text_plain": "75 Contains (2-3) additional Exceptional Items",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Contains # additional Exceptional Martial Weapons",
+    "tier": 2,
+    "ilvl": 75,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestAdditionalExceptionalItems",
+    "tiers": [
+      {
+        "tier_name": "of the Exceptional Warrior",
+        "tier_level": 75,
+        "text_plain": "75 Contains 1 additional Exceptional Martial Weapons",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of the Greater Exceptional Warrior",
+        "tier_level": 75,
+        "text_plain": "75 Contains (2-3) additional Exceptional Martial Weapons",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Contains # additional Exceptional Caster Weapons",
+    "tier": 2,
+    "ilvl": 75,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestAdditionalExceptionalItems",
+    "tiers": [
+      {
+        "tier_name": "of the Exceptional Mage",
+        "tier_level": 75,
+        "text_plain": "75 Contains 1 additional Exceptional Caster Weapons",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of the Greater Exceptional Mage",
+        "tier_level": 75,
+        "text_plain": "75 Contains (2-3) additional Exceptional Caster Weapons",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Contains # additional Exceptional Armour Items",
+    "tier": 2,
+    "ilvl": 75,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestAdditionalExceptionalItems",
+    "tiers": [
+      {
+        "tier_name": "of the Exceptional Armourer",
+        "tier_level": 75,
+        "text_plain": "75 Contains 1 additional Exceptional Armour Items",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of the Greater Exceptional Armourer",
+        "tier_level": 75,
+        "text_plain": "75 Contains (2-3) additional Exceptional Armour Items",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "#% more Rarity of Contained Items / #% increased Rarity of Items Dropped from Strongbox Monsters",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestRarityAndMonsterRarity",
+    "tiers": [
+      {
+        "tier_name": "of Monstrous Treasures",
+        "tier_level": 1,
+        "text_plain": "1 (40-60)% more Rarity of Contained Items / (40-60)% increased Rarity of Items Dropped from Strongbox Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Monstrous Treasures",
+        "tier_level": 1,
+        "text_plain": "1 (60-100)% more Rarity of Contained Items / (60-100)% increased Rarity of Items Dropped from Strongbox Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "#% more Quantity of Contained Items / #% increased Effectiveness of Strongbox Monsters",
+    "tier": 2,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChestQuantityAndMonsterEffectiveness",
+    "tiers": [
+      {
+        "tier_name": "of Monstrous Bounty",
+        "tier_level": 1,
+        "text_plain": "1 (15-30)% more Quantity of Contained Items / (15-30)% increased Effectiveness of Strongbox Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Monstrous Bounty",
+        "tier_level": 1,
+        "text_plain": "1 (25-50)% more Quantity of Contained Items / (25-50)% increased Effectiveness of Strongbox Monsters",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Contains # additional Runes",
+    "tier": 2,
     "ilvl": 5,
     "weight": 0,
     "weight_pct": 0,
@@ -413,7 +2571,14 @@
       {
         "tier_name": "of Runic Power",
         "tier_level": 5,
-        "text_plain": "5 Contains (1—2) additional Rune",
+        "text_plain": "5 Contains (1-2) additional Runes",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Greater Runic Power",
+        "tier_level": 5,
+        "text_plain": "5 Contains (5-7) additional Runes",
         "weight": 0,
         "weight_pct": 0
       }
@@ -423,8 +2588,8 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Contains 1 additional Djinn Barya",
-    "tier": 1,
+    "text_plain": "Contains # additional Djinn Baryas",
+    "tier": 2,
     "ilvl": 24,
     "weight": 0,
     "weight_pct": 0,
@@ -434,7 +2599,14 @@
       {
         "tier_name": "of the Barya",
         "tier_level": 24,
-        "text_plain": "24 Contains 1 additional Djinn Barya",
+        "text_plain": "24 Contains 1 additional Djinn Baryas",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of the Greater Barya",
+        "tier_level": 24,
+        "text_plain": "24 Contains 3 additional Djinn Baryas",
         "weight": 0,
         "weight_pct": 0
       }
@@ -444,8 +2616,8 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Contains 1 additional Inscribed Ultimatum",
-    "tier": 1,
+    "text_plain": "Contains # additional Inscribed Ultimatums",
+    "tier": 2,
     "ilvl": 39,
     "weight": 0,
     "weight_pct": 0,
@@ -455,7 +2627,14 @@
       {
         "tier_name": "of the Trials",
         "tier_level": 39,
-        "text_plain": "39 Contains 1 additional Inscribed Ultimatum",
+        "text_plain": "39 Contains 1 additional Inscribed Ultimatums",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of the Greater Trials",
+        "tier_level": 39,
+        "text_plain": "39 Contains 3 additional Inscribed Ultimatums",
         "weight": 0,
         "weight_pct": 0
       }
@@ -465,8 +2644,8 @@
     "category": "Strongbox",
     "domain": "normal",
     "side": "suffix",
-    "text_plain": "Contains 1 additional Unusual Tablet",
-    "tier": 1,
+    "text_plain": "Contains # additional Unusual Tablets",
+    "tier": 2,
     "ilvl": 65,
     "weight": 0,
     "weight_pct": 0,
@@ -476,7 +2655,665 @@
       {
         "tier_name": "of Inscription",
         "tier_level": 65,
-        "text_plain": "65 Contains 1 additional Unusual Tablet",
+        "text_plain": "65 Contains 1 additional Unusual Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      },
+      {
+        "tier_name": "of Greater Inscription",
+        "tier_level": 65,
+        "text_plain": "65 Contains 3 additional Unusual Tablets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Contained Items have maximum Sockets",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "DroppedItemsModified",
+    "tiers": [
+      {
+        "tier_name": "of Greater Complexity",
+        "tier_level": 1,
+        "text_plain": "1 Contained Items have maximum Sockets",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Stun Resistant",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModStunResilience",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterStunResilience1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Stun Resistant",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Slow Resistant",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "SlowPotency",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterImmuneToSlow1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Slow Resistant",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Crit Resistant",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModNoExtraDamageFromCrits",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterModReducedCritMulti1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Crit Resistant",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Chaos Resistant",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChaosResistance",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterChaosResistance1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Chaos Resistant",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Armoured",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IncreasedPhysicalDamageReductionRating",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterExtraArmour1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Armoured",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Evasive",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IncreasedEvasionRating",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterExtraEvasion1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Evasive",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Extra Energy Shield",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IncreasedEnergyShield",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterExtraEnergyShield1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Extra Energy Shield",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Fire Resistant",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "FireResistance",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterFireResistance1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Fire Resistant",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Cold Resistant",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ColdResistance",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterColdResistance1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Cold Resistant",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Lightning Resistant",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LightningDamage",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterLightningResistance1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Lightning Resistant",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct Regenerates Life",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LifeRegenerationRatePercentage",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterLifeRegenerationRatePercentage1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Regenerates Life",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Hasted",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IncreasedSpeed",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterIncreasedSpeed1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Hasted",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Extra Crits",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "CriticalStrikeChanceIncrease",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterCriticalStrikeChance1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Extra Crits",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Increased Stun Buildup",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "StunDamageIncrease",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterStunDamageIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Increased Stun Buildup",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct Breaks Armour",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ArmourPenetration",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterArmourPenetration1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Breaks Armour",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct is Accurate",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IncreasedAccuracyPercent",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterIncreasedAccuracy1",
+        "tier_level": 1,
+        "text_plain": "1 Construct is Accurate",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct fires Additional Projectiles",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "AdditionalProjectiles",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterAdditionalProjectiles1",
+        "tier_level": 1,
+        "text_plain": "1 Construct fires Additional Projectiles",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Increased Area of Effect",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModAreaOfEffect",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterAreaOfEffect1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Increased Area of Effect",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Trail of Fire",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModGroundEffect",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterBurningGroundTrail1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Trail of Fire",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Trail of Ice",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModGroundEffect",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterChilledGroundTrail1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Trail of Ice",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Trail of Lightning",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "MonsterModGroundEffect",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterShockedGroundTrail1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Trail of Lightning",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct Always Poisons",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "PoisonChanceIncrease",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterAlwaysPoison1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Always Poisons",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct Always Bleeds",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "BleedChanceIncrease",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterAlwaysBleed1",
+        "tier_level": 1,
+        "text_plain": "1 Construct Always Bleeds",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "All Construct Damage Ignites",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "IgniteChanceIncrease",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterIgniteChanceIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 All Construct Damage Ignites",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "All Construct Damage Chills",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "FreezeDamageIncrease",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterFreezeDamageIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 All Construct Damage Chills",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "All Construct Damage Shocks",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ShockChanceIncrease",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterShockChanceIncrease1",
+        "tier_level": 1,
+        "text_plain": "1 All Construct Damage Shocks",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Extra Fire Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "FireDamage",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterDamageGainedAsFire1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Extra Fire Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Extra Cold Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ColdDamage",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterDamageGainedAsCold1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Extra Cold Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Extra Lightning Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "LightningDamage",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterDamageGainedAsLightning1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Extra Lightning Damage",
+        "weight": 0,
+        "weight_pct": 0
+      }
+    ]
+  },
+  {
+    "category": "Strongbox",
+    "domain": "normal",
+    "side": "suffix",
+    "text_plain": "Construct has Extra Chaos Damage",
+    "tier": 1,
+    "ilvl": 1,
+    "weight": 0,
+    "weight_pct": 0,
+    "tags": [],
+    "family": "ChaosDamage",
+    "tiers": [
+      {
+        "tier_name": "StrongboxConstructHas_MonsterDamageGainedAsChaos1",
+        "tier_level": 1,
+        "text_plain": "1 Construct has Extra Chaos Damage",
         "weight": 0,
         "weight_pct": 0
       }
