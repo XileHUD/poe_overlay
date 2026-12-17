@@ -3,14 +3,14 @@
  * Provides a unified interface for all app settings.
  */
 
-import { BrowserWindow, ipcMain, screen, shell, dialog, app } from 'electron';
-import { createPassiveTreeWindow, sendTreeData, closeTreeWindow, isTreeWindowOpen } from '../windows/levelingTreeWindow.js';
-import { passiveTreeDiff327to328 } from '../../data/leveling-data/trees/passiveTreeDiff.js';
-import { atlasTreeDiff327to328 } from '../../data/leveling-data/trees/atlasTreeDiff.js';
+import { BrowserWindow, screen, shell, dialog, app } from 'electron';
+import { createPassiveTreeWindow, sendTreeData, isTreeWindowOpen } from '../windows/levelingTreeWindow.js';
+import { LATEST_POE1_TREE, LATEST_POE2_TREE } from '../../shared/pob/treeLoader.js';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import * as https from 'https';
-import { registerOverlayWindow, unregisterOverlayWindow } from './windowZManager.js';
+import { fitToWorkArea } from './windowBounds.js';
+import { registerOverlayWindow, bringToFront, withOverlayDialog } from './windowZManager.js';
 import type { SettingsService } from '../services/settingsService.js';
 import { isOverlayVersion, type OverlayVersion } from '../../types/overlayVersion.js';
 
@@ -165,6 +165,7 @@ let activeSettingsWindow: BrowserWindow | null = null;
 export async function showSettingsSplash(params: SettingsSplashParams): Promise<void> {
   // If a settings window is already open, focus it instead of creating a new one
   if (activeSettingsWindow && !activeSettingsWindow.isDestroyed()) {
+    bringToFront('settings');
     activeSettingsWindow.focus();
     return;
   }
@@ -186,44 +187,16 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
   let currentOverlayVersion: OverlayVersion = isOverlayVersion(overlayVersion) ? overlayVersion : 'poe2';
 
   return new Promise((resolve) => {
-    const { width, height } = screen.getPrimaryDisplay().workAreaSize;
-    const splashWidth = 1100;
-    const splashHeight = 640;
-    let initialX = Math.round(width / 2 - splashWidth / 2);
-    let initialY = Math.round(height / 2 - splashHeight / 2);
-
-    try {
-      if (overlayWindow && !overlayWindow.isDestroyed()) {
-        const overlayBounds = overlayWindow.getBounds();
-        
-        // Center the settings splash on the overlay window
-        initialX = Math.round(overlayBounds.x + overlayBounds.width / 2 - splashWidth / 2);
-        initialY = Math.round(overlayBounds.y + overlayBounds.height / 2 - splashHeight / 2);
-        
-        // Ensure it stays within screen bounds
-        const display = screen.getDisplayMatching(overlayBounds);
-        const workArea = (display.workArea || display.workAreaSize || { width, height, x: 0, y: 0 }) as any;
-        const workX = typeof workArea.x === 'number' ? workArea.x : 0;
-        const workY = typeof workArea.y === 'number' ? workArea.y : 0;
-        const workWidth = typeof workArea.width === 'number' ? workArea.width : width;
-        const workHeight = typeof workArea.height === 'number' ? workArea.height : height;
-
-        if (initialX < workX) initialX = workX + 16;
-        if (initialY < workY) initialY = workY + 16;
-        if (initialX + splashWidth > workX + workWidth) {
-          initialX = workX + workWidth - splashWidth - 16;
-        }
-        if (initialY + splashHeight > workY + workHeight) {
-          initialY = workY + workHeight - splashHeight - 16;
-        }
-      }
-    } catch {}
-
+    const anchor = overlayWindow && !overlayWindow.isDestroyed()
+      ? overlayWindow.getBounds()
+      : screen.getPrimaryDisplay().workArea;
+    const area = screen.getDisplayMatching(anchor).workArea;
     const window = new BrowserWindow({
-      width: splashWidth,
-      height: splashHeight,
-      x: initialX,
-      y: initialY,
+      ...fitToWorkArea({
+        width: 1100, height: 640,
+        x: anchor.x + Math.round((anchor.width - 1100) / 2),
+        y: anchor.y + Math.round((anchor.height - 640) / 2)
+      }, area),
       frame: false,
       transparent: true,
       resizable: false,
@@ -244,7 +217,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     // Allow focus for this window so text inputs work properly
     try { registerOverlayWindow('settings', window, true, true); } catch {}
 
-    ipcMain.on('settings-save-overlay-version', (event, version: unknown) => {
+    window.webContents.ipc.on('settings-save-overlay-version', (event, version: unknown) => {
       try {
         if (!isOverlayVersion(version)) {
           throw new Error('Please choose a valid overlay version.');
@@ -377,7 +350,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle close button
-    ipcMain.once('settings-close', () => {
+    window.webContents.ipc.once('settings-close', () => {
       try {
         window.close();
       } catch {}
@@ -385,7 +358,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle check for updates
-    ipcMain.on('settings-check-updates', async (event) => {
+    window.webContents.ipc.on('settings-check-updates', async (event) => {
       try {
         if (autoUpdater) {
           // Check for updates with real feedback
@@ -508,20 +481,8 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
       }
     });
 
-    // Handle install update now
-    ipcMain.on('settings-install-update-now', () => {
-      try {
-        if (autoUpdater) {
-          console.log('[Settings] User requested immediate update installation');
-          autoUpdater.quitAndInstall(false, true);
-        }
-      } catch (error) {
-        console.error('[Settings] Install update failed:', error);
-      }
-    });
-
     // Handle hotkey save
-    ipcMain.on('settings-save-hotkey', (event, newKey: string) => {
+    window.webContents.ipc.on('settings-save-hotkey', (event, newKey: string) => {
       try {
         // Call the hotkey save callback with the new key
         onHotkeySave(newKey);
@@ -533,7 +494,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
   // Handle feature config
-    ipcMain.once('settings-open-features', () => {
+    window.webContents.ipc.once('settings-open-features', () => {
       try {
         window.close();
       } catch {}
@@ -543,7 +504,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle league save
-    ipcMain.on('settings-save-league', (event, league: string) => {
+    window.webContents.ipc.on('settings-save-league', (event, league: string) => {
       try {
         // Save to version-specific settings
         const leagueKey = currentOverlayVersion === 'poe1' ? 'merchantHistoryLeaguePoe1' : 'merchantHistoryLeaguePoe2';
@@ -559,7 +520,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle font size preview (live update, not saved)
-    ipcMain.on('settings-font-size-preview', (event, value: number) => {
+    window.webContents.ipc.on('settings-font-size-preview', (event, value: number) => {
       try {
         // Send to overlay window for live preview
         if (overlayWindow && !overlayWindow.isDestroyed()) {
@@ -571,7 +532,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle font size save
-    ipcMain.on('settings-font-size-save', (event, value: number) => {
+    window.webContents.ipc.on('settings-font-size-save', (event, value: number) => {
       try {
         settingsService.set('fontSize', value);
         // Also send to overlay for immediate application
@@ -585,12 +546,12 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle show overlay
-    ipcMain.on('settings-show-overlay', () => {
+    window.webContents.ipc.on('settings-show-overlay', () => {
       onShowOverlay();
     });
 
     // Handle reload data
-    ipcMain.once('settings-reload-data', (event) => {
+    window.webContents.ipc.on('settings-reload-data', (event) => {
       try {
         reloadData();
         event.reply('settings-data-reloaded', { success: true });
@@ -600,7 +561,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle open config folder
-    ipcMain.once('settings-open-folder', async () => {
+    window.webContents.ipc.on('settings-open-folder', async () => {
       try {
         await shell.openPath(getConfigDir());
       } catch (error) {
@@ -609,7 +570,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle merchant history config save
-    ipcMain.on('settings-save-merchant-history-config', (event, data: { autoFetch: boolean; interval: number }) => {
+    window.webContents.ipc.on('settings-save-merchant-history-config', (event, data: { autoFetch: boolean; interval: number }) => {
       try {
         let sanitizedInterval = 0; // 0 = smart auto
         if (data.interval > 0) {
@@ -621,6 +582,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
         
         // Notify overlay window for live update
         if (overlayWindow && !overlayWindow.isDestroyed()) {
+          overlayWindow.webContents.setBackgroundThrottling(!data.autoFetch);
           overlayWindow.webContents.send('merchant-history-config-changed', {
             autoFetch: data.autoFetch,
             interval: sanitizedInterval
@@ -637,7 +599,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
 
     // Handle My Mods enabled toggle
-    ipcMain.on('settings-save-my-mods-enabled', (event, enabled: boolean) => {
+    window.webContents.ipc.on('settings-save-my-mods-enabled', (event, enabled: boolean) => {
       try {
         settingsService.set('myModsEnabled', enabled);
         
@@ -653,7 +615,7 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
     });
     
     // Handle auto-update toggle
-    ipcMain.on('settings-save-auto-update', (event, enabled: boolean) => {
+    window.webContents.ipc.on('settings-save-auto-update', async (event, enabled: boolean) => {
       try {
         // Save to both PoE1 and PoE2 settings for consistency
         const poe1Settings = settingsService.get('levelingWindowPoe1') || {};
@@ -666,88 +628,60 @@ export async function showSettingsSplash(params: SettingsSplashParams): Promise<
         console.log('[Settings] NOTE: Restart required for auto-update changes to take effect');
         
         // Show confirmation to user
-        dialog.showMessageBox(window, {
+        await withOverlayDialog(() => dialog.showMessageBox(window, {
           type: 'info',
           title: 'Auto-Update Setting Saved',
           message: `Auto-update has been ${enabled ? 'enabled' : 'disabled'}.`,
           detail: 'This change will take effect the next time you restart XileHUD.',
           buttons: ['OK']
-        });
+        }));
       } catch (error) {
         console.error('Failed to save auto-update setting:', error);
       }
     });
 
     // Handle tree preview from settings
-    let treeOpenedFromSettings = false;
-    ipcMain.on('settings-open-tree-preview', (event) => {
+    let previewWindow: BrowserWindow | undefined;
+    window.webContents.ipc.on('settings-open-tree-preview', (event) => {
       const gameVer: 'poe1' | 'poe2' = currentOverlayVersion === 'poe1' ? 'poe1' : 'poe2';
-      const treeVer = gameVer === 'poe1' ? '3_28' : '3_28'; // poe2 ignores this
+      const treeVer = gameVer === 'poe1' ? LATEST_POE1_TREE : LATEST_POE2_TREE;
       const previewSpec = {
-        title: gameVer === 'poe1' ? '3.28 Mirage Preview' : '0.5 Runes of Aldur Preview',
+        title: gameVer === 'poe1' ? '3.30 Covens of Umbra Preview' : '1.0 Conquerors of Wraeclast Preview',
         preview: true,
         allocatedNodes: [],
         parsedUrl: { nodes: [], version: 5, treeVersion: treeVer },
       };
-      const dispatchPreview = () => {
+      const wasOpen = isTreeWindowOpen();
+      const tree = createPassiveTreeWindow(() => {
+        if (window.isDestroyed()) return;
         sendTreeData([previewSpec], gameVer, 1, 1, false, 0, treeVer);
-      };
-      if (!isTreeWindowOpen()) {
-        treeOpenedFromSettings = true;
-        const treeWin = createPassiveTreeWindow();
-        const onReady = () => {
-          dispatchPreview();
-          event.reply('settings-tree-preview-opened');
-        };
-        ipcMain.once('tree-window-ready', onReady);
-        if (!treeWin.webContents.isLoading()) {
-          ipcMain.removeListener('tree-window-ready', onReady);
-          dispatchPreview();
-          event.reply('settings-tree-preview-opened');
-        }
-      } else {
-        // Tree is already open - just update its data
-        dispatchPreview();
         event.reply('settings-tree-preview-opened');
-      }
+      });
+      if (!wasOpen) previewWindow = tree;
     });
 
-    // Handle tree diff request (3.27 -> 3.28) — static precomputed diff
-    ipcMain.on('settings-open-tree-diff', (event) => {
-      event.reply('settings-tree-diff-result', passiveTreeDiff327to328);
+    // Load only the requested comparison when its dialog is opened.
+    window.webContents.ipc.on('settings-open-tree-diff', async (event) => {
+      const text = await import('../../data/leveling-data/trees/passiveTreeDiff.js')
+        .then(module => module.passiveTreeDiff329to330)
+        .catch(() => 'The passive tree comparison could not be loaded.');
+      if (!window.isDestroyed()) event.reply('settings-tree-diff-result', text);
     });
 
-    // Handle atlas diff request (3.27 -> 3.28) — static precomputed diff
-    ipcMain.on('settings-open-atlas-diff', (event) => {
-      event.reply('settings-atlas-diff-result', atlasTreeDiff327to328);
+    window.webContents.ipc.on('settings-open-atlas-diff', async (event) => {
+      const text = await import('../../data/leveling-data/trees/atlasTreeDiff.js')
+        .then(module => module.atlasTreeDiff329to330)
+        .catch(() => 'The Atlas tree comparison could not be loaded.');
+      if (!window.isDestroyed()) event.reply('settings-atlas-diff-result', text);
     });
 
     window.on('closed', () => {
       // Close tree window if it was opened by settings preview
-      if (treeOpenedFromSettings && isTreeWindowOpen()) {
-        closeTreeWindow();
-      }
+      if (previewWindow && !previewWindow.isDestroyed()) previewWindow.close();
 
       // Clear the active settings window reference
       activeSettingsWindow = null;
       
-      // Unregister from window manager to prevent stale window references
-      unregisterOverlayWindow('settings');
-      
-      // Cleanup IPC handlers
-      ipcMain.removeAllListeners('settings-check-updates');
-      ipcMain.removeAllListeners('settings-font-size-preview');
-      ipcMain.removeAllListeners('settings-font-size-save');
-      ipcMain.removeAllListeners('settings-save-hotkey');
-      ipcMain.removeAllListeners('settings-show-overlay');
-      ipcMain.removeAllListeners('settings-save-overlay-version');
-      ipcMain.removeAllListeners('settings-save-league');
-      ipcMain.removeAllListeners('settings-save-merchant-history-config');
-      ipcMain.removeAllListeners('settings-save-my-mods-enabled');
-      ipcMain.removeAllListeners('settings-save-auto-update');
-      ipcMain.removeAllListeners('settings-open-tree-preview');
-      ipcMain.removeAllListeners('settings-open-tree-diff');
-      ipcMain.removeAllListeners('settings-open-atlas-diff');
       resolve();
     });
   });
@@ -1842,12 +1776,12 @@ function buildSettingsSplashHtml(
       <div class="setting-item">
         <div class="setting-label">
           <span class="setting-label-text">Skill Tree Preview</span>
-          <span class="setting-label-desc">Open the latest ${normalizedOverlayVersion === 'poe1' ? '3.28 Mirage' : '0.5 Runes of Aldur'} passive tree in the leveling overlay window</span>
+          <span class="setting-label-desc">Open the latest ${normalizedOverlayVersion === 'poe1' ? '3.30 Covens of Umbra' : '1.0 Conquerors of Wraeclast'} passive tree in the leveling overlay window</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-secondary" id="previewTreeBtn">Open Tree</button>
-          ${normalizedOverlayVersion === 'poe1' ? '<button class="btn btn-secondary" id="treeDiffBtn">3.27&#x2192;3.28 Diff</button>' : ''}
-          ${normalizedOverlayVersion === 'poe1' ? '<button class="btn btn-secondary" id="atlasDiffBtn">Atlas 3.27&#x2192;3.28 Diff</button>' : ''}
+          ${normalizedOverlayVersion === 'poe1' ? '<button class="btn btn-secondary" id="treeDiffBtn">3.29&#x2192;3.30 Changes</button>' : ''}
+          ${normalizedOverlayVersion === 'poe1' ? '<button class="btn btn-secondary" id="atlasDiffBtn">Atlas 3.29&#x2192;3.30 Changes</button>' : ''}
         </div>
       </div>
     </div>
@@ -1856,11 +1790,11 @@ function buildSettingsSplashHtml(
     <div id="treeDiffModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:9999; align-items:center; justify-content:center; padding:24px; box-sizing:border-box;">
       <div style="background:#1c1c1c; border:1px solid #444; border-radius:8px; width:100%; max-width:760px; max-height:82vh; display:flex; flex-direction:column; box-shadow:0 8px 32px rgba(0,0,0,0.6);">
         <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #333; flex-shrink:0;">
-          <span style="font-weight:600; font-size:14px; color:#d4d4d4;">3.27 &#x2192; 3.28 Passive Tree Diff (Mirage)</span>
+          <span style="font-weight:600; font-size:14px; color:#d4d4d4;">3.29 &#x2192; 3.30 Passive Tree Changes (Covens of Umbra)</span>
           <button id="closeDiffModal" style="background:none; border:none; color:#888; font-size:22px; cursor:pointer; line-height:1; padding:0 4px;" title="Close">&times;</button>
         </div>
         <div style="padding:6px 16px; border-bottom:1px solid #2a2a2a; display:flex; align-items:center; gap:8px; flex-shrink:0;">
-          <input id="diffSearchInput" type="text" placeholder="Search diff..." autocomplete="off" spellcheck="false"
+          <input id="diffSearchInput" type="text" placeholder="Search changes..." autocomplete="off" spellcheck="false"
             style="background:rgba(255,255,255,0.07); border:1px solid #3a3a3a; color:#d4d4d4; font-size:12px; padding:4px 8px; border-radius:4px; outline:none; flex:1; font-family:inherit; -webkit-user-select:auto; user-select:auto;">
           <span id="diffSearchCount" style="font-size:11px; color:#888; white-space:nowrap; min-width:64px; text-align:right;"></span>
         </div>
@@ -1875,11 +1809,11 @@ function buildSettingsSplashHtml(
     <div id="atlasDiffModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:9999; align-items:center; justify-content:center; padding:24px; box-sizing:border-box;">
       <div style="background:#1c1c1c; border:1px solid #444; border-radius:8px; width:100%; max-width:760px; max-height:82vh; display:flex; flex-direction:column; box-shadow:0 8px 32px rgba(0,0,0,0.6);">
         <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid #333; flex-shrink:0;">
-          <span style="font-weight:600; font-size:14px; color:#d4d4d4;">3.27 &#x2192; 3.28 Atlas Passive Tree Diff (Mirage)</span>
+          <span style="font-weight:600; font-size:14px; color:#d4d4d4;">3.29 &#x2192; 3.30 Atlas Passive Tree Changes (Covens of Umbra)</span>
           <button id="closeAtlasDiffModal" style="background:none; border:none; color:#888; font-size:22px; cursor:pointer; line-height:1; padding:0 4px;" title="Close">&times;</button>
         </div>
         <div style="padding:6px 16px; border-bottom:1px solid #2a2a2a; display:flex; align-items:center; gap:8px; flex-shrink:0;">
-          <input id="atlasDiffSearchInput" type="text" placeholder="Search atlas diff..." autocomplete="off" spellcheck="false"
+          <input id="atlasDiffSearchInput" type="text" placeholder="Search Atlas changes..." autocomplete="off" spellcheck="false"
             style="background:rgba(255,255,255,0.07); border:1px solid #3a3a3a; color:#d4d4d4; font-size:12px; padding:4px 8px; border-radius:4px; outline:none; flex:1; font-family:inherit; -webkit-user-select:auto; user-select:auto;">
           <span id="atlasDiffSearchCount" style="font-size:11px; color:#888; white-space:nowrap; min-width:64px; text-align:right;"></span>
         </div>
@@ -2430,6 +2364,10 @@ function buildSettingsSplashHtml(
       }
 
       // Experimental: Tree Diff Modal
+      function diffSearchPattern(query) {
+        // Match stat text such as "+1" or "(x3)" literally in both comparisons.
+        return new RegExp('(' + query.replace(/[.*+?^$()|[\\]{}\\\\]/g, '\\\\$&') + ')', 'gi');
+      }
       const treeDiffBtn = document.getElementById('treeDiffBtn');
       const treeDiffModal = document.getElementById('treeDiffModal');
       const treeDiffContent = document.getElementById('treeDiffContent');
@@ -2447,7 +2385,7 @@ function buildSettingsSplashHtml(
             return;
           }
           const esc = diffOriginalText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          const re = new RegExp('(' + q + ')', 'gi');
+          const re = diffSearchPattern(q);
           const hits = (esc.match(re) || []).length;
           if (diffSearchCount) diffSearchCount.textContent = hits > 0 ? hits + ' found' : 'No match';
           treeDiffContent.innerHTML = esc.replace(re, '<mark style="background:hsl(55,100%,38%);color:#111;border-radius:2px;padding:0 1px;">$1</mark>');
@@ -2459,6 +2397,7 @@ function buildSettingsSplashHtml(
           });
         }
         treeDiffBtn.addEventListener('click', () => {
+          const label = treeDiffBtn.textContent;
           treeDiffBtn.disabled = true;
           treeDiffBtn.textContent = 'Loading...';
           ipcRenderer.once('settings-tree-diff-result', (_, text) => {
@@ -2469,7 +2408,7 @@ function buildSettingsSplashHtml(
             treeDiffModal.style.display = 'flex';
             setTimeout(() => diffSearchInput && diffSearchInput.focus(), 60);
             treeDiffBtn.disabled = false;
-            treeDiffBtn.textContent = '3.27\u21923.28 Diff';
+            treeDiffBtn.textContent = label;
           });
           ipcRenderer.send('settings-open-tree-diff');
         });
@@ -2507,7 +2446,7 @@ function buildSettingsSplashHtml(
             return;
           }
           const esc = atlasOriginalText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-          const re = new RegExp('(' + q + ')', 'gi');
+          const re = diffSearchPattern(q);
           const hits = (esc.match(re) || []).length;
           if (atlasSearchCount) atlasSearchCount.textContent = hits > 0 ? hits + ' found' : 'No match';
           atlasDiffContent.innerHTML = esc.replace(re, '<mark style="background:hsl(55,100%,38%);color:#111;border-radius:2px;padding:0 1px;">$1</mark>');
@@ -2519,6 +2458,7 @@ function buildSettingsSplashHtml(
           });
         }
         atlasDiffBtn.addEventListener('click', () => {
+          const label = atlasDiffBtn.textContent;
           atlasDiffBtn.disabled = true;
           atlasDiffBtn.textContent = 'Loading...';
           ipcRenderer.once('settings-atlas-diff-result', (_, text) => {
@@ -2529,7 +2469,7 @@ function buildSettingsSplashHtml(
             atlasDiffModal.style.display = 'flex';
             setTimeout(() => atlasSearchInput && atlasSearchInput.focus(), 60);
             atlasDiffBtn.disabled = false;
-            atlasDiffBtn.textContent = 'Atlas 3.27\u21923.28 Diff';
+            atlasDiffBtn.textContent = label;
           });
           ipcRenderer.send('settings-open-atlas-diff');
         });

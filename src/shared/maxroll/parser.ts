@@ -5,6 +5,7 @@
  * compatible with the overlay's build system.
  */
 
+import { getSkillTree, LATEST_POE2_TREE } from '../pob/treeLoader.js';
 import { fetchWithRetry } from '../utils/fetchWithRetry.js';
 
 export interface MaxrollGem {
@@ -67,7 +68,7 @@ export async function fetchMaxrollBuild(url: string): Promise<MaxrollBuild> {
       const guideHtml = await fetchHtml(normalized);
       const plannerUrl = await extractPlannerUrlFromGuideHtml(normalized, guideHtml);
       if (!plannerUrl) {
-        throw new Error('Could not find planner link on guide page');
+        throw new Error('Could not find a Maxroll planner link on this guide page. Try pasting the Maxroll planner URL directly.');
       }
       const guideSections = extractGuideSections(guideHtml, normalized);
       const uniqueNames = extractUniqueNames(guideHtml);
@@ -80,7 +81,7 @@ export async function fetchMaxrollBuild(url: string): Promise<MaxrollBuild> {
       }
       return build;
     }
-    throw new Error('Invalid Maxroll URL. Expected a planner or build-guide URL');
+    throw new Error('Invalid Maxroll URL. Paste a Maxroll Path of Exile 2 build guide or planner link.');
   }
 
   // Direct planner URL path
@@ -99,7 +100,7 @@ async function fetchPlannerBuild(plannerUrl: string, uniqueNames?: Record<string
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch Maxroll page: ${response.status} ${response.statusText}`);
+    throw new Error(`Could not load the Maxroll page (HTTP ${response.status}). Check that the link is valid and try again.`);
   }
 
   const html = await response.text();
@@ -107,7 +108,7 @@ async function fetchPlannerBuild(plannerUrl: string, uniqueNames?: Record<string
   // Try to extract Remix context (Maxroll uses Remix with inline JSON)
   const remixMatch = html.match(/window.__remixContext\s*=\s*(\{[\s\S]*?\});<\/script>/);
   if (!remixMatch) {
-    throw new Error('Could not find remix context in Maxroll page');
+    throw new Error('Could not read build data from this Maxroll page. Maxroll may have changed its page format.');
   }
 
   const remixJson = remixMatch[1];
@@ -115,13 +116,14 @@ async function fetchPlannerBuild(plannerUrl: string, uniqueNames?: Record<string
   try {
     remixContext = JSON.parse(remixJson);
   } catch (err: any) {
-    throw new Error(`Failed to parse remix context JSON: ${err.message}`);
+    console.error('[Maxroll Parser] Failed to parse embedded page JSON:', err);
+    throw new Error('Could not read build data from this Maxroll page. The page data appears invalid or its format has changed.');
   }
 
   // Deep search for a planner object (robust against route key changes)
   const result = findPlannerWithProfile(remixContext);
   if (!result) {
-    throw new Error('Could not locate planner data in Maxroll page');
+    throw new Error('Could not find build planner data on this Maxroll page.');
   }
 
   const { plannerData, profile } = result;
@@ -146,7 +148,7 @@ async function fetchPlannerBuild(plannerUrl: string, uniqueNames?: Record<string
   
   const title = profile?.name || extractTitle(html) || planner.name || 'Maxroll Build';
   const author = planner.author?.contentCreator || profile?.user?.username || planner.user?.username;
-  const { className, ascendancyName } = normalizeAscendancy(planner.ascendancy || profile?.class);
+  const { className, ascendancyName } = normalizeAscendancy(planner.ascendancy, profile?.class, planner.class);
 
   return {
     source: 'maxroll',
@@ -559,7 +561,7 @@ async function fetchHtml(url: string): Promise<string> {
     initialDelayMs: 1000,
     logRetries: true,
   });
-  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+  if (!res.ok) throw new Error(`Could not load the Maxroll guide page (HTTP ${res.status}). Check the link and try again.`);
   return res.text();
 }
 
@@ -568,25 +570,41 @@ function extractTitle(html: string): string | null {
   return m ? m[1].trim() : null;
 }
 
-function normalizeAscendancy(code: string | undefined): { className?: string; ascendancyName?: string } {
-  if (!code) return {};
-  // Maxroll encodes ascendancy as e.g. "Witch3"; keep raw as ascendancyName when mapping fails
-  const classMap: Record<string, string> = {
-    Witch: 'Witch',
-  };
-  let cls: string | undefined;
-  let asc: string | undefined;
-  const match = code.match(/([A-Za-z]+)(\d+)/);
-  if (match) {
-    cls = classMap[match[1]] || match[1];
-    // Simple known map for PoE2 Witch ascendancies
-    const ascIndex = parseInt(match[2], 10);
-    const ascMap: Record<number, string> = {
-      3: 'Lich',
-    };
-    asc = ascMap[ascIndex] || code;
+// Maxroll's base class keys are separate from the passive tree's ascendancy IDs.
+const maxrollClasses: Record<string, string> = {
+  intfour: 'Witch',
+  dexfour: 'Ranger',
+  strdexfour: 'Duelist',
+  dexintfour: 'Shadow',
+  strfourb: 'Warrior',
+  intfourb: 'Sorceress',
+  dexfourb: 'Huntress',
+  strdexfourb: 'Mercenary',
+  dexintfourb: 'Monk',
+  strintfourb: 'Druid',
+};
+
+const classKey = (value: string) => value.toLowerCase().replace(/[\s_-]+/g, '');
+
+export function normalizeAscendancy(
+  code: string | undefined, ...fallbacks: Array<string | undefined>
+): { className?: string; ascendancyName?: string } {
+  // Load the same cached tree as the preview, only on a Maxroll import.
+  const { classes } = getSkillTree(LATEST_POE2_TREE);
+  for (const candidate of [code, ...fallbacks]) {
+    if (typeof candidate !== 'string' || !candidate.trim()) continue;
+    const key = classKey(candidate);
+    for (const c of classes) {
+      const index = c.ascendancies.findIndex((name, i) =>
+        classKey(name) === key || classKey(c.ascendancyIds?.[i] ?? '') === key);
+      if (index !== -1) return { className: c.name, ascendancyName: c.ascendancies[index] };
+      // For a newer, unknown ascendancy, we can still display its base class.
+      if (classKey(c.name) === key.replace(/\d+[a-z]*$/, '') || maxrollClasses[key] === c.name) {
+        return { className: c.name };
+      }
+    }
   }
-  return { className: cls, ascendancyName: asc };
+  return {};
 }
 
 function normalizePassives(passives: any): MaxrollPassiveVariant[] {

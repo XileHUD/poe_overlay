@@ -117,6 +117,8 @@ export interface UserSettings {
   };
   // Game-specific leveling window state (POE2)
   levelingWindowPoe2?: {
+    campaignVersion?: string;
+    interludes?: Pick<NonNullable<UserSettings['levelingWindowPoe2']>, 'progress' | 'actTimers' | 'runHistory'>;
     enabled?: boolean;
     position?: { x: number; y: number };
     size?: { width: number; height: number };
@@ -159,6 +161,10 @@ export interface UserSettings {
       importedAt: number;
     };
     uiSettings?: {
+      currentZoneId?: string | null;
+      currentZoneName?: string | null;
+      autoDetectZones?: boolean;
+      autoDetectMode?: 'hybrid' | 'strict' | 'trust';
       opacity?: number;
       fontSize?: number;
       zoom?: number;

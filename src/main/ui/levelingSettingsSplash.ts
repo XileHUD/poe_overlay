@@ -3,15 +3,16 @@
  * Separate window for leveling overlay settings
  */
 
-import { BrowserWindow, ipcMain, screen } from 'electron';
-import { registerOverlayWindow, unregisterOverlayWindow } from './windowZManager.js';
+import { BrowserWindow, screen } from 'electron';
+import { fitToWorkArea, rememberWindowBounds } from './windowBounds.js';
+import { registerOverlayWindow, bringToFront } from './windowZManager.js';
 import type { SettingsService } from '../services/settingsService.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 
 interface LevelingSettingsSplashParams {
   settingsService: SettingsService;
   overlayVersion: OverlayVersion;
-  overlayWindow?: any; // Reference to main overlay window if needed
+  overlayWindow?: BrowserWindow | null;
   initialTab?: string; // Optional tab to open initially (e.g., 'pob', 'display', etc.)
 }
 
@@ -20,6 +21,7 @@ let activeSettingsWindow: BrowserWindow | null = null;
 export function openLevelingSettingsSplash(params: LevelingSettingsSplashParams): void {
   // If already open, just focus it (and optionally switch tab)
   if (activeSettingsWindow && !activeSettingsWindow.isDestroyed()) {
+    bringToFront('levelingSettings');
     activeSettingsWindow.focus();
     // If initialTab is specified, send message to switch to that tab
     if (params.initialTab) {
@@ -44,31 +46,21 @@ export function openLevelingSettingsSplash(params: LevelingSettingsSplashParams)
   const settingsWindowKey = overlayVersion === 'poe1' ? 'levelingSettingsWindowPoe1' : 'levelingSettingsWindowPoe2';
   const savedWindowState = settingsService.get(settingsWindowKey) || {};
   
-  // Window dimensions with defaults
-  const defaultWidth = 675;
-  const defaultHeight = 475;
-  const savedWidth = savedWindowState.size?.width || defaultWidth;
-  const savedHeight = savedWindowState.size?.height || defaultHeight;
-  
-  // Position: use saved position or center on screen
-  let initialX: number;
-  let initialY: number;
-  
-  if (savedWindowState.position) {
-    initialX = savedWindowState.position.x;
-    initialY = savedWindowState.position.y;
-  } else {
-    initialX = Math.floor((screen.getPrimaryDisplay().workAreaSize.width - savedWidth) / 2);
-    initialY = Math.floor((screen.getPrimaryDisplay().workAreaSize.height - savedHeight) / 2);
-  }
+  const guide = params.overlayWindow;
+  const area = guide && !guide.isDestroyed()
+    ? screen.getDisplayMatching(guide.getBounds()).workArea
+    : screen.getPrimaryDisplay().workArea;
+  const width = savedWindowState.size?.width || 675;
+  const height = savedWindowState.size?.height || 475;
+  const position = savedWindowState.position ?? {
+    x: area.x + Math.floor((area.width - width) / 2),
+    y: area.y + Math.floor((area.height - height) / 2)
+  };
 
   const window = new BrowserWindow({
-    width: savedWidth,
-    height: savedHeight,
-    minWidth: 600,
-    minHeight: 400,
-    x: initialX,
-    y: initialY,
+    ...fitToWorkArea({ ...position, width, height }),
+    minWidth: Math.min(600, area.width),
+    minHeight: Math.min(400, area.height),
     frame: false,
     transparent: true,
     resizable: true,
@@ -89,28 +81,11 @@ export function openLevelingSettingsSplash(params: LevelingSettingsSplashParams)
   // Allow focus for this window so text inputs work
   try { registerOverlayWindow('levelingSettings', window, true, true); } catch {}
 
-  // Save position and size when moved or resized
-  let saveTimeout: NodeJS.Timeout | null = null;
-  
-  const saveWindowState = () => {
-    if (window.isDestroyed()) return;
-    
-    const [x, y] = window.getPosition();
-    const [width, height] = window.getSize();
-    
+  rememberWindowBounds(window, ({ x, y, width, height }) => {
     settingsService.update(settingsWindowKey, () => ({
-      position: { x, y },
-      size: { width, height }
+      position: { x, y }, size: { width, height }
     }));
-  };
-  
-  const debouncedSave = () => {
-    if (saveTimeout) clearTimeout(saveTimeout);
-    saveTimeout = setTimeout(saveWindowState, 500);
-  };
-  
-  window.on('move', debouncedSave);
-  window.on('resize', debouncedSave);
+  });
 
   // Build HTML
   const html = buildLevelingSettingsSplashHtml(currentSettings, overlayVersion, clientTxtPath, initialTab);
@@ -121,19 +96,9 @@ export function openLevelingSettingsSplash(params: LevelingSettingsSplashParams)
     window.show();
   });
 
-  // Handle close button
-  ipcMain.once('leveling-settings-close', () => {
-    if (!window.isDestroyed()) {
-      saveWindowState(); // Final save before closing
-      window.close();
-    }
-  });
-
+  window.webContents.ipc.once('leveling-settings-close', () => window.close());
   window.on('closed', () => {
-    if (saveTimeout) clearTimeout(saveTimeout);
     activeSettingsWindow = null;
-    // Unregister from window manager to prevent stale window references
-    unregisterOverlayWindow('levelingSettings');
   });
 }
 
@@ -843,7 +808,7 @@ function buildLevelingSettingsSplashHtml(
     <div class="header-title">
       <div>
         <h1>⚙️ Leveling Overlay Settings</h1>
-        <div class="header-subtitle">Configure your Path of Exile leveling experience</div>
+        <div class="header-subtitle">Configure your ${overlayVersion === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'} leveling experience</div>
       </div>
     </div>
     <div class="close-btn" onclick="closeSettings()">×</div>
@@ -1010,7 +975,7 @@ function buildLevelingSettingsSplashHtml(
       </div>
       
       <div class="setting-group">
-        <h3 class="setting-group-title">PoB Window Hotkeys</h3>
+        <h3 class="setting-group-title">Build Window Hotkeys</h3>
         
         <div class="setting-item">
           <div class="setting-label">
@@ -1073,7 +1038,7 @@ function buildLevelingSettingsSplashHtml(
         <div class="setting-item">
           <div class="setting-label">
             <div class="setting-name">Toggle Build Info Bar</div>
-            <div class="setting-description">Open/close the PoB build info bar</div>
+            <div class="setting-description">Open/close the build info bar</div>
           </div>
           <div style="display: flex; align-items: center;">
             <div class="hotkey-input" id="hotkey-pobBar" onclick="captureHotkey('pobBar')">${hotkeyPobBar}</div>
@@ -1106,7 +1071,7 @@ function buildLevelingSettingsSplashHtml(
         <div class="setting-item">
           <div class="setting-label">
             <div class="setting-name">Auto Gem Regex</div>
-            <div class="setting-description">Open stash search (Ctrl+F) and paste a regex for the next gems you need to pick up</div>
+            <div class="setting-description">Open vendor or stash search (Ctrl+F) and paste a search filter for the next gems you need</div>
           </div>
           <div style="display: flex; align-items: center;">
             <div class="hotkey-input" id="hotkey-autoGemRegex" onclick="captureHotkey('autoGemRegex')">${hotkeyAutoGemRegex}</div>
@@ -1209,7 +1174,7 @@ function buildLevelingSettingsSplashHtml(
         <div class="setting-item" style="flex-direction: column; align-items: stretch;">
           <div class="setting-label">
             <div class="setting-name">Client.txt Path</div>
-            <div class="setting-description">Location of your Path of Exile Client.txt log file</div>
+            <div class="setting-description">Location of your ${overlayVersion === 'poe2' ? 'Path of Exile 2' : 'Path of Exile'} Client.txt log file</div>
           </div>
           
           <div class="file-path-display" id="clientPathDisplay">${clientTxtPath}</div>
@@ -1240,8 +1205,8 @@ function buildLevelingSettingsSplashHtml(
         
         <div class="info-box" style="margin-bottom: 16px;">
           <strong>ℹ️ About Guide Import:</strong><br/>
-          Import builds from Path of Building to see skill gems and passive tree progression while leveling. 
-          The overlay will show ${overlayVersion === 'poe1' ? 'which gems to pick up from quest rewards and track' : 'skill gems and'} your passive tree allocation.
+          Import builds from ${overlayVersion === 'poe2' ? 'Path of Building, Mobalytics, or Maxroll' : 'Path of Building'} to see skill gems and passive tree progression while leveling.
+          The overlay will show ${overlayVersion === 'poe1' ? 'which gems to pick up from quest rewards and track' : 'skill gems, gear, notes, and'} your passive tree allocation.
           <br/><br/>
           <strong>Multiple builds supported!</strong> You can now save multiple builds and switch between them easily.
         </div>
@@ -1287,7 +1252,7 @@ function buildLevelingSettingsSplashHtml(
         <div class="setting-item" style="flex-direction: column; align-items: stretch; margin-top: 16px;">
           <div class="setting-label">
             <div class="setting-name">Import Maxroll Build</div>
-            <div class="setting-description">Paste a Maxroll build guide URL</div>
+            <div class="setting-description">Paste a Maxroll build guide or planner URL</div>
           </div>
           <input 
             type="text"
@@ -1307,7 +1272,7 @@ function buildLevelingSettingsSplashHtml(
         <div class="setting-item" style="flex-direction: column; align-items: stretch;">
           <div class="setting-label">
             <div class="setting-name">Saved Builds</div>
-            <div class="setting-description">Manage your saved Path of Building builds</div>
+            <div class="setting-description">Manage your saved builds</div>
           </div>
           <div id="pobBuildsList" class="pob-builds-list">
             <div class="pob-no-builds">No builds saved yet. Import a build above to get started.</div>
@@ -1315,13 +1280,13 @@ function buildLevelingSettingsSplashHtml(
         </div>
       </div>
       
-      <div class="setting-group" style="${overlayVersion === 'poe2' ? 'opacity: 0.5; pointer-events: none;' : ''}">
-        <h3 class="setting-group-title">PoB Windows</h3>
+      <div class="setting-group">
+        <h3 class="setting-group-title">Build Windows</h3>
         
         <div class="setting-item" style="flex-direction: column; align-items: stretch;">
           <div class="setting-label">
             <div class="setting-name">Build Info Bar</div>
-            <div class="setting-description">Quick access to PoB build information and controls</div>
+            <div class="setting-description">Open the controls for your active build. Import a build first if you have none saved.</div>
           </div>
           <button class="action-btn primary" onclick="openPobInfoBar()" style="margin-top: 8px;">
             📊 Open Info Bar
@@ -1364,12 +1329,6 @@ function buildLevelingSettingsSplashHtml(
   
   <script>
     const { ipcRenderer } = require('electron');
-    // Ensure clicking this window brings it to front above other overlays
-    try {
-      document.addEventListener('mousedown', () => {
-        try { ipcRenderer.send('overlay-window-focus', 'levelingSettings'); } catch {}
-      }, { capture: true });
-    } catch {}
     
     function switchTab(tabName) {
       // Update buttons
@@ -1491,7 +1450,7 @@ function buildLevelingSettingsSplashHtml(
           if (result.success) {
             alert('Client.txt has been cleaned successfully!');
           } else {
-            alert('Failed to clean Client.txt: ' + (result.error || 'Unknown error'));
+            alert('Failed to clean Client.txt: ' + (result.error || 'Please try again.'));
           }
         });
       }
@@ -1550,12 +1509,13 @@ function buildLevelingSettingsSplashHtml(
           // Show success message
           alert(\`✅ Build imported successfully!\n\n\${result.build.className}\${result.build.ascendancyName ? ' (' + result.build.ascendancyName + ')' : ''}\nLevel \${result.build.level} | \${result.build.totalNodes || 0} nodes | \${result.build.gemsFound || 0} gems\`);
         } else {
-          alert(\`❌ Failed to import build:\n\n\${result.error || 'Unknown error'}\`);
+          alert(\`❌ Failed to import build:\n\n\${result.error || 'Please check the code or link and try again.'}\`);
         }
       }).catch(err => {
+        console.error('[LevelingSettings] PoB import error:', err);
         textarea.disabled = false;
         textarea.placeholder = originalPlaceholder;
-        alert(\`❌ Error importing build:\n\n\${err.message}\`);
+        alert('❌ Could not import this build. Please check the Path of Building code or pobb.in link and try again.');
       });
     }
     
@@ -1592,14 +1552,15 @@ function buildLevelingSettingsSplashHtml(
           // Show success message
           alert(\`✅ Build imported from Mobalytics!\n\n\${result.build.characterName}\nVariants: \${result.build.variantsCount || 1} | Skills: \${result.build.skillsCount || 0} | Items: \${result.build.itemsCount || 0}\`);
         } else {
-          alert(\`❌ Failed to import from Mobalytics:\n\n\${result.error || 'Unknown error'}\`);
+          alert(\`❌ Failed to import from Mobalytics:\n\n\${result.error || 'Please check the URL and try again.'}\`);
         }
       }).catch(err => {
+        console.error('[LevelingSettings] Mobalytics import error:', err);
         input.disabled = false;
         button.disabled = false;
         input.placeholder = originalPlaceholder;
         button.innerHTML = originalButtonText;
-        alert(\`❌ Error importing from Mobalytics:\n\n\${err.message}\`);
+        alert('❌ Could not import from Mobalytics. Please check the URL and your internet connection, then try again.');
       });
     }
 
@@ -1628,16 +1589,17 @@ function buildLevelingSettingsSplashHtml(
         if (result.success) {
           input.value = '';
           refreshPobBuildsList();
-          alert(\`Build imported from Maxroll!\\n\\n\${result.build.characterName}\\nVariants: \${result.build.variantsCount || 1} | Skills: \${result.build.skillsCount || 0} | Items: \${result.build.itemsCount || 0}\`);
+          alert(\`✅ Build imported from Maxroll!\\n\\n\${result.build.characterName}\\nVariants: \${result.build.variantsCount || 1} | Skills: \${result.build.skillsCount || 0} | Items: \${result.build.itemsCount || 0}\`);
         } else {
-          alert(\`Failed to import from Maxroll:\\n\\n\${result.error || 'Unknown error'}\`);
+          alert(\`❌ Failed to import from Maxroll:\\n\\n\${result.error || 'Please check the URL and try again.'}\`);
         }
       }).catch(err => {
+        console.error('[LevelingSettings] Maxroll import error:', err);
         input.disabled = false;
         button.disabled = false;
         input.placeholder = originalPlaceholder;
         button.innerHTML = originalButtonText;
-        alert(\`Error importing from Maxroll:\\n\\n\${err.message}\`);
+        alert('❌ Could not import from Maxroll. Please check the URL and your internet connection, then try again.');
       });
     }
     
@@ -1698,7 +1660,7 @@ function buildLevelingSettingsSplashHtml(
       
       ipcRenderer.invoke('rename-pob-build', buildId, newName.trim()).then(result => {
         if (!result.success) {
-          alert('Failed to rename build: ' + (result.error || 'Unknown error'));
+          alert('Failed to rename build: ' + (result.error || 'Please try again.'));
           refreshPobBuildsList();
         }
       });
@@ -1709,7 +1671,7 @@ function buildLevelingSettingsSplashHtml(
         if (result.success) {
           refreshPobBuildsList();
         } else {
-          alert('Failed to activate build: ' + (result.error || 'Unknown error'));
+          alert('Failed to activate build: ' + (result.error || 'Please try again.'));
         }
       });
     }
@@ -1723,7 +1685,7 @@ function buildLevelingSettingsSplashHtml(
         if (result.success) {
           refreshPobBuildsList();
         } else {
-          alert('Failed to delete build: ' + (result.error || 'Unknown error'));
+          alert('Failed to delete build: ' + (result.error || 'Please try again.'));
         }
       });
     }
@@ -2004,7 +1966,9 @@ function buildLevelingSettingsSplashHtml(
     }
     
     
+    window.addEventListener('beforeunload', _flushPending);
     function closeSettings() {
+      _flushPending();
       ipcRenderer.send('leveling-settings-close');
     }
     
@@ -2026,27 +1990,6 @@ function buildLevelingSettingsSplashHtml(
         }
       }
     });
-    
-    // Initialize: Load existing PoB build if any
-    (function initializePobDisplay() {
-      ipcRenderer.invoke('get-pob-build').then(pobBuild => {
-        const infoEl = document.getElementById('pobBuildInfo');
-        const clearBtn = document.getElementById('clearPobBtn');
-        
-        if (pobBuild && pobBuild.className) {
-          infoEl.innerHTML = \`
-            <div style="color: var(--accent-green); font-weight: 600; margin-bottom: 8px;">✅ Build Loaded</div>
-            <div><strong>\${pobBuild.className}</strong> \${pobBuild.ascendancyName ? '(' + pobBuild.ascendancyName + ')' : ''}</div>
-            <div style="margin-top: 4px;">Level \${pobBuild.level} | \${pobBuild.totalNodes || 0} passive nodes | \${pobBuild.gemsFound || 0} gems</div>
-          \`;
-          clearBtn.disabled = false;
-        } else {
-          infoEl.textContent = 'No build imported';
-          infoEl.style.color = 'var(--text-secondary)';
-          clearBtn.disabled = true;
-        }
-      });
-    })();
     
     // Handle initial tab if specified
     const initialTab = '${initialTab || ''}';

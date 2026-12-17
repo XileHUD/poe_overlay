@@ -13,6 +13,9 @@ export interface SkillTreeData {
   classes: Array<{
     name: string;
     ascendancies: string[];
+    integerId?: number;
+    startNodeId?: string;
+    ascendancyIds?: string[];
   }>;
   graphs: Graph[];
   graphIndex: number; // Main tree graph index
@@ -20,6 +23,7 @@ export interface SkillTreeData {
     id: string;
     startNodeId: string;
     graphIndex: number;
+    aliases?: string[];
   }>;
   masteryEffects: Record<string, {
     stats: string[];
@@ -37,6 +41,8 @@ export interface Node {
   k: 'Normal' | 'Notable' | 'Keystone' | 'Mastery' | 'Jewel' | 'Ascendancy_Start';
   text: string;
   stats?: string[];
+  variants?: Record<string, { id?: number; text: string; stats?: string[] }>;
+  variantRequirement?: { nodeId: number; effectId?: number };
 }
 
 export interface Connection {

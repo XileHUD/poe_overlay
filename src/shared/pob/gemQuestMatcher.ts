@@ -29,6 +29,7 @@ interface Quest {
 interface GemData {
   id: string;
   name: string;
+  oldName?: string;
   primary_attribute: string;
   required_level: number;
   is_support: boolean;
@@ -38,7 +39,19 @@ type QuestsData = Record<string, Quest>;
 type GemsData = Record<string, GemData>;
 
 const quests = questsData as QuestsData;
-const gems = gemsData as GemsData;
+// Older PoB builds use the original names. Resolve both names to the same
+// metadata ID so the quest and vendor tables only need one entry per gem.
+const gemsByName = new Map<string, [string, GemData]>();
+for (const entry of Object.entries(gemsData as GemsData)) {
+  for (const name of [entry[1].name, entry[1].oldName]) {
+    if (name && !gemsByName.has(name.toLowerCase())) gemsByName.set(name.toLowerCase(), entry);
+  }
+}
+
+function findGemEntry(name: string) {
+  const key = name.replace(/^Support:\s*/i, '').trim().toLowerCase();
+  return gemsByName.get(key) ?? gemsByName.get(key + ' support');
+}
 
 export interface GemQuestMatch {
   gemId: string;
@@ -60,9 +73,7 @@ export function findQuestRewardGem(
   characterClass: string
 ): GemQuestMatch | null {
   // Find gem by name (case-insensitive)
-  const gemEntry = Object.entries(gems).find(
-    ([_, gemData]) => gemData.name.toLowerCase() === gemName.toLowerCase()
-  );
+  const gemEntry = findGemEntry(gemName);
 
   if (!gemEntry) {
     return null;
@@ -107,9 +118,7 @@ export function findVendorRewardGem(
   characterClass: string
 ): GemQuestMatch | null {
   // Find gem by name (case-insensitive)
-  const gemEntry = Object.entries(gems).find(
-    ([_, gemData]) => gemData.name.toLowerCase() === gemName.toLowerCase()
-  );
+  const gemEntry = findGemEntry(gemName);
 
   if (!gemEntry) {
     return null;
@@ -211,9 +220,7 @@ export function getGemsForQuest(
 
   // FIRST PASS: Find FIRST quest reward (Take) - you can only pick ONE!
   for (const pobGem of pobGems) {
-    const gemEntry = Object.entries(gems).find(
-      ([_, gemData]) => gemData.name.toLowerCase() === pobGem.name.toLowerCase()
-    );
+    const gemEntry = findGemEntry(pobGem.name);
 
     if (!gemEntry) continue;
 
@@ -250,9 +257,7 @@ export function getGemsForQuest(
 
   // SECOND PASS: Find vendor rewards (Buy), EXCLUDING quest reward
   for (const pobGem of pobGems) {
-    const gemEntry = Object.entries(gems).find(
-      ([_, gemData]) => gemData.name.toLowerCase() === pobGem.name.toLowerCase()
-    );
+    const gemEntry = findGemEntry(pobGem.name);
 
     if (!gemEntry) continue;
 
@@ -329,9 +334,7 @@ export function matchGemsForStep(
       : pobGem.name;
 
     // Find gem in database
-    const gemEntry = Object.entries(gems).find(
-      ([_, gemData]) => gemData.name.toLowerCase() === gemNameToMatch.toLowerCase()
-    );
+    const gemEntry = findGemEntry(gemNameToMatch);
 
     if (!gemEntry) {
       continue;

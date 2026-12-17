@@ -2542,6 +2542,80 @@
       ]
     }
   },
+  "Arcane Link": {
+    "description": "Link to an ally to grant extra lightning damage based on your mana. You also die if the linked ally dies.",
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Breaking the Seal",
+          "act": "Act 4",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Breaking the Seal",
+          "act": "Act 4",
+          "npc": "Petarus and Vanja",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
+  },
   "Arcane Surge Support": {
     "description": "Each supported spell will track how much mana you spend on it, granting a buff when the total mana spent reaches a threshold. Cannot support skills used by totems, traps, mines or skills with a reservation.",
     "questRewards": {
@@ -10256,6 +10330,94 @@
       ]
     }
   },
+  "Blessed Call Support": {
+    "description": "Makes your non-triggered warcries create Consecrated Ground at the cost of area and cooldown recovery.",
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
+  },
   "Blight": {
     "description": "Apply a debuff to enemies in front of you which deals chaos damage over time. Enemies who aren't already debuffed by Blight are also hindered for a shorter secondary duration, slowing their movement. Continued channelling adds layers of damage to the debuff, each with their own duration.",
     "questRewards": {
@@ -16761,8 +16923,90 @@
   },
   "Conflagration": {
     "description": "Fire arrows into the air that rain down around the targeted area, dealing area damage on impact and leaving the arrows stuck in the ground for a duration. If you move close to a stuck arrow, it will explode, dealing area damage and applying a fire damage over time debuff, as well as causing other stuck arrows in range to also explode.",
-    "questRewards": null,
-    "vendorRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "no",
+            "no",
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": null
   },
   "Consecrated Path": {
@@ -19728,7 +19972,7 @@
     "vendorRewards": null,
     "itemAcquisition": null
   },
-  "Dark Pact": {
+  "Dark Bargain": {
     "description": "This spell removes some life from one of your Skeleton minions near you or the targeted location to deal chaos damage in an area around it. This effect will chain to your other nearby skeletons. If you have no skeletons near you or the targeted location, it will sacrifice your own life to deal damage instead.",
     "questRewards": null,
     "vendorRewards": {
@@ -19788,14 +20032,14 @@
       ]
     },
     "itemAcquisition": {
-      "summary": "Dark Pact can drop anywhere.",
+      "summary": "Dark Bargain can drop anywhere.",
       "sections": [
         {
           "title": "Recipes",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Dark Pact can be created from the following recipes:"
+              "text": "Dark Bargain can be created from the following recipes:"
             },
             {
               "type": "table",
@@ -22065,6 +22309,94 @@
         }
       ]
     }
+  },
+  "Divine Blast": {
+    "description": "Aim a shield beam to create an implosion followed by a larger blast.",
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
   },
   "Divine Blessing Support": {
     "description": "Supports aura skills that create permanent auras around you, changing their reservation to a cost and making them temporary. Cannot support banner or stance skills.",
@@ -24585,7 +24917,7 @@
   "Elemental Proliferation Support": {
     "description": "Supports any skill that hits enemies, or could otherwise apply elemental ailments.",
     "questRewards": {
-      "description": "This item is given as a quest reward for the following quests:",
+      "description": "Choose one gem as a quest reward.",
       "classes": [
         "Witch",
         "Shadow",
@@ -24606,14 +24938,14 @@
             "no",
             "no",
             "no",
-            "no",
+            "yes",
             "yes"
           ]
         }
       ]
     },
     "vendorRewards": {
-      "description": "This item can be bought at the listed NPC vendors, after completing the following quests:\nIn addition, the Large Chest in The Twilight Strand (Act 1) contains this gem, if the player selects Templar as the character.",
+      "description": "You can buy this gem after completing the listed quests.",
       "classes": [
         "Witch",
         "Shadow",
@@ -24625,20 +24957,6 @@
       ],
       "rows": [
         {
-          "quest": "Enemy at the Gate",
-          "act": "Act 1",
-          "npc": "Nessa",
-          "availability": [
-            "no",
-            "no",
-            "no",
-            "no",
-            "no",
-            "yes",
-            "no"
-          ]
-        },
-        {
           "quest": "Mercy Mission",
           "act": "Act 1",
           "npc": "Nessa",
@@ -24648,7 +24966,7 @@
             "no",
             "no",
             "no",
-            "no",
+            "yes",
             "yes"
           ]
         },
@@ -26716,6 +27034,182 @@
       ]
     }
   },
+  "Excommunicate Support": {
+    "description": "Supports melee attacks, excluding those used by minions.",
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
+  },
+  "Exemplar Support": {
+    "description": "Supports skills that summon minions.",
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sharp and Cruel",
+          "act": "Act 2",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sharp and Cruel",
+          "act": "Act 2",
+          "npc": "Yeena",
+          "availability": [
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
+  },
   "Expert Retaliation Support": {
     "description": "Supports retaliation skills.",
     "questRewards": {
@@ -27954,12 +28448,12 @@
           "act": "Act 1",
           "npc": "Nessa",
           "availability": [
-            "no",
             "yes",
             "yes",
             "yes",
             "yes",
-            "no",
+            "yes",
+            "yes",
             "yes"
           ]
         },
@@ -28090,9 +28584,9 @@
           "availability": [
             "yes",
             "yes",
-            "no",
-            "no",
-            "no",
+            "yes",
+            "yes",
+            "yes",
             "yes",
             "yes"
           ]
@@ -31390,7 +31884,7 @@
   "Focused Channelling Support": {
     "description": "Supports channelling spells you cast yourself, significantly empowering their damage the longer they are channelled for, while also raising their cost. Cannot modify the skills of minions.",
     "questRewards": {
-      "description": "This item is given as a quest reward for the following quests:",
+      "description": "Choose one gem as a quest reward.",
       "classes": [
         "Witch",
         "Shadow",
@@ -31418,7 +31912,7 @@
       ]
     },
     "vendorRewards": {
-      "description": "This item can be bought at the listed NPC vendors, after completing the following quests:",
+      "description": "You can buy this gem after completing the listed quests.",
       "classes": [
         "Witch",
         "Shadow",
@@ -34916,9 +35410,36 @@
   },
   "Glacial Hammer": {
     "description": "Hits enemies, converting some of your physical damage to cold damage. If a non-unique enemy is frozen and is on less than one third life, they will shatter when hit by Glacial Hammer. If striking three times in a row, the third strike will freeze enemies more easily. Requires a Mace, Sceptre or Staff.",
-    "questRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Enemy at the Gate",
+          "act": "Act 1",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
     "vendorRewards": {
-      "description": "This item can be bought at the listed NPC vendors, after completing the following quests:\nIn addition, Glacial Hammer is the starting skill gem for Templar. It drops after killing the first monster of the game, Hungry Corpse.",
+      "description": "You can buy this gem after completing the listed quests.",
       "classes": [
         "Witch",
         "Shadow",
@@ -36029,6 +36550,67 @@
         }
       ]
     }
+  },
+  "Hallow Support": {
+    "description": "Supports melee attacks you perform yourself.",
+    "questRewards": null,
+    "vendorRewards": {
+      "description": "Templars find this support in the Large Chest on the Twilight Strand.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Enemy at the Gate",
+          "act": "Act 1",
+          "npc": "Nessa",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "quest": "Mercy Mission",
+          "act": "Act 1",
+          "npc": "Nessa",
+          "availability": [
+            "yes",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
   },
   "Haste": {
     "description": "Casts an aura that increases the movement speed, attack speed and cast speed of you and your allies.",
@@ -38001,6 +38583,291 @@
                   "8",
                   "Dying Anguish",
                   "level 19 transfigured gem with 19% quality",
+                  "A"
+                ],
+                [
+                  "1",
+                  "The Void",
+                  "Random divination card set exchange",
+                  "A"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Holy Hammers": {
+    "description": "Slam with a mace, sceptre or staff to send a chain of hammers through enemies.",
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
+  },
+  "Holy Strike": {
+    "description": "Hit an enemy with a mace, sceptre or staff to summon a copy of your weapon that attacks your target.",
+    "questRewards": null,
+    "vendorRewards": {
+      "description": "Templars start with this skill on the Twilight Strand.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Enemy at the Gate",
+          "act": "Act 1",
+          "npc": "Nessa",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
+  },
+  "Holy Sweep": {
+    "description": "Swing a two-handed mace or staff in a circle and call down hammers on enemies you hit.",
+    "questRewards": {
+      "description": "This item is given as a quest reward for the following quests:",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "The Siren's Cadence",
+          "act": "Act 1",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "This item can be bought at the listed NPC vendors, after completing the following quests:",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "The Siren's Cadence",
+          "act": "Act 1",
+          "npc": "Nessa",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes",
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": {
+      "summary": "Holy Sweep can drop anywhere.",
+      "sections": [
+        {
+          "title": "Recipes",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Holy Sweep can be created from the following recipes:"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Amount",
+                "Part",
+                "Description",
+                "Meta"
+              ],
+              "rows": [
+                [
+                  "6",
+                  "The Fox",
+                  "Random level 20 gem",
+                  "A"
+                ],
+                [
+                  "3",
+                  "Gemcutter's Promise",
+                  "Random gem with 20% quality",
+                  "A"
+                ],
+                [
+                  "1",
+                  "Gemcutter's Incubator",
+                  "Random gem with 1–20% quality",
                   "A"
                 ],
                 [
@@ -43245,19 +44112,238 @@
   "Kinetic Fusillade": {
     "description": "Wave your wand to create a hovering kinetic projectile. After a short duration, the projectile is fired at an enemy, dealing area damage on impact and chaining to further targets. Using this attack again will reset the duration for all hovering projectiles. Multiple projectiles fired in sequence will attempt to target different enemies. Cannot be directly used by traps or mines.",
     "questRewards": null,
-    "vendorRewards": null,
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "The Siren's Cadence",
+          "act": "Act 1",
+          "npc": "Nessa",
+          "availability": [
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": null
   },
   "Kinetic Instability Support": {
     "description": "Supports Wand Attacks, granting them a chance to trigger Kinetic Flux on kill. Cannot support triggered skills or skills used by things other than you. Cannot modify the skills of minions.",
-    "questRewards": null,
-    "vendorRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sharp and Cruel",
+          "act": "Act 2",
+          "npc": null,
+          "availability": [
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sharp and Cruel",
+          "act": "Act 2",
+          "npc": "Yeena",
+          "availability": [
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": null
   },
   "Kinetic Rain": {
     "description": "Swing your wand to cause a number of projectiles to rain down within a large area in front of you, directly targeting the locations of enemies in the area. The locations where each projectile will land are shown with markers before they fall. Each projectile explodes when hitting the ground, dealing area damage and triggering Kinetic Anomaly. Cannot be used by Totems, Traps, or Mines.",
-    "questRewards": null,
-    "vendorRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": {
       "summary": "Kinetic Rain can drop anywhere.",
       "sections": [
@@ -44151,154 +45237,6 @@
             {
               "type": "paragraph",
               "text": "Less Duration Support can be created from the following recipes:"
-            },
-            {
-              "type": "table",
-              "columns": [
-                "Amount",
-                "Part",
-                "Description",
-                "Meta"
-              ],
-              "rows": [
-                [
-                  "9",
-                  "Gift of the Gemling Queen",
-                  "Random level 20 support gem",
-                  "A"
-                ],
-                [
-                  "7",
-                  "Dialla's Subjugation",
-                  "Random corrupted support gem with 23% quality",
-                  "A"
-                ],
-                [
-                  "6",
-                  "The Fox",
-                  "Random level 20 gem",
-                  "A"
-                ],
-                [
-                  "3",
-                  "Gemcutter's Promise",
-                  "Random gem with 20% quality",
-                  "A"
-                ],
-                [
-                  "1",
-                  "Gemcutter's Incubator",
-                  "Random gem with 1–20% quality",
-                  "A"
-                ],
-                [
-                  "1",
-                  "The Void",
-                  "Random divination card set exchange",
-                  "A"
-                ]
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  },
-  "Lesser Multiple Projectiles Support": {
-    "description": "Supports projectile skills.",
-    "questRewards": {
-      "description": "This item is given as a quest reward for the following quests:",
-      "classes": [
-        "Witch",
-        "Shadow",
-        "Ranger",
-        "Duelist",
-        "Marauder",
-        "Templar",
-        "Scion"
-      ],
-      "rows": [
-        {
-          "quest": "The Caged Brute",
-          "act": "Act 1",
-          "npc": null,
-          "availability": [
-            "no",
-            "yes",
-            "yes",
-            "yes",
-            "no",
-            "no",
-            "yes"
-          ]
-        }
-      ]
-    },
-    "vendorRewards": {
-      "description": "This item can be bought at the listed NPC vendors, after completing the following quests:",
-      "classes": [
-        "Witch",
-        "Shadow",
-        "Ranger",
-        "Duelist",
-        "Marauder",
-        "Templar",
-        "Scion"
-      ],
-      "rows": [
-        {
-          "quest": "The Caged Brute",
-          "act": "Act 1",
-          "npc": "Nessa",
-          "availability": [
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "no",
-            "no",
-            "yes"
-          ]
-        },
-        {
-          "quest": "A Fixture of Fate",
-          "act": "Act 3",
-          "npc": "Siosa",
-          "availability": [
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "quest": "Fallen from Grace",
-          "act": "Act 6",
-          "npc": "Lilly Roth",
-          "availability": [
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes"
-          ]
-        }
-      ]
-    },
-    "itemAcquisition": {
-      "summary": "Lesser Multiple Projectiles Support can drop anywhere.",
-      "sections": [
-        {
-          "title": "Recipes",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "Lesser Multiple Projectiles Support can be created from the following recipes:"
             },
             {
               "type": "table",
@@ -46456,8 +47394,90 @@
   },
   "Living Lightning Support": {
     "description": "Supports Skills which cause Damaging Hits, causing them to trigger Summon Living Lightning when dealing lightning damage. Cannot support skills used by totems, traps, or mines. Cannot modify the skills of Minions.",
-    "questRewards": null,
-    "vendorRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sharp and Cruel",
+          "act": "Act 2",
+          "npc": null,
+          "availability": [
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sharp and Cruel",
+          "act": "Act 2",
+          "npc": "Yeena",
+          "availability": [
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": {
       "summary": "Living Lightning Support can drop anywhere.",
       "sections": [
@@ -47069,6 +48089,94 @@
         }
       ]
     }
+  },
+  "Mana-Infused Staff": {
+    "description": "Reserve mana to lower skill costs and improve block chance while wielding a staff. Blocking releases a damaging wave.",
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Intruders in Black",
+          "act": "Act 2",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Intruders in Black",
+          "act": "Act 2",
+          "npc": "Yeena",
+          "availability": [
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
   },
   "Manabond": {
     "description": "Deals lightning damage based upon your missing mana in a circular area around the targeted location, as well as in four rectangular extensions whose lengths depend upon your remaining mana.",
@@ -49578,6 +50686,154 @@
             {
               "type": "paragraph",
               "text": "More Duration Support can be created from the following recipes:"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Amount",
+                "Part",
+                "Description",
+                "Meta"
+              ],
+              "rows": [
+                [
+                  "9",
+                  "Gift of the Gemling Queen",
+                  "Random level 20 support gem",
+                  "A"
+                ],
+                [
+                  "7",
+                  "Dialla's Subjugation",
+                  "Random corrupted support gem with 23% quality",
+                  "A"
+                ],
+                [
+                  "6",
+                  "The Fox",
+                  "Random level 20 gem",
+                  "A"
+                ],
+                [
+                  "3",
+                  "Gemcutter's Promise",
+                  "Random gem with 20% quality",
+                  "A"
+                ],
+                [
+                  "1",
+                  "Gemcutter's Incubator",
+                  "Random gem with 1–20% quality",
+                  "A"
+                ],
+                [
+                  "1",
+                  "The Void",
+                  "Random divination card set exchange",
+                  "A"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Multiple Projectiles Support": {
+    "description": "Supports projectile skills.",
+    "questRewards": {
+      "description": "This item is given as a quest reward for the following quests:",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "The Caged Brute",
+          "act": "Act 1",
+          "npc": null,
+          "availability": [
+            "no",
+            "yes",
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "This item can be bought at the listed NPC vendors, after completing the following quests:",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "The Caged Brute",
+          "act": "Act 1",
+          "npc": "Nessa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": {
+      "summary": "Multiple Projectiles Support can drop anywhere.",
+      "sections": [
+        {
+          "title": "Recipes",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Multiple Projectiles Support can be created from the following recipes:"
             },
             {
               "type": "table",
@@ -59575,6 +60831,94 @@
       ]
     }
   },
+  "Shield of Light": {
+    "description": "After blocking, sweep your shield and send out waves of light from you and nearby allies.",
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Intruders in Black",
+          "act": "Act 2",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Intruders in Black",
+          "act": "Act 2",
+          "npc": "Yeena",
+          "availability": [
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    "itemAcquisition": null
+  },
   "Shock Nova": {
     "description": "Casts a ring of Lightning around you, followed by a larger Lightning nova. Each effect hits enemies caught in their area with Lightning Damage.",
     "questRewards": {
@@ -61415,8 +62759,90 @@
   },
   "Somatic Shell": {
     "description": "Fire a damaging projectile from your wand which aims itself towards an enemy and applies a shell to the first enemy struck. Damage from hits against that target is taken from the shell first. If fully depleted, the shell will explode, dealing area damage and firing a projectile at another target to apply a new shell to it. If multiple projectiles are fired by an exploding shell, only the first one to hit a target can apply a shell.",
-    "questRewards": null,
-    "vendorRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "no",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": null
   },
   "Soul Link": {
@@ -68431,142 +69857,6 @@
       "sections": []
     }
   },
-  "Sweep": {
-    "description": "Swings a two handed melee weapon in a circle, knocking back monsters around the character.",
-    "questRewards": {
-      "description": "This item is given as a quest reward for the following quests:",
-      "classes": [
-        "Witch",
-        "Shadow",
-        "Ranger",
-        "Duelist",
-        "Marauder",
-        "Templar",
-        "Scion"
-      ],
-      "rows": [
-        {
-          "quest": "The Siren's Cadence",
-          "act": "Act 1",
-          "npc": null,
-          "availability": [
-            "no",
-            "no",
-            "no",
-            "yes",
-            "yes",
-            "no",
-            "no"
-          ]
-        }
-      ]
-    },
-    "vendorRewards": {
-      "description": "This item can be bought at the listed NPC vendors, after completing the following quests:",
-      "classes": [
-        "Witch",
-        "Shadow",
-        "Ranger",
-        "Duelist",
-        "Marauder",
-        "Templar",
-        "Scion"
-      ],
-      "rows": [
-        {
-          "quest": "The Siren's Cadence",
-          "act": "Act 1",
-          "npc": "Nessa",
-          "availability": [
-            "no",
-            "no",
-            "no",
-            "yes",
-            "yes",
-            "yes",
-            "no"
-          ]
-        },
-        {
-          "quest": "A Fixture of Fate",
-          "act": "Act 3",
-          "npc": "Siosa",
-          "availability": [
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "quest": "Fallen from Grace",
-          "act": "Act 6",
-          "npc": "Lilly Roth",
-          "availability": [
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes",
-            "yes"
-          ]
-        }
-      ]
-    },
-    "itemAcquisition": {
-      "summary": "Sweep can drop anywhere.",
-      "sections": [
-        {
-          "title": "Recipes",
-          "blocks": [
-            {
-              "type": "paragraph",
-              "text": "Sweep can be created from the following recipes:"
-            },
-            {
-              "type": "table",
-              "columns": [
-                "Amount",
-                "Part",
-                "Description",
-                "Meta"
-              ],
-              "rows": [
-                [
-                  "6",
-                  "The Fox",
-                  "Random level 20 gem",
-                  "A"
-                ],
-                [
-                  "3",
-                  "Gemcutter's Promise",
-                  "Random gem with 20% quality",
-                  "A"
-                ],
-                [
-                  "1",
-                  "Gemcutter's Incubator",
-                  "Random gem with 1–20% quality",
-                  "A"
-                ],
-                [
-                  "1",
-                  "The Void",
-                  "Random divination card set exchange",
-                  "A"
-                ]
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  },
   "Swift Affliction Support": {
     "description": "Supports any skill that has a duration, or can hit enemies to inflict ailments on them.",
     "questRewards": {
@@ -69754,8 +71044,90 @@
   },
   "Thunderstorm": {
     "description": "Fires an arrow into the air to land at a targeted location. On impact, deals area damage and creates a thunderstorm which blinds enemies within it. Entering the thunderstorm will cause it to gain stages, and leaving it will cause it to dissipate. Leaving the storm while it is at maximum stages will cause it to explode, dealing damage and triggering Thunderburst. You must use this skill yourself, it cannot be used by Totems, Traps, Mines, or other objects that use skills for you.",
-    "questRewards": null,
-    "vendorRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Sever the Right Hand",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "no",
+            "yes",
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": {
       "summary": "Thunderstorm can drop anywhere.",
       "sections": [
@@ -72046,8 +73418,8 @@
             {
               "type": "list",
               "items": [
-                "Redeem Volatile Power[confirmation needed because of may have changed since Breach League]",
-                "Beastcrafting recipe for 23% quality gem[confirmation needed because of made changes since Bestiary League]"
+                "Redeem Volatile Power (unconfirmed)",
+                "Beastcrafting recipe for 23% quality gem (unconfirmed)"
               ]
             }
           ]
@@ -76495,8 +77867,90 @@
   },
   "Wall of Force": {
     "description": "Creates a wall of force which allies and enemies can pass through, but allied projectiles which can collide with enemies will also collide with this wall, and can chain from it to other targets. Projectiles can only collide with a single Wall of Force, and no more than once.",
-    "questRewards": null,
-    "vendorRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Intruders in Black",
+          "act": "Act 2",
+          "npc": null,
+          "availability": [
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "Intruders in Black",
+          "act": "Act 2",
+          "npc": "Yeena",
+          "availability": [
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": {
       "summary": "Wall of Force can drop anywhere.",
       "sections": [
@@ -77480,8 +78934,90 @@
   },
   "Windburst Support": {
     "description": "Supports Attack Skills, causing them to trigger Windburst on hit after you've travelled a certain distance. Cannot support triggered skills or skills used by things other than you. Cannot modify the skills of minions.",
-    "questRewards": null,
-    "vendorRewards": null,
+    "questRewards": {
+      "description": "Choose one gem as a quest reward.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": null,
+          "availability": [
+            "no",
+            "no",
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "no"
+          ]
+        }
+      ]
+    },
+    "vendorRewards": {
+      "description": "You can buy this gem after completing the listed quests.",
+      "classes": [
+        "Witch",
+        "Shadow",
+        "Ranger",
+        "Duelist",
+        "Marauder",
+        "Templar",
+        "Scion"
+      ],
+      "rows": [
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Clarissa",
+          "availability": [
+            "no",
+            "yes",
+            "yes",
+            "yes",
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "quest": "A Fixture of Fate",
+          "act": "Act 3",
+          "npc": "Siosa",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "quest": "Fallen from Grace",
+          "act": "Act 6",
+          "npc": "Lilly Roth",
+          "availability": [
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
     "itemAcquisition": null
   },
   "Winter Orb": {

@@ -4,11 +4,20 @@
  * Parses decoded PoB XML to extract build information
  */
 
+import { importGemName } from './importNames.js';
 import { DOMParser } from '@xmldom/xmldom';
 import { ParsedPobBuild, TreeSpec, GemSocketGroup, GemInfo, SkillSet, ItemSet, Item } from './types';
 import { parseTreeUrl } from './treeParser';
+import type { NodeLookup } from './treeSvg';
 import { decodePobCode } from './decoder.js';
-import { nodeLookup326, nodeLookup327, nodeLookup328, nodeLookupPoe2, nodeLookupPoe2Legacy, nodeLookupPoe2v44, detectPoe2TreeVersion } from './treeLoader';  // Import all lookups
+import {
+  getNodeLookup,
+  getSkillTree,
+  LATEST_POE2_TREE,
+  resolvePoe1TreeVersion,
+  resolvePoe2TreeKey,
+  type TreeVersionKey,
+} from './treeLoader';
 
 /**
  * Sanitize string to prevent XSS attacks
@@ -33,6 +42,126 @@ function sanitizeString(str: string | null | undefined, maxLength: number = 1000
   return sanitized.trim();
 }
 
+function parseId(value: string | null): number | undefined {
+  const id = value?.trim();
+  return id && /^\d+$/.test(id) && Number.isSafeInteger(Number(id)) ? Number(id) : undefined;
+}
+
+function parseNodeList(value: string | null): number[] {
+  return (value || '').split(',').map(parseId).filter((id): id is number => id !== undefined);
+}
+
+// Both bundled early access graphs omit the class start IDs from their metadata.
+const LEGACY_POE2_STARTS = new Set([44683, 47175, 50459, 50986, 54447, 61525]);
+
+// Before 0.4, classId was the class's position in the patch's class list.
+// These are the corresponding stable integer IDs from PoB's PassiveSpec.
+const LEGACY_CLASS_IDS: Record<string, number[]> = {
+  '0_1': [2, 6, 9, 1, 7, 10],
+  '0_2': [2, 8, 6, 9, 1, 7, 10],
+  '0_3': [2, 8, 6, 9, 1, 7, 10],
+};
+
+function readPoe2Overrides(xml: Element, spec: TreeSpec, lookup: NodeLookup | undefined): void {
+  const allocated = new Set(spec.allocatedNodes);
+  for (const set of [1, 2, 3]) {
+    const element = xml.getElementsByTagName(`WeaponSet${set}`)[0];
+    if (!element) continue;
+    for (const id of parseNodeList(element.getAttribute('nodes'))) {
+      if (allocated.has(id)) (spec.weaponSets ??= {})[id] = set;
+    }
+  }
+
+  const overrides = xml.getElementsByTagName('Overrides')[0];
+  if (overrides) {
+    const setAttribute = (id: number, name: string) => {
+      if (allocated.has(id) && (!lookup || lookup[id]?.text === 'Attribute')) {
+        (spec.attributeOverrides ??= {})[id] = name;
+      }
+    };
+    for (const entry of Array.from(overrides.getElementsByTagName('AttributeOverride'))) {
+      const attributes = { strNodes: 'Strength', dexNodes: 'Dexterity', intNodes: 'Intelligence' };
+      for (const [key, name] of Object.entries(attributes)) {
+        for (const id of parseNodeList(entry.getAttribute(key))) setAttribute(id, name);
+      }
+      for (const other of Array.from(entry.getElementsByTagName('other'))) {
+        const id = parseId(other.getAttribute('id'));
+        const name = sanitizeString(other.getAttribute('dn'), 100);
+        if (id !== undefined && name) setAttribute(id, name);
+      }
+    }
+    for (const entry of Array.from(overrides.getElementsByTagName('VariantOverride'))) {
+      const id = parseId(entry.getAttribute('nodeId'));
+      const effect = parseId(entry.getAttribute('effectId'));
+      if (id !== undefined && effect !== undefined && allocated.has(id) && lookup?.[id]?.variants?.[effect]) {
+        (spec.variantOverrides ??= {})[id] = effect;
+      }
+    }
+  }
+
+  // Older links only record the chosen branch's children. Match PoB's
+  // RestoreVariantsFromAllocations and leave conflicting choices unresolved.
+  const inferred = new Map<number, number | null>();
+  for (const id of allocated) {
+    const requirement = lookup?.[id]?.variantRequirement;
+    if (requirement?.effectId === undefined) continue;
+    const { nodeId, effectId } = requirement;
+    if (!allocated.has(nodeId) || spec.variantOverrides?.[nodeId] !== undefined) continue;
+    const previous = inferred.get(nodeId);
+    inferred.set(nodeId, previous === undefined || previous === effectId ? effectId : null);
+  }
+  for (const [id, effect] of inferred) {
+    if (effect !== null) (spec.variantOverrides ??= {})[id] = effect;
+  }
+}
+
+function readPoe2Spec(xml: Element, spec: TreeSpec, key: TreeVersionKey, buildClass: string, buildAscendancy: string) {
+  // Only the 1.0 graph supplies stable class IDs and selectable variants.
+  const tree = key === LATEST_POE2_TREE ? getSkillTree(key) : undefined;
+  const internalClass = parseId(xml.getAttribute('classInternalId'));
+  const patch = xml.getAttribute('treeVersion')?.replace('.', '_') || '';
+  const classId = xml.hasAttribute('classId') && spec.classId !== undefined
+    ? LEGACY_CLASS_IDS[patch]?.[spec.classId] ?? spec.classId
+    : spec.classId;
+  const internalAscendancy = xml.hasAttribute('ascendancyInternalId')
+    ? sanitizeString(xml.getAttribute('ascendancyInternalId'), 100)
+    : undefined;
+  const character = tree?.classes.find(c => c.integerId === internalClass)
+    ?? tree?.classes.find(c => c.integerId === classId)
+    ?? tree?.classes.find(c => internalAscendancy && c.ascendancyIds?.includes(internalAscendancy))
+    ?? tree?.classes.find(c => c.name === buildClass);
+  spec.classId = character?.integerId ?? internalClass ?? classId;
+  if (internalAscendancy !== undefined) {
+    spec.ascendancyInternalId = internalAscendancy;
+    const index = character?.ascendancyIds?.indexOf(internalAscendancy) ?? -1;
+    if (!internalAscendancy) spec.ascendClassId = 0;
+    else if (index !== -1) spec.ascendClassId = index + 1;
+  } else if (character && !xml.hasAttribute('ascendClassId') && !spec.parsedUrl) {
+    spec.ascendClassId = character.ascendancies.indexOf(buildAscendancy) + 1;
+  }
+
+  // XML can include free starts and more than the URL's 255-node limit.
+  // Preserve starts for connectivity but never count them as spent points.
+  const starts = tree ? new Set(tree.classes.map(c => Number(c.startNodeId))) : LEGACY_POE2_STARTS;
+  const hasStart = spec.allocatedNodes.some(id => starts.has(id));
+  const lookup = tree || spec.parsedUrl || hasStart ? getNodeLookup(key) : undefined;
+  const isPaid = (id: number) => !starts.has(id) && lookup?.[id]?.k !== 'Ascendancy_Start';
+  const xmlNodes = [...new Set(spec.allocatedNodes.filter(id => !lookup || lookup[id]))];
+  const paid = xmlNodes.filter(isPaid);
+  const urlIds = new Set(spec.parsedUrl?.nodes.filter(id => lookup?.[id] && isPaid(Number(id))));
+  const urlNodes = [...urlIds];
+  spec.allocatedNodes = paid.length ? xmlNodes : urlNodes.map(Number);
+  spec.nodeCount = paid.length || urlNodes.length;
+  if (spec.parsedUrl) {
+    // Keep URL ordering when the URL and XML agree. Otherwise the XML
+    // allocation is authoritative, as it is in PoB's PassiveSpec:Load.
+    const matchesXml = paid.length === urlIds.size && paid.every(id => urlIds.has(String(id)));
+    spec.parsedUrl.nodes = paid.length && !matchesXml ? paid.map(String) : urlNodes;
+  }
+  if (spec.nodeCount) readPoe2Overrides(xml, spec, lookup);
+  return character;
+}
+
 export async function parsePobCode(code: string, gameVersion: 'poe1' | 'poe2' = 'poe1'): Promise<ParsedPobBuild | null> {
   try {
     // Decode Base64 + Zlib (now handles pobb.in URLs)
@@ -53,127 +182,72 @@ export async function parsePobCode(code: string, gameVersion: 'poe1' | 'poe2' = 
     }
 
     // Sanitize all user-controlled strings to prevent XSS
-    const className = sanitizeString(build.getAttribute('className'), 100);
-    const ascendancyName = sanitizeString(build.getAttribute('ascendClassName'), 100);
+    let className = sanitizeString(build.getAttribute('className'), 100);
+    let ascendancyName = sanitizeString(build.getAttribute('ascendClassName'), 100);
     const level = parseInt(build.getAttribute('level') || '1', 10);
     const mainSocketGroup = parseInt(build.getAttribute('mainSocketGroup') || '1', 10);
 
-    // Extract character name from PathOfBuilding tag
-    const pobRoot = doc.getElementsByTagName('PathOfBuilding')[0];
-    const characterName = sanitizeString(pobRoot?.getAttribute('characterName'), 100);
+    const pobRoot = doc.documentElement;
+    const isPoe2 = gameVersion === 'poe2' || pobRoot.tagName === 'PathOfBuilding2';
+    const characterName = sanitizeString(pobRoot.getAttribute('characterName'), 100);
 
-    // Extract tree version first to determine which node lookup to use
-    const specElements = doc.getElementsByTagName('Spec');
-    let treeVersion = '3_26'; // Default to 3.26
-    
-    // Try to get tree version from first spec that has it
-    for (let i = 0; i < specElements.length; i++) {
-      const spec = specElements[i];
-      const specTreeVersion = spec.getAttribute('treeVersion');
-      if (specTreeVersion) {
-        treeVersion = specTreeVersion;
-        break;
-      }
-    }
-    
-    // Select the correct node lookup based on game version and tree version
-    let lookup: any;
-    let poe2TreeVersion: 'legacy' | 'v4.4' | undefined;
-    
-    if (gameVersion === 'poe2') {
-      // For PoE2, we'll detect version after extracting nodes
-      // Start with the latest as default
-      lookup = nodeLookupPoe2v44;
-    } else {
-      // For PoE1, use tree version to select lookup
-      if (treeVersion === '3_28') {
-        lookup = nodeLookup328;
-        console.log('[PoB Parser] Using 3.28 tree lookup');
-      } else if (treeVersion === '3_27') {
-        lookup = nodeLookup327;
-        console.log('[PoB Parser] Using 3.27 tree lookup');
-      } else {
-        lookup = nodeLookup326;
-        console.log('[PoB Parser] Using 3.26 tree lookup');
-      }
-    }
-
-    // Extract ALL passive tree specs (Early Game, Act 5, End Game, etc.)
+    const specElements = Array.from(doc.getElementsByTagName('Spec'));
     const treeSpecs: TreeSpec[] = [];
-    let pobUrlVersion: number | undefined;
-    
-    for (let i = 0; i < specElements.length; i++) {
-      const spec = specElements[i];
+    let treeVersion: TreeVersionKey = isPoe2 ? LATEST_POE2_TREE : resolvePoe1TreeVersion(
+      specElements.find(s => s.getAttribute('treeVersion'))?.getAttribute('treeVersion') || undefined
+    );
+
+    for (const [i, spec] of specElements.entries()) {
       const title = sanitizeString(spec.getAttribute('title') || `Tree ${i + 1}`, 200);
       const nodes = spec.getAttribute('nodes') || '';
-      const allocatedNodes = nodes
-        .split(',')
-        .map(n => parseInt(n, 10))
-        .filter(n => !isNaN(n));
-      
-      // Get URL if present
-      const urlElement = spec.getElementsByTagName('URL')[0];
-      const url = urlElement?.textContent?.trim();
-      
-      // Parse tree URL to extract version, class, nodes
+      const allocatedNodes = parseNodeList(nodes);
+      const url = spec.getElementsByTagName('URL')[0]?.textContent?.trim();
       let parsedUrl;
       if (url) {
         try {
           parsedUrl = parseTreeUrl(url);
-          // Capture PoB URL version from first spec
-          if (pobUrlVersion === undefined) {
-            pobUrlVersion = parsedUrl.version;
-          }
-          // Filter nodes to only include ones that exist in the tree
-          parsedUrl.nodes = parsedUrl.nodes.filter(nodeId => lookup[nodeId] !== undefined);
-          console.log(`[PoB Parser] Parsed tree "${title}": ${parsedUrl.nodes.length} valid nodes (filtered from tree)`);
         } catch (error) {
           console.error(`[PoB Parser] Failed to parse tree URL for "${title}":`, error);
         }
       }
-      
-      // For PoE2, detect tree version from the first spec with nodes
-      if (gameVersion === 'poe2' && !poe2TreeVersion && allocatedNodes.length > 0) {
-        const detected = detectPoe2TreeVersion(allocatedNodes, 'pob', pobUrlVersion);
-        poe2TreeVersion = detected.version;
-        lookup = detected.nodeLookup;
-        console.log(`[PoB Parser] Detected PoE2 tree version: ${poe2TreeVersion}`);
-      }
-      
-      // Skip header-only specs
-      // If a URL exists, require parsedUrl.nodes > 0 (after lookup filtering).
-      // Only fall back to allocatedNodes when no URL is present.
-      const hasAnyNodes = url
-        ? (Array.isArray((parsedUrl as any)?.nodes) && (parsedUrl as any).nodes.length > 0)
-        : (allocatedNodes.length > 0);
-      if (!hasAnyNodes) {
-        console.log(`[PoB Parser] Skipping header-only tree spec: "${title}"`);
+      if (!allocatedNodes.length && !parsedUrl?.nodes.length) continue;
+
+      const patch = spec.getAttribute('treeVersion') || undefined;
+      const key: TreeVersionKey = isPoe2 ? resolvePoe2TreeKey(patch, 'pob', parsedUrl?.version)
+        : resolvePoe1TreeVersion(patch || treeVersion);
+      const current: TreeSpec = {
+        title, nodes, url, allocatedNodes, parsedUrl,
+        classId: parseId(spec.getAttribute('classId')) ?? parsedUrl?.classId ?? 0,
+        ascendClassId: parseId(spec.getAttribute('ascendClassId')) ?? parsedUrl?.ascendancyId ?? 0,
+      };
+      if (isPoe2) {
+        const character = readPoe2Spec(spec, current, key, className, ascendancyName);
+        if (character && current.nodeCount && !treeSpecs.length) {
+          className ||= character.name;
+          ascendancyName ||= character.ascendancies[(current.ascendClassId ?? 0) - 1] || '';
+        }
       } else {
-        // Count allocated nodes (use parsedUrl nodes if available, otherwise allocatedNodes)
-        const nodeCount = url && parsedUrl?.nodes
-          ? parsedUrl.nodes.length
-          : allocatedNodes.length;
-        
-        treeSpecs.push({
-          title,
-          nodes,
-          url,
-          allocatedNodes,
-          nodeCount, // Store node count for smart naming and fallback detection
-          classId: parseInt(spec.getAttribute('classId') || '0', 10),
-          ascendClassId: parseInt(spec.getAttribute('ascendClassId') || '0', 10),
-          parsedUrl
-        });
+        if (parsedUrl) {
+          const lookup = getNodeLookup(key);
+          parsedUrl.nodes = parsedUrl.nodes.filter(id => lookup[id] !== undefined);
+        }
+        current.nodeCount = url ? parsedUrl?.nodes.length : allocatedNodes.length;
       }
+      if (!current.nodeCount) continue;
+
+      // The first playable spec sets the default. Mixed builds store only exceptions.
+      if (!treeSpecs.length) treeVersion = key;
+      if (key !== treeVersion) current.treeVersion = key;
+      treeSpecs.push(current);
     }
 
     if (treeSpecs.length === 0) {
-      console.error('[PoB Parser] No <Spec> elements found');
+      console.error('[PoB Parser] No playable tree specs found');
       return null;
     }
 
     // Extract gem skill sets (per-act presets)
-    const skillSets = extractSkillSets(doc);
+    const skillSets = extractSkillSets(doc, isPoe2);
 
     // Collect ALL gems from ALL skill sets (not just the first), fallback to legacy <Skills>
     let gems: GemSocketGroup[] = [];
@@ -182,7 +256,7 @@ export async function parsePobCode(code: string, gameVersion: 'poe1' | 'poe2' = 
       gems = skillSets.flatMap(skillSet => skillSet.socketGroups);
     } else {
       // Fallback to legacy <Skills> element if no skillSets found
-      gems = extractSocketGroups(doc.getElementsByTagName('Skills')[0] || null);
+      gems = extractSocketGroups(doc.getElementsByTagName('Skills')[0] || null, undefined, isPoe2);
     }
 
     // Extract notes from <Notes> element
@@ -221,7 +295,7 @@ export async function parsePobCode(code: string, gameVersion: 'poe1' | 'poe2' = 
   }
 }
 
-function extractSkillSets(doc: Document): SkillSet[] {
+function extractSkillSets(doc: Document, isPoe2: boolean = false): SkillSet[] {
   const result: SkillSet[] = [];
   const skillSetElements = Array.from(doc.getElementsByTagName('SkillSet'));
 
@@ -231,7 +305,7 @@ function extractSkillSets(doc: Document): SkillSet[] {
       skillSetElement.getAttribute('name') ||
       `Skill Set ${index + 1}`;
 
-    const socketGroups = extractSocketGroups(skillSetElement, title); // Pass title to extractSocketGroups
+    const socketGroups = extractSocketGroups(skillSetElement, title, isPoe2); // Pass title to extractSocketGroups
     if (socketGroups.length > 0) {
       result.push({ title, socketGroups });
     }
@@ -246,7 +320,7 @@ function extractSkillSets(doc: Document): SkillSet[] {
  * @param skillSetTitle Optional title of the skillSet this belongs to (e.g. "Act 1", "Early maps")
  * @returns Array of GemSocketGroup objects
  */
-function extractSocketGroups(container: Element | null, skillSetTitle?: string): GemSocketGroup[] {
+function extractSocketGroups(container: Element | null, skillSetTitle?: string, isPoe2: boolean = false): GemSocketGroup[] {
   const socketGroups: GemSocketGroup[] = [];
   if (!container) {
     return socketGroups;
@@ -272,17 +346,19 @@ function extractSocketGroups(container: Element | null, skillSetTitle?: string):
         return;
       }
 
-      const nameSpec = sanitizeString(
-        gemElement.getAttribute('nameSpec') ||
-        gemElement.getAttribute('gemId') ||
-        '',
-        200
-      );
+      const rawNameSpec = sanitizeString(gemElement.getAttribute('nameSpec') || '', 200);
+      const rawGemId = sanitizeString(gemElement.getAttribute('gemId') || '', 200);
+      const resolvedGem = importGemName(rawNameSpec || rawGemId, isPoe2);
+      const nameSpec = resolvedGem?.name || rawNameSpec || rawGemId;
       const level = parseInt(gemElement.getAttribute('level') || '1', 10);
       const quality = parseInt(gemElement.getAttribute('quality') || '0', 10);
       const gemEnabled = gemElement.getAttribute('enabled') !== 'false';
       const skillId = sanitizeString(gemElement.getAttribute('skillId') || '', 200) || undefined;
-      const supportGem = gemElement.getAttribute('supportGem') === 'true';
+      const supportGem =
+        gemElement.getAttribute('supportGem') === 'true' ||
+        resolvedGem?.isSupport === true ||
+        (!isPoe2 && !!rawGemId && importGemName(rawGemId, false)?.isSupport === true) ||
+        /^Metadata\/Items\/Gems\/SupportGem/i.test(rawGemId);
 
       if (!nameSpec) {
         return;
@@ -304,7 +380,7 @@ function extractSocketGroups(container: Element | null, skillSetTitle?: string):
     }
 
     // Create label based on main gem (first non-support gem, or first gem)
-    const mainGem = gems.find(g => !g.nameSpec.startsWith('Support:')) || gems[0];
+    const mainGem = gems.find(g => !g.supportGem && !g.nameSpec.startsWith('Support:') && !/\s+Support$/i.test(g.nameSpec)) || gems[0];
     const label = mainGem.nameSpec.replace(/^Support:\s*/, '');
 
     socketGroups.push({
@@ -529,6 +605,7 @@ function parseItemText(id: number, rawText: string): Item {
       lower.startsWith('redeemer item') || lower.startsWith('warlord item') ||
       lower.startsWith('searing exarch item') || lower.startsWith('eater of worlds item') ||
       lower === 'corrupted' || lower === 'mirrored' || lower === 'unidentified' ||
+      lower === 'fractured item' || lower === 'synthesised item' || lower === 'split' ||
       // Crafting/affix metadata
       lower.startsWith('crafted:') || lower.startsWith('prefix:') || lower.startsWith('suffix:') ||
       // Requirements block
@@ -537,6 +614,7 @@ function parseItemText(id: number, rawText: string): Item {
       lower.startsWith('rune:') ||
       // Variant/catalyst metadata lines (NOT the inline {variant:} tokens already stripped above)
       lower.startsWith('variant:') || lower.startsWith('selected variant:') ||
+      lower.startsWith('has alt variant') || lower.startsWith('selected alt variant') ||
       lower.startsWith('catalyst:') || lower.startsWith('catalystquality:') ||
       // Base percentile/stat scaffolding often emitted by PoB exports
       lower.startsWith('armourbasepercentile:') || lower.startsWith('evasionbasepercentile:') ||
@@ -558,20 +636,20 @@ function parseItemText(id: number, rawText: string): Item {
   const implicitMods: string[] = [];
   const craftedMods: string[] = [];
 
-  let section: 'header' | 'implicit' | 'explicit' | 'crafted' = 'header';
+  let section: 'header' | 'implicit' | 'explicit' = 'header';
   let implicitRemaining: number | undefined;
   let nameLineCount = 0;
-  let selectedVariant: number | undefined;
+  const selectedVariants = new Set<number>();
 
-  // Helper: check if a line with {variant:x[,y]} includes the selected variant
+  // Helper: check if a line with {variant:x[,y]} includes any selected variant
   const matchesSelectedVariant = (line: string) => {
-    if (!selectedVariant) return true; // If none selected, keep the line
+    if (selectedVariants.size === 0) return true; // If none selected, keep the line
     const variantMatches = line.match(/\{variant:([^}]+)\}/g);
     if (!variantMatches) return true; // No variant gating on this line
-    // If any variant group includes the selected one, keep
+    // If any variant group includes a selected one, keep
     for (const m of variantMatches) {
       const list = m.replace(/\{variant:|\}/g, '').split(',').map(v => parseInt(v.trim(), 10)).filter(n => !isNaN(n));
-      if (list.includes(selectedVariant)) return true;
+      if (list.some(v => selectedVariants.has(v))) return true;
     }
     return false;
   };
@@ -579,10 +657,10 @@ function parseItemText(id: number, rawText: string): Item {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     
-    // Capture selected variant number early (don't keep the line)
-    if (/^Selected Variant:/i.test(line)) {
-      const m = line.match(/Selected Variant:\s*(\d+)/i);
-      if (m) selectedVariant = parseInt(m[1], 10);
+    // Capture selected variant number(s) early (don't keep the line)
+    if (/^Selected (?:Alt )?Variant(?:\s+\w+)?:/i.test(line)) {
+      const m = line.match(/:\s*(\d+)/);
+      if (m) selectedVariants.add(parseInt(m[1], 10));
       continue;
     }
 
@@ -632,11 +710,6 @@ function parseItemText(id: number, rawText: string): Item {
       }
       continue;
     }
-    if (line.startsWith('{crafted}')) {
-      section = 'crafted';
-      continue;
-    }
-    
     // Separator line (dashes) indicates transition from implicits to explicits
     if (line.match(/^-+$/)) {
       if (section === 'implicit') {
@@ -645,13 +718,14 @@ function parseItemText(id: number, rawText: string): Item {
       continue;
     }
     
-    // Name lines (first 1-2 lines after rarity, before any separator)
-    if (section === 'header' && nameLineCount < 2 && !line.includes(':') && !line.includes('+') && !line.includes('%') && !line.match(/^\d/)) {
+    // Name lines (PoB emits 2 lines [name, base] for Rare/Unique/Relic and 1 line for Normal/Magic)
+    const normalizedRarity = rarity?.toUpperCase();
+    const maxNameLines = normalizedRarity === 'NORMAL' || normalizedRarity === 'MAGIC' ? 1 : 2;
+    if (section === 'header' && nameLineCount < maxNameLines && !line.startsWith('{') && !line.includes(':') && !line.includes('+') && !line.includes('%') && !line.match(/^\d/)) {
       if (nameLineCount === 0) {
         name = line;
       } else if (nameLineCount === 1) {
-        baseName = name;
-        name = line;
+        baseName = line;
       }
       nameLineCount++;
       continue;
@@ -663,6 +737,24 @@ function parseItemText(id: number, rawText: string): Item {
     }
     
     // Mod lines - only add if not a metadata line
+    const isCrafted = /\{crafted\}/i.test(line);
+    if (section === 'implicit') {
+      // Count every implicit line against Implicits: N even when variant-filtered
+      if (matchesSelectedVariant(line)) {
+        const cleaned = cleanDecorators(line);
+        if (cleaned) {
+          implicitMods.push(cleaned);
+        }
+      }
+      if (typeof implicitRemaining === 'number') {
+        implicitRemaining = Math.max(0, implicitRemaining - 1);
+        if (implicitRemaining === 0) {
+          section = 'explicit';
+        }
+      }
+      continue;
+    }
+
     // Respect selected variant gating
     if (!matchesSelectedVariant(line)) {
       continue;
@@ -672,18 +764,10 @@ function parseItemText(id: number, rawText: string): Item {
     if (!cleaned) {
       continue;
     }
-    if (section === 'implicit') {
-      implicitMods.push(cleaned);
-      if (typeof implicitRemaining === 'number') {
-        implicitRemaining = Math.max(0, implicitRemaining - 1);
-        if (implicitRemaining === 0) {
-          section = 'explicit';
-        }
-      }
+    if (isCrafted) {
+      craftedMods.push(cleaned);
     } else if (section === 'explicit') {
       mods.push(cleaned);
-    } else if (section === 'crafted') {
-      craftedMods.push(cleaned);
     }
   }
 

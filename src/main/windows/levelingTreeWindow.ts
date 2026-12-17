@@ -5,11 +5,20 @@
  * Shows delta between tree specs (active/added/removed nodes).
  */
 
-import { BrowserWindow, screen, ipcMain } from 'electron';
-import { registerOverlayWindow, unregisterOverlayWindow, bringToFront } from '../ui/windowZManager.js';
+import { BrowserWindow } from 'electron';
+import { fitToWorkArea, rememberWindowBounds } from '../ui/windowBounds.js';
+import { registerOverlayWindow, updateOverlayWindowPinned, bringToFront } from '../ui/windowZManager.js';
 import * as fs from 'fs';
 import * as path from 'path';
 import { app } from 'electron';
+import {
+  getSkillTree,
+  getTreeTemplate,
+  resolvePoe1TreeVersion,
+  resolvePoe2TreeKey,
+  type TreeVersionKey,
+} from '../../shared/pob/treeLoader.js';
+import type { SkillTreeData, ViewBox } from '../../shared/pob/treeSvg.js';
 
 const TREE_WINDOW_BOUNDS_FILE = path.join(app.getPath('userData'), 'tree-window-bounds.json');
 
@@ -46,17 +55,8 @@ function loadTreeWindowBounds(): TreeWindowState | null {
   try {
     if (fs.existsSync(TREE_WINDOW_BOUNDS_FILE)) {
       const data = fs.readFileSync(TREE_WINDOW_BOUNDS_FILE, 'utf-8');
-      const state = JSON.parse(data);
-      
-      // Validate bounds are on screen
-      const displays = screen.getAllDisplays();
-      const isOnScreen = displays.some(display => {
-        const area = display.workArea;
-        return state.x >= area.x && state.x < area.x + area.width &&
-               state.y >= area.y && state.y < area.y + area.height;
-      });
-      
-      return isOnScreen ? state : null;
+      const state: TreeWindowState = JSON.parse(data);
+      if ([state.x, state.y, state.width, state.height].every(Number.isFinite)) return state;
     }
   } catch (err) {
     console.error('[Tree Window] Failed to load bounds:', err);
@@ -591,7 +591,7 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       <div id="zoom-controls">
         <button onclick="zoomIn()" title="Zoom In">+</button>
         <button onclick="zoomOut()" title="Zoom Out">−</button>
-        <button onclick="resetZoom()" style="font-size: 13px;" title="Reset">⊙</button>
+        <button onclick="resetZoom()" style="font-size: 13px;" title="Reset Zoom">⊙</button>
       </div>
 
       <!-- Node Progression Controls (for Mobalytics/Maxroll builds) -->
@@ -605,12 +605,6 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
 
   <script>
     const { ipcRenderer } = require('electron');
-    // Ensure clicking this window brings it to front above other overlays
-    try {
-      document.addEventListener('mousedown', () => {
-        try { ipcRenderer.send('overlay-window-focus', 'tree'); } catch {}
-      }, { capture: true });
-    } catch {}
     
     // Auto-hide controls when mouse leaves window
     let hideControlsTimer = null;
@@ -635,6 +629,8 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
     let currentSpecs = [];
     let currentIndex = 0;
     let currentGameVersion = 'poe1'; // Track game version
+    let buildTreeVersion;
+    let displayedTreeVersion;
     let currentTreeData = null; // Store tree data for connection coloring
     let isPanning = false;
     let lastPanPosition = { x: 0, y: 0 };
@@ -646,9 +642,55 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
     let nodeProgressionCount = null; // Current node count for progression (null = show all)
     let maxAvailableNodes = 0; // Maximum nodes available in current tree
     let simplifiedViewEnabled = ${simplifiedView}; // Show only allocated nodes in single color (saved via IPC)
-    let connectedAllocatedNodes = []; // Connectivity-pruned ordered nodes
     let lastProgressionEvent = 'manual'; // 'step' when using arrows, 'manual' for typed
     let searchQuery = '';
+
+    // The same passive ID can describe different skills in two PoE2 builds.
+    // Resolve labels for the current spec without changing the cached graph.
+    let activeClass, ascendancyId;
+    // Older PoE2 exports include placeholder ascendancy nodes and hidden
+    // implementation stats. Use the same labels for tooltips and search.
+    function treeNodeLabel(name) {
+      if (name === '[Jewel] Socket') return 'Jewel Socket';
+      if (/^Ascendancy[A-Za-z]+[0-9]+(Small|Notable)/.test(name)) {
+        return /Notable/.test(name) ? 'Ascendancy Notable' : 'Ascendancy Passive';
+      }
+      return name || '';
+    }
+    const legacyPassiveStats = new Map([
+      ['melee critical strike chance +% when on full life [20]', '20% increased Melee Critical Hit Chance while on Full Life'],
+      ['additional physical damage reduction % per jade [1]', '1% additional Physical Damage Reduction per stack of Jade'],
+      ['max jade stacks [10]', 'Maximum of 10 stacks of Jade'],
+      ['max demon form stacks [10]', 'Maximum of 10 stacks of Demon Form'],
+      ['number of infernal familiars allowed [1]', 'Maximum of 1 Infernal Hound'],
+      ['base max adaptations [3]', 'Maximum of 3 Adaptations'],
+      ['gain random charge every X ms from total socketed gem attribute requirements [5000]', 'Gain a random Charge every 5 seconds based on socketed Gem Attribute Requirements'],
+      ['gain random charge every X ms from total socketed gem attribute requirements [8000]', 'Gain a random Charge every 8 seconds based on socketed Gem Attribute Requirements'],
+      // Hidden flags and details already described by the skill.
+      ['can see monster categories [1]', ''],
+      ['is focused totem [1]', ''],
+      ['focus decay delay ms [5000]', ''],
+      ['gain unbound ailment stacks [1]', ''],
+      ['life remnants gain per globe [1]', ''],
+      ['base physical damage reduction rating no display [200]', '']
+    ]);
+    function visibleTreeStats(stats) {
+      return (stats || []).map(text => legacyPassiveStats.get(text) ?? text)
+        .filter(text => text && !text.includes('[DNT'));
+    }
+    function displayedNode(id, node) {
+      if (!node) return;
+      const spec = currentSpecs[currentIndex];
+      const required = node.variantRequirement;
+      if (required && required.effectId !== spec.variantOverrides?.[required.nodeId]) return;
+      const attribute = spec.attributeOverrides?.[id];
+      if (attribute && ['Strength', 'Intelligence', 'Dexterity'].includes(attribute)) {
+        return { text: attribute, stats: ['+5 to ' + attribute] };
+      }
+      if (!node.variants) return node;
+      const asc = activeClass?.ascendancies[activeClass.ascendancyIds?.indexOf(ascendancyId)];
+      return node.variants[spec.variantOverrides?.[id]] || node.variants[asc] || node.variants[activeClass?.name] || node;
+    }
 
     function applyNodeSearch() {
       const q = searchQuery.toLowerCase().trim();
@@ -661,9 +703,11 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       }
       const matchIds = [];
       for (const graph of currentTreeData.graphs) {
-        for (const [id, node] of Object.entries(graph.nodes)) {
-          const name = (node.text || '').toLowerCase();
-          const stats = (node.stats || []).join(' ').toLowerCase();
+        for (const [id, raw] of Object.entries(graph.nodes)) {
+          const node = displayedNode(id, raw);
+          if (!node) continue;
+          const name = treeNodeLabel(node.text).toLowerCase();
+          const stats = visibleTreeStats(node.stats).join(' ').toLowerCase();
           if (name.includes(q) || stats.includes(q)) matchIds.push(id);
         }
       }
@@ -721,7 +765,7 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
     });
 
     // Listen for tree data from main process
-    ipcRenderer.on('tree-data-update', (event, payload) => {
+    ipcRenderer.on('tree-data-update', async (event, payload) => {
       if (!payload) {
         console.error('[Tree Window] Tree data update received without payload');
         return;
@@ -737,7 +781,9 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       treeSvgData = treeSvg || '';
       treeViewBox = viewBox || '';
       currentSpecs = specs;
+      window.__lastRenderedSpecIndex = -1;
       currentGameVersion = gameVersion || 'poe1'; // Store game version
+      buildTreeVersion = displayedTreeVersion = payload.treeVersion;
       currentTreeData = treeData; // Store tree data for connection lookup
       autoDetectEnabled = autoDetectFromPayload ?? true; // Store auto-detect setting (default to true if undefined)
       buildSource = buildSourceFromPayload || 'pob'; // Store build source (default to 'pob')
@@ -784,11 +830,16 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       }
       
       currentIndex = initialIndex;
+      nodeProgressionCount = null;
 
       console.log('[Tree Window] Calling populateSelector...');
       populateSelector();
       console.log('[Tree Window] Calling renderTree...');
-      renderTree();
+      const switchingVersion = renderTree();
+      if (switchingVersion) {
+        await switchingVersion;
+        if (currentSpecs !== specs) return;
+      }
       
       // Apply saved viewBox (zoom/pan state) if available
       if (savedViewBox && savedViewBox.x !== undefined && savedViewBox.y !== undefined && savedViewBox.width && savedViewBox.height) {
@@ -809,7 +860,7 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
     function parseLevelRange(title) {
       if (!title) return null;
       
-      const rangeMatch = title.match(/(\d+)\s*[-–—]\s*(\d+)/);
+      const rangeMatch = title.match(/(\\d+)\\s*[-–—]\\s*(\\d+)/);
       if (rangeMatch) {
         const min = parseInt(rangeMatch[1], 10);
         const max = parseInt(rangeMatch[2], 10);
@@ -818,7 +869,7 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
         }
       }
       
-      const singleMatch = title.match(/(?:level|lv|lvl)?\s*(\d+)/i);
+      const singleMatch = title.match(/(?:level|lv|lvl)?\\s*(\\d+)/i);
       if (singleMatch) {
         const level = parseInt(singleMatch[1], 10);
         if (!isNaN(level)) {
@@ -833,13 +884,13 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
     function hasActReference(title) {
       if (!title) return false;
       const lower = title.toLowerCase();
-      return /act\s*\d+/.test(lower);
+      return /act\\s*\\d+/.test(lower);
     }
     
     // Helper to extract act number from title
     function extractActNumber(title) {
       if (!title) return null;
-      const match = title.toLowerCase().match(/act\s*(\d+)/);
+      const match = title.toLowerCase().match(/act\\s*(\\d+)/);
       if (match) {
         return parseInt(match[1], 10);
       }
@@ -1041,51 +1092,15 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
     // Node Progression Functions (for Mobalytics/Maxroll builds)
     function updateNodeProgression() {
       const select = document.getElementById('node-count-select');
-      const currentSpec = currentSpecs[currentIndex];
-      
-      if (!currentSpec || connectedAllocatedNodes.length === 0) {
-        maxAvailableNodes = 0;
-        nodeProgressionCount = null;
-        return;
-      }
-
-      maxAvailableNodes = connectedAllocatedNodes.length;
-      
-      if (nodeProgressionCount === null || nodeProgressionCount > maxAvailableNodes) {
-        nodeProgressionCount = maxAvailableNodes;
-      }
-
-      // Populate dropdown only if empty (first time) to preserve all entries
-      if (!select || select.options.length === 0) {
+      if (!select) return;
+      const value = String(nodeProgressionCount ?? maxAvailableNodes);
+      // A new spec can have a different limit. Never keep impossible counts
+      // from the previous tree or accumulate entries on every one-point step.
+      if (select.options[select.length - 1]?.value !== String(maxAvailableNodes)
+          || !Array.from(select.options).some(option => option.value === value)) {
         populateNodeDropdown();
       } else {
-        // Just update the selected value without regenerating options
-        const currentValue = nodeProgressionCount !== null ? nodeProgressionCount : maxAvailableNodes;
-        
-        // Check if current value exists in options, if not add it
-        let foundOption = false;
-        for (let i = 0; i < select.options.length; i++) {
-          if (parseInt(select.options[i].value) === currentValue) {
-            foundOption = true;
-            break;
-          }
-        }
-        
-        if (!foundOption && currentValue >= 0) {
-          // Add the missing value and re-sort
-          const option = document.createElement('option');
-          option.value = String(currentValue);
-          option.text = String(currentValue);
-          select.add(option);
-          
-          // Re-sort options
-          const options = Array.from(select.options);
-          options.sort((a, b) => parseInt(a.value) - parseInt(b.value));
-          select.innerHTML = '';
-          options.forEach(opt => select.add(opt));
-        }
-        
-        select.value = String(currentValue);
+        select.value = value;
       }
     }
 
@@ -1194,6 +1209,25 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       return adj;
     }
 
+    function orderFromStart(start, ids) {
+      const adj = buildAdjacencyMap();
+      const pending = new Set(ids);
+      const result = [];
+      const seen = new Set([start]);
+      while (pending.size) {
+        let advanced = false;
+        for (const id of pending) {
+          if (![...(adj.get(id) || [])].some(n => seen.has(n))) continue;
+          result.push(id);
+          pending.delete(id);
+          seen.add(id);
+          advanced = true;
+        }
+        if (!advanced) break;
+      }
+      return result.concat([...pending]);
+    }
+
     // Ensure ordered nodes stay connected to the existing kept set
     function enforceConnectivity(orderedNodes) {
       if (!orderedNodes || orderedNodes.length === 0) return [];
@@ -1284,7 +1318,7 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       if (!treeSvgData || !treeViewBox) {
         console.error('[Tree] Tree template data missing', { hasSvg: !!treeSvgData, viewBox: treeViewBox });
         document.getElementById('tree-content').innerHTML = \`
-          <p style="color: #ef4444;">Tree template not loaded. Please rebuild overlay.</p>
+          <p style="color: #ef4444;">Passive tree data could not be loaded. Try restarting XileHUD.</p>
         \`;
         return;
       }
@@ -1292,17 +1326,35 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       const currentSpec = currentSpecs[currentIndex];
       const previousSpec = currentIndex > 0 ? currentSpecs[currentIndex - 1] : null;
 
+      // Fetch another template only if a mixed-version PoB actually selects it.
+      const version = currentSpec.treeVersion || buildTreeVersion;
+      if (version !== displayedTreeVersion) {
+        return ipcRenderer.invoke('tree-window-template', version, currentGameVersion).then(data => {
+          if (currentSpecs[currentIndex] !== currentSpec) return;
+          displayedTreeVersion = version;
+          treeSvgData = data.treeSvg;
+          treeViewBox = data.viewBox;
+          currentTreeData = data.treeData;
+          renderTree();
+        }).catch(error => {
+          if (currentSpecs[currentIndex] !== currentSpec) return;
+          console.error('[Tree Window] Failed to switch passive tree:', error);
+          document.getElementById('tree-content').textContent = 'Could not load this passive tree version.';
+        });
+      }
+
       // Track last rendered nodes per spec so we can diff progression steps against the previous render
       if (!window.__lastRenderedNodes) {
         window.__lastRenderedNodes = new Set();
         window.__lastRenderedSpecIndex = -1;
       }
 
-      // Prepare ordered nodes - use allocated nodes if available
-      const orderedNodes = currentSpec.allocatedNodes && currentSpec.allocatedNodes.length > 0
-        ? currentSpec.allocatedNodes.map(n => String(n))
-        : (currentSpec.parsedUrl?.nodes || []);
-
+      const classId = currentSpec.classId || currentSpec.parsedUrl?.classId;
+      activeClass = currentTreeData?.classes.find(c => c.integerId && c.integerId === classId);
+      ascendancyId = currentSpec.ascendancyInternalId ?? activeClass?.ascendancyIds?.[(currentSpec.ascendClassId ?? currentSpec.parsedUrl?.ascendancyId) - 1];
+      const orderedNodes = (currentSpec.allocatedNodes?.length ? currentSpec.allocatedNodes : currentSpec.parsedUrl?.nodes || []).map(String);
+      const allocated = new Set(orderedNodes);
+      const hidden = [];
       // Identify ascendancy nodes from tree data that are allocated in this spec
       const ascendancyNodeSet = new Set();
       const ascAllocated = new Set();
@@ -1312,7 +1364,13 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
           const graphNodes = ascGraph?.nodes ? Object.keys(ascGraph.nodes) : [];
           graphNodes.forEach(id => ascendancyNodeSet.add(id));
           // Keep only ascendancy nodes that are allocated in this spec
-          graphNodes.forEach(id => { if (orderedNodes.includes(id)) ascAllocated.add(id); });
+          graphNodes.forEach(id => {
+            if (allocated.has(id)) ascAllocated.add(id);
+            if (ascGraph.nodes[id].variantRequirement && !displayedNode(id, ascGraph.nodes[id])) {
+              // Master at Arms has several passive groups at the same coordinates.
+              hidden.push('#n' + id, '[id^="c' + id + '-"]', '[id$="-' + id + '"]');
+            }
+          });
           if (ascData.startNodeId) ascendancyNodeSet.add(String(ascData.startNodeId));
         }
         console.log('[Tree] Ascendancy detection: total asc nodes=' + ascendancyNodeSet.size + ', allocated asc=' + ascAllocated.size);
@@ -1323,10 +1381,13 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
 
       // Split ordered nodes into ascendancy vs main tree
       const orderedAsc = orderedNodes.filter(id => ascendancyNodeSet.has(id) || ascAllocated.has(id));
-      const orderedMain = orderedNodes.filter(id => !ascendancyNodeSet.has(id));
+      const start = activeClass?.startNodeId;
+      const orderedMain = orderedNodes.filter(id => !ascendancyNodeSet.has(id) && id !== start);
 
       // Enforce connectivity on full main tree first
-      const keptMain = enforceConnectivity(orderedMain);
+      // Modern PoE2 XML can list the nodes in any order. Start at the
+      // selected class and keep valid isolated anoints at the end.
+      const keptMain = start ? orderFromStart(start, orderedMain) : enforceConnectivity(orderedMain);
 
       // If no nodes at all, render the tree SVG without any highlights (e.g. preview mode)
       if (keptMain.length === 0 && orderedAsc.length === 0) {
@@ -1345,7 +1406,9 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       const targetCount = nodeProgressionCount ?? maxAvailableNodes;
       let mainNodesToShow = [...keptMain]; // Start with all connected nodes
       
-      if (targetCount < keptMain.length) {
+      if (start) {
+        mainNodesToShow = keptMain.slice(0, targetCount);
+      } else if (targetCount < keptMain.length) {
         // Build adjacency for connectivity check
         const adj = buildAdjacencyMap();
         
@@ -1398,12 +1461,9 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       
       const nodesToShow = Array.from(ascAllocated).concat(mainNodesToShow);
 
-      // connectedAllocatedNodes should always be the FULL list of main nodes (not filtered by progression)
-      // This is used by updateNodeProgression to calculate maxAvailableNodes correctly
-      connectedAllocatedNodes = Array.from(ascAllocated).concat(keptMain);
-
       const currentNodes = new Set(nodesToShow);
-      const previousNodes = new Set(previousSpec?.parsedUrl?.nodes || []);
+      if (start && orderedNodes.length) currentNodes.add(start);
+      const previousNodes = new Set((previousSpec?.allocatedNodes || previousSpec?.parsedUrl?.nodes || []).map(String));
       
       // Update node progression controls
       updateNodeProgression();
@@ -1415,14 +1475,16 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       
       // Add ascendancy start node if we have an ascendancy selected
       // This node is implicit and not included in the PoB node list, but needs to be colored
-      if (currentSpec.parsedUrl?.ascendancyId && currentTreeData && currentTreeData.ascendancies) {
+      if ((ascAllocated.size || ascendancyId || currentSpec.parsedUrl?.ascendancyId) && currentTreeData?.ascendancies) {
         // Find the ascendancy by ID (ascendancy IDs in PoB are numeric, but our tree data uses string keys)
         for (const [ascKey, ascData] of Object.entries(currentTreeData.ascendancies)) {
           // Match by index or by checking if we have nodes allocated in that ascendancy graph
           const ascGraph = currentTreeData.graphs[ascData.graphIndex];
           if (ascGraph && ascGraph.nodes) {
             // Check if any of our current nodes are in this ascendancy graph
-            const hasNodesInThisAsc = [...currentNodes].some(nodeId => ascGraph.nodes[nodeId]);
+            const hasNodesInThisAsc = ascendancyId
+              ? ascKey === ascendancyId || ascData.aliases?.includes(ascendancyId)
+              : [...currentNodes].some(nodeId => ascGraph.nodes[nodeId]);
             if (hasNodesInThisAsc) {
               const ascendancyStartNodeId = ascData.startNodeId;
               activeAscendancyName = ascKey;
@@ -1576,6 +1638,7 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
         const set1Nodes = [];
         const set2Nodes = [];
         for (const [nodeId, setNum] of Object.entries(currentSpec.weaponSets)) {
+          if (!currentNodes.has(nodeId)) continue;
           if (setNum === 1) set1Nodes.push(nodeId);
           else if (setNum === 2) set2Nodes.push(nodeId);
         }
@@ -1619,6 +1682,7 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
           svg .mastery { fill: hsl(215, 15%, 40%); stroke: hsl(215, 15%, 40%); }
           svg .border { fill: none; stroke: hsl(215, 15%, 40%); stroke-width: 20; }
           svg .ascendancy { opacity: 0.15; }
+          \${hidden.length ? hidden.join(',') + ' { display:none; }' : ''}
           \${activeAscendancyName ? \`svg .ascendancy.\${activeAscendancyName} { opacity: 1 !important; }\` : ''}
           
           \${simplifiedViewEnabled ? \`
@@ -1658,11 +1722,12 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       \`;
 
       // Render: stats overlaid on top of tree for space efficiency
+      endHover?.();
       document.getElementById('tree-content').innerHTML = \`
         \${dynamicCSS}
         <div id="tree-stats">
           <p style="font-size: 13px; margin: 0;">
-            <strong>\${currentSpec.parsedUrl?.nodes?.length || 0}</strong> nodes allocated
+            <strong>\${currentSpec.nodeCount ?? orderedNodes.length}</strong> nodes allocated
           </p>
           <p style="margin: 6px 0 0 0; font-size: 12px;">
             <span class="stat-line stat-active">Active: <strong>\${nodesActive.length}</strong></span>
@@ -1844,7 +1909,8 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
       }
 
       // Persist render state for next diff
-      window.__lastRenderedNodes = new Set(nodesToShow);
+      window.__lastRenderedNodes = currentNodes;
+      if (searchQuery) applyNodeSearch();
       window.__lastRenderedSpecIndex = currentIndex;
 
       // Debug: sample node
@@ -2000,8 +2066,15 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
     });
 
     // Setup node hover tooltips if setting is enabled
+    let tooltipEvents;
+    let endHover;
     async function setupNodeTooltips() {
       try {
+        endHover?.();
+        tooltipEvents?.abort();
+        document.getElementById('node-tooltip')?.remove();
+        tooltipEvents = new AbortController();
+        const { signal } = tooltipEvents;
         const { ipcRenderer } = require('electron');
         
         // Get the setting from leveling window UI settings
@@ -2015,7 +2088,7 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
         console.log('[Tree] Leveling settings:', levelingSettings);
         console.log('[Tree] Show tooltips setting:', showTooltips);
         
-        if (!showTooltips) {
+        if (!showTooltips || signal.aborted) {
           console.log('[Tree] Node tooltips disabled');
           return;
         }
@@ -2043,21 +2116,14 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
         document.body.appendChild(tooltip);
         
         // Get current tree data (use local variable, not window)
-        const treeData = (typeof currentTreeData !== 'undefined') ? currentTreeData : null;
+        let treeData = currentTreeData;
         if (!treeData || !treeData.graphs) {
           console.warn('[Tree] No tree data available for tooltips');
           return;
         }
         
         // Build a lookup map of all nodes from all graphs
-        const nodeLookup = {};
-        treeData.graphs.forEach(graph => {
-          if (graph.nodes) {
-            Object.entries(graph.nodes).forEach(([nodeId, nodeData]) => {
-              nodeLookup[nodeId] = nodeData;
-            });
-          }
-        });
+        let nodeLookup = Object.assign({}, ...treeData.graphs.map(graph => graph.nodes));
         
         console.log('[Tree] Built node lookup with', Object.keys(nodeLookup).length, 'nodes');
         
@@ -2076,11 +2142,15 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
           const elemId = (target && target.id) ? String(target.id) : '';
           if (tag === 'circle' && elemId && elemId.startsWith('n')) {
             const nodeId = elemId.substring(1); // Remove 'n' prefix
-            const nodeData = nodeLookup[nodeId];
+            if (currentTreeData && treeData !== currentTreeData) {
+              treeData = currentTreeData;
+              nodeLookup = Object.assign({}, ...treeData.graphs.map(graph => graph.nodes));
+            }
+            const nodeData = displayedNode(nodeId, nodeLookup[nodeId]);
             
             if (nodeData) {
-              const nodeName = nodeData.text || 'Unknown Node';
-              const stats = nodeData.stats || [];
+              const nodeName = treeNodeLabel(nodeData.text) || 'Passive Skill';
+              const stats = visibleTreeStats(nodeData.stats);
               
               let tooltipHTML = \`<div style="font-weight: 600; margin-bottom: 8px; color: #4a9eff;">\${nodeName}</div>\`;
               
@@ -2119,16 +2189,18 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
               
               const mouseMoveHandler = (event) => updateTooltipPosition(event);
               const mouseOutHandler = () => {
+                endHover = null;
                 tooltip.style.display = 'none';
                 document.removeEventListener('mousemove', mouseMoveHandler);
                 if (target && target.removeEventListener) target.removeEventListener('mouseout', mouseOutHandler);
               };
               
+              endHover = mouseOutHandler;
               document.addEventListener('mousemove', mouseMoveHandler);
               if (target && target.addEventListener) target.addEventListener('mouseout', mouseOutHandler);
             }
           }
-        });
+        }, { signal });
         
         console.log('[Tree] Node tooltips enabled');
       } catch (e) {
@@ -2142,9 +2214,14 @@ function buildTreeWindowHtml(ultraMinimal: boolean = false, pinned: boolean = tr
 </html>`;
 }
 
-export function createPassiveTreeWindow(): BrowserWindow {
+export function createPassiveTreeWindow(onReady?: () => void): BrowserWindow {
   if (treeWindow && !treeWindow.isDestroyed()) {
+    bringToFront('tree');
     treeWindow.focus();
+    if (onReady) {
+      if (treeWindow.webContents.isLoading()) treeWindow.webContents.ipc.once('tree-window-ready', onReady);
+      else onReady();
+    }
     return treeWindow;
   }
 
@@ -2158,27 +2235,32 @@ export function createPassiveTreeWindow(): BrowserWindow {
   currentPinned = pinned;
 
   treeWindow = new BrowserWindow({
-    width: bounds.width,
-    height: bounds.height,
-    x: bounds.x,
-    y: bounds.y,
+    ...fitToWorkArea(bounds),
     frame: false,
     transparent: true,
     resizable: true,
     skipTaskbar: true,
     alwaysOnTop: pinned,
+    show: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
     },
   });
 
+  const win = treeWindow;
+  win.once('ready-to-show', () => win.show());
   treeWindow.setIgnoreMouseEvents(false);
 
   // Register with overlay z-order manager.
-  // Keep non-focusable by default; temporarily enabled only while search input is focused.
   try { registerOverlayWindow('tree', treeWindow, pinned, true); } catch {}
 
+  if (onReady) treeWindow.webContents.ipc.once('tree-window-ready', onReady);
+  treeWindow.webContents.ipc.handle('tree-window-template', (_event, version: string, game: string) => {
+    const key = game === 'poe2' ? resolvePoe2TreeKey(version) : resolvePoe1TreeVersion(version);
+    const { svg, viewBox } = getTreeTemplate(key);
+    return { treeSvg: svg, viewBox, treeData: getSkillTree(key) };
+  });
   const html = buildTreeWindowHtml(ultraMinimal, pinned, simplifiedView);
   const base64Html = Buffer.from(html, 'utf-8').toString('base64');
   treeWindow.loadURL(`data:text/html;charset=utf-8;base64,${base64Html}`);
@@ -2202,23 +2284,17 @@ export function createPassiveTreeWindow(): BrowserWindow {
     }
   });
 
-  // Save bounds on move or resize
-  const saveBounds = () => {
-    if (!treeWindow || treeWindow.isDestroyed()) return;
-    const bounds = treeWindow.getBounds();
-    saveTreeWindowBounds(bounds, currentUltraMinimal, undefined, currentPinned);
-  };
+  rememberWindowBounds(treeWindow, bounds => {
+    const saved = loadTreeWindowBounds();
+    saveTreeWindowBounds(bounds, currentUltraMinimal, saved?.viewBox, currentPinned, saved?.simplifiedView);
+  });
 
-  treeWindow.on('moved', saveBounds);
-  treeWindow.on('resized', saveBounds);
-
-  treeWindow.on('closed', () => {
-    unregisterOverlayWindow('tree');
-    treeWindow = null;
+  win.on('closed', () => {
+    if (treeWindow === win) treeWindow = null;
   });
   
   // Handle ultra minimal mode toggle
-  ipcMain.on('tree-window-toggle-minimal', (event, isMinimal) => {
+  treeWindow.webContents.ipc.on('tree-window-toggle-minimal', (event, isMinimal) => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     currentUltraMinimal = isMinimal;
     // Save the state immediately
@@ -2228,12 +2304,12 @@ export function createPassiveTreeWindow(): BrowserWindow {
   });
   
   // Handle pin toggle
-  ipcMain.on('tree-window-toggle-pinned', (event, isPinned) => {
+  treeWindow.webContents.ipc.on('tree-window-toggle-pinned', (event, isPinned) => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     currentPinned = isPinned;
     
     // Update via windowZManager instead of setting directly
-    try { registerOverlayWindow('tree', treeWindow, isPinned, true); } catch {}
+    try { updateOverlayWindowPinned('tree', isPinned); } catch {}
     
     // Save the state immediately
     const bounds = treeWindow.getBounds();
@@ -2242,7 +2318,7 @@ export function createPassiveTreeWindow(): BrowserWindow {
   });
 
   // Handle viewBox state changes (zoom/pan)
-  ipcMain.on('tree-window-viewbox-changed', (event, viewBox: { x: number; y: number; width: number; height: number }) => {
+  treeWindow.webContents.ipc.on('tree-window-viewbox-changed', (event, viewBox: { x: number; y: number; width: number; height: number }) => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     // Save the viewBox state along with bounds
     const bounds = treeWindow.getBounds();
@@ -2251,7 +2327,7 @@ export function createPassiveTreeWindow(): BrowserWindow {
   });
 
   // Handle simplified view toggle
-  ipcMain.on('tree-window-simplified-view-changed', (event, isSimplified: boolean) => {
+  treeWindow.webContents.ipc.on('tree-window-simplified-view-changed', (event, isSimplified: boolean) => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     // Save the simplified view state along with bounds
     const bounds = treeWindow.getBounds();
@@ -2260,15 +2336,12 @@ export function createPassiveTreeWindow(): BrowserWindow {
   });
 
   // Explicit focus request from renderer (e.g., when clicking the node input)
-  ipcMain.on('tree-window-request-focus', () => {
+  treeWindow.webContents.ipc.on('tree-window-request-focus', () => {
     if (!treeWindow || treeWindow.isDestroyed()) return;
     try { bringToFront('tree'); } catch {}
     treeWindow.focus();
     treeWindow.webContents.focus();
   });
-
-  // Bring window to front when first opened
-  bringToFront('tree');
 
   return treeWindow;
 }
@@ -2277,78 +2350,26 @@ export function getPassiveTreeWindow(): BrowserWindow | null {
   return treeWindow;
 }
 
-export function sendTreeData(treeSpecs: any[], gameVersion: 'poe1' | 'poe2' = 'poe1', currentAct: number = 1, characterLevel: number = 1, autoDetectEnabled: boolean = true, savedTreeIndex?: number, treeVersion: string = '3_26', buildSource?: 'pob' | 'mobalytics' | 'maxroll'): void {
+export function sendTreeData(treeSpecs: any[], gameVersion: 'poe1' | 'poe2' = 'poe1', currentAct: number = 1, characterLevel: number = 1, autoDetectEnabled: boolean = true, savedTreeIndex?: number, treeVersion?: string, buildSource?: 'pob' | 'mobalytics' | 'maxroll'): void {
   if (!treeWindow || treeWindow.isDestroyed()) {
     console.warn('[Tree Window] Cannot send tree data - window not available');
     return;
   }
 
   let treeSvg = '';
-  let viewBox = '';
-  let treeData: any = null;
+  let viewBox: ViewBox | '' = '';
+  let treeData: SkillTreeData | null = null;
 
   try {
-    const template = require('../../shared/pob/treeLoader');
-    
-    // Use appropriate tree based on game version and tree version
-    if (gameVersion === 'poe2') {
-      // Detect PoE2 tree version from allocated nodes
-      let useLegacyTree = false;
-      let pobUrlVersion: number | undefined;
-      
-      if (treeSpecs && treeSpecs.length > 0) {
-        const firstSpec = treeSpecs[0];
-        const allocatedNodes = (firstSpec as any)?.allocatedNodes || (firstSpec as any)?.parsedUrl?.nodes || [];
-        
-        // Extract PoB URL version if available
-        if ((firstSpec as any)?.parsedUrl?.version !== undefined) {
-          pobUrlVersion = (firstSpec as any).parsedUrl.version;
-        }
-        
-        if (allocatedNodes.length > 0) {
-          const detected = template.detectPoe2TreeVersion(allocatedNodes, buildSource, pobUrlVersion);
-          useLegacyTree = detected.version === 'legacy';
-          console.log(`[Tree Window] Detected PoE2 tree version: ${detected.version} (source: ${buildSource || 'unknown'})`);
-        }
-      }
-      
-      if (useLegacyTree) {
-        treeSvg = template.poe2TemplateLegacy?.svg || '';
-        viewBox = template.poe2TemplateLegacy?.viewBox || '';
-        treeData = template.skillTreePoe2Legacy;
-        console.log('[Tree Window] Using PoE2 Legacy tree template');
-      } else {
-        treeSvg = template.poe2Templatev44?.svg || '';
-        viewBox = template.poe2Templatev44?.viewBox || '';
-        treeData = template.skillTreePoe2v44;
-        console.log('[Tree Window] Using PoE2 v4.4 tree template');
-      }
-    } else {
-      // For PoE1, use tree version to select the correct tree
-      if (treeVersion === '3_28') {
-        treeSvg = template.template328?.svg || '';
-        viewBox = template.template328?.viewBox || '';
-        treeData = template.skillTree328;
-        console.log('[Tree Window] Using PoE1 3.28 tree template');
-      } else if (treeVersion === '3_27') {
-        treeSvg = template.template327?.svg || '';
-        viewBox = template.template327?.viewBox || '';
-        treeData = template.skillTree327;
-        console.log('[Tree Window] Using PoE1 3.27 tree template');
-      } else if (treeVersion === '3_26') {
-        treeSvg = template.template326?.svg || '';
-        viewBox = template.template326?.viewBox || '';
-        treeData = template.skillTree326;
-        console.log('[Tree Window] Using PoE1 3.26 tree template');
-      } else {
-        // Default to latest (3.28)
-        treeSvg = template.template328?.svg || '';
-        viewBox = template.template328?.viewBox || '';
-        treeData = template.skillTree328;
-        console.log('[Tree Window] Using PoE1 3.28 tree template (default)');
-      }
-    }
-    
+    const selectedKey: TreeVersionKey = gameVersion === 'poe2'
+      ? resolvePoe2TreeKey(treeVersion, buildSource, treeSpecs?.[0]?.parsedUrl?.version)
+      : resolvePoe1TreeVersion(treeVersion);
+    treeVersion = selectedKey;
+    const selectedTemplate = getTreeTemplate(selectedKey);
+    treeSvg = selectedTemplate?.svg || '';
+    viewBox = selectedTemplate?.viewBox || '';
+    treeData = getSkillTree(selectedKey);
+
     console.log('[Tree Window] Prepared template for payload', {
       gameVersion,
       treeVersion,

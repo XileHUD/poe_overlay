@@ -91,9 +91,10 @@ export async function fetchWithRetry(
   }
 
   // If we get here, all retries failed
-  const errorMessage = lastError 
-    ? `Failed to fetch ${url} after ${options.maxRetries + 1} attempts: ${lastError.message}`
-    : `Failed to fetch ${url} after ${options.maxRetries + 1} attempts`;
+  const detail = lastError?.message && !/^fetch failed$/i.test(lastError.message)
+    ? ` (${lastError.message})`
+    : '';
+  const errorMessage = `Could not reach the page after ${options.maxRetries + 1} attempts${detail}. Check your internet connection and try again.`;
   
   throw new Error(errorMessage);
 }

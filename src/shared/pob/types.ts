@@ -45,13 +45,17 @@ export interface Item {
 
 export interface TreeSpec {
   title: string; // "Early Game", "Act 5", "End Game", etc.
+  treeVersion?: string; // Override for a spec from a different patch
   nodes: string; // Comma-separated node IDs
   url?: string; // Tree URL in PoB format
   allocatedNodes: number[];
   nodeCount?: number; // Total number of allocated nodes (for smart naming and fallback detection)
   classId?: number;
   ascendClassId?: number;
-  weaponSets?: Record<number, number>; // For Maxroll imports: nodeId -> set number (1=pink, 2=yellow)
+  ascendancyInternalId?: string; // PoE2 stable ID, empty for an unascended spec
+  attributeOverrides?: Record<number, string>; // PoE2 node ID -> chosen attribute
+  variantOverrides?: Record<number, number>; // PoE2 node ID -> selected effect ID
+  weaponSets?: Record<number, number>; // PoE2 node ID -> weapon set number
   maxrollHistory?: any[]; // For Maxroll imports: original progressive history for navigation
   // Parsed URL data
   parsedUrl?: {

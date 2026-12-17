@@ -32,6 +32,7 @@
           "description": "Talk to Tarkleigh",
           "quest": "Enemy at the Gate",
           "reward": "Level 1 Skill Gem",
+          "hint": "Any socket color works. Match red, green or blue for +10% gem quality.",
           "checkable": true,
           "zoneId": "1_1_town",
           "nextZoneId": "1_1_2"
@@ -41,6 +42,7 @@
           "type": "navigation",
           "zone": "Lioneye's Watch",
           "description": "Enter The Coast",
+          "hint": "In Covens of Umbra, choosing a Fate makes the area boss harder for better rewards.",
           "checkable": true,
           "zoneId": "1_1_town",
           "nextZoneId": "1_1_2"
@@ -339,6 +341,7 @@
           "description": "Talk to Tarkleigh",
           "quest": "The Caged Brute",
           "reward": "Level 10 Movement Skills",
+          "hint": "All classes can buy Faster Attacks Support from Nessa now.",
           "checkable": true,
           "zoneId": "1_1_town",
           "nextZoneId": "1_1_8"
@@ -435,7 +438,7 @@
           "id": "a1_cave_1",
           "type": "quest",
           "zone": "The Ship Graveyard Cave",
-          "description": "Find Allflame (NPC) for quest item",
+          "description": "Collect the Allflame in the cave",
           "hint": "Search diagonally opposite the entrance",
           "layoutTip": "The Allflame and exit to Fairgraves arena are always in a diagonal line to the entrance. The pathing through the cave system is a bit more zig zag, but keep the diagonal line in mind and determine which direction the zone extends to.",
           "checkable": true,
@@ -455,7 +458,7 @@
           "id": "a1_shipyard_4",
           "type": "kill_boss",
           "zone": "The Ship Graveyard",
-          "description": "Kill Fairgraves",
+          "description": "Give the Allflame to Fairgraves, then kill him",
           "checkable": true,
           "zoneId": "1_1_9",
           "nextZoneId": "1_1_town"
@@ -553,6 +556,7 @@
           "type": "navigation",
           "zone": "The Forest Encampment",
           "description": "Enter The Old Fields",
+          "hint": "From Act 2 onward, every town has a crafting bench.",
           "checkable": true,
           "zoneId": "1_2_town",
           "nextZoneId": "1_2_2"
@@ -757,6 +761,7 @@
           "description": "Talk to Silk → Waypoint to Crossroads",
           "quest": "Sharp and Cruel",
           "reward": "Level 18 Support Gems",
+          "hint": "All classes can buy Faster Casting Support from Yeena now.",
           "checkable": true,
           "zoneId": "1_2_town",
           "subtasks": [
@@ -887,8 +892,8 @@
           "id": "a2_western_5",
           "type": "quest",
           "zone": "The Western Forest",
-          "description": "Use Thaumetic Emblem on Seal and collect Baleful Gem or relog to town",
-          "hint": "Unlocks passage to Vaal Ruins",
+          "description": "Use the Thaumetic Emblem on the seal, then return to town",
+          "hint": "Reopen the pass to Prisoner's Gate for Bestel's reward.",
           "checkable": true,
           "zoneId": "1_2_9",
           "nextZoneId": "1_2_town"
@@ -899,7 +904,7 @@
           "zone": "The Forest Encampment",
           "description": "Talk to Eramir (if killed all bandits)",
           "quest": "Deal with the Bandits",
-          "reward": "The Apex (if killed all)",
+          "reward": "The Apex and 1 Passive Point (if all three were killed)",
           "hint": "Skip if you helped a bandit",
           "checkable": true,
           "zoneId": "1_2_town",
@@ -1015,7 +1020,7 @@
           "zone": "The Forest Encampment",
           "description": "Talk to Yeena",
           "quest": "Through Sacred Ground",
-          "reward": "Quest progression",
+          "reward": "1 Passive Point and 2 Respec Points",
           "checkable": true,
           "zoneId": "1_2_town",
           "nextZoneId": "1_2_12"
@@ -1033,7 +1038,7 @@
           "id": "a2_wetlands_4",
           "type": "quest",
           "zone": "The Wetlands",
-          "description": "Use Baleful Gem to poison the tree roots at Vaal Ruins entrance",
+          "description": "Poison the roots with Maligaro's Spike and the Baleful Gem",
           "hint": "Entrance to Vaal Ruins is near waypoint",
           "checkable": true,
           "zoneId": "1_2_12",
@@ -1820,7 +1825,7 @@
           "type": "optional",
           "zone": "The Sarn Encampment",
           "description": "Gather some currency",
-          "hint": "Prepare for gem purchases",
+          "hint": "Bring an Orb of Alteration for each gem with a starting level of 28 to 33.",
           "optionalNote": "[LEAGUE START] League-start only",
           "checkable": true,
           "zoneId": "1_3_town",
@@ -1888,7 +1893,7 @@
           "zone": "The Sceptre of God",
           "description": "Navigate to Upper Sceptre of God",
           "hint": "Floors are circular - arena stairs spawn every 90°",
-          "layoutTip": "Traverse clockwise while staying in the inner square. Move in the direction stairs place you. If no door in that direction, check the opposite side first.",
+          "layoutTip": "Traverse clockwise while staying in the inner square. Move in the direction stairs place you. If no door in that direction, check the opposite side first. A Mercenary duel here is optional. Win to gain an ally for up to three areas.",
           "checkable": true,
           "zoneId": "1_3_18_1",
           "nextZoneId": "1_3_18_2"
@@ -1899,8 +1904,8 @@
           "zone": "The Upper Sceptre of God",
           "description": "Find and enter Tower Rooftop arena",
           "recommendedLevel": 28,
-          "hint": "Same layout rules - head 1 o'clock after Scion cage",
-          "layoutTip": "Follow same navigation rules as Sceptre of God. After passing the Scion cage, head toward 1 o'clock to reach the rooftop.",
+          "hint": "Scion is unlocked by default. You can go straight to the rooftop.",
+          "layoutTip": "Follow the same navigation rules as the Sceptre of God. Head toward 1 o'clock to reach the rooftop.",
           "checkable": true,
           "zoneId": "1_3_18_2",
           "nextZoneId": "1_4_1"
@@ -2088,6 +2093,7 @@
           "description": "Talk to Oyun",
           "quest": "Breaking the Seal",
           "reward": "Level 34 Skill Gems",
+          "hint": "Gems with a starting level of 34 to 37 cost one Orb of Alchemy each.",
           "checkable": true,
           "zoneId": "1_4_town",
           "nextZoneId": "Labyrinth_Airlock"
@@ -2566,7 +2572,7 @@
           "zone": "Overseer's Tower",
           "description": "Talk to Lani",
           "quest": "The Key to Freedom & Death to Purity",
-          "reward": "Passive Point",
+          "reward": "Utility Flask and Jewel",
           "checkable": true,
           "zoneId": "1_5_town",
           "nextZoneId": "1_5_5"
@@ -2628,7 +2634,7 @@
           "hint": "Fixed layout. Head south-west from entrance",
           "checkable": true,
           "zoneId": "1_5_3b",
-          "nextZoneId": "1_5_4"
+          "nextZoneId": "1_5_6"
         },
         {
           "id": "a5_ruined_2",
@@ -2637,7 +2643,7 @@
           "description": "Enter The Ossuary",
           "checkable": true,
           "zoneId": "1_5_3b",
-          "nextZoneId": "1_5_4"
+          "nextZoneId": "1_5_6"
         },
         {
           "id": "a5_ossuary_1",
@@ -2647,7 +2653,7 @@
           "hint": "Located in a tomb area within the zone",
           "layoutTip": "Navigate through the ossuary to find the tomb containing the Sign of Purity. If your load times are fast, portal/relog immediately after grabbing it. Otherwise, use the lever and exit via the entrance.",
           "checkable": true,
-          "zoneId": "1_5_4",
+          "zoneId": "1_5_6",
           "nextZoneId": "1_5_town"
         },
         {
@@ -2657,7 +2663,7 @@
           "description": "Activate Crafting Recipe",
           "optionalNote": "[LEAGUE START] League-start only",
           "checkable": true,
-          "zoneId": "1_5_4",
+          "zoneId": "1_5_6",
           "nextZoneId": "1_5_town"
         },
         {
@@ -2666,7 +2672,7 @@
           "zone": "The Ossuary",
           "description": "Return to Overseer's Tower (Relog)",
           "checkable": true,
-          "zoneId": "1_5_4",
+          "zoneId": "1_5_6",
           "nextZoneId": "1_5_town"
         },
         {
@@ -2856,7 +2862,7 @@
           "zone": "Lioneye's Watch",
           "description": "Talk to Lilly Roth",
           "quest": "Fallen from Grace",
-          "reward": "Respec Points",
+          "reward": "2 Respec Points and access to Lilly's gem shop",
           "checkable": true,
           "zoneId": "2_6_town",
           "nextZoneId": "2_6_2"
@@ -2896,6 +2902,7 @@
           "type": "navigation",
           "zone": "The Coast",
           "description": "Enter The Mud Flats",
+          "hint": "Ailith introduces Breach at the Mud Flats entrance.",
           "checkable": true,
           "zoneId": "2_6_2",
           "nextZoneId": "2_6_4"
@@ -3022,7 +3029,7 @@
           "type": "npc_quest",
           "zone": "Lioneye's Watch",
           "description": "Talk to Tarkleigh",
-          "quest": "Father of War",
+          "quest": "The Father of War",
           "reward": "Passive Point",
           "checkable": true,
           "zoneId": "2_6_town",
@@ -3033,7 +3040,7 @@
           "type": "npc_quest",
           "zone": "Lioneye's Watch",
           "description": "Talk to Bestel for Rare Belt",
-          "quest": "The Cloven One",
+          "quest": "Bestel's Epic",
           "reward": "Rare Belt",
           "optionalNote": "Only if Tidal Island completed",
           "checkable": true,
@@ -3218,7 +3225,7 @@
           "type": "npc_quest",
           "zone": "Lioneye's Watch",
           "description": "Talk to Tarkleigh",
-          "quest": "Essence of Umbra, Puppet Mistress",
+          "quest": "Essence of Umbra & The Puppet Mistress",
           "reward": "Passive Point, Rare Helmet",
           "checkable": true,
           "zoneId": "2_6_town",
@@ -3325,17 +3332,17 @@
           "layoutTip": "Follow the east edge through the reef to reach the boss arena.",
           "checkable": true,
           "zoneId": "2_6_15",
-          "nextZoneId": "2_7_2"
+          "nextZoneId": "2_7_town"
         },
         {
           "id": "a6_reef_2",
           "type": "navigation",
           "zone": "The Brine King's Reef",
-          "description": "Travel to The Southern Forest (Act 7)",
+          "description": "Sail to The Bridge Encampment (Act 7)",
           "hint": "Beginning of Act 7",
           "checkable": true,
           "zoneId": "2_6_15",
-          "nextZoneId": "2_7_2"
+          "nextZoneId": "2_7_town"
         }
       ]
     },
@@ -3347,11 +3354,11 @@
         {
           "id": "a7_southern_1",
           "type": "navigation",
-          "zone": "The Southern Forest",
+          "zone": "The Bridge Encampment",
           "description": "Navigate to The Broken Bridge",
           "hint": "Follow the road upward",
           "checkable": true,
-          "zoneId": "2_7_2",
+          "zoneId": "2_7_town",
           "nextZoneId": "2_7_1"
         },
         {
@@ -3683,7 +3690,7 @@
           "zone": "The Northern Forest",
           "description": "Activate Waypoint",
           "hint": "Place portal at Dread Thicket entrance when found",
-          "layoutTip": "Move southwest to the west edge, then travel north along the west edge.",
+          "layoutTip": "Move southwest to the west edge, then travel north along the west edge. Outside Ruthless, the Viridian Wildwood can appear here or in the Dread Thicket. It is optional.",
           "checkable": true,
           "zoneId": "2_7_8",
           "nextZoneId": "2_7_town"
@@ -3714,7 +3721,7 @@
           "zone": "The Bridge Encampment",
           "description": "Talk to Helena for Essence of the Artist reward",
           "quest": "Essence of the Artist",
-          "reward": "Quest Completion",
+          "reward": "Rare Boots",
           "optionalNote": "Skip if league-start (already completed)",
           "checkable": true,
           "zoneId": "2_7_town",
@@ -3725,6 +3732,7 @@
           "type": "waypoint",
           "zone": "The Bridge Encampment",
           "description": "Waypoint to Lioneye's Watch (Act 6)",
+          "hint": "Skip the Act 6 visit if Bestel already gave you the point for Abberath.",
           "checkable": true,
           "zoneId": "2_7_town",
           "nextZoneId": "2_6_town"
@@ -3733,9 +3741,9 @@
           "id": "a7_town3_1",
           "type": "npc_quest",
           "zone": "Lioneye's Watch",
-          "description": "Talk to Bestel",
+          "description": "Talk to Bestel if you skipped this reward in Act 6",
           "quest": "The Cloven One",
-          "reward": "⭐ PASSIVE POINT",
+          "reward": "Act 6 catch-up only",
           "checkable": true,
           "zoneId": "2_6_town",
           "nextZoneId": "2_7_8"
@@ -3875,7 +3883,7 @@
           "zone": "The Bridge Encampment",
           "description": "Talk to Eramir",
           "quest": "Queen of Despair",
-          "reward": "⭐ PASSIVE POINT, Rare Boots",
+          "reward": "⭐ PASSIVE POINT",
           "checkable": true,
           "zoneId": "2_7_town",
           "nextZoneId": "2_7_11"
@@ -4170,6 +4178,7 @@
           "type": "waypoint",
           "zone": "The Solaris Temple Level 1",
           "description": "Activate Waypoint",
+          "hint": "Look for the waypoint near the stairs to Level 2.",
           "checkable": true,
           "zoneId": "2_8_12_1",
           "nextZoneId": "2_8_town"
@@ -4306,7 +4315,7 @@
           "type": "passive",
           "zone": "The Sarn Encampment",
           "description": "Talk to Hargan for Passive Point",
-          "quest": "The Gemling Legion",
+          "quest": "Reflection of Terror",
           "reward": "⭐ PASSIVE POINT",
           "checkable": true,
           "zoneId": "2_8_town",
@@ -4317,7 +4326,7 @@
           "type": "passive",
           "zone": "The Sarn Encampment",
           "description": "Talk to Maramoa for Passive Point",
-          "quest": "Essence of the Hag",
+          "quest": "The Gemling Legion",
           "reward": "⭐ PASSIVE POINT",
           "checkable": true,
           "zoneId": "2_8_town",
@@ -4348,7 +4357,7 @@
           "type": "navigation",
           "zone": "The Solaris Temple Level 1",
           "description": "Navigate to Solaris Temple Level 2",
-          "layoutTip": "If waypoint is in the west corner, move north behind it to find the exit. If waypoint is in the east corner, go north into a room that splits west - take that western path to Level 2.",
+          "layoutTip": "The Level 2 entrance is close to the waypoint. Check the nearby rooms first.",
           "checkable": true,
           "zoneId": "2_8_12_1",
           "nextZoneId": "2_8_12_2"
@@ -4524,6 +4533,7 @@
           "zone": "The Vastiri Desert",
           "description": "Head east to activate Waypoint",
           "hint": "Waypoint is always east of the entrance",
+          "layoutTip": "Outside Ruthless, a Mirage can appear here or in the Oasis. It is optional.",
           "checkable": true,
           "zoneId": "2_9_3",
           "nextZoneId": "2_9_5"
@@ -4689,6 +4699,7 @@
           "zone": "Highgate",
           "description": "Talk to Irasha",
           "quest": "Queen of the Sands",
+          "reward": "⭐ PASSIVE POINT",
           "checkable": true,
           "zoneId": "2_9_town",
           "nextZoneId": "2_9_5"
@@ -4748,7 +4759,8 @@
           "id": "a9_quarry_1",
           "type": "waypoint",
           "zone": "The Quarry",
-          "description": "Head west to activate Waypoint",
+          "description": "Activate the waypoint to the west, then kill Kira and Garukhan for the Sekhema Feather",
+          "hint": "The Ruler of Highgate awards a passive point. Pick up the feather before leaving The Quarry.",
           "checkable": true,
           "zoneId": "2_9_8",
           "nextZoneId": "2_9_9"
@@ -4809,6 +4821,7 @@
           "type": "waypoint",
           "zone": "Highgate",
           "description": "Waypoint to The Quarry",
+          "hint": "Before leaving, give the Sekhema Feather to Irasha or Tasuni for a passive point.",
           "checkable": true,
           "zoneId": "2_9_town",
           "nextZoneId": "2_9_8"
@@ -4885,11 +4898,11 @@
           "id": "a9_town5_1",
           "type": "optional",
           "zone": "Highgate",
-          "description": "Talk to Irasha for 2 Passive Points",
+          "description": "Give the Sekhema Feather to Irasha or Tasuni if still carrying it",
           "quest": "The Ruler of Highgate",
-          "reward": "⭐⭐ 2 PASSIVE POINTS",
-          "hint": "Return to town before sailing to Act 10 to claim reward",
-          "optionalNote": "Complete before entering Act 10",
+          "reward": "⭐ PASSIVE POINT",
+          "hint": "Kira and Garukhan are in The Quarry. Either recipient gives the same reward.",
+          "optionalNote": "Skip if you handed in the feather after The Refinery",
           "checkable": true,
           "zoneId": "2_9_town",
           "nextZoneId": "2_10_town"
@@ -5024,7 +5037,7 @@
           "zone": "Oriath Docks",
           "description": "Talk to Lani",
           "quest": "Death and Rebirth",
-          "reward": "Rare Body Armour & ⭐ PASSIVE POINT",
+          "reward": "Rare Body Armour",
           "checkable": true,
           "zoneId": "2_10_town",
           "nextZoneId": "2_10_2"
@@ -5074,6 +5087,7 @@
           "zone": "Oriath Docks",
           "description": "Talk to Lani for quest reward",
           "quest": "Vilenta's Vengeance",
+          "reward": "⭐ PASSIVE POINT",
           "checkable": true,
           "zoneId": "2_10_town",
           "nextZoneId": "2_10_2"

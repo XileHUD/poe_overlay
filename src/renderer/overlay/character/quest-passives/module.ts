@@ -8,57 +8,52 @@ import { prepareCharacterPanel } from "../utils";
 type QpModel = { acts: Array<{ title:string; summary:string; steps:Array<{ id:string; text:string; notes?:string[]; tags?:string[] }> }>; tagSet: string[] };
 
 export function buildQuestPassivesData(): QpModel{
-  const TAGS = ['Spirit','Resistance','Life','Gem','Passive Skill','Relic','Charm','Mana','Dexterity','Intelligence','Movement','Strength'];
-  const t = (s:string)=>s;
   const acts: QpModel['acts'] = [];
-  const add = (title:string, summary:string, steps:any)=> acts.push({title, summary, steps});
-  add('Act 1', t('In Act 1, you acquire +4 passive skill points, +10% cold resistance, 30 spirit, and +20 maximum life.'), [
-    { id:'a1-clearfell', text:'Clearfell - Kill Beira Of The Rotten Pack for +10 to cold resistance.', tags:['Resistance'] },
-    { id:'a1-hunting', text:'Hunting Grounds - Kill Crowbell for +2 passive skill points.', tags:['Passive Skill'] },
-    { id:'a1-freythorn', text:'Freythorn - Kill The King In The Mist for +30 spirit.', notes:['Summon him by completing Ritual encounters.','Drops a guaranteed Uncut Spirit Gem on 1st kill.'], tags:['Spirit','Gem','Ritual'] },
-    { id:'a1-ogham-farmlands', text:"Ogham Farmlands - Find Una's Lute and deliver it to Una for +2 passive skill points.", tags:['Passive Skill','Quest'] },
-    { id:'a1-ogham-village', text:'Ogham Village - Find Smithing Tools and deliver them to Renly to unlock the Salvaging Bench.', tags:['Quest'] },
-    { id:'a1-manor', text:'Oghman Manor - Kill Candlemass, The Living Rite for +20 maximum life.', notes:['Wake him up by clicking on Psalm Of Madness.'], tags:['Life','Quest'] },
+  const add = (title:string, summary:string, steps:QpModel['acts'][number]['steps']) => acts.push({title, summary, steps});
+  add('Act 1', '4 Weapon Set Passive Skill Points, 30 Spirit, 10% Cold Resistance and 20 maximum Life.', [
+    { id:'a1-clearfell', text:'Clearfell - Defeat Beira of the Rotten Pack and use the Head of the Winter Wolf for +10% Cold Resistance.', tags:['Resistance'] },
+    { id:'a1-hunting', text:'Hunting Grounds - Defeat the Crowbell and use the book for +2 Weapon Set Passive Skill Points.', tags:['Passive Skill'] },
+    { id:'a1-freythorn', text:'Freythorn - Complete the Rituals, defeat the King in the Mists and use the Gembloom Skull for +30 Spirit.', tags:['Spirit','Ritual'] },
+    { id:'a1-ogham-farmlands', text:"Ogham Farmlands - Return Una's Lute to Una and use the book for +2 Weapon Set Passive Skill Points.", tags:['Passive Skill','Quest'] },
+    { id:'a1-ogham-village', text:'Ogham Village - Bring the Smithing Tools to Renly to unlock the Salvaging Bench.', tags:['Quest'] },
+    { id:'a1-manor', text:"Ogham Manor - Defeat Candlemass on the first floor and use Candlemass' Essence for +20 maximum Life.", tags:['Life'] },
   ]);
-  add('Act 2', t('In Act 2, you acquire +4 passive skill points, +10% lightning resistance and a special bonus of your choice.'), [
-    { id:'a2-keth', text:'Keth - Kill Kabala, Constrictor Queen for +2 passive skill points.', tags:['Passive Skill'] },
-    { id:'a2-kabala-relic', text:'The Bone Pits & Keth - Find Kabala and Sun Clan Relics needed for the Valley of The Titans.', tags:['Relic'] },
-    { id:'a2-valley', text:'Valley Of The Titans - Deliver Kabala and Sun Clan Relics to the altar and choose one of the bonuses (swappable later).', notes:['30% increased Charm Charges gained, +1 increased Charm Slot.','30% increased Charm Effect Duration, +1 increased Charm Slot.'], tags:['Relic','Charm'] },
-    { id:'a2-deshar', text:'Deshar - Find the Final Letter and deliver it to Shambrin for +2 passive skill points.', tags:['Passive Skill','Quest'] },
-    { id:'a2-spires', text:'The Spires of Deshar - Find and click on the Sisters of Garukhan Shrine for +10% lightning resistance.', tags:['Resistance'] },
+  add('Act 2', '4 Weapon Set Passive Skill Points, 10% Lightning Resistance, a Charm Slot and a choice of Charm bonus.', [
+    { id:'a2-keth', text:'Keth - Defeat Kabala, Constrictor Queen and use the book for +2 Weapon Set Passive Skill Points.', tags:['Passive Skill'] },
+    { id:'a2-kabala-relic', text:'Keth and the Bone Pits - Collect the Kabala Clan Relic in Keth and the Sun Clan Relic in the Bone Pits.', tags:['Relic'] },
+    { id:'a2-valley', text:'Valley of the Titans - Place both relics in the altar for +1 Charm Slot and choose a bonus.', notes:['30% increased Charm Charges gained.','30% increased Charm Effect Duration.'], tags:['Relic','Charm'] },
+    { id:'a2-deshar', text:'Deshar - Deliver the Final Letter to Shambrin and use the book for +2 Weapon Set Passive Skill Points.', tags:['Passive Skill','Quest'] },
+    { id:'a2-spires', text:'The Spires of Deshar - Activate the Sisters of Garukhan shrine for +10% Lightning Resistance.', tags:['Resistance'] },
   ]);
-  add('Act 3', t('In Act 3, you acquire +4 passive skill points, +10% fire resistance, 30 spirit, and a special bonus of your choice.'), [
-    { id:'a3-sandswept', text:"Sandswept Marsh - Find Orok Campfire and click on the Basket to drop a guaranteed Lesser Jeweller's Orb.", tags:['Quest'] },
-    { id:'a3-jungle', text:'Jungle Ruins - Kill Mighty Silverfist for +2 passive skill points.', tags:['Passive Skill'] },
-    { id:'a3-bog', text:'The Azak Bog - Kill Ignagduk, The Bog Witch for +30 spirit.', notes:['Drops a guaranteed Uncut Spirit Gem on 1st kill.'], tags:['Spirit','Gem'] },
-    { id:'a3-venom', text:'The Venom Crypts - Find the Venom Vial and deliver it to Servi. Choose one of three special bonuses (irreversible).', notes:['25% increased Stun Threshold.','30% increased Elemental Ailment Threshold.','25% increased Mana Regeneration Rate.'], tags:['Quest','Mana','Resistance'] },
-    { id:'a3-machinarium', text:"Jiquani's Machinariumm - Kill Blackjaw, The Remnant for +10 fire resistance.", notes:['Deliver the Small Soul Core to one of the Stone Altars to open the entrance to the boss.'], tags:['Resistance','Quest'] },
-    { id:'a3-vault', text:'The Molten Vault - Kill Mektul, The Forgemaster and talk to Oswald to unlock the Reforging Bench.', tags:['Quest'] },
-    { id:'a3-aggorat', text:'Aggorat - Kill enemies until you drop Sacrificial Heart; sacrifice it at the altar for +2 passive skill points.', notes:['The Sacrificial Heart can also drop from enemies in Utzaal.'], tags:['Passive Skill','Quest'] },
+  add('Act 3', '4 Weapon Set Passive Skill Points, 30 Spirit, 10% Fire Resistance and a choice of Venom Draught.', [
+    { id:'a3-sandswept', text:"Sandswept Marsh - Open the basket by the Orok campfire for a Lesser Jeweller's Orb.", tags:['Gem'] },
+    { id:'a3-jungle', text:'Jungle Ruins - Defeat Mighty Silverfist and use the book for +2 Weapon Set Passive Skill Points.', tags:['Passive Skill'] },
+    { id:'a3-venom', text:'The Venom Crypts - Bring the Corpse-snake Venom to Servi and drink one draught.', notes:['Stone grants 25% increased Stun Threshold.','The Veil grants 30% increased Elemental Ailment Threshold.','Clarity grants 25% increased Mana Regeneration Rate.'], tags:['Quest','Mana','Defences'] },
+    { id:'a3-bog', text:'The Azak Bog - Defeat Ignagduk and consume the Gemrot Skull for +30 Spirit.', tags:['Spirit'] },
+    { id:'a3-machinarium', text:"Jiquani's Machinarium - Defeat Blackjaw and use the Flame Core for +10% Fire Resistance.", notes:['A Small Soul Core opens the entrance to the boss.'], tags:['Resistance','Quest'] },
+    { id:'a3-vault', text:"The Molten Vault - Defeat Mektul and bring the Hammer of Kamasa to Oswald to unlock the Forgemaster's Bench.", tags:['Quest'] },
+    { id:'a3-aggorat', text:'Aggorat - Place the Sacrificial Heart on the altar and use the Sacrificial Dagger for +2 Weapon Set Passive Skill Points.', notes:['The Heart drops in Utzaal or Aggorat.'], tags:['Passive Skill','Quest'] },
   ]);
-  add('Act 4', t('In Act 4, you acquire +4 passive skill points, +5% maximum mana, 3 choices between attributes and resistances, and a choice between Increased Mana or Life recovery from flasks.'), [
-    { id:'a4-journeys-end', text:"Journey's End - Complete the quest Dark Mists by killing Omniphobia, Fear Manifest for +2 passive skill points.", tags:['Passive Skill','Quest'] },
-    { id:'a4-hinekora', text:'Eye of Hinekora - Pay your Respects at the Silent Hall for +5% maximum mana.', tags:['Mana'] },
-    { id:'a4-halls', text:'Halls of the Dead - Complete 3 Trials to obtain 3 different Tattoos (irreversible choice on each).', notes:["Tawhoa's Test - +5 dexterity or +5 lightning resistance.","Tasalio's Test - +5 intelligence or +5 cold resistance.","Ngamahu's Test - +5 strength or +5 fire resistance."], tags:['Dexterity','Intelligence','Strength','Resistance'] },
-    { id:'a4-ancestors', text:'Trial Of The Ancestors - Kill Yama The White and Speak to Hinekora for +2 passive skill points.', tags:['Passive Skill'] },
-    { id:'a4-prison', text:'Abandoned Prison - Find Godess Of Justice and pick between one of the bonuses (swappable).', notes:['+30% Increased Mana recovery from flasks.','+30% Increased Life recovery from flasks.'], tags:['Flask','Life','Mana'] },
-    { id:'a4-tip', text:'Tip: Killing the Great White One On the Whakapanu Island rewards you with the Shark Fin. Bring it to the Kaimana Rewards you with a choice between an Uncut Skill, Spirit or a Support Gem.', tags:['Gem','Spirit'] },
+  add('Act 4', '4 Weapon Set Passive Skill Points, 5% increased maximum Mana, three tattoos, a defensive bonus and a flask bonus.', [
+    { id:'a4-journeys-end', text:"Journey's End - Free Freya, defeat Omniphobia and use the Mist-shrouded Tome from Tujen for +2 Weapon Set Passive Skill Points.", notes:['Bring the Verisium Ingots from Captain Hartlin to Dannig for the spikes needed to free Freya.'], tags:['Passive Skill','Quest'] },
+    { id:'a4-shark-fin', text:'Whakapanu Island - Defeat the Great White One and give Kaimana the Shark Fin in Ngakanu or Kingsmarch.', notes:["Kaom's Lesson grants 30% increased Armour, Evasion and Energy Shield.","Rakiata's Lesson applies 15% of Armour to Elemental Damage, grants Deflection Rating equal to 12% of Evasion Rating and gives 12% faster start of Energy Shield Recharge."], tags:['Defences','Quest'] },
+    { id:'a4-prison', text:'Abandoned Prison - Take the Chapel Key to the Goddess of Justice and choose 30% increased Life or Mana Recovery from Flasks.', tags:['Flask','Life','Mana'] },
+    { id:'a4-hinekora', text:"Eye of Hinekora - Pay your respects at Navali's Rest in the Silent Hall for 5% increased maximum Mana.", tags:['Mana'] },
+    { id:'a4-halls', text:'Halls of the Dead - Complete three tests and choose a tattoo for each.', notes:['Tawhoa offers +5 Dexterity or +5% Lightning Resistance.','Tasalio offers +5 Intelligence or +5% Cold Resistance.','Ngamahu offers +5 Strength or +5% Fire Resistance.'], tags:['Dexterity','Intelligence','Strength','Resistance'] },
+    { id:'a4-ancestors', text:'Trial of the Ancestors - Bring the Silver Coin from Yama the White to Navali and use the Tattoo of Hinekora for +2 Weapon Set Passive Skill Points.', tags:['Passive Skill','Quest'] },
   ]);
-  add('Interlude 1: The Curse Of Holten', t('Interlude Act 1 provides only 1 permanent bonus - +2 passive skill points.'), [
-    { id:'i1-wolvenhold', text:'Wolvenhold - Kill Oswin, The Dread Warden for +2 passive skill points.', tags:['Passive Skill'] },
+  add('Act 5', '4 Weapon Set Passive Skill Points, 40 Spirit and 5% increased maximum Life.', [
+    { id:'a5-cisterns', text:'The Cisterns - Destroy the Roach Nests on the waterwheel. Return to Elwynian in the Hideaway and drink the Mysterious Vial for 5% increased maximum Life.', tags:['Life','Quest'] },
+    { id:'a5-arena', text:'The Grand Arena - Defeat Thrax and pick up Veronica. Speak to Cedrus and Elwynian in the Hideaway and use the book from Cedrus for +2 Weapon Set Passive Skill Points.', tags:['Passive Skill','Quest'] },
+    { id:'a5-crypt', text:'Blighted Crypt - Defend against the swarms, defeat the Blighted Revulsion and consume the Gemcrust Skull for +40 Spirit.', notes:['Enter from the Hallowed Tombs and summon Elwynian.'], tags:['Spirit','Quest'] },
+    { id:'a5-den', text:'Den of Pleasure - Defeat Armando, the Showman and use the book for +2 Weapon Set Passive Skill Points.', notes:['Enter from the Fallen Estates or the Undercroft.'], tags:['Passive Skill'] },
   ]);
-  add('Interlude 2: The Stolen Barya', t('In Interlude Act 2 you acquire +2 passive skill points, +5% increased maximum life and a special bonus of your choice.'), [
-    { id:'i2-clearing', text:'Complete the quest Clearing The Way by killing Akthi and Anundr and talking to Risu for +2 passive skill points.', tags:['Passive Skill','Quest'] },
-    { id:'i2-khari', text:"The Khari Crossing - Enter the Skullmaw Stairway, find the Molten Shrine and use the Molten One's Gift for +5% increased maximum life.", tags:['Life','Quest'] },
-    { id:'i2-qimah', text:'Qimah - Find The Seven Pillars and choose between 1 of the bonuses (swappable).', notes:['+5 to all Attributes','+5 to all Elemental Resistances','12% Increased Cooldown Recovery Rate','3% Increased Movement Speed','20% Increased Presence Area Of Effect','15% Increased Global Defences','5% Increased Experience Gain. WARNING: this bonus comes with a massive drawback of inverted value of all of the other bonuses, and -5% to all attributes instead of the +5!'], tags:['Movement','Attributes','Resistance','Defences'] },
+  add('Act 6', '4 Weapon Set Passive Skill Points. The full campaign grants 24 Weapon Set Passive Skill Points and 100 Spirit.', [
+    { id:'a6-oriana', text:"Oriana's Dream - Defeat Oriana, the Fractured and use the book for +2 Weapon Set Passive Skill Points.", notes:["Rescue Asala, Doryani and Tavakai in any order, then speak to the Hooded One in the Corrupted Expanse."], tags:['Passive Skill'] },
+    { id:'a6-beast', text:'Nexus of Nightmare - Defeat the Beast and speak to Doryani. Claim and use the final book at the Ziggurat Refuge for +2 Weapon Set Passive Skill Points.', tags:['Passive Skill','Quest'] },
   ]);
-  add("Interlude 3: Doryani's Contingency", t("In Interlude Act 3 you acquire +4 passive skill points and +40 spirit."), [
-    { id:'i3-kriar-village', text:'Kriar Village - Kill Lythara, The Wayward Spear for +40 Spirit. At this point you should have a total of 100 Spirit.', tags:['Spirit'] },
-    { id:'i3-kriar-peaks', text:'Kriar Peaks - Find and talk to the Elder Madox for a free Unique Item. WARNING: you can choose only 1 of the presented items!', tags:['Unique','Warning'] },
-    { id:'i3-howling', text:'Howling Caves - Kill The Abominable Yeti for +2 passive skill points.', tags:['Passive Skill'] },
-    { id:'i3-kingsmarch', text:'Talk to The Hooded One in Kingsmarch after finishing the Interlude Acts to complete the quest Siege Of Oriath. This rewards you with +2 passive skill points.', tags:['Passive Skill','Quest'] },
-  ]);
-  return { acts, tagSet: TAGS };
+  const tagSet = [...new Set(acts.flatMap(act => act.steps.flatMap(step => step.tags || [])))];
+  return { acts, tagSet };
 }
 
 export async function show(){
@@ -82,7 +77,7 @@ export function render(model: QpModel){
   panel.innerHTML = `
     <div class='page-inner'>
       <div class='qp-topbar'>
-        <input id='qpSearch' class='qp-search' placeholder='Search steps...'>
+        <input id='qpSearch' class='qp-search' placeholder='Search quest passives...'>
         <div style='background:var(--bg-secondary); padding:8px; border-radius:6px; margin-bottom:8px; width:100%;'>
           <div id='qpTagFilters' style='display:flex; flex-wrap:wrap; gap:6px; justify-content:center; width:100%;'></div>
         </div>

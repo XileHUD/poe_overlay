@@ -1,5 +1,7 @@
-import { BrowserWindow, ipcMain } from 'electron';
-import { registerOverlayWindow, updateOverlayWindowPinned } from './windowZManager.js';
+import type { StoredPobBuild } from '../../shared/pob/types.js';
+import { BrowserWindow } from 'electron';
+import { fitToWorkArea, rememberWindowBounds } from './windowBounds.js';
+import { registerOverlayWindow, bringToFront, updateOverlayWindowPinned } from './windowZManager.js';
 import type { OverlayVersion } from '../../types/overlayVersion.js';
 import type { SettingsService } from '../services/settingsService.js';
 import { getActiveBuild } from '../../shared/pob/buildManager.js';
@@ -17,6 +19,7 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
 
   // If window already exists, focus it
   if (notesWindow && !notesWindow.isDestroyed()) {
+    bringToFront('notes');
     notesWindow.focus();
     return notesWindow;
   }
@@ -28,15 +31,13 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
   const { x = 150, y = 150, width = 500, height = 600, ultraMinimal = false, pinned = true } = notesWindowSettings;
 
   notesWindow = new BrowserWindow({
-    width,
-    height,
-    x,
-    y,
+    ...fitToWorkArea({ x, y, width, height }),
     frame: false,
     transparent: true,
     resizable: true,
     skipTaskbar: true,
     alwaysOnTop: pinned,
+    show: false,
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
@@ -45,11 +46,9 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
     // Avoid `parent` relationship to keep this as a top-level window for proper z-ordering on Windows.
   });
 
+  const win = notesWindow;
+  win.once('ready-to-show', () => win.show());
   notesWindow.setIgnoreMouseEvents(false);
-  // Debounce timers for position/size saves
-  let _moveTimer = null as any;
-  let _resizeTimer = null as any;
-
   // Register for managed z-order
   // Set allowFocus=true so users can select and copy text (Ctrl+C)
   try { registerOverlayWindow('notes', notesWindow, pinned, true); } catch {}
@@ -57,53 +56,23 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
   // Get current PoB build notes from the new builds list (pobBuilds) instead of legacy pobBuild
   const pobBuilds = (savedSettings as any).pobBuilds;
   const pobBuild = pobBuilds ? getActiveBuild(pobBuilds) : ((savedSettings as any).pobBuild || null);
-  const notes = pobBuild?.notes || 'No notes available.\n\nImport a PoB build with notes to see them here.';
-
-  const html = buildLevelingNotesWindowHtml(notes, overlayVersion, ultraMinimal, pobBuild, pinned);
+  const html = buildLevelingNotesWindowHtml(ultraMinimal, pinned);
   notesWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
+  updateNotesWindow(pobBuild);
 
-  // Save position on move
-  notesWindow.on('move', () => {
-    if (!notesWindow || notesWindow.isDestroyed()) return;
-    if (_moveTimer) clearTimeout(_moveTimer);
-    _moveTimer = setTimeout(() => {
-      if (!notesWindow || notesWindow.isDestroyed()) return;
-      const [newX, newY] = notesWindow.getPosition();
-      settingsService.update(settingsKey, (current: any) => ({
-        ...current,
-        notesWindow: {
-          ...(current.notesWindow || {}),
-          x: newX,
-          y: newY,
-        },
-      }));
-    }, 150);
+  rememberWindowBounds(notesWindow, bounds => {
+    settingsService.update(settingsKey, (current: any) => ({
+      ...current,
+      notesWindow: { ...current.notesWindow, ...bounds }
+    }));
   });
 
-  // Save size on resize
-  notesWindow.on('resize', () => {
-    if (!notesWindow || notesWindow.isDestroyed()) return;
-    if (_resizeTimer) clearTimeout(_resizeTimer);
-    _resizeTimer = setTimeout(() => {
-      if (!notesWindow || notesWindow.isDestroyed()) return;
-      const [newWidth, newHeight] = notesWindow.getSize();
-      settingsService.update(settingsKey, (current: any) => ({
-        ...current,
-        notesWindow: {
-          ...(current.notesWindow || {}),
-          width: newWidth,
-          height: newHeight,
-        },
-      }));
-    }, 150);
-  });
-
-  notesWindow.on('closed', () => {
-    notesWindow = null;
+  win.on('closed', () => {
+    if (notesWindow === win) notesWindow = null;
   });
   
   // Handle ultra minimal mode toggle
-  ipcMain.on('notes-window-toggle-minimal', (event, isMinimal) => {
+  notesWindow.webContents.ipc.on('notes-window-toggle-minimal', (event, isMinimal) => {
     if (!notesWindow || notesWindow.isDestroyed()) return;
     
     // Save minimal mode state
@@ -117,9 +86,8 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
   });
   
   // Handle pin toggle
-  ipcMain.on('notes-window-toggle-pinned', (event, isPinned) => {
+  notesWindow.webContents.ipc.on('notes-window-toggle-pinned', (event, isPinned) => {
     if (!notesWindow || notesWindow.isDestroyed()) return;
-    notesWindow.setAlwaysOnTop(isPinned);
     
     // Update the window manager's pinned state
     try { updateOverlayWindowPinned('notes', isPinned); } catch {}
@@ -137,9 +105,24 @@ export function openLevelingNotesWindow(options: LevelingNotesWindowOptions): Br
   return notesWindow;
 }
 
-export function updateNotesWindow(notes: string): void {
-  if (!notesWindow || notesWindow.isDestroyed()) return;
-  notesWindow.webContents.send('notes-updated', notes);
+export function updateNotesWindow(build: StoredPobBuild | null): void {
+  const win = notesWindow;
+  if (!win || win.isDestroyed()) return;
+  const send = () => {
+    if (win.isDestroyed()) return;
+    const sections = build?.notesSections?.length
+      ? build.notesSections
+      : build?.notes ? [{ title: 'Notes', content: build.notes }] : [];
+    win.webContents.send('notes-updated', {
+      name: decodeHtmlEntities(build?.characterName || build?.ascendancyName || build?.className || 'No Build Loaded'),
+      sections: sections.map(section => ({
+        title: decodeHtmlEntities(section.title),
+        html: parsePobNotes(section.content)
+      }))
+    });
+  };
+  if (win.webContents.isLoadingMainFrame()) win.webContents.once('did-finish-load', send);
+  else send();
 }
 
 export function isNotesWindowOpen(): boolean {
@@ -152,13 +135,7 @@ export function closeNotesWindow(): void {
   }
 }
 
-function buildLevelingNotesWindowHtml(notes: string, overlayVersion: OverlayVersion, ultraMinimal: boolean, pobBuild: any, pinned: boolean = true): string {
-  const className = pobBuild?.className || 'No Build Loaded';
-  const ascendancy = pobBuild?.ascendancyName || '';
-  const characterName = pobBuild?.characterName || '';
-  const notesSections = pobBuild?.notesSections || null;
-  const hasMultipleSections = notesSections && notesSections.length > 1;
-
+function buildLevelingNotesWindowHtml(ultraMinimal: boolean, pinned: boolean): string {
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -445,7 +422,7 @@ function buildLevelingNotesWindowHtml(notes: string, overlayVersion: OverlayVers
   <div class="header">
     <div class="header-title">
       <h1>📝 Notes</h1>
-      <div class="header-subtitle">${characterName || ascendancy || className}</div>
+      <div class="header-subtitle"></div>
     </div>
     <div class="header-controls">
       <div class="pin-btn active" onclick="togglePinned()" id="pinBtn" title="Toggle Always On Top">📌</div>
@@ -454,36 +431,36 @@ function buildLevelingNotesWindowHtml(notes: string, overlayVersion: OverlayVers
     </div>
   </div>
   
-  ${hasMultipleSections ? `
-  <div class="section-selector-container">
-    <select id="sectionSelector" onchange="changeSection(this.value)" class="section-selector">
-      ${notesSections.map((section: any, idx: number) => `
-        <option value="${idx}" ${idx === 0 ? 'selected' : ''}>${section.title}</option>
-      `).join('')}
-    </select>
+  <div class="section-selector-container" id="sectionPicker" hidden>
+    <select id="sectionSelector" aria-label="Notes section" class="section-selector"></select>
   </div>
-  ` : ''}
-  
   <div class="content" id="content">
-    ${notesSections ? `<div class="notes-text" id="notesText">${parsePobNotes(notesSections[0].content)}</div>` : (notes ? `<div class="notes-text" id="notesText">${parsePobNotes(notes)}</div>` : `
-      <div class="no-notes">
-        <div class="no-notes-icon">📝</div>
-        <div class="no-notes-text">No notes available<br><br>Import a PoB build with notes to see them here</div>
-      </div>
-    `)}
+    <div class="notes-text" id="notesText"></div>
+    <div class="no-notes" id="emptyNotes" style="display:none">
+      <div class="no-notes-icon">📝</div>
+      <div class="no-notes-text">No notes available<br><br>Import a build with notes to see them here</div>
+    </div>
   </div>
-  
   <script>
     const { ipcRenderer } = require('electron');
-    const notesSections = ${notesSections ? JSON.stringify(notesSections) : 'null'};
-    
-    // Ensure clicking this window brings it to front above other overlays
-    try {
-      document.addEventListener('mousedown', () => {
-        try { ipcRenderer.send('overlay-window-focus', 'notes'); } catch {}
-      }, { capture: true });
-    } catch {}
-    
+    const selector = document.getElementById('sectionSelector');
+    const notesText = document.getElementById('notesText');
+    let sections = [];
+    function showSection() {
+      notesText.innerHTML = sections[selector.selectedIndex]?.html || '';
+      document.getElementById('content').scrollTop = 0;
+    }
+    selector.addEventListener('change', showSection);
+    ipcRenderer.on('notes-updated', (_, payload) => {
+      document.querySelector('.header-subtitle').textContent = payload.name;
+      sections = payload.sections;
+      selector.replaceChildren(...sections.map((section, index) => new Option(section.title, String(index))));
+      document.getElementById('sectionPicker').hidden = sections.length < 2;
+      document.getElementById('emptyNotes').style.display = sections.length ? 'none' : '';
+      notesText.style.display = sections.length ? '' : 'none';
+      showSection();
+    });
+
     let isUltraMinimal = ${ultraMinimal};
     let isPinned = ${pinned};
     
@@ -520,103 +497,6 @@ function buildLevelingNotesWindowHtml(notes: string, overlayVersion: OverlayVers
     
     function closeWindow() {
       ipcRenderer.send('leveling-notes-window-close');
-    }
-    
-    function changeSection(sectionIndex) {
-      if (!notesSections || !notesSections[sectionIndex]) return;
-      const content = document.getElementById('notesText');
-      if (content) {
-        content.innerHTML = parsePobNotesInBrowser(notesSections[sectionIndex].content);
-      }
-    }
-    
-    // Listen for notes updates
-    ipcRenderer.on('notes-updated', (event, newNotes) => {
-      const content = document.getElementById('content');
-      
-      // Fade out content first
-      content.classList.add('updating');
-      
-      // Wait for fade out, then render new content
-      setTimeout(() => {
-        if (newNotes) {
-          content.innerHTML = '<div class="notes-text" id="notesText">' + parsePobNotesInBrowser(newNotes) + '</div>';
-        } else {
-          content.innerHTML = '<div class="no-notes"><div class="no-notes-icon">📝</div><div class="no-notes-text">No notes available<br><br>Import a PoB build with notes to see them here</div></div>';
-        }
-        // Fade content back in
-        content.classList.remove('updating');
-      }, 100);
-    });
-    
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
-    }
-    
-    function linkifyText(text) {
-      // Detect URLs and wrap them in <a> tags
-      const urlRegex = /(https?:\\/\\/[^\\s<>"]+)/g;
-      return text.replace(urlRegex, '<a href="$1" target="_blank" style="color: #4a9eff; text-decoration: underline; cursor: pointer;">$1</a>');
-    }
-    
-    function parsePobNotesInBrowser(text) {
-      // First escape HTML
-      let escaped = escapeHtml(text);
-      
-      // PoB preset colors
-      const presetColors = {
-        '0': '#FFFFFF',
-        '1': '#FF0000',
-        '2': '#00FF00',
-        '3': '#0000FF',
-        '4': '#FFFF00',
-        '5': '#00FFFF',
-        '6': '#FF00FF',
-        '7': '#FFFFFF',
-        '8': '#7F7F7F',
-        '9': '#CFCFCF'
-      };
-      
-      let currentColor = '#ffffff';
-      const parts = [];
-      let lastIndex = 0;
-      
-      // Combined regex: match either ^xRRGGBB or ^N
-      const colorRegex = /\\^(?:x([0-9A-Fa-f]{6})|([0-9]))/g;
-      let match;
-      
-      while ((match = colorRegex.exec(escaped)) !== null) {
-        if (match.index > lastIndex) {
-          const textBefore = escaped.substring(lastIndex, match.index);
-          if (textBefore) {
-            // Linkify URLs in the text
-            const linkedText = linkifyText(textBefore);
-            parts.push('<span style="color: ' + currentColor + '">' + linkedText + '</span>');
-          }
-        }
-        
-        // Update current color
-        if (match[1]) {
-          currentColor = '#' + match[1];
-        } else if (match[2]) {
-          currentColor = presetColors[match[2]] || '#ffffff';
-        }
-        
-        lastIndex = match.index + match[0].length;
-      }
-      
-      if (lastIndex < escaped.length) {
-        const remaining = escaped.substring(lastIndex);
-        if (remaining) {
-          // Linkify URLs in the remaining text
-          const linkedText = linkifyText(remaining);
-          parts.push('<span style="color: ' + currentColor + '">' + linkedText + '</span>');
-        }
-      }
-      
-      return parts.join('');
     }
     
     // Initialize
@@ -659,11 +539,11 @@ function parsePobNotes(text: string): string {
   const hasHtmlFormatting = /<[bi]>|<code>|<\/[bi]>|<\/code>/.test(text);
   
   if (hasHtmlFormatting) {
-    // For Maxroll notes with HTML formatting, just linkify and preserve line breaks
-    let formatted = text.replace(/\n/g, '<br>');
-    // Linkify URLs
-    formatted = linkifyText(formatted);
-    return formatted;
+    // Preserve Maxroll's emphasis without treating arbitrary note text as markup.
+    const formatted = escapeHtml(decodeHtmlEntities(text))
+      .replace(/&lt;(\/?(?:b|i|code|br))&gt;/g, '<$1>')
+      .replace(/\n/g, '<br>');
+    return linkifyText(formatted);
   }
   
   // For PoB notes, first decode any HTML entities then escape

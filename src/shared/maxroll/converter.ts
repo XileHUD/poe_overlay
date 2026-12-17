@@ -4,8 +4,25 @@
  * Converts parsed Maxroll planner data into the overlay's StoredPobBuild shape.
  */
 
-import type { MaxrollBuild, MaxrollSkillStep, MaxrollItemSetup } from './parser.js';
+import { importGemName, uniqueBase } from '../pob/importNames.js';
+import { formatStatSection } from './itemStats.js';
+import type { MaxrollBuild, MaxrollGem, MaxrollSkillStep, MaxrollItemSetup } from './parser.js';
 import type { StoredPobBuild, TreeSpec, SkillSet, GemSocketGroup, GemInfo, GemRequirement, ItemSet, Item } from '../pob/types.js';
+
+function resolveGemName(gem: MaxrollGem): { nameSpec: string; isSupport: boolean } {
+  const raw = (gem.displayName || gem.id || '').trim();
+  if (raw.startsWith('Metadata/Items/Gems/')) {
+    const resolved = importGemName(raw, true);
+    if (resolved) {
+      return { nameSpec: resolved.name, isSupport: resolved.isSupport };
+    }
+    return { nameSpec: raw, isSupport: isSupportGem(raw) };
+  }
+  return {
+    nameSpec: raw || 'Unknown Gem',
+    isSupport: isSupportGem(gem.oldName || gem.displayName || gem.id),
+  };
+}
 
 interface PassiveSnapshot {
   added: string[];
@@ -158,17 +175,20 @@ function toSkillSets(steps: MaxrollSkillStep[]): SkillSet[] {
       enabled: true,
       includeInFullDps: stepIdx === 0 && groupIdx === 0,
       label: group.note || step.name || `Group ${groupIdx + 1}`,
-      gems: (group.gems || []).map((gem) => ({
-        nameSpec: gem.displayName || gem.id || 'Unknown Gem',
-        level: gem.level || 1,
-        quality: gem.quality || 0,
-        enabled: true,
-        supportGem: isSupportGem(gem.oldName || gem.displayName || gem.id),
-        skillSetTitle: step.name,
-        buildSource: 'maxroll' as const,
-        gemVersion: gem.version, // Pass version for image lookup
-        oldName: gem.oldName,
-      } as GemInfo)),
+      gems: (group.gems || []).map((gem) => {
+        const resolved = resolveGemName(gem);
+        return {
+          nameSpec: resolved.nameSpec,
+          level: gem.level || 1,
+          quality: gem.quality || 0,
+          enabled: true,
+          supportGem: resolved.isSupport,
+          skillSetTitle: step.name,
+          buildSource: 'maxroll' as const,
+          gemVersion: gem.version, // Pass version for image lookup
+          oldName: gem.oldName,
+        } as GemInfo;
+      }),
     } as GemSocketGroup)),
   }));
 }
@@ -208,26 +228,35 @@ function toItemSets(setups: MaxrollItemSetup[]): ItemSet[] {
       // itemData is now the resolved item object from the database
       if (itemData && typeof itemData === 'object' && 'base' in itemData) {
         const stats = (itemData as any).stats || {};
-        const mods: string[] = [];
+        const mods = formatStatSection(stats.explicit);
+        const implicitMods = formatStatSection(stats.implicit);
 
-        // Collect explicit mods and humanize keys
-        if (stats.explicit) {
-          Object.entries(stats.explicit).forEach(([key, value]) => {
-            mods.push(`${humanizeStatKey(key)}: ${value}`);
-          });
-        }
+        const rawBase = typeof (itemData as any).base === 'string' ? (itemData as any).base.trim() : undefined;
+        const rawName = typeof (itemData as any).name === 'string' ? (itemData as any).name.trim() : undefined;
+        const rarity = typeof (itemData as any).rarity === 'string' ? (itemData as any).rarity : undefined;
+        const rawBaseLeaf = rawBase ? rawBase.split('/').pop() : undefined;
+        const hasExplicitName = Boolean(
+          rawName &&
+          rawName !== rawBase &&
+          rawName !== rawBaseLeaf &&
+          !rawName.startsWith('Metadata/')
+        );
 
-        const friendlyName = (itemData as any).name || humanizeBase((itemData as any).base) || prettifySlot(slot);
-        const baseTypeName = humanizeBase((itemData as any).base) || (itemData as any).base;
+        const knownBase =
+          hasExplicitName && rawName && (!rarity || rarity.toLowerCase() === 'unique')
+            ? uniqueBase(rawName)
+            : undefined;
+        const baseTypeName = knownBase || humanizeBase(rawBase);
+        const friendlyName = (hasExplicitName ? rawName : undefined) || baseTypeName || prettifySlot(slot);
 
         items[slot] = {
           id: setupIdx * 100 + itemIdx + 1,
-          rawText: (itemData as any).base || '',
+          rawText: rawBase || '',
           name: friendlyName,
-          baseName: baseTypeName, // Always show base type (e.g., "Body Str Int" below "Enfolding Dawn")
-          rarity: (itemData as any).rarity,
-          mods,
-          implicitMods: stats.implicit ? Object.keys(stats.implicit).map(humanizeStatKey) : undefined,
+          baseName: hasExplicitName ? baseTypeName : undefined,
+          rarity,
+          mods: mods.length > 0 ? mods : undefined,
+          implicitMods: implicitMods.length > 0 ? implicitMods : undefined,
         };
       } else {
         // Fallback for non-resolved items
@@ -253,26 +282,54 @@ function isSupportGem(id?: string): boolean {
   return lower.includes('support');
 }
 
+const ARCHETYPE_SLOT_LABELS: Record<string, string> = {
+  Body: 'Body Armour',
+  Helmet: 'Helmet',
+  Gloves: 'Gloves',
+  Boots: 'Boots',
+  Shield: 'Shield',
+  Jewel: 'Jewel',
+};
+
 function humanizeBase(base: string | undefined): string | undefined {
   if (!base) return undefined;
-  const last = base.split('/').pop() || base;
-  // Strip leading numeric/word prefixes like "Four", "Three"
-  const stripped = last.replace(/^(Four|Three|Two|One)/, '').replace(/\d+$/, '');
+  const trimmed = base.trim();
+  if (!trimmed) return undefined;
+
+  // Keep already human-readable base names (e.g. "Pilgrim Vestments", "Two-Stone Ring") untouched
+  const isMetadataLike =
+    trimmed.includes('/') ||
+    /^Four[A-Z]/.test(trimmed) ||
+    /^[A-Za-z]+\d+_?$/.test(trimmed) ||
+    /^(Body|Helmet|Gloves|Boots|Shield|Jewel)(StrDexInt|StrDex|StrInt|DexInt|Str|Dex|Int)$/.test(trimmed);
+  if (!isMetadataLike) {
+    return trimmed;
+  }
+
+  const last = trimmed.split('/').pop() || trimmed;
+  // Strip PoE2 internal "Four" + optional "Unique" prefixes and trailing tier digits/underscores
+  const stripped = last
+    .replace(/_+$/, '')
+    .replace(/\d+$/, '')
+    .replace(/^Four(?=[A-Z])/, '')
+    .replace(/^Unique(?=[A-Z])/, '');
+
+  const archetypeMatch = stripped.match(/^(Body|Helmet|Gloves|Boots|Shield|Jewel)(StrDexInt|StrDex|StrInt|DexInt|Str|Dex|Int)$/);
+  if (archetypeMatch) {
+    const slotLabel = ARCHETYPE_SLOT_LABELS[archetypeMatch[1]];
+    const attrs = archetypeMatch[2].match(/Str|Dex|Int/g)?.join('/') || archetypeMatch[2];
+    return `${slotLabel} (${attrs})`;
+  }
+
+  const flaskMatch = stripped.match(/^Flask(Life|Mana|Utility)$/);
+  if (flaskMatch) {
+    return `${flaskMatch[1]} Flask`;
+  }
+
   return stripped
     .replace(/([a-z])([A-Z])/g, '$1 $2')
     .replace(/_/g, ' ')
-    .trim();
-}
-
-function humanizeStatKey(key: string): string {
-  // Remove common prefixes
-  const cleaned = key.replace(/^base_/, '').replace(/_$/, '');
-  // Replace underscores with spaces and tidy percents
-  const spaced = cleaned.replace(/_/g, ' ');
-  // Highlight percent stats nicely
-  return spaced
-    .replace(/%/g, '%')
-    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/\s+/g, ' ')
     .trim();
 }
 

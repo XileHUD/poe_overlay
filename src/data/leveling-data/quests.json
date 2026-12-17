@@ -137,6 +137,11 @@
             "classes": [
               "Shadow"
             ]
+          },
+          "Metadata/Items/Gems/SkillGemGlacialHammer": {
+            "classes": [
+              "Templar"
+            ]
           }
         },
         "vendor": {
@@ -219,12 +224,6 @@
               "Ranger",
               "Scion",
               "Shadow"
-            ],
-            "npc": "Nessa"
-          },
-          "Metadata/Items/Gems/SupportGemElementalProliferation": {
-            "classes": [
-              "Templar"
             ],
             "npc": "Nessa"
           },
@@ -468,6 +467,19 @@
               "Shadow"
             ],
             "npc": "Nessa"
+          },
+          "Metadata/Items/Gems/SkillGemHolyStrike": {
+            "classes": [
+              "Templar",
+              "Scion"
+            ],
+            "npc": "Nessa"
+          },
+          "Metadata/Items/Gems/SupportGemHallow": {
+            "classes": [
+              "Templar"
+            ],
+            "npc": "Nessa"
           }
         }
       }
@@ -528,9 +540,10 @@
           },
           "Metadata/Items/Gems/SupportGemElementalProliferation": {
             "classes": [
-              "Scion",
+              "Witch",
               "Shadow",
-              "Witch"
+              "Templar",
+              "Scion"
             ],
             "npc": "Nessa"
           },
@@ -626,6 +639,14 @@
               "Witch"
             ],
             "npc": "Nessa"
+          },
+          "Metadata/Items/Gems/SupportGemHallow": {
+            "classes": [
+              "Witch",
+              "Marauder",
+              "Scion"
+            ],
+            "npc": "Nessa"
           }
         }
       },
@@ -635,6 +656,7 @@
           "Metadata/Items/Gems/SupportGemElementalProliferation": {
             "classes": [
               "Witch",
+              "Templar",
               "Shadow",
               "Scion"
             ]
@@ -1428,13 +1450,7 @@
             "npc": "Nessa"
           },
           "Metadata/Items/Gems/SupportGemFasterAttack": {
-            "classes": [
-              "Duelist",
-              "Marauder",
-              "Ranger",
-              "Shadow",
-              "Scion"
-            ],
+            "classes": [],
             "npc": "Nessa"
           },
           "Metadata/Items/Gems/SupportGemFlamewood": {
@@ -2525,6 +2541,14 @@
               "Witch"
             ],
             "npc": "Nessa"
+          },
+          "Metadata/Items/Gems/SkillGemKineticFusillade": {
+            "classes": [
+              "Witch",
+              "Shadow",
+              "Scion"
+            ],
+            "npc": "Nessa"
           }
         }
       }
@@ -2760,6 +2784,21 @@
           "Metadata/Items/Gems/SkillGemSummonSkitterbots": {
             "classes": [
               "Shadow"
+            ]
+          },
+          "Metadata/Items/Gems/SkillGemWallOfForce": {
+            "classes": [
+              "Witch"
+            ]
+          },
+          "Metadata/Items/Gems/SkillGemShieldOfLight": {
+            "classes": [
+              "Templar"
+            ]
+          },
+          "Metadata/Items/Gems/SkillGemManaInfusedStaff": {
+            "classes": [
+              "Templar"
             ]
           }
         },
@@ -3050,6 +3089,29 @@
               "Witch"
             ],
             "npc": "Yeena"
+          },
+          "Metadata/Items/Gems/SkillGemWallOfForce": {
+            "classes": [
+              "Witch",
+              "Shadow",
+              "Scion"
+            ],
+            "npc": "Yeena"
+          },
+          "Metadata/Items/Gems/SkillGemShieldOfLight": {
+            "classes": [
+              "Templar",
+              "Scion"
+            ],
+            "npc": "Yeena"
+          },
+          "Metadata/Items/Gems/SkillGemManaInfusedStaff": {
+            "classes": [
+              "Witch",
+              "Shadow",
+              "Templar"
+            ],
+            "npc": "Yeena"
           }
         }
       }
@@ -3251,6 +3313,21 @@
           },
           "Metadata/Items/Belts/Belt4": {
             "classes": []
+          },
+          "Metadata/Items/Gems/SupportGemLivingLightning": {
+            "classes": [
+              "Witch"
+            ]
+          },
+          "Metadata/Items/Gems/SupportGemKineticInstability": {
+            "classes": [
+              "Witch"
+            ]
+          },
+          "Metadata/Items/Gems/SupportGemExemplar": {
+            "classes": [
+              "Templar"
+            ]
           }
         },
         "vendor": {
@@ -3367,12 +3444,7 @@
             "npc": "Yeena"
           },
           "Metadata/Items/Gems/SupportGemFasterCast": {
-            "classes": [
-              "Scion",
-              "Shadow",
-              "Templar",
-              "Witch"
-            ],
+            "classes": [],
             "npc": "Yeena"
           },
           "Metadata/Items/Gems/SupportGemFreshMeat": {
@@ -3552,6 +3624,30 @@
               "Marauder",
               "Templar",
               "Duelist",
+              "Scion"
+            ],
+            "npc": "Yeena"
+          },
+          "Metadata/Items/Gems/SupportGemLivingLightning": {
+            "classes": [
+              "Witch",
+              "Templar",
+              "Scion"
+            ],
+            "npc": "Yeena"
+          },
+          "Metadata/Items/Gems/SupportGemKineticInstability": {
+            "classes": [
+              "Witch",
+              "Shadow",
+              "Scion"
+            ],
+            "npc": "Yeena"
+          },
+          "Metadata/Items/Gems/SupportGemExemplar": {
+            "classes": [
+              "Witch",
+              "Templar",
               "Scion"
             ],
             "npc": "Yeena"
@@ -4543,6 +4639,37 @@
             "classes": [
               "Scion"
             ]
+          },
+          "Metadata/Items/Gems/SkillGemConflagration": {
+            "classes": [
+              "Ranger"
+            ]
+          },
+          "Metadata/Items/Gems/SkillGemThunderstorm": {
+            "classes": [
+              "Duelist",
+              "Ranger"
+            ]
+          },
+          "Metadata/Items/Gems/SkillGemKineticRain": {
+            "classes": [
+              "Witch"
+            ]
+          },
+          "Metadata/Items/Gems/SkillGemSomaticShell": {
+            "classes": [
+              "Witch"
+            ]
+          },
+          "Metadata/Items/Gems/SkillGemDivineBlast": {
+            "classes": [
+              "Templar"
+            ]
+          },
+          "Metadata/Items/Gems/SkillGemHolyHammers": {
+            "classes": [
+              "Templar"
+            ]
           }
         },
         "vendor": {
@@ -5003,6 +5130,53 @@
               "Witch"
             ],
             "npc": "Clarissa"
+          },
+          "Metadata/Items/Gems/SkillGemConflagration": {
+            "classes": [
+              "Ranger"
+            ],
+            "npc": "Clarissa"
+          },
+          "Metadata/Items/Gems/SkillGemThunderstorm": {
+            "classes": [
+              "Shadow",
+              "Ranger",
+              "Duelist",
+              "Scion"
+            ],
+            "npc": "Clarissa"
+          },
+          "Metadata/Items/Gems/SkillGemKineticRain": {
+            "classes": [
+              "Witch",
+              "Shadow",
+              "Templar",
+              "Scion"
+            ],
+            "npc": "Clarissa"
+          },
+          "Metadata/Items/Gems/SkillGemSomaticShell": {
+            "classes": [
+              "Witch",
+              "Shadow",
+              "Templar",
+              "Scion"
+            ],
+            "npc": "Clarissa"
+          },
+          "Metadata/Items/Gems/SkillGemDivineBlast": {
+            "classes": [
+              "Marauder",
+              "Templar",
+              "Scion"
+            ],
+            "npc": "Clarissa"
+          },
+          "Metadata/Items/Gems/SkillGemHolyHammers": {
+            "classes": [
+              "Templar"
+            ],
+            "npc": "Clarissa"
           }
         }
       }
@@ -5253,6 +5427,28 @@
           },
           "Metadata/Items/Currency/CurrencySkillGemToken": {
             "classes": []
+          },
+          "Metadata/Items/Gems/SupportGemFocusedChannelling": {
+            "classes": [
+              "Witch",
+              "Shadow"
+            ]
+          },
+          "Metadata/Items/Gems/SupportGemWindburst": {
+            "classes": [
+              "Duelist",
+              "Ranger"
+            ]
+          },
+          "Metadata/Items/Gems/SupportGemBlessedCall": {
+            "classes": [
+              "Templar"
+            ]
+          },
+          "Metadata/Items/Gems/SupportGemExcommunicate": {
+            "classes": [
+              "Templar"
+            ]
           }
         },
         "vendor": {
@@ -6751,6 +6947,82 @@
           "Metadata/Items/Gems/SkillGemSpellDamageAura": {
             "classes": [],
             "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SupportGemFocusedChannelling": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemKineticFusillade": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SupportGemLivingLightning": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SupportGemKineticInstability": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemWallOfForce": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SupportGemWindburst": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemConflagration": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemThunderstorm": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemKineticRain": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemSomaticShell": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemHolyStrike": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SupportGemHallow": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemShieldOfLight": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SupportGemExemplar": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemDivineBlast": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemHolyHammers": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SupportGemBlessedCall": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SupportGemExcommunicate": {
+            "classes": [],
+            "npc": "Siosa"
+          },
+          "Metadata/Items/Gems/SkillGemManaInfusedStaff": {
+            "classes": [],
+            "npc": "Siosa"
           }
         }
       }
@@ -7441,6 +7713,11 @@
             "classes": [
               "Scion"
             ]
+          },
+          "Metadata/Items/Gems/SkillGemArcaneLink": {
+            "classes": [
+              "Scion"
+            ]
           }
         },
         "vendor": {
@@ -7628,6 +7905,15 @@
               "Witch",
               "Templar",
               "Shadow",
+              "Scion"
+            ],
+            "npc": "Petarus and Vanja"
+          },
+          "Metadata/Items/Gems/SkillGemArcaneLink": {
+            "classes": [
+              "Duelist",
+              "Marauder",
+              "Templar",
               "Scion"
             ],
             "npc": "Petarus and Vanja"
@@ -9788,6 +10074,82 @@
             "npc": "Lilly Roth"
           },
           "Metadata/Items/Gems/SkillGemSpellDamageAura": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SupportGemFocusedChannelling": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemKineticFusillade": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SupportGemLivingLightning": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SupportGemKineticInstability": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemWallOfForce": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SupportGemWindburst": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemConflagration": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemThunderstorm": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemKineticRain": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemSomaticShell": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemHolyStrike": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemShieldOfLight": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SupportGemExemplar": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemDivineBlast": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemHolyHammers": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SupportGemBlessedCall": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SupportGemExcommunicate": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemManaInfusedStaff": {
+            "classes": [],
+            "npc": "Lilly Roth"
+          },
+          "Metadata/Items/Gems/SkillGemArcaneLink": {
             "classes": [],
             "npc": "Lilly Roth"
           }
